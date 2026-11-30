@@ -5,7 +5,7 @@
  *
  * The menu stays an auto menu for as long as it can: pages can be switched
  * off, moved and added without it ever becoming a list of links set by hand.
- * Only Convert to menu, under the list, does that (`use-convert-to-menu.jsx`).
+ * Only Convert to menu, under the list, does that (`use-convert-to-menu.js`).
  * Once it is set by hand, it is changed on the
  * Menus screen, and the list is a plain DataViews list of pages
  * (`pages-data-view.jsx`), under a notice that says so, so it doesn't look
@@ -109,9 +109,9 @@ function getOtherMenusDescription( otherMenuAreas ) {
  * @param {Function} props.onAddPage         Opens the add page flow, given
  *                                           where the new page goes: 'menu',
  *                                           or nothing to ask.
- * @param {Function} [props.onConvertToMenu] Asks to convert the main menu
- *                                           into a menu set by hand, while
- *                                           it is an auto menu.
+ * @param {Function} [props.onConvertToMenu] Converts the main menu into a
+ *                                           menu set by hand, while it is an
+ *                                           auto menu.
  * @return {Element} The list.
  */
 export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {

@@ -89,7 +89,7 @@ function Stage() {
 	const mainMenu = useMainMenu();
 	const homepage = useHomepageState();
 	// An auto menu can be converted, from under the Pages list.
-	const menuConverter = useConvertToMenu( mainMenu.menuId );
+	const convertToMenu = useConvertToMenu( mainMenu.menuId );
 	const {
 		contentActions,
 		contentFields,
@@ -458,9 +458,7 @@ function Stage() {
 		) : (
 			<PagesList
 				canCreate={ type.canCreate }
-				onConvertToMenu={
-					canAddToMenu ? menuConverter.convertToMenu : undefined
-				}
+				onConvertToMenu={ canAddToMenu ? convertToMenu : undefined }
 				onAddPage={ openCreateFlow }
 			/>
 		);
@@ -807,7 +805,6 @@ function Stage() {
 					templates={ templates }
 				/>
 			) }
-			{ menuConverter.modal }
 		</Page>
 	);
 }

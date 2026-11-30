@@ -141,12 +141,6 @@ test.describe( 'Pages interactions', () => {
 			.getByRole( 'button', { name: 'Convert to menu' } )
 			.click();
 
-		// It asks first.
-		await page
-			.getByRole( 'dialog', { name: 'Convert to a menu?' } )
-			.getByRole( 'button', { name: 'Convert to menu' } )
-			.click();
-
 		await expect
 			.poll( () => getRoute( page ), { timeout: 15000 } )
 			.toMatch( /^\/navigation\/edit\// );
