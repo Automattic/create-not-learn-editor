@@ -29,8 +29,19 @@ import { usePostHeartbeat } from './post-heartbeat';
 const AUTOSAVE_NOTICE_ID = 'autosave-exists';
 
 // Posts with an editor watching over them, so two editors open on one post
-// don't both lock and autosave it.
+// don't both lock and autosave it. When one lets go, the others hear of it,
+// so another still open on the post takes over.
 const watched = new Set();
+const watchedListeners = new Set();
+
+function unwatch( key ) {
+	watched.delete( key );
+	watchedListeners.forEach( ( listener ) => listener() );
+}
+
+// WordPress saves an autosave of a draft or auto-draft in place, when its
+// author makes it, rather than as a revision.
+const STATUSES_AUTOSAVED_IN_PLACE = [ 'draft', 'auto-draft' ];
 
 /**
  * Let go of a post's lock, as core's post editor does when its page unloads,
@@ -150,7 +161,7 @@ function WatchedPost( { onExit, postId, postType } ) {
 	const registry = useRegistry();
 	const { updateEditorSettings, updatePostLock } = useDispatch( editorStore );
 	const [ safety, setSafety ] = useState( null );
-	const { activePostLock, isLocked } = useSelect(
+	const { activePostLock, isAutosavedInPlace, isLocked } = useSelect(
 		( select ) => {
 			if ( ! safety ) {
 				return {};
@@ -160,6 +171,15 @@ function WatchedPost( { onExit, postId, postType } ) {
 
 			return {
 				activePostLock: editor.getActivePostLock(),
+				// The user's own draft would be autosaved in place, so its
+				// changes would be saved without being asked to be, and
+				// couldn't be discarded. Only the browser backs it up.
+				isAutosavedInPlace:
+					STATUSES_AUTOSAVED_IN_PLACE.includes(
+						editor.getCurrentPostAttribute( 'status' )
+					) &&
+					Number( editor.getCurrentPostAttribute( 'author' ) ) ===
+						Number( safety.userId ),
 				isLocked: editor.isPostLocked(),
 			};
 		},
@@ -234,12 +254,19 @@ function WatchedPost( { onExit, postId, postType } ) {
 							method: 'POST',
 							path: `/${ namespace }/post-lock/${ postId }`,
 						} )
-							.then( ( response ) =>
+							.then( ( response ) => {
+								if ( ! response?.supported ) {
+									return;
+								}
+
+								// Asking again locks the post again, or says
+								// who has it now.
+								updatePostLock( response.postLock );
 								setSafety( ( current ) => ( {
 									...current,
 									heartbeatNonce: response.heartbeatNonce,
-								} ) )
-							)
+								} ) );
+							} )
 							.catch( () => {} ),
 				}
 			: null
@@ -275,7 +302,7 @@ function WatchedPost( { onExit, postId, postType } ) {
 
 	return (
 		<>
-			{ ! isLocked && <AutosaveMonitor /> }
+			{ ! isLocked && ! isAutosavedInPlace && <AutosaveMonitor /> }
 			{ ! isLocked && <LocalAutosaveMonitor /> }
 			<PostLockedModal />
 		</>
@@ -314,16 +341,32 @@ export function PostSafety( { onExit, postId, postType } ) {
 	const [ isWatching, setIsWatching ] = useState( false );
 
 	useEffect( () => {
-		if ( ! isSetUp || ! isPostId( postId ) || watched.has( key ) ) {
+		if ( ! isSetUp || ! isPostId( postId ) ) {
 			return;
 		}
 
-		watched.add( key );
-		setIsWatching( true );
+		let isOwn = false;
+
+		const tryToWatch = () => {
+			if ( isOwn || watched.has( key ) ) {
+				return;
+			}
+
+			isOwn = true;
+			watched.add( key );
+			setIsWatching( true );
+		};
+
+		tryToWatch();
+		watchedListeners.add( tryToWatch );
 
 		return () => {
-			watched.delete( key );
-			setIsWatching( false );
+			watchedListeners.delete( tryToWatch );
+
+			if ( isOwn ) {
+				setIsWatching( false );
+				unwatch( key );
+			}
 		};
 	}, [ isSetUp, key, postId ] );
 

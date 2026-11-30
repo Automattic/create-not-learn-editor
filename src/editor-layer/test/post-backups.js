@@ -60,7 +60,7 @@ describe( 'discardPostBackups', () => {
 		} );
 	} );
 
-	it( 'leaves the server alone for a draft, whose autosave is the draft', () => {
+	it( 'asks the server for a draft too, as someone else’s has an autosave', () => {
 		window.sessionStorage.setItem( getLocalBackupKey( 12 ), '{}' );
 
 		discardPostBackups( { postId: 12, postType: 'post', status: 'draft' } );
@@ -68,7 +68,10 @@ describe( 'discardPostBackups', () => {
 		expect(
 			window.sessionStorage.getItem( getLocalBackupKey( 12 ) )
 		).toBeNull();
-		expect( apiFetch ).not.toHaveBeenCalled();
+		expect( apiFetch ).toHaveBeenCalledWith( {
+			method: 'DELETE',
+			path: '/create-not-learn-editor/v1/autosave/12',
+		} );
 	} );
 
 	it( 'clears the shared key of a post not saved yet', () => {

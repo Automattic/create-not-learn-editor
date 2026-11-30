@@ -149,9 +149,9 @@ Every lazy editor goes through `packages/lazy-editor-compat`, which mounts `Post
 
 - Boot's full-screen editor, always.
 - The site canvas, in Edit and Compose, and in Browse while the post has unsaved changes, which Browse keeps and shows in the preview. It keeps its editor mounted under Browse, so it says when to watch over the post with the editor's `isEditing` prop. Browse with nothing unsaved lets go of the post's lock.
+- Never an editor opened as a preview (`isPreviewMode`), like the Menus screen's site preview.
 
 Only the post open in an editor is watched over. Unsaved changes left on another post, by moving to a screen that shows a different one, aren't autosaved or locked until that post is open again, as core's editor only watches over its current post.
-- Never an editor opened as a preview (`isPreviewMode`), like the Menus screen's site preview.
 
 The server says which posts get it: those core's post editor opens, the post types whose edit link is `post.php`. Templates, template parts and menus don't, as core's site editor doesn't autosave or lock them either. The `create-not-learn-editor_has_post_safety` filter changes the answer per post.
 
@@ -163,13 +163,13 @@ Moving to another post, in the site canvas or by route, without loading the page
 
 ### Autosaves
 
-- `AutosaveMonitor` autosaves on the server every `autosaveInterval` seconds while the post has unsaved changes. A published post's autosave is a revision, so nothing changes on the live site. A draft's autosave is the draft itself, which WordPress saves in place, as in core.
+- `AutosaveMonitor` autosaves on the server every `autosaveInterval` seconds while the post has unsaved changes. A published post's autosave is a revision, so nothing changes on the live site. The user's own drafts aren't autosaved on the server: WordPress saves such an autosave into the draft itself, so the changes would be saved without anyone asking, drop out of Review changes, and couldn't be discarded. Core's post editor does autosave them; here changes are saved only when the person says so. The browser backup still covers them. Someone else's draft is autosaved, as a revision, like a published post.
 - `LocalAutosaveMonitor` backs the post up in the browser's session storage every `localAutosaveInterval` seconds (15, from the block editor settings), and offers the backup back when the post opens with different content. Each server autosave clears it.
-- A newer autosave on the server, as a closed tab leaves, is offered when the post opens, with core's notice. **Restore the autosave** puts it back as unsaved changes, to be saved or discarded like any other, rather than opening core's revisions. It is offered each time the post opens, until it is saved over or discarded.
+- A newer autosave on the server, as a closed tab leaves, is offered when the post opens, with core's notice. An older one is deleted, as core's post editor does. **Restore the autosave** puts it back as unsaved changes, to be saved or discarded like any other, rather than opening core's revisions. It is offered each time the post opens, until it is saved over or discarded.
 
 Both intervals are read from the editor's settings, so anything that changes them there is respected.
 
-Discarding a post's changes, with Exit, Discard in the unsaved changes dialog, or Review changes, throws its backups away too (`src/editor-layer/post-backups.js`): the browser backup, and the current user's autosave on the server, so neither is offered back next time. A draft's autosaved changes are already the draft, so discarding only takes back what changed since the last autosave.
+Discarding a post's changes, with Exit, Discard in the unsaved changes dialog, or Review changes, throws its backups away too (`src/editor-layer/post-backups.js`): the browser backup, and the current user's autosave on the server, whatever the post's status, so neither is offered back next time.
 
 ### Post locks
 
@@ -177,7 +177,7 @@ A heartbeat keeps the lock and checks it every 10 seconds while a post is held, 
 
 It isn't WordPress's `heartbeat.js`, which depends on jQuery and polls on every page it loads on. `src/editor-layer/post-heartbeat.js` sends the same request with `fetch`, to `admin-ajax.php?action=heartbeat` with a `heartbeat-nonce` nonce from the lock route, so the server's side is core's own (`wp_refresh_post_lock()` on `heartbeat_received`). It fires the same `heartbeat.send` and `heartbeat.tick` hooks from `@wordpress/hooks`, which is all `PostLockedModal` listens to. A nonce that expires, after a day open, is fetched again from the lock route. Plugins that use the heartbeat for anything else, like core's login check, don't run on this page.
 
-- Opening a post someone else has open shows core's "This post is already being edited". **Exit editor** leaves editing rather than going to wp-admin's list: the site canvas goes back to Browse, and the full-screen editor goes to the post type's list. On the site canvas, it also drops this person's unsaved changes to the post. Taken over, core autosaved them first and offers them back next time.
+- Opening a post someone else has open shows core's "This post is already being edited". **Exit editor** leaves editing rather than going to wp-admin's list: the site canvas goes back to Browse, and the full-screen editor goes to the post type's list. This person's unsaved changes to the post are kept, to save or discard like any others, as they may never have been autosaved. Browse stops watching over the post, rather than asking again, until it is edited again.
 - **Take over** is core's link to `post.php`, which locks the post and redirects to the post's edit link. Taken over from here, it comes back to the page it was taken over from, which then opens with the post locked for the new person.
 - The person taken over from sees "Someone else has taken over this post" on their next heartbeat, after core autosaves their changes.
 

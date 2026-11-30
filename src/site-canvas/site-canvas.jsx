@@ -21,7 +21,6 @@ import {
 	__,
 	blockEditorStore,
 	coreDataStore,
-	dispatch,
 	Fragment,
 	Notice,
 	Spinner,
@@ -30,6 +29,7 @@ import {
 	useMemo,
 	useRef,
 	useSelect,
+	useState,
 } from '../wordpress-packages';
 import { hasSections as hasSectionsFor } from '../sections';
 import { useComposeZoom } from './compose/use-compose-zoom';
@@ -126,19 +126,19 @@ export function SiteCanvas( {
 		[ editorEntity?.postType, editorEntity?.postId ]
 	);
 	// The lock dialog's Exit editor shows the page, which someone else is
-	// editing, rather than leaving for wp-admin. Any changes of this person's
-	// go: taken over, core has autosaved them first, and offers them back
-	// next time, and otherwise there were none to make.
+	// editing, rather than leaving for wp-admin. This person's unsaved changes
+	// to it are kept, to save or discard as any others: they may have been
+	// made before the other person opened it, and never autosaved. Browse
+	// then stops watching over the page, which would only ask again, until
+	// it is edited again.
+	const editorEntityKey = editorEntity
+		? `${ editorEntity.postType }:${ editorEntity.postId }`
+		: null;
+	const [ exitedLockedKey, setExitedLockedKey ] = useState( null );
 	const exitLocked = useCallback( () => {
-		if ( editorEntity ) {
-			dispatch( coreDataStore ).clearEntityRecordEdits(
-				'postType',
-				editorEntity.postType,
-				editorEntity.postId
-			);
-		}
+		setExitedLockedKey( editorEntityKey );
 		setCanvasMode( MODE_BROWSE );
-	}, [ editorEntity ] );
+	}, [ editorEntityKey ] );
 	const isPreviewing = canvas.isPreviewing;
 	const isEditing = mode === MODE_EDIT;
 	const isExpanded = useCanvasExpansion();
@@ -165,6 +165,14 @@ export function SiteCanvas( {
 			? GlobalScope
 			: Fragment;
 	const isComposing = canCompose && canvas.isComposing;
+
+	// Editing the page again asks for its lock again.
+	useEffect( () => {
+		if ( isEditing || isComposing ) {
+			setExitedLockedKey( null );
+		}
+	}, [ isEditing, isComposing ] );
+
 	// Edit, and a double click on the page's words or pictures in Browse.
 	const startEditing = () => {
 		canvas.requestMode( MODE_EDIT );
@@ -313,7 +321,10 @@ export function SiteCanvas( {
 							// or has unsaved changes
 							// (`src/editor-layer/post-safety.jsx`).
 							isEditing={
-								isEditing || isComposing || hasUnsavedEdits
+								isEditing ||
+								isComposing ||
+								( hasUnsavedEdits &&
+									exitedLockedKey !== editorEntityKey )
 							}
 							key={ `${ editorEntity.postType }:${ editorEntity.postId }` }
 							onExitLocked={ exitLocked }

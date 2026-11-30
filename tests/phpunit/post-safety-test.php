@@ -139,7 +139,7 @@ class CNL_Editor_Post_Safety_Test extends WP_UnitTestCase {
 		$this->assertSame( 'Autosaved excerpt', $autosave['excerpt'] );
 	}
 
-	public function test_an_autosave_older_than_the_post_is_not_offered() {
+	public function test_an_autosave_older_than_the_post_is_not_offered_and_is_deleted() {
 		$post_id     = $this->make_post();
 		$autosave_id = _wp_put_post_revision( array( 'ID' => $post_id ), true );
 		global $wpdb;
@@ -151,6 +151,13 @@ class CNL_Editor_Post_Safety_Test extends WP_UnitTestCase {
 		clean_post_cache( $autosave_id );
 
 		$this->assertNull( $this->open_post( $post_id )->get_data()['autosave'] );
+		$this->assertNull( get_post( $autosave_id ) );
+	}
+
+	public function test_opening_a_post_says_whose_editor_it_is() {
+		$post_id = $this->make_post();
+
+		$this->assertSame( get_current_user_id(), $this->open_post( $post_id )->get_data()['userId'] );
 	}
 
 	public function test_discarding_deletes_the_user_s_autosave() {

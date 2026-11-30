@@ -42,13 +42,29 @@ export function isPostId( postId ) {
 	return /^\d+$/.test( String( postId ?? '' ) ) && Number( postId ) > 0;
 }
 
+// Core's local autosave queues its backups with `requestIdleCallback`, or
+// `requestAnimationFrame` where there is none, as in Safari
+// (`@wordpress/editor`'s `LocalAutosaveMonitor`). Clearing after the same
+// one runs after any backup queued before it.
+function afterQueuedBackups( callback ) {
+	if ( window.requestIdleCallback ) {
+		window.requestIdleCallback( callback );
+	} else if ( window.requestAnimationFrame ) {
+		window.requestAnimationFrame( callback );
+	} else {
+		window.setTimeout( callback );
+	}
+}
+
 /**
  * Throw away a post's backups along with its unsaved changes, so neither is
  * offered back the next time it opens: core's backup in the browser, and the
  * user's autosave on the server.
  *
- * A draft's autosave is the draft itself, which WordPress saves in place, so
- * there is no autosave to delete.
+ * The server is always asked, whatever the post's status: someone else's
+ * draft has an autosave of its own, like a published post. The editor
+ * doesn't autosave the user's own drafts on the server (`post-safety.jsx`),
+ * so there is none to find for those.
  *
  * @param {Object}        record          The discarded record.
  * @param {string}        record.postType Its post type.
@@ -75,14 +91,9 @@ export function discardPostBackups( { postType, postId, status } ) {
 	};
 
 	removeLocalBackup();
-	// Core queues each backup with `requestIdleCallback`, so one queued just
-	// before the discard is written after it. Idle callbacks run in the order
-	// they were asked for, so this one runs after it, and removes it again.
-	( window.requestIdleCallback || window.setTimeout )( removeLocalBackup );
-
-	if ( status === 'draft' || status === 'auto-draft' ) {
-		return;
-	}
+	// A backup queued just before the discard is written after it. Queued
+	// the same way, this runs after it, and removes it again.
+	afterQueuedBackups( removeLocalBackup );
 
 	apiFetch( {
 		method: 'DELETE',

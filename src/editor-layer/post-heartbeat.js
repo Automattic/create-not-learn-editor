@@ -114,6 +114,8 @@ export function usePostHeartbeat( options ) {
 
 		let timeout;
 		let isStopped = false;
+		// One beat at a time: showing the tab mid-beat waits for it.
+		let isInFlight = false;
 
 		const schedule = () => {
 			window.clearTimeout( timeout );
@@ -124,6 +126,11 @@ export function usePostHeartbeat( options ) {
 		};
 
 		const run = async () => {
+			if ( isInFlight ) {
+				return;
+			}
+
+			isInFlight = true;
 			const current = optionsRef.current;
 
 			try {
@@ -135,6 +142,8 @@ export function usePostHeartbeat( options ) {
 			} catch {
 				// Offline for a moment. The next beat tries again.
 			}
+
+			isInFlight = false;
 
 			if ( ! isStopped ) {
 				schedule();

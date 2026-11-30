@@ -143,7 +143,8 @@ function cnl_editor_lock_post( $post ) {
  * The current user's autosave of a post, if it is newer than the post.
  *
  * Core's post editor offers any newer autosave. Only the current user's is
- * offered here, as it is what their own editor would restore.
+ * offered here, as it is what their own editor would restore. One older than
+ * the post is deleted, as core's post editor does.
  *
  * @param WP_Post $post The post.
  * @return array|null The autosave's ID and fields, or null.
@@ -151,7 +152,12 @@ function cnl_editor_lock_post( $post ) {
 function cnl_editor_get_newer_autosave( $post ) {
 	$autosave = wp_get_post_autosave( $post->ID, get_current_user_id() );
 
-	if ( ! $autosave || strtotime( $autosave->post_modified_gmt ) <= strtotime( $post->post_modified_gmt ) ) {
+	if ( ! $autosave ) {
+		return null;
+	}
+
+	if ( mysql2date( 'U', $autosave->post_modified_gmt, false ) <= mysql2date( 'U', $post->post_modified_gmt, false ) ) {
+		wp_delete_post_revision( $autosave->ID );
 		return null;
 	}
 
@@ -169,8 +175,8 @@ function cnl_editor_get_newer_autosave( $post ) {
  *
  * @param WP_REST_Request $request The request.
  * @return WP_REST_Response The post's lock, the lock's nonces, a heartbeat
- *                          nonce, any newer autosave and the autosave
- *                          interval.
+ *                          nonce, any newer autosave, the autosave interval
+ *                          and the current user's ID.
  */
 function cnl_editor_rest_open_post( $request ) {
 	$post = get_post( (int) $request['id'] );
@@ -188,6 +194,10 @@ function cnl_editor_rest_open_post( $request ) {
 			// loading `heartbeat.js` (`src/editor-layer/post-heartbeat.js`).
 			'heartbeatNonce'   => wp_create_nonce( 'heartbeat-nonce' ),
 			'postLock'         => cnl_editor_lock_post( $post ),
+			// Whose editor this is. The editor doesn't autosave their own
+			// drafts on the server, where WordPress would save the draft
+			// itself (`src/editor-layer/post-safety.jsx`).
+			'userId'           => get_current_user_id(),
 			'postLockUtils'    => array(
 				'nonce'       => wp_create_nonce( 'lock-post_' . $post->ID ),
 				'unlockNonce' => wp_create_nonce( 'update-post_' . $post->ID ),
