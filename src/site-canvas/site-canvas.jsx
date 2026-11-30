@@ -173,7 +173,7 @@ export function SiteCanvas( {
 		}
 	}, [ isEditing, isComposing ] );
 
-	// Edit, and a double click on the page's words or pictures in Browse.
+	// Edit, and a double click anywhere on the page in Browse.
 	const startEditing = () => {
 		canvas.requestMode( MODE_EDIT );
 		expandCanvas( true );
