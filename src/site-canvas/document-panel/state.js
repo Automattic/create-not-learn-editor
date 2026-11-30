@@ -1,9 +1,7 @@
 /**
- * Which tab Details and Layers shows, and which design of its toggle is being
- * tried. Shared, so a toggle outside the panel can open it on a tab.
- *
- * The toggle designs are a spike: pick one with `&docToggle=<name>` in the
- * editor's address, which is remembered.
+ * Which panel the document rail has open: Details, Layers or Outline. Shared,
+ * so the rail and the panel beside it agree. The panel is core's Document
+ * Overview sidebar, so whether it is open is core's.
  */
 
 /**
@@ -12,12 +10,16 @@
 import { dispatch, select } from '@wordpress/data';
 import { useSyncExternalStore } from '@wordpress/element';
 
+/**
+ * Internal dependencies
+ */
+import { unlock } from '../../lock-unlock';
+
 export const DETAILS_TAB = 'details';
 export const LAYERS_TAB = 'layers';
+export const OUTLINE_TAB = 'outline';
 
 const EDITOR_STORE = 'core/editor';
-const VARIANT_KEY = 'cnlDocToggle';
-export const TOGGLE_VARIANTS = [ 'label', 'about', 'status', 'rail' ];
 
 let tab = DETAILS_TAB;
 const listeners = new Set();
@@ -60,19 +62,30 @@ export function toggleDocumentPanel( next = tab ) {
 }
 
 /**
- * @return {string} The toggle design being tried.
+ * Closes the panel, if it is open. From inside it, focus is handed back to
+ * the rail's button for it, as core's own sidebar does; not when the canvas
+ * closes it on going back, as the rail goes too.
+ *
+ * @param {Object}  options
+ * @param {boolean} options.focusRail Whether to move focus to the rail.
  */
-export function getToggleVariant() {
-	const fromUrl = new URLSearchParams( window.location.search ).get(
-		'docToggle'
-	);
-
-	if ( TOGGLE_VARIANTS.includes( fromUrl ) ) {
-		window.localStorage.setItem( VARIANT_KEY, fromUrl );
-		return fromUrl;
+export function closeDocumentPanel( { focusRail = true } = {} ) {
+	if ( ! isDocumentPanelOpen() ) {
+		return;
 	}
 
-	const saved = window.localStorage.getItem( VARIANT_KEY );
+	dispatch( EDITOR_STORE ).setIsListViewOpened( false );
 
-	return TOGGLE_VARIANTS.includes( saved ) ? saved : 'label';
+	if ( focusRail ) {
+		unlock( select( EDITOR_STORE ) )
+			.getListViewToggleRef()
+			?.current?.focus();
+	}
+}
+
+/**
+ * @return {string} The panel picked, open or not.
+ */
+export function getDocumentTab() {
+	return tab;
 }
