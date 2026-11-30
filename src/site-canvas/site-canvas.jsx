@@ -37,9 +37,9 @@ import { MODE_COMPOSE, MODE_EDIT } from './mode';
 import { expandCanvas, useCanvasExpansion } from './expansion';
 import { DocumentPanel } from './document-panel/document-panel';
 import { DocumentRail } from './document-panel/rail';
+import { closeDocumentPanel } from './document-panel/state';
 import { SectionModesLayer } from './section-modes/section-modes-layer';
 import {
-	closeDocumentOverview,
 	EditHistory,
 	EditButton,
 	ExitButton,
@@ -126,7 +126,7 @@ export function SiteCanvas( {
 	// Document Overview's list closes as the canvas goes back.
 	useEffect( () => {
 		if ( ! isExpanded ) {
-			closeDocumentOverview();
+			closeDocumentPanel( { focusRail: false } );
 		}
 	}, [ isExpanded ] );
 	// A layout, like an archive's, changes every page made with it, so Edit

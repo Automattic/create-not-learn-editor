@@ -9,6 +9,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest';
 import {
 	closeDocumentPanel,
 	DETAILS_TAB,
+	getDocumentTab,
 	LAYERS_TAB,
 	OUTLINE_TAB,
 	setDocumentTab,
@@ -53,6 +54,7 @@ describe( 'toggleDocumentPanel', () => {
 		toggleDocumentPanel( OUTLINE_TAB );
 
 		expect( editor.isOpen ).toBe( true );
+		expect( getDocumentTab() ).toBe( OUTLINE_TAB );
 	} );
 
 	test( 'closes the panel when its own icon is clicked again', () => {
@@ -68,9 +70,7 @@ describe( 'toggleDocumentPanel', () => {
 		toggleDocumentPanel();
 
 		expect( editor.isOpen ).toBe( true );
-		// A click on Outline now closes it, so Outline was the one open.
-		toggleDocumentPanel( OUTLINE_TAB );
-		expect( editor.isOpen ).toBe( false );
+		expect( getDocumentTab() ).toBe( OUTLINE_TAB );
 	} );
 } );
 
@@ -86,6 +86,33 @@ describe( 'closeDocumentPanel', () => {
 
 		expect( editor.isOpen ).toBe( false );
 		expect( document.activeElement ).toBe( button );
+		button.remove();
+	} );
+
+	test( 'leaves focus where it is when asked to', () => {
+		const button = document.createElement( 'button' );
+
+		document.body.append( button );
+		editor.isOpen = true;
+		editor.toggleRef.current = button;
+
+		closeDocumentPanel( { focusRail: false } );
+
+		expect( editor.isOpen ).toBe( false );
+		expect( document.activeElement ).not.toBe( button );
+		button.remove();
+	} );
+
+	test( 'does nothing while the panel is closed', () => {
+		const button = document.createElement( 'button' );
+
+		document.body.append( button );
+		editor.isOpen = false;
+		editor.toggleRef.current = button;
+
+		closeDocumentPanel();
+
+		expect( document.activeElement ).not.toBe( button );
 		button.remove();
 	} );
 } );

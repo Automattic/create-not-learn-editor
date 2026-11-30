@@ -62,10 +62,30 @@ export function toggleDocumentPanel( next = tab ) {
 }
 
 /**
- * Closes the panel from inside it, and hands focus back to the rail's button
- * for it, as core's own sidebar does.
+ * Closes the panel, if it is open. From inside it, focus is handed back to
+ * the rail's button for it, as core's own sidebar does; not when the canvas
+ * closes it on going back, as the rail goes too.
+ *
+ * @param {Object}  options
+ * @param {boolean} options.focusRail Whether to move focus to the rail.
  */
-export function closeDocumentPanel() {
+export function closeDocumentPanel( { focusRail = true } = {} ) {
+	if ( ! isDocumentPanelOpen() ) {
+		return;
+	}
+
 	dispatch( EDITOR_STORE ).setIsListViewOpened( false );
-	unlock( select( EDITOR_STORE ) ).getListViewToggleRef().current?.focus();
+
+	if ( focusRail ) {
+		unlock( select( EDITOR_STORE ) )
+			.getListViewToggleRef()
+			?.current?.focus();
+	}
+}
+
+/**
+ * @return {string} The panel picked, open or not.
+ */
+export function getDocumentTab() {
+	return tab;
 }

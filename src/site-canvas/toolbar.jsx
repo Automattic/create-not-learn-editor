@@ -17,22 +17,18 @@ import {
 	chevronRightIcon,
 	coreDataStore,
 	desktopIcon,
-	dispatch,
 	displayShortcut,
 	isRTL,
 	Menu,
 	mobileIcon,
 	pencilIcon,
 	redoIcon,
-	select as selectFromStore,
 	squareIcon,
 	tabletIcon,
 	undoIcon,
 	useDispatch,
 	useSelect,
 } from '../wordpress-packages';
-
-const EDITOR_STORE = 'core/editor';
 
 const DEVICE_ICONS = {
 	desktop: desktopIcon,
@@ -154,15 +150,6 @@ export function EditHistory() {
 			} }
 		/>
 	);
-}
-
-/**
- * Close Document Overview's list, if it is open.
- */
-export function closeDocumentOverview() {
-	if ( selectFromStore( EDITOR_STORE )?.isListViewOpened?.() ) {
-		dispatch( EDITOR_STORE ).setIsListViewOpened( false );
-	}
 }
 
 /**

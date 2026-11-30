@@ -161,3 +161,8 @@
 	gap: 2px;
 	max-width: 220px;
 }
+
+// The shortcut for the panel picked, as core's tooltips show one.
+.cnl-document-rail__shortcut {
+	opacity: 0.7;
+}

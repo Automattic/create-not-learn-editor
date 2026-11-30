@@ -7,9 +7,8 @@
 /**
  * WordPress dependencies
  */
-import { store as coreDataStore } from '@wordpress/core-data';
 import { useSelect } from '@wordpress/data';
-import { tableOfContents } from '@wordpress/icons';
+import { store as keyboardShortcutsStore } from '@wordpress/keyboard-shortcuts';
 import { Icon } from '@wordpress/ui';
 
 /**
@@ -17,7 +16,13 @@ import { Icon } from '@wordpress/ui';
  */
 import { layersIcon } from '../icons';
 import { unlock } from '../../lock-unlock';
-import { __, LegacyIcon, sprintf, Tooltip } from '../../wordpress-packages';
+import {
+	__,
+	LegacyIcon,
+	tableOfContentsIcon,
+	Tooltip,
+} from '../../wordpress-packages';
+import { getDescription } from './descriptions';
 import {
 	DETAILS_TAB,
 	LAYERS_TAB,
@@ -42,50 +47,10 @@ export const RAIL_ITEMS = [
 	},
 	{
 		tab: OUTLINE_TAB,
-		icon: tableOfContents,
+		icon: tableOfContentsIcon,
 		label: __( 'Outline', 'create-not-learn-editor' ),
 	},
 ];
-
-/**
- * What each panel is for, said in its tooltip, about the kind of document
- * being edited.
- *
- * @param {string} tab      The panel.
- * @param {string} typeName The kind of document, in lower case, like page.
- * @return {string} The description.
- */
-function getDescription( tab, typeName ) {
-	switch ( tab ) {
-		case DETAILS_TAB:
-			return sprintf(
-				/* translators: %s: The kind of document, like page. */
-				__(
-					'See and change this %s’s title, status, address and layout.',
-					'create-not-learn-editor'
-				),
-				typeName
-			);
-		case LAYERS_TAB:
-			return sprintf(
-				/* translators: %s: The kind of document, like page. */
-				__(
-					'See everything on this %s in order, and pick any part to change it.',
-					'create-not-learn-editor'
-				),
-				typeName
-			);
-		case OUTLINE_TAB:
-			return sprintf(
-				/* translators: %s: The kind of document, like page. */
-				__(
-					'See this %s’s headings, to check it reads in a clear order.',
-					'create-not-learn-editor'
-				),
-				typeName
-			);
-	}
-}
 
 /**
  * @param {Object}        props
@@ -106,26 +71,26 @@ function RailIcon( { icon } ) {
  */
 export function DocumentRail() {
 	const tab = useDocumentTab();
-	const { documentIcon, isOpen, toggleRef, typeName } = useSelect(
+	const { documentIcon, isOpen, postType, shortcut, toggleRef } = useSelect(
 		( select ) => {
 			const editor = select( EDITOR_STORE );
-			const postType = editor.getCurrentPostType();
+			const currentType = editor.getCurrentPostType();
 
 			return {
 				// Core's editor picks the same icon for the document: a
 				// page's, a post's, a template part's area's, or a custom
 				// type's dashicon. See `docs/editor-workarounds.md`.
-				documentIcon: unlock( editor ).getPostIcon( postType, {
+				documentIcon: unlock( editor ).getPostIcon( currentType, {
 					area: editor.getEditedPostAttribute( 'area' ),
 				} ),
 				isOpen: Boolean( editor.isListViewOpened() ),
+				postType: currentType,
+				// Core's shortcut opens and closes the panel last picked.
+				shortcut: select(
+					keyboardShortcutsStore
+				).getShortcutRepresentation( 'core/editor/toggle-list-view' ),
 				// Core hands focus back here when its sidebar closes.
 				toggleRef: unlock( editor ).getListViewToggleRef(),
-				typeName:
-					select( coreDataStore )
-						.getPostType( postType )
-						?.labels?.singular_name?.toLowerCase() ||
-					__( 'document', 'create-not-learn-editor' ),
 			};
 		},
 		[]
@@ -137,8 +102,9 @@ export function DocumentRail() {
 			className="cnl-document-rail"
 		>
 			{ RAIL_ITEMS.map( ( item ) => {
-				const isCurrent = isOpen && tab === item.tab;
-				const description = getDescription( item.tab, typeName );
+				const isPicked = tab === item.tab;
+				const isCurrent = isOpen && isPicked;
+				const description = getDescription( item.tab, postType );
 
 				return (
 					<Tooltip.Root key={ item.tab }>
@@ -151,7 +117,7 @@ export function DocumentRail() {
 							}` }
 							onClick={ () => toggleDocumentPanel( item.tab ) }
 							// The button for the panel picked, open or not.
-							ref={ item.tab === tab ? toggleRef : undefined }
+							ref={ isPicked ? toggleRef : undefined }
 							render={ <button type="button" /> }
 						>
 							<RailIcon icon={ item.icon ?? documentIcon } />
@@ -162,6 +128,11 @@ export function DocumentRail() {
 						>
 							<strong>{ item.label }</strong>
 							<span>{ description }</span>
+							{ isPicked && shortcut && (
+								<span className="cnl-document-rail__shortcut">
+									{ shortcut }
+								</span>
+							) }
 						</Tooltip.Popup>
 					</Tooltip.Root>
 				);

@@ -222,12 +222,18 @@ test.describe( 'Document Overview', () => {
 			'See and change this page’s title, status, address and layout.'
 		);
 
-		// Details wears the page's own icon, as core's editor picks it: the
-		// lines of the page icon in the Gutenberg plugin wp-env runs.
-		await expect( details.locator( 'svg path' ).first() ).toHaveAttribute(
-			'd',
-			/^M15\.5 7\.5h-7V9h7V7\.5Z/
+		// Details wears the document's own icon, as core's editor picks it,
+		// rather than one of the rail's. Its exact lines are core's, so they
+		// aren't matched here: they change whenever Gutenberg redraws it.
+		const iconOf = ( button ) =>
+			button.locator( 'svg' ).evaluate( ( svg ) => svg.innerHTML );
+		const detailsIcon = await iconOf( details );
+
+		expect( detailsIcon ).not.toBe( '' );
+		expect( detailsIcon ).not.toBe(
+			await iconOf( rail.getByRole( 'button', { name: 'Layers' } ) )
 		);
+		expect( detailsIcon ).not.toBe( await iconOf( outline ) );
 
 		// Outline lists the page's headings.
 		await outline.click();
