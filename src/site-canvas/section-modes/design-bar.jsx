@@ -24,7 +24,7 @@
  */
 import { BlockPreview } from '@wordpress/block-editor';
 import { Toolbar, ToolbarButton, ToolbarGroup } from '@wordpress/components';
-import { forwardRef, useRef, useState } from '@wordpress/element';
+import { forwardRef, useRef } from '@wordpress/element';
 import {
 	alignNone as alignNoneIcon,
 	color as colorIcon,
@@ -91,21 +91,9 @@ import {
 export const VIEW_LAYOUT = 'layout';
 export const VIEW_COLOR = 'color';
 export const VIEW_WIDTH = 'width';
-export const VIEW_CUSTOM_COLOR = 'custom-color';
 
 // Below this, a button would be lost against the section's background.
 const MIN_BUTTON_CONTRAST = 3;
-
-/**
- * The level Escape steps out to from a design choice: from the custom
- * colours' tray to the colours, and from a choice to the choices.
- *
- * @param {?string} view The choice drilled into.
- * @return {?string} The choice above it, or null for the choices.
- */
-export function getParentView( view ) {
-	return view === VIEW_CUSTOM_COLOR ? VIEW_COLOR : null;
-}
 
 /**
  * @return {Object} The design choices' names, by view.
@@ -241,20 +229,17 @@ function hasContrast( a, b, min ) {
 }
 
 /**
- * A section's own colours, in the bar's row: its background, its text,
- * headings and links taking that too, and its buttons, whose words take
- * whichever of the other two reads on them. Each opens core's palette,
- * and each change shows at once.
+ * A section's own colours, under its Colour list once Custom is picked:
+ * its background, its text, headings and links taking that too, and its
+ * buttons, whose words take whichever of the other two reads on them. Rows,
+ * as core's block Color panel lists colours, each opening core's palette
+ * beside it, and each change shows at once.
  *
- * In the toolbar's Colour menu they are rows, as core's block Color panel
- * lists colours, each opening the palette beside it.
- *
- * @param {Object}  props
- * @param {Object}  props.colors `{ palette, values, onChange }`.
- * @param {boolean} props.isList Whether to show them as rows.
+ * @param {Object} props
+ * @param {Object} props.colors `{ palette, values, onChange }`.
  * @return {Element} The colours.
  */
-function CustomColors( { colors, isList = false } ) {
+function CustomColors( { colors } ) {
 	const { onChange, palette, values } = colors;
 	const resolved = Object.fromEntries(
 		Object.entries( values ).map( ( [ key, value ] ) => [
@@ -313,24 +298,16 @@ function CustomColors( { colors, isList = false } ) {
 	return (
 		<div
 			aria-label={ __( 'Custom colours', 'create-not-learn-editor' ) }
-			className={
-				isList
-					? 'cnl-section-modes__custom-rows'
-					: 'cnl-section-modes__swatches'
-			}
+			className="cnl-section-modes__custom-rows"
 			role="group"
 		>
 			{ wells.map( ( { key, label, note } ) => (
 				<ColorWell
-					className={
-						isList
-							? 'cnl-section-modes__custom-row'
-							: 'cnl-section-modes__swatch cnl-section-modes__well'
-					}
+					className="cnl-section-modes__custom-row"
 					key={ key }
 					label={ label }
 					note={ note }
-					placement={ isList ? 'right-start' : undefined }
+					placement="right-start"
 					onChange={ ( value ) =>
 						onChange( { ...values, [ key ]: value } )
 					}
@@ -482,9 +459,7 @@ function ChoiceOptions( { choices, view } ) {
 			<ColorList
 				colors={ colors }
 				custom={
-					colors.custom && (
-						<CustomColors colors={ colors.custom } isList />
-					)
+					colors.custom && <CustomColors colors={ colors.custom } />
 				}
 			/>
 		);
@@ -498,9 +473,9 @@ function ChoiceOptions( { choices, view } ) {
 }
 
 // Other popovers opened from a choice's, like a custom colour's palette,
-// and the toolbar's own buttons, which open, close and swap it.
-const CHOICE_STAYS_OPEN_FOR =
-	'.components-popover, [data-cnl-design-view], .cnl-block-options';
+// and the choices' own buttons, which open, close and swap it. Not Options,
+// whose menu would sit over it.
+const CHOICE_STAYS_OPEN_FOR = '.components-popover, [data-cnl-design-view]';
 
 /**
  * Edit design's toolbar, drawn as core's block toolbar is in Edit, so a
@@ -553,7 +528,8 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 	ref
 ) {
 	const labels = getViewLabels();
-	const [ buttons ] = useState( () => ( {} ) );
+	// The choices' buttons, to hang the open one's popover from.
+	const buttons = useRef( {} ).current;
 	const info = useBlockDisplayInformation( clientId );
 	const views = [ VIEW_LAYOUT, VIEW_COLOR, VIEW_WIDTH ].filter(
 		( name ) =>
@@ -561,7 +537,6 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 			( name === VIEW_COLOR && choices.colors ) ||
 			( name === VIEW_WIDTH && choices.width )
 	);
-	const openView = getParentView( view ) ?? view;
 	const hasOptions = Boolean( onDuplicate || onFreeform );
 
 	return (
@@ -621,20 +596,23 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 								icon={ pencilIcon }
 								onClick={ onZoomIn }
 							>
-								{ __( 'Edit', 'create-not-learn-editor' ) }
+								{ __(
+									'Edit content',
+									'create-not-learn-editor'
+								) }
 							</ToolbarButton>
 						) }
 						{ views.map( ( name ) => (
 							<ToolbarButton
-								aria-expanded={ openView === name }
+								aria-expanded={ view === name }
 								aria-haspopup="true"
 								className="cnl-section-modes__design-tool"
 								data-cnl-design-view={ name }
 								icon={ VIEW_ICONS[ name ] }
-								isPressed={ openView === name }
+								isPressed={ view === name }
 								key={ name }
 								onClick={ () =>
-									onView( openView === name ? null : name )
+									onView( view === name ? null : name )
 								}
 								ref={ ( node ) => {
 									buttons[ name ] = node;
@@ -707,9 +685,9 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 					</ToolbarGroup>
 				) }
 			</Toolbar>
-			{ openView && views.includes( openView ) && (
+			{ view && views.includes( view ) && (
 				<Popover
-					anchor={ buttons[ openView ] }
+					anchor={ buttons[ view ] }
 					className="cnl-section-tool-popover"
 					offset={ 8 }
 					onClose={ () => onView( null ) }
@@ -726,9 +704,9 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 					resize={ false }
 				>
 					<div
-						className={ `cnl-section-modes cnl-section-tool-panel is-${ openView }` }
+						className={ `cnl-section-modes cnl-section-tool-panel is-${ view }` }
 					>
-						<ChoiceOptions choices={ choices } view={ openView } />
+						<ChoiceOptions choices={ choices } view={ view } />
 					</div>
 				</Popover>
 			) }
@@ -993,24 +971,20 @@ const PartDesignBar = forwardRef( function UnforwardedPartDesignBar(
  * @return {Element} The bar.
  */
 function DesignBar( { clientId, onReplace, part, ...props }, ref ) {
-	return (
-		<>
-			{ part ? (
-				<PartDesignBar
-					{ ...props }
-					clientId={ clientId }
-					part={ part }
-					ref={ ref }
-				/>
-			) : (
-				<SectionDesignBar
-					{ ...props }
-					clientId={ clientId }
-					onReplace={ onReplace }
-					ref={ ref }
-				/>
-			) }
-		</>
+	return part ? (
+		<PartDesignBar
+			{ ...props }
+			clientId={ clientId }
+			part={ part }
+			ref={ ref }
+		/>
+	) : (
+		<SectionDesignBar
+			{ ...props }
+			clientId={ clientId }
+			onReplace={ onReplace }
+			ref={ ref }
+		/>
 	);
 }
 

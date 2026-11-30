@@ -24,11 +24,6 @@ export const MODE_BAR_ROOM_WIDTH = 480;
 export const SMALL_MODE_BAR_HEIGHT = 40;
 // Between the small bar and the section's edge.
 export const MODE_BAR_GAP = 6;
-// Edit design's bar is never narrower than this, even on a narrow section.
-export const DESIGN_BAR_MIN_WIDTH = 360;
-// Edit design's bar is never shorter than this, scrolling its tray rather
-// than running off the canvas.
-export const DESIGN_BAR_MIN_HEIGHT = 200;
 // Between a short section and its bar, under it, clear of "Add section" on
 // its bottom edge.
 export const SHORT_BAR_GAP = 22;

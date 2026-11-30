@@ -9,7 +9,6 @@
 import { unlock } from '../../lock-unlock';
 import { blockEditorStore, useCallback } from '../../wordpress-packages';
 import { PART_FREEFORM, setOpenPart } from '../mode';
-import { getParentView } from './design-bar';
 import { MODE_FREEFORM } from './section-chrome';
 
 // Takes the layer's state and actions it needs, by name.
@@ -55,11 +54,11 @@ export function useDesignMode( {
 		[ activeRef, partsById, registry, setActive ]
 	);
 
-	// Escape leaves the mode, or steps back from a design choice to the
-	// choices, in Edit design or an open header or footer.
+	// Escape leaves the mode, or closes an open design choice first, in
+	// Edit design or an open header or footer.
 	const escapeMode = useCallback( () => {
 		if ( activeRef.current?.view ) {
-			setDesignView( getParentView( activeRef.current.view ) );
+			setDesignView( null );
 		} else {
 			exitMode();
 		}

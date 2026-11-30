@@ -143,7 +143,7 @@ test.describe( 'Compose', () => {
 		for ( const name of [
 			'Move section up',
 			'Move section down',
-			'Edit',
+			'Edit content',
 			'Layout',
 			'Options',
 			'Delete',

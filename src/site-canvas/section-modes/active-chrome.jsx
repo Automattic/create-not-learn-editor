@@ -107,13 +107,27 @@ export function ActiveChrome( {
 		 * open header or footer, so the toolbar never covers the words
 		 * being changed.
 		 */
-		const top =
-			! isPartOpen && box.height >= height + INSET * 2
-				? stickyTop( box, height )
-				: placeOutside( outerBox, height, frame.height, isHeader );
+		let top;
+
+		if ( ! isPartOpen && box.height >= height + INSET * 2 ) {
+			top = stickyTop( box, height );
+
+			// Kept on the canvas when the section's top is near its bottom.
+			if ( top < frame.height && top + height > frame.height - INSET ) {
+				top = Math.max( INSET, frame.height - height - INSET );
+			}
+		} else {
+			top = placeOutside( outerBox, height, frame.height, isHeader );
+		}
+
+		// Never wider than the canvas: it wraps rather than run off it.
+		const maxWidth = frame.width - INSET * 2;
 		const left = Math.max(
 			INSET,
-			Math.min( box.left + INSET, frame.width - width - INSET )
+			Math.min(
+				box.left + INSET,
+				frame.width - Math.min( width, maxWidth ) - INSET
+			)
 		);
 		// A section's own tools, as on core's toolbar. A header or footer
 		// stays where it is.
@@ -154,7 +168,7 @@ export function ActiveChrome( {
 				onView={ setDesignView }
 				part={ activePart }
 				ref={ setChromeNode }
-				style={ { left, top } }
+				style={ { left, maxWidth, top } }
 				title={ title }
 				view={ active.view }
 			/>

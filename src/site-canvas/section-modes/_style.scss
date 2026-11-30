@@ -331,7 +331,10 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 
 .cnl-section-modes__design-row.components-accessible-toolbar {
 	display: flex;
+	// On a canvas too narrow for it, its groups wrap onto another line.
+	flex-wrap: wrap;
 	align-items: center;
+	row-gap: var(--wpds-dimension-gap-xs);
 	border: 0;
 	border-radius: 0;
 
@@ -523,95 +526,6 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 		outline-color: $stroke-brand;
 		background: $surface;
 		color: $ink;
-	}
-}
-
-.cnl-section-modes__swatch-colors {
-	display: flex;
-
-	.component-color-indicator {
-		width: 24px;
-		height: 24px;
-		// Ringed in the bar's colour, so overlapping circles stay apart,
-		// and edged, so light colours still show on the white bar.
-		box-shadow:
-			0 0 0 1.5px $surface,
-			inset 0 0 0 1px $stroke-control;
-	}
-
-	.component-color-indicator + .component-color-indicator {
-		margin-inline-start: -8px;
-	}
-}
-
-.cnl-section-modes__swatch-default {
-	padding: 0 8px;
-}
-
-// The default: its colours, and its name in their place while pointed at
-// or focused, both in one spot, so the pill keeps its size. Its name alone
-// when the page has no colours to show.
-.cnl-section-modes .components-button.cnl-section-modes__swatch.is-default {
-	display: inline-grid;
-
-	> * {
-		grid-area: 1 / 1;
-		justify-self: center;
-	}
-
-	.cnl-section-modes__swatch-colors + .cnl-section-modes__swatch-default {
-		visibility: hidden;
-	}
-
-	&:hover,
-	&:focus-visible {
-
-		.cnl-section-modes__swatch-colors {
-			visibility: hidden;
-		}
-
-		.cnl-section-modes__swatch-default {
-			visibility: visible;
-		}
-	}
-}
-
-// Custom: a colour wheel, for any colour, until the section has its own.
-// Shaded while its tray is open, rather than ringed, so it isn't mistaken
-// for the colour in use.
-.cnl-section-modes__swatch-wheel {
-	width: 24px;
-	height: 24px;
-	border-radius: 50%;
-	background: conic-gradient(#f44, #fb3, #4c4, #3be, #46f, #c4e, #f44);
-	box-shadow: inset 0 0 0 1px $stroke-control;
-}
-
-// Its name beside it, until there are colours to show in its place.
-.cnl-section-modes__swatch-custom-label {
-	align-self: center;
-	padding: 0 8px 0 6px;
-}
-
-.cnl-section-modes .components-button.cnl-section-modes__custom[aria-expanded="true"] {
-	border-color: $stroke-active;
-	background: var(--wpds-color-background-interactive-neutral-weak-active);
-}
-
-// One of the custom colours: its colour and name, and a caution mark when
-// it doesn't read against the others.
-.cnl-section-modes .components-button.cnl-section-modes__well {
-	gap: var(--wpds-dimension-gap-xs);
-	padding-inline: 3px 14px;
-
-	.component-color-indicator {
-		width: 24px;
-		height: 24px;
-		box-shadow: inset 0 0 0 1px $stroke-control;
-	}
-
-	&[aria-expanded="true"] {
-		outline-color: $stroke-brand;
 	}
 }
 
