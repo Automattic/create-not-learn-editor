@@ -29,7 +29,6 @@ import {
 	useContext,
 	useEffect,
 	useRef,
-	useState,
 } from '@wordpress/element';
 import {
 	alignNone as alignNoneIcon,
@@ -66,6 +65,7 @@ import {
 import ColorWell from '../../pickers/color-well';
 import ColorList from './color-list';
 import { useLayoutChoice } from './use-layout-choice';
+import { useShiftHeld } from './use-shift-held';
 import { getLayoutGridColumns, MAX_LAYOUT_COLUMNS } from './layout-grid';
 import {
 	usePartColors,
@@ -147,57 +147,17 @@ const ColumnsContext = createContext( MAX_LAYOUT_COLUMNS );
 const PREVIEW_DELAY = 120;
 
 /**
- * Whether Shift is held, on the page or in the editor's canvas, while
- * `isActive`.
- *
- * @param {boolean} isActive Whether to listen.
- * @return {boolean} Whether it is held.
- */
-function useShiftHeld( isActive ) {
-	const [ isHeld, setIsHeld ] = useState( false );
-
-	useEffect( () => {
-		if ( ! isActive ) {
-			return undefined;
-		}
-
-		const onKey = ( event ) => {
-			if ( event.key === 'Shift' ) {
-				setIsHeld( event.type === 'keydown' );
-			}
-		};
-		const onBlur = () => setIsHeld( false );
-		const canvas = document.querySelector(
-			'iframe[name="editor-canvas"]'
-		)?.contentWindow;
-		const targets = [ window, canvas ].filter( Boolean );
-
-		targets.forEach( ( target ) => {
-			target.addEventListener( 'keydown', onKey );
-			target.addEventListener( 'keyup', onKey );
-			target.addEventListener( 'blur', onBlur );
-		} );
-
-		return () => {
-			setIsHeld( false );
-			targets.forEach( ( target ) => {
-				target.removeEventListener( 'keydown', onKey );
-				target.removeEventListener( 'keyup', onKey );
-				target.removeEventListener( 'blur', onBlur );
-			} );
-		};
-	}, [ isActive ] );
-
-	return isHeld;
-}
-
-/**
  * Every layout at once, in a grid, so how many there are can be seen at a
  * glance and picking one moves nothing. The canvas shows each while it is
  * pointed at or focused, and puts the section back when none is. The one
  * the section had when they opened is marked, as the way back to it.
  *
+ * Shift held fades the popover they are in, to see the section under it,
+ * and leaves the canvas be while it is held. Only the popover fades, so only
+ * it says so.
+ *
  * @param {Object}    props
+ * @param {boolean}   props.canPeek   Whether Shift fades the layouts.
  * @param {?string}   props.current   The layout in use.
  * @param {?string}   props.original  The layout the section had to begin
  *                                    with, if it can be gone back to.
@@ -207,14 +167,25 @@ function useShiftHeld( isActive ) {
  * @param {Object[]}  props.options   `{ blocks, label, name }` for each.
  * @return {Element} The layouts.
  */
-function LayoutOptions( { current, onPreview, onSelect, options, original } ) {
+function LayoutOptions( {
+	canPeek = false,
+	current,
+	onPreview,
+	onSelect,
+	options,
+	original,
+} ) {
 	const maxColumns = useContext( ColumnsContext );
 	const columns = getLayoutGridColumns( options.length, maxColumns );
 	const timer = useRef();
-	const isPeeking = useShiftHeld( Boolean( onPreview ) );
-	const isPeekingRef = useRef( false );
-
-	isPeekingRef.current = isPeeking;
+	const group = useRef();
+	// The layout under the pointer, kept while Shift is held so letting go
+	// knows whether anything still is.
+	const pointedAt = useRef( null );
+	const [ isPeeking, isPeekingRef ] = useShiftHeld(
+		canPeek && Boolean( onPreview )
+	);
+	const wasPeeking = useRef( false );
 
 	// While Shift is held the layouts are only looked through: what is shown
 	// on the canvas stays as it is, whatever the pointer passes over.
@@ -236,8 +207,20 @@ function LayoutOptions( { current, onPreview, onSelect, options, original } ) {
 	useEffect( () => {
 		if ( isPeeking ) {
 			window.clearTimeout( timer.current );
+		} else if (
+			wasPeeking.current &&
+			! pointedAt.current &&
+			! group.current?.contains(
+				group.current.ownerDocument.activeElement
+			)
+		) {
+			// Let go with nothing pointed at or focused, as moving off
+			// the layouts while it was held would have done.
+			preview( null );
 		}
-	}, [ isPeeking ] );
+
+		wasPeeking.current = isPeeking;
+	}, [ isPeeking ] ); // eslint-disable-line react-hooks/exhaustive-deps
 
 	useEffect( () => () => window.clearTimeout( timer.current ), [] );
 
@@ -255,6 +238,7 @@ function LayoutOptions( { current, onPreview, onSelect, options, original } ) {
 					}
 				} }
 				onMouseLeave={ () => preview( null ) }
+				ref={ group }
 				role="group"
 				style={ { '--cnl-layout-columns': columns } }
 			>
@@ -282,7 +266,13 @@ function LayoutOptions( { current, onPreview, onSelect, options, original } ) {
 								preview( option );
 							}
 						} }
-						onMouseEnter={ () => preview( option, PREVIEW_DELAY ) }
+						onMouseEnter={ () => {
+							pointedAt.current = option;
+							preview( option, PREVIEW_DELAY );
+						} }
+						onMouseLeave={ () => {
+							pointedAt.current = null;
+						} }
 						title={ option.label }
 						type="button"
 					>
@@ -296,7 +286,7 @@ function LayoutOptions( { current, onPreview, onSelect, options, original } ) {
 					</button>
 				) ) }
 			</div>
-			{ onPreview && (
+			{ canPeek && onPreview && (
 				<UiNotice.Root
 					className="cnl-section-modes__layouts-hint"
 					icon={ tipIcon }
@@ -960,7 +950,7 @@ export function SectionDesignOptions( { clientId, view, onReplace } ) {
 	const { colors, layouts, width } = useSectionChoices( clientId, onReplace );
 
 	if ( view === VIEW_LAYOUT && layouts ) {
-		return <LayoutOptions { ...layouts } />;
+		return <LayoutOptions { ...layouts } canPeek />;
 	}
 
 	if ( view === VIEW_COLOR && colors ) {

@@ -17,10 +17,11 @@ import {
  * They are held as they were first offered. They are worked out from the
  * section's shape, so the layout picked would otherwise offer a different
  * set, in another order, and the cards would move under the pointer. A
- * section the picks didn't put in offers them afresh; undo and redo go back
- * to one they did, which keeps its own. The layout the section had when
- * they were first offered is marked, and picking it puts back the section
- * as it was.
+ * section the picks didn't put in offers them afresh, and so does any other
+ * change to the section, such as a colour picked, as each layout is drawn
+ * from the section as it was; undo and redo go back to one they did, which
+ * keeps its own. The layout the section had when they were first offered is
+ * marked, and showing or picking it puts back the section as it was.
  *
  * A layout pointed at goes in in place of the section as a passing change,
  * which core keeps out of undo and doesn't count as unsaved, and the section
@@ -42,14 +43,26 @@ export function useLayoutChoice( block, layouts, onReplace ) {
 	const held = useRef( null );
 	const latest = useRef();
 
-	if (
-		layouts &&
-		( ! block || ! held.current?.sections.has( block.clientId ) )
-	) {
+	// Each section the layouts put in, by client ID: `{ name, block }`, the
+	// block being the section as the editor first held it once put in.
+	const seen = block && held.current?.sections.get( block.clientId );
+
+	if ( seen && ! seen.block ) {
+		seen.block = block;
+	}
+
+	// A layout being shown is never taken for a change to the section, even
+	// if its blocks settle once in, else the section would be lost.
+	const isChanged =
+		seen && seen.block !== block && held.current.shown !== block.clientId;
+
+	if ( layouts && ( ! seen || isChanged ) ) {
 		held.current = {
 			options: layouts.options,
 			original: { block, name: layouts.current },
-			sections: new Map( [ [ block.clientId, layouts.current ] ] ),
+			sections: new Map( [
+				[ block.clientId, { block, name: layouts.current } ],
+			] ),
 			shown: null,
 		};
 	}
@@ -59,8 +72,16 @@ export function useLayoutChoice( block, layouts, onReplace ) {
 
 	if ( block && state?.sections.has( block.clientId ) && ! isShown ) {
 		// The section as it stands, picked or put back by undo or redo.
-		state.committed = { block, name: state.sections.get( block.clientId ) };
+		state.committed = {
+			block,
+			name: state.sections.get( block.clientId ).name,
+		};
 	}
+
+	// Notes a section the layouts put in, to be known once the editor holds
+	// it, whichever block object it holds it as.
+	const remember = ( clientId, name ) =>
+		state.sections.set( clientId, { name } );
 
 	const replace = ( fromId, next, { isPassing, isClosing } = {} ) => {
 		const { __unstableMarkNextChangeAsNotPersistent, replaceBlocks } =
@@ -93,6 +114,7 @@ export function useLayoutChoice( block, layouts, onReplace ) {
 			const { shown } = state;
 
 			state.shown = null;
+			remember( state.committed.block.clientId, state.committed.name );
 			replace( shown, state.committed.block, {
 				isClosing,
 				isPassing: true,
@@ -109,6 +131,13 @@ export function useLayoutChoice( block, layouts, onReplace ) {
 		return null;
 	}
 
+	// The original is the section as it was, not as its layout would draw
+	// it, so what is shown is what a pick puts in.
+	const getBlock = ( option ) =>
+		option.name === state.original.name
+			? state.original.block
+			: option.block;
+
 	return {
 		current: state.committed.name,
 		original: state.original.name,
@@ -119,24 +148,20 @@ export function useLayoutChoice( block, layouts, onReplace ) {
 				return;
 			}
 
-			const next = cloneBlock( option.block );
+			const next = cloneBlock( getBlock( option ) );
 			const from = state.shown ?? state.committed.block.clientId;
 
 			// Marked as shown before it goes in, so it is never taken for
 			// a pick.
-			state.sections.set( next.clientId, option.name );
+			remember( next.clientId, option.name );
 			state.shown = next.clientId;
 			replace( from, next, { isPassing: true } );
 		},
 		onSelect: ( option ) => {
-			const next = cloneBlock(
-				option.name === state.original.name
-					? state.original.block
-					: option.block
-			);
+			const next = cloneBlock( getBlock( option ) );
 
 			putBack();
-			state.sections.set( next.clientId, option.name );
+			remember( next.clientId, option.name );
 			replace( state.committed.block.clientId, next );
 		},
 	};

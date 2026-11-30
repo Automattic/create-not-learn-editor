@@ -388,6 +388,8 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	opacity: 0.1;
 	pointer-events: none;
 	transition-duration: 600ms;
+	// Not for a Shift that turns out to be Shift+Tab or Shift+click.
+	transition-delay: 150ms;
 }
 
 // A one-line tip, so less padding than a notice's own.
