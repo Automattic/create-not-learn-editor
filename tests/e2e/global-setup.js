@@ -110,14 +110,8 @@ async function warmUp( baseURL ) {
 			.getByRole( 'button', { name: 'Add page' } )
 			.click( { timeout: 30000 } );
 
-		const pageItem = page.getByRole( 'menuitem', { name: /^Page/ } );
-		const dialog = page.getByRole( 'dialog', { name: 'Add a page' } );
-
-		await pageItem.or( dialog ).first().waitFor( { timeout: 60000 } );
-		if ( await pageItem.isVisible() ) {
-			await pageItem.click();
-		}
-		await dialog
+		await page
+			.getByRole( 'dialog', { name: 'Add a page' } )
 			.locator( '.cnl-add-page-layout-card' )
 			.first()
 			.waitFor( { timeout: 60000 } );

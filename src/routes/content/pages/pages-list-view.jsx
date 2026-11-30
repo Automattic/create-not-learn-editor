@@ -18,7 +18,6 @@ import { getPageTitle } from './data';
 import { getHomepageSummary } from './homepage';
 import { HOMEPAGE } from './homepage-state';
 import { getPageBlockChanges, getPageTreeBlocks } from './page-blocks';
-import { AddOptions } from './use-add-menu-item';
 import { getStatusBadge } from './page-labels';
 import {
 	getPageKeyboardTarget,
@@ -31,6 +30,7 @@ import {
 	blockEditorStore,
 	BlockEditorProvider,
 	blocksStore,
+	Button,
 	createBlock,
 	createContext,
 	DropdownMenu,
@@ -335,8 +335,8 @@ function PageRowEnd( { clientId, icon, toggleProps } ) {
 }
 
 /**
- * The + at the end of the list, as on the Menus screen, offering what the
- * screen's Add button does.
+ * The + at the end of the list, as on the Menus screen, adding a page as the
+ * screen's Add page button does.
  *
  * @param {Object}   props                          Props from the list view.
  * @param {string}   props.descriptionId            Describes where it adds.
@@ -345,7 +345,7 @@ function PageRowEnd( { clientId, icon, toggleProps } ) {
  * @param {string}   props.clientId                 Unused, from the list view.
  * @param {number}   props.nestingLevel             Unused, from the list view.
  * @param {Function} props.setInsertedBlockClientId Unused, from the list view.
- * @return {Element} The + and its options.
+ * @return {Element} The +.
  */
 function PagesAppender( {
 	blockCount,
@@ -356,35 +356,25 @@ function PagesAppender( {
 	setInsertedBlockClientId,
 	...props
 } ) {
-	const { onAddMenuItem, onAddPage } = useContext( RowContext );
+	const { onAddPage } = useContext( RowContext );
 
 	return (
-		<DropdownMenu
+		<Button
+			{ ...props }
+			__next40pxDefaultSize
+			aria-describedby={ descriptionId }
+			className={ [
+				typeof props.className === 'string' ? props.className : '',
+				'block-editor-inserter__toggle',
+				'routes-navigation-edit-list-view__appender',
+			]
+				.filter( Boolean )
+				.join( ' ' ) }
 			icon={ plusIcon }
 			label={ __( 'Add', 'create-not-learn-editor' ) }
-			popoverProps={ { placement: 'bottom-start' } }
-			toggleProps={ {
-				...props,
-				'aria-describedby': descriptionId,
-				__next40pxDefaultSize: true,
-				className: [
-					typeof props.className === 'string' ? props.className : '',
-					'block-editor-inserter__toggle',
-					'routes-navigation-edit-list-view__appender',
-				]
-					.filter( Boolean )
-					.join( ' ' ),
-				ref: forwardedRef,
-			} }
-		>
-			{ ( { onClose } ) => (
-				<AddOptions
-					onAddMenuItem={ onAddMenuItem }
-					onAddPage={ onAddPage }
-					onClose={ onClose }
-				/>
-			) }
-		</DropdownMenu>
+			onClick={ onAddPage }
+			ref={ forwardedRef }
+		/>
 	);
 }
 
@@ -398,8 +388,6 @@ function renderPagesAppender( { ref, ...props } ) {
  * @param {Object}   props                 Component props.
  * @param {Object}   props.homepage        Result of `useHomepageState`.
  * @param {Object}   [props.menu]          Result of `useMenuSwitches`.
- * @param {Function} [props.onAddMenuItem] Starts adding something that
- *                                         isn't a page to the menu.
  * @param {Function} [props.onAddPage]     Starts a page.
  * @param {Function} props.onDelete        Asks to delete a page, given its ID.
  * @param {Function} [props.onOpenDetails] Opens a page's details, given its
@@ -413,7 +401,6 @@ function renderPagesAppender( { ref, ...props } ) {
 export default function PagesListView( {
 	homepage,
 	menu,
-	onAddMenuItem,
 	onAddPage,
 	onDelete,
 	onOpenDetails,
@@ -534,7 +521,6 @@ export default function PagesListView( {
 		homePageId,
 		homepage,
 		menu,
-		onAddMenuItem,
 		onAddPage,
 		onDelete,
 		onOpenDetails,
@@ -559,9 +545,7 @@ export default function PagesListView( {
 			<PageBlockListSettings />
 			<RowContext.Provider value={ row }>
 				<PagesListViewContent
-					hasAppender={
-						! isSearching && Boolean( onAddMenuItem || onAddPage )
-					}
+					hasAppender={ ! isSearching && Boolean( onAddPage ) }
 					homePageId={ homePageId }
 					onPreview={ onPreview }
 					previewedId={ previewedId }

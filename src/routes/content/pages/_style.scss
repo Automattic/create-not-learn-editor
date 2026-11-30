@@ -59,6 +59,11 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	gap: var(--wpds-dimension-gap-md);
 }
 
+// As wide as its label, under the list, rather than across it.
+.cnl-pages-list__convert {
+	align-self: flex-start;
+}
+
 // The end of each row: a badge, the options, and the switch.
 // The switch and badge always show; the options wait for the row to be
 // hovered, focused or picked, as the list view's own options do.

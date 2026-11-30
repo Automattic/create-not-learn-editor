@@ -129,7 +129,7 @@ test.describe( 'Pages interactions', () => {
 		await expect( menuSwitch ).toBeChecked();
 	} );
 
-	test( 'adding something other than a page opens the menu to add it', async ( {
+	test( 'converting to a menu opens it on the Menus screen', async ( {
 		page,
 	} ) => {
 		await visitEditor( page, '/types/page' );
@@ -138,34 +138,19 @@ test.describe( 'Pages interactions', () => {
 			getStage( page ).getByRole( 'switch' ).first()
 		).toBeVisible( { timeout: 15000 } );
 		await getStage( page )
-			.getByRole( 'button', { name: 'Add page' } )
-			.click( { timeout: 15000 } );
-		await page
-			.getByRole( 'menuitem', { name: /^Link or something else/ } )
+			.getByRole( 'button', { name: 'Convert to menu' } )
 			.click();
 
-		// A menu that updates by itself asks first.
-		const confirm = page.getByRole( 'dialog', {
-			name: 'Customize your menu?',
-		} );
-
-		if ( await confirm.isVisible() ) {
-			await confirm
-				.getByRole( 'button', { name: 'Customize menu' } )
-				.click();
-		}
+		// It asks first.
+		await page
+			.getByRole( 'dialog', { name: 'Convert to a menu?' } )
+			.getByRole( 'button', { name: 'Convert to menu' } )
+			.click();
 
 		await expect
 			.poll( () => getRoute( page ), { timeout: 15000 } )
 			.toMatch( /^\/navigation\/edit\// );
-		await expect(
-			page.getByRole( 'dialog', { name: 'Add menu items' } )
-		).toBeVisible( { timeout: 15000 } );
 		// Menus show from then on, though the change isn't saved.
-		await page
-			.getByRole( 'dialog', { name: 'Add menu items' } )
-			.getByRole( 'button', { name: 'Close' } )
-			.click();
 		await expect(
 			page
 				.locator( '[class*="__sidebar"]' )

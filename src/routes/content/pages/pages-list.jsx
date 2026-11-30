@@ -5,8 +5,8 @@
  *
  * The menu stays an auto menu for as long as it can: pages can be switched
  * off, moved and added without it ever becoming a list of links set by hand.
- * Only adding something that isn't a page does that, from the screen's Add
- * menu (`use-add-menu-item.jsx`). Once it is set by hand, it is changed on the
+ * Only Convert to menu, under the list, does that (`use-convert-to-menu.jsx`).
+ * Once it is set by hand, it is changed on the
  * Menus screen, and the list is a plain DataViews list of pages
  * (`pages-data-view.jsx`), under a notice that says so, so it doesn't look
  * like the menu.
@@ -104,16 +104,17 @@ function getOtherMenusDescription( otherMenuAreas ) {
  * Every page, with a switch on each for the site's main menu when there is
  * one.
  *
- * @param {Object}   props               Component props.
- * @param {boolean}  props.canCreate     Whether the user can add pages.
- * @param {Function} props.onAddMenuItem Starts adding something that isn't
- *                                       a page to the menu, if there is one.
- * @param {Function} props.onAddPage     Opens the add page flow, given where
- *                                       the new page goes: 'menu', or
- *                                       nothing to ask.
+ * @param {Object}   props                   Component props.
+ * @param {boolean}  props.canCreate         Whether the user can add pages.
+ * @param {Function} props.onAddPage         Opens the add page flow, given
+ *                                           where the new page goes: 'menu',
+ *                                           or nothing to ask.
+ * @param {Function} [props.onConvertToMenu] Asks to convert the main menu
+ *                                           into a menu set by hand, while
+ *                                           it is an auto menu.
  * @return {Element} The list.
  */
-export default function PagesList( { canCreate, onAddMenuItem, onAddPage } ) {
+export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {
 	const navigate = useNavigate();
 	const searchParams = useSearch( { strict: false } );
 	const mainMenu = useMainMenu();
@@ -264,7 +265,6 @@ export default function PagesList( { canCreate, onAddMenuItem, onAddPage } ) {
 					<PagesListView
 						homepage={ homepage }
 						menu={ menu }
-						onAddMenuItem={ menu ? onAddMenuItem : undefined }
 						onAddPage={ canCreate ? () => onAddPage() : undefined }
 						onDelete={ deletePage }
 						onOpenDetails={ openDetails }
@@ -273,6 +273,16 @@ export default function PagesList( { canCreate, onAddMenuItem, onAddPage } ) {
 						previewedId={ previewedId }
 						search={ search }
 					/>
+				) }
+				{ menu && onConvertToMenu && (
+					<UiButton
+						className="cnl-pages-list__convert"
+						onClick={ onConvertToMenu }
+						tone="neutral"
+						variant="outline"
+					>
+						{ __( 'Convert to menu', 'create-not-learn-editor' ) }
+					</UiButton>
 				) }
 			</div>
 			<ScreenLinks
