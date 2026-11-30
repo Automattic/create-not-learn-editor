@@ -3,8 +3,8 @@
  * it and core has its block selected: Add, then its design choices, Layout
  * and Colour, each only when it has something to choose. Width is in its
  * options menu (`options-menu.jsx`), as it is used less. Each has its
- * icon and its name, and all but Add open under the toolbar. Last, Zoom
- * out, an icon alone, goes to Compose to move the section. Layers, the
+ * icon and its name, and all but Add open under the toolbar. Last,
+ * Rearrange goes to Compose to move the section. Layers, the
  * blocks inside it, opens from the section's name (`name-menu.js`).
  *
  * The canvas knows what a section can choose, and draws what each button
@@ -91,10 +91,12 @@ export function SectionControls( { clientId, title, views, isContainer } ) {
 			{ /* Sections are moved zoomed out, where the whole page shows.
 			     The same icon as the canvas's own Zoom out. */ }
 			<ToolbarButton
+				className="cnl-section-tools__button"
 				icon={ square }
-				label={ __( 'Zoom out to arrange sections' ) }
 				onClick={ () => requestCanvasMode( MODE_COMPOSE ) }
-			/>
+			>
+				{ __( 'Rearrange' ) }
+			</ToolbarButton>
 		</>
 	);
 }

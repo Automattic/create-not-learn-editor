@@ -1,8 +1,8 @@
 /**
  * A section's design choices, Layout, Colour and Width. In Edit each opens
  * by itself in a popover under the section's toolbar
- * (`SectionDesignOptions`, in `section-tool-popover.jsx`). Zoomed out in
- * Compose, and on a header or footer, they are in a bar over it: the bar
+ * (`SectionDesignOptions`, in `section-tool-popover.jsx`). On a header or
+ * footer, they are in a bar over it: the bar
  * lists the choices first, with More control on a header or footer, and
  * picking one drills into its options in the same bar, Back leading out
  * again. Colours and widths

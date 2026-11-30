@@ -244,6 +244,55 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
+// In Compose, one toolbar at the section's top left, as core's block toolbar
+// sits in Edit: its name, then its moves.
+.cnl-section-modes__bar.is-composing {
+	display: flex;
+	justify-content: flex-start;
+
+	> .cnl-section-modes__group {
+		min-width: 0;
+	}
+}
+
+// The section's name, as core's toolbar shows a block's: its icon, then its
+// name, cut short rather than pushing the moves off the section.
+.cnl-section-modes__bar-name {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wpds-dimension-gap-xs);
+	min-width: 0;
+	max-width: 240px;
+	padding-inline: var(--wpds-dimension-padding-sm);
+	font-weight: 500;
+	white-space: nowrap;
+
+	svg {
+		flex: none;
+	}
+
+	// Set apart from the tools after it, as Delete is from the moves.
+	&:not(:last-child) {
+		position: relative;
+		margin-inline-end: calc(var(--wpds-dimension-gap-xs) + 1px);
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: var(--wpds-dimension-padding-sm);
+			bottom: var(--wpds-dimension-padding-sm);
+			inset-inline-end: calc(var(--wpds-dimension-gap-xs) * -1 - 1px);
+			width: var(--wpds-border-width-xs);
+			background: $stroke;
+		}
+	}
+}
+
+.cnl-section-modes__bar-name-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
 .cnl-section-modes__group {
 	display: flex;
 	align-items: center;

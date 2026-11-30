@@ -70,9 +70,9 @@ import {
 	useSelect,
 	useState,
 } from '../../wordpress-packages';
-import { scrollCanvasTo, useBlockRects } from '../compose/use-block-rects';
+import { useBlockRects } from '../compose/use-block-rects';
 import { useComposeStructure } from '../compose/use-compose-structure';
-import { afterZoomIn, whenZoomSettles } from '../compose/use-compose-zoom';
+import { afterZoomIn } from '../compose/use-compose-zoom';
 import {
 	PART_CONTENT,
 	setOpenPart,
@@ -317,20 +317,6 @@ export function SectionModesLayer( {
 
 		afterZoomIn( () => then() );
 		onExitCompose();
-	};
-
-	// Compose's Edit content: back into Edit with the section picked, as a
-	// click there picks it, and in view, as the page moves as it zooms in.
-	const zoomInTo = ( clientId ) => {
-		setMenuOpenFor( null );
-		setInlineAdd( null );
-		setActiveRowId( null );
-		setPickedSection( clientId );
-		leaveCompose( () =>
-			whenZoomSettles( editorRef, () =>
-				scrollCanvasTo( editorRef, clientId )
-			)
-		);
 	};
 
 	const { enterFreeform, escapeMode, setDesignView } = useDesignMode( {
@@ -908,7 +894,6 @@ export function SectionModesLayer( {
 						sectionIds={ sectionIds }
 						setMenuOpenFor={ setMenuOpenFor }
 						shownHoverId={ shownHoverId }
-						zoomInTo={ zoomInTo }
 					/>
 					<InlineAdd
 						frame={ frame }
