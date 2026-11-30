@@ -104,3 +104,7 @@ Layers for a page built from sections (`src/site-canvas/section-modes/canvas-ove
 The rail down the canvas's left edge (`src/site-canvas/document-panel/rail.jsx`) shows Details with the icon of the kind of document being edited. It asks core's private `getPostIcon` selector on `core/editor`, through `unlock`, so it picks the same icon as core's editor: a page's, a post's, a template part's area, or a custom post type's dashicon.
 
 This depends on that private selector and its arguments. Remove it once the editor offers the icon publicly, or copy its few lines if it goes.
+
+## Showing a section's layout while it is pointed at
+
+Pointing at one of a section's layouts puts it in the section's place on the canvas, and pointing away puts the section back (`src/site-canvas/section-modes/use-layout-choice.js`). Both swaps are marked with core's `__unstableMarkNextChangeAsNotPersistent` first, so the block editor hands them to the entity as a passing change: only its `blocks`, which core-data treats as a transient edit, so they make no undo level and don't count as unsaved. This relies on that action, on the post's `blocks` and `selection` staying transient edits, and on core-data's undo manager folding passing changes into the last undo level, which is why the section is always put back before a pick goes in. Replace it if core gets a public way to preview a change to the blocks.

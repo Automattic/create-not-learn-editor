@@ -168,9 +168,20 @@ export function getSectionActions( {
 		rowActions.removeItem( rowId, index );
 	};
 
+	// Follows the section to the block a layout puts in its place, if it is
+	// still the one active: putting the section back as its bar closes, for
+	// another section or none, mustn't make it active again.
 	const onLayoutReplace = ( next ) => {
-		items.rename( active.id, next.clientId );
-		setActive( ( current ) => ( { ...current, id: next.clientId } ) );
+		const from = active?.id;
+
+		if ( ! from ) {
+			return;
+		}
+
+		items.rename( from, next.clientId );
+		setActive( ( current ) =>
+			current?.id === from ? { ...current, id: next.clientId } : current
+		);
 	};
 
 	// Adding a section in place, in a gap opened where it goes, rather than
