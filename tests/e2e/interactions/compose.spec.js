@@ -247,7 +247,7 @@ test.describe( 'Compose', () => {
 		await getSettledBox( getWords( page, 'First section' ) );
 		await pointAtSection( page, getWords( page, 'First section' ) );
 		await expect(
-			page.locator( '.cnl-section-modes__hover .cnl-section-modes__tab' )
+			bar.locator( '.cnl-section-modes__bar-name' )
 		).toHaveText( 'First section' );
 		await bar.getByRole( 'button', { name: 'Delete section' } ).click();
 		await expect
