@@ -47,6 +47,13 @@ const SITE_SETTINGS = [
 // How long the changes settle, while browsing, before they are sent.
 const SEND_DELAY_MS = 300;
 
+// How often the changes are sent again while the preview is on show, even
+// unchanged. The site forgets a session's changes an hour after they were
+// last sent, or sooner once five newer editors have sent theirs
+// (`includes/preview-changes.php`), and the preview's next page would then
+// show the saved site.
+const KEEP_ALIVE_MS = 20 * 60 * 1000;
+
 /*
  * Results of sending. `changed` when the preview now shows something new and
  * needs loading again.
@@ -191,7 +198,7 @@ export function getPreviewChanges( select ) {
  * Keep the site's copy of the unsaved changes up to date.
  *
  * `flush` sends them now, for showing the preview, and calls `onChange` if
- * the site has something new. While `isActive`, they are also sent as they
+ * the site has something new, as it does when it had forgotten them. While `isActive`, they are also sent as they
  * settle, for the pages the preview goes to next, without `onChange`: the
  * changes made while browsing either show in the editor or are already
  * passed along in the preview's address, which loads again by itself.
@@ -205,16 +212,26 @@ export function getPreviewChanges( select ) {
  */
 export function usePreviewChanges( { isActive, onChange } ) {
 	const registry = useRegistry();
-	// What the site was last sent by this canvas. Unknown to begin with, as
-	// another screen's canvas may have sent something else.
+	// What the site was last sent by this canvas, and when. Unknown to begin
+	// with, as another screen's canvas may have sent something else.
 	const lastSentRef = useRef( null );
 	const queueRef = useRef( Promise.resolve() );
 	const onChangeRef = useRef( onChange );
 	onChangeRef.current = onChange;
 
-	const send = useCallback( ( body, { notify = true } = {} ) => {
+	// The site may have forgotten what it was sent, so `force` sends it again
+	// anyway, and the site says whether it still had it.
+	const send = useCallback( ( body, options = {} ) => {
+		const { notify = true, force = false } = options;
 		const run = queueRef.current.then( async () => {
-			if ( ! settings.previewSession || body === lastSentRef.current ) {
+			const last = lastSentRef.current;
+
+			if (
+				! settings.previewSession ||
+				( ! force &&
+					body === last?.body &&
+					Date.now() - last.at < KEEP_ALIVE_MS )
+			) {
 				return SEND_UNCHANGED;
 			}
 
@@ -228,7 +245,7 @@ export function usePreviewChanges( { isActive, onChange } ) {
 					},
 				} );
 
-				lastSentRef.current = body;
+				lastSentRef.current = { at: Date.now(), body };
 
 				if ( ! result?.changed ) {
 					return SEND_UNCHANGED;
@@ -250,7 +267,10 @@ export function usePreviewChanges( { isActive, onChange } ) {
 	}, [] );
 
 	const flush = useCallback(
-		() => send( JSON.stringify( getPreviewChanges( registry.select ) ) ),
+		() =>
+			send( JSON.stringify( getPreviewChanges( registry.select ) ), {
+				force: true,
+			} ),
 		[ registry, send ]
 	);
 
@@ -273,6 +293,21 @@ export function usePreviewChanges( { isActive, onChange } ) {
 		);
 
 		return () => window.clearTimeout( timer );
+	}, [ body, send ] );
+
+	// Sent again now and then while browsing, however long the preview is
+	// left, so the pages it goes to next still show them.
+	useEffect( () => {
+		if ( body === null ) {
+			return undefined;
+		}
+
+		const timer = window.setInterval(
+			() => send( body, { notify: false, force: true } ),
+			KEEP_ALIVE_MS
+		);
+
+		return () => window.clearInterval( timer );
 	}, [ body, send ] );
 
 	return flush;
