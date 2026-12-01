@@ -104,7 +104,7 @@ A menu row switches menus only through a deliberate Change step, since a menu ca
 
 People take their pages and their menu to be the same thing, and while every menu is an auto menu (a lone Page List), they are. So in most workspaces the Menus screen stays out of sight: no Menus item in the sidebar, no Menus command in ⌘K and no "Manage all menus" link on Pages. Pages, with its "Show in menu" switches, is all there is.
 
-Menus show once any menu on the site is set by hand, saved or not. "Convert to menu", under the Pages list, turns the main menu into links, and Menus shows in the sidebar from then on. "Manage all menus" then takes its place under the list, and the list itself stays the same, without the switches. A workspace sets `menusUntilSetByHand: false` to always show them, as Builder does.
+Menus show once any menu on the site is set by hand, saved or not. "Convert to menu", under the Pages list, turns the main menu into links, and Menus shows in the sidebar from then on. "Manage all menus", or "Manage menu" when there is only one, then takes its place under the list, and the list itself stays the same, without the switches or Move up and Move down. A workspace sets `menusUntilSetByHand: false` to always show them, as Builder does.
 
 With only one menu, the Menus screen shows that menu rather than a list of one. Its screen then has no Menus breadcrumb to go back to, and adds another menu from its options.
 

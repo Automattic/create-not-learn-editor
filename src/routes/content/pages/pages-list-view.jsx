@@ -386,6 +386,8 @@ function renderPagesAppender( { ref, ...props } ) {
  * Every page, in the Menus screen's list view.
  *
  * @param {Object}   props                 Component props.
+ * @param {boolean}  [props.canMovePages]  Whether pages offer Move up and
+ *                                         Move down. Default true.
  * @param {Object}   props.homepage        Result of `useHomepageState`.
  * @param {Object}   [props.menu]          Result of `useMenuSwitches`.
  * @param {Function} [props.onAddPage]     Starts a page.
@@ -399,6 +401,7 @@ function renderPagesAppender( { ref, ...props } ) {
  * @return {Element} The list.
  */
 export default function PagesListView( {
+	canMovePages = true,
 	homepage,
 	menu,
 	onAddPage,
@@ -486,9 +489,10 @@ export default function PagesListView( {
 	);
 
 	// Move up and down among the pages beside it, which in an auto menu moves
-	// it there too.
+	// it there too. A menu set by hand keeps its own order, so then it doesn't
+	// offer them.
 	const getPageMoves = ( pageId ) => {
-		if ( isSearching ) {
+		if ( isSearching || ! canMovePages ) {
 			return [];
 		}
 

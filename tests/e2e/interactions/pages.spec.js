@@ -179,14 +179,28 @@ test.describe( 'Pages interactions', () => {
 				{ timeout: 15000 }
 			);
 			await expect( stage.getByRole( 'switch' ) ).toHaveCount( 0 );
-			// Manage all menus takes Convert to menu's place.
+			// The menu keeps its own order, so pages don't offer to move.
+			await stage
+				.getByRole( 'button', { name: /^Options for / } )
+				.first()
+				.click();
+			await expect(
+				page.getByRole( 'menuitem', { name: 'Move to Trash' } )
+			).toBeVisible();
+			await expect(
+				page.getByRole( 'menuitem', { name: /^Move (up|down)$/ } )
+			).toHaveCount( 0 );
+			await page.keyboard.press( 'Escape' );
+			// Managing menus takes Convert to menu's place.
 			await expect(
 				stage.getByRole( 'button', { name: 'Convert to menu' } )
 			).toHaveCount( 0 );
 			await expect(
 				stage
 					.getByRole( 'navigation', { name: 'More options' } )
-					.getByRole( 'button', { name: /^Manage all menus/ } )
+					.getByRole( 'button', {
+						name: /^Manage (all menus|menu)\b/,
+					} )
 			).toBeVisible();
 		} finally {
 			await rest.fetch( menuPath, {
@@ -203,7 +217,7 @@ test.describe( 'Pages interactions', () => {
 		const stage = getStage( page );
 		const allMenus = stage
 			.getByRole( 'navigation', { name: 'More options' } )
-			.getByRole( 'button', { name: /^Manage all menus/ } );
+			.getByRole( 'button', { name: /^Manage (all menus|menu)\b/ } );
 		const sidebarMenus = page
 			.locator( '[class*="__sidebar"]' )
 			.getByRole( 'link', { exact: true, name: 'Menus' } );

@@ -215,6 +215,7 @@ export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {
 					/>
 				) }
 				<PagesListView
+					canMovePages={ ! menuId || Boolean( menu ) }
 					homepage={ homepage }
 					menu={ menu }
 					onAddPage={ canCreate ? () => onAddPage() : undefined }
@@ -246,10 +247,17 @@ export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {
 								mainMenu.otherMenuAreas
 							),
 							icon: compassIcon,
-							title: __(
-								'Manage all menus',
-								'create-not-learn-editor'
-							),
+							// With one menu, Menus opens it.
+							title:
+								mainMenu.menuCount === 1
+									? __(
+											'Manage menu',
+											'create-not-learn-editor'
+										)
+									: __(
+											'Manage all menus',
+											'create-not-learn-editor'
+										),
 							to: '/navigation',
 						},
 					// Pages that are templates in WordPress, a step down.
