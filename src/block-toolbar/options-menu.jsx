@@ -87,6 +87,7 @@ import {
 } from './menu-search';
 import { toShortcut, useBlockShortcuts } from './shortcuts';
 import { ToolbarMenu, useLeaveFocus } from './toolbar-menu';
+import { toggleSectionTool } from '../site-canvas/mode';
 
 /* eslint-disable @wordpress/i18n-text-domain -- core's own words for its
    controls, which these find them by, so core's translations. */
@@ -700,15 +701,18 @@ function getItemsKey( { first, controls, tools } ) {
 /**
  * The options menu, on the block's toolbar.
  *
- * @param {Object}   props
- * @param {string}   props.clientId         Block client ID.
- * @param {string}   props.name             Block name.
- * @param {Object}   props.attributes       Block attributes.
- * @param {Function} props.setAttributes    Block attribute setter.
- * @param {boolean}  props.isContainer      Whether the block has a Layout menu.
- * @param {?string}  props.title            A name for the block other than its type's, like Section.
- * @param {Function} props.readCoreItems    Reads core's menu items.
- * @param {Function} props.observeCoreItems Calls back when core's menu items may have changed.
+ * @param {Object}    props
+ * @param {string}    props.clientId         Block client ID.
+ * @param {string}    props.name             Block name.
+ * @param {Object}    props.attributes       Block attributes.
+ * @param {Function}  props.setAttributes    Block attribute setter.
+ * @param {boolean}   props.isContainer      Whether the block has a Layout menu.
+ * @param {?string}   props.title            A name for the block other than its type's, like Section.
+ * @param {?string[]} props.sectionViews     A section's design choices, when it is a section of the page.
+ *                                           Its toolbar has no Width or Delete buttons: the menu has
+ *                                           them instead.
+ * @param {Function}  props.readCoreItems    Reads core's menu items.
+ * @param {Function}  props.observeCoreItems Calls back when core's menu items may have changed.
  * @return {Element} The menu.
  */
 export function OptionsMenu( {
@@ -718,6 +722,7 @@ export function OptionsMenu( {
 	setAttributes,
 	isContainer,
 	title = null,
+	sectionViews = null,
 	readCoreItems,
 	observeCoreItems,
 } ) {
@@ -809,7 +814,7 @@ export function OptionsMenu( {
 		},
 		[ clientId, name ]
 	);
-	const { duplicateBlocks } = useDispatch( blockEditorStore );
+	const { duplicateBlocks, removeBlocks } = useDispatch( blockEditorStore );
 
 	const topLevelCoreItems = coreItems.controls.filter( ( item ) =>
 		TOP_LEVEL_CORE_ITEMS.has( item.label )
@@ -902,6 +907,32 @@ export function OptionsMenu( {
 					>
 						<Menu.ItemLabel>
 							{ __( 'Duplicate', 'create-not-learn-editor' ) }
+						</Menu.ItemLabel>
+					</Menu.Item>
+				) }
+			</Menu.Group>
+		),
+		( sectionViews?.includes( 'width' ) ||
+			( sectionViews && canRemove ) ) && (
+			<Menu.Group key="section">
+				{ sectionViews.includes( 'width' ) && (
+					<Menu.Item
+						label={ __( 'Width', 'create-not-learn-editor' ) }
+						onClick={ () => toggleSectionTool( clientId, 'width' ) }
+					>
+						<Menu.ItemLabel>
+							{ __( 'Width', 'create-not-learn-editor' ) }
+						</Menu.ItemLabel>
+					</Menu.Item>
+				) }
+				{ canRemove && (
+					<Menu.Item
+						label={ __( 'Delete', 'create-not-learn-editor' ) }
+						shortcut={ shortcuts.remove }
+						onClick={ () => removeBlocks( [ clientId ], true ) }
+					>
+						<Menu.ItemLabel>
+							{ __( 'Delete', 'create-not-learn-editor' ) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 				) }

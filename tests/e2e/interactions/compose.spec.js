@@ -1,9 +1,8 @@
 /**
  * The site canvas's Compose mode: the page zoomed out, with the same section
  * controls as Edit. Sections are dragged to reorder them, and a section's
- * layout, colours and place on the page are changed without leaving.
- * Anything else, like reaching a section's words with Edit content, goes
- * back to Edit to do it.
+ * place on the page is changed without leaving. Anything else, like
+ * reaching a section's words, goes back to Edit to do it.
  */
 const {
 	expect,
@@ -100,7 +99,7 @@ async function openPage( page, rest, options = {} ) {
 }
 
 test.describe( 'Compose', () => {
-	test( 'zooms the page out with the same section controls as Edit', async ( {
+	test( 'zooms the page out with a toolbar naming each section and its moves', async ( {
 		page,
 		rest,
 	} ) => {
@@ -118,15 +117,20 @@ test.describe( 'Compose', () => {
 		await expectCanvasMode( page, 'Compose' );
 
 		await pointAtSection( page, getWords( page, 'A section' ) );
+		await expect( bar ).toHaveClass( /is-composing/ );
 		await expect(
-			bar.getByRole( 'button', { name: 'Edit design' } )
-		).toBeVisible();
-		await expect(
-			bar.getByRole( 'button', { name: 'Edit content' } )
+			bar.locator( '.cnl-section-modes__bar-name' )
 		).toBeVisible();
 		await expect(
 			bar.getByRole( 'button', { name: 'Delete section' } )
 		).toBeVisible();
+		// Zoomed out, sections are only moved: no Edit design or Edit content.
+		await expect(
+			bar.getByRole( 'button', { name: 'Edit design' } )
+		).toHaveCount( 0 );
+		await expect(
+			bar.getByRole( 'button', { name: 'Edit content' } )
+		).toHaveCount( 0 );
 		// Adding to a section is done in Edit.
 		await expect(
 			bar.getByRole( 'button', { name: 'Add', exact: true } )
@@ -243,55 +247,12 @@ test.describe( 'Compose', () => {
 		await getSettledBox( getWords( page, 'First section' ) );
 		await pointAtSection( page, getWords( page, 'First section' ) );
 		await expect(
-			page.locator( '.cnl-section-modes__hover .cnl-section-modes__tab' )
+			bar.locator( '.cnl-section-modes__bar-name' )
 		).toHaveText( 'First section' );
 		await bar.getByRole( 'button', { name: 'Delete section' } ).click();
 		await expect
 			.poll( () => getSectionWords( page ) )
 			.toEqual( [ 'Second section' ] );
-		await expectCanvasMode( page, 'Compose' );
-	} );
-
-	test( 'changes a section’s layout without leaving', async ( {
-		page,
-		rest,
-	} ) => {
-		await openPage( page, rest, { content: EMPTY_PAGE } );
-		await setCanvasMode( page, 'Compose' );
-		await page
-			.locator( '.cnl-section-modes__empty' )
-			.getByRole( 'button', { name: 'Add a section' } )
-			.click();
-		await pickSectionTemplate( page, 'Image left, text right' );
-
-		// The pointer is left where the template was, which may now be over
-		// the footer, so the bar would be the footer's.
-		await pointAtSection(
-			page,
-			getCanvasEditor( page )
-				.contentFrame()
-				.locator( '.wp-block-post-content .wp-block-columns' )
-				.first()
-		);
-		await page
-			.locator( '.cnl-section-modes__bar' )
-			.getByRole( 'button', { name: 'Edit design' } )
-			.click();
-
-		const designBar = page.locator( '.cnl-section-modes__design' );
-
-		await designBar
-			.getByRole( 'button', { name: 'Layout', exact: true } )
-			.click();
-
-		const option = designBar
-			.locator( '.cnl-section-modes__option' )
-			.filter( { hasText: 'Image on the right' } );
-
-		await option.click();
-
-		// Still composing, the section in its new arrangement.
-		await expect( option ).toHaveAttribute( 'aria-pressed', 'true' );
 		await expectCanvasMode( page, 'Compose' );
 	} );
 
@@ -327,37 +288,6 @@ test.describe( 'Compose', () => {
 				} )
 			)
 			.toBe( 'Some words inside a section' );
-	} );
-
-	test( 'Edit content goes back to Edit with the section picked', async ( {
-		page,
-		rest,
-	} ) => {
-		await openPage( page, rest, {
-			content: tallSection( 'A section to edit' ),
-		} );
-		await setCanvasMode( page, 'Compose' );
-
-		const words = getWords( page, 'A section to edit' );
-		const bar = page.locator( '.cnl-section-modes__bar' );
-		const layer = page.locator( '.cnl-section-modes' );
-
-		await pointAtSection( page, words );
-		await bar.getByRole( 'button', { name: 'Edit content' } ).click();
-
-		await expectCanvasMode( page, 'Edit' );
-		await expect( layer ).toHaveAttribute( 'data-level', 'section' );
-		await expect( words ).toBeInViewport();
-		// Back in Edit, the section has core's toolbar, with its Add, and
-		// no bar of the layer's with Edit content.
-		await expect(
-			page
-				.locator( '.block-editor-block-contextual-toolbar' )
-				.getByRole( 'button', { name: 'Add block to Section' } )
-		).toBeVisible();
-		await expect(
-			bar.getByRole( 'button', { name: 'Edit content' } )
-		).toHaveCount( 0 );
 	} );
 
 	test( 'Escape with nothing picked goes back to Edit', async ( {

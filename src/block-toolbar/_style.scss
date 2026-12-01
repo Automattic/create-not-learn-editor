@@ -405,7 +405,7 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 		height: $button-size;
 	}
 
-	// A section's Add, Layout, Colour, Width and Layers, each an icon and
+	// A section's Add, Layout, Colour, Rearrange and Layers, each an icon and
 	// its name, without the Layout menu's chevron.
 	.cnl-section-tools__button.components-button,
 	.cnl-block-toolbar__keep.has-text.components-button {
@@ -645,4 +645,11 @@ html.cnl-has-block-toolbar.cnl-block-name-is-label .components-popover .block-ed
 	width: calc(var(--cnl-lineage-depth) * 16px);
 	margin-inline-end: -6px;
 	border-top: 1px solid currentcolor;
+}
+
+// A section of the page has no moves on its toolbar: a section is often
+// taller than the screen, so it is rearranged zoomed out, where the whole
+// page shows. Its toolbar's Rearrange goes there.
+html.cnl-has-block-toolbar.cnl-block-name-is-section .components-popover .block-editor-block-contextual-toolbar .block-editor-block-mover {
+	display: none;
 }
