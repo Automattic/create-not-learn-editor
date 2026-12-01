@@ -16,7 +16,11 @@ vi.mock( '@wordpress/element', () => ( { useMemo: vi.fn() } ) );
 /**
  * Internal dependencies
  */
-import { getRecordId, getUnsavedBeforeEditSession } from '../edit-session';
+import {
+	getEditsBeforeEditSession,
+	getRecordId,
+	getUnsavedBeforeEditSession,
+} from '../edit-session';
 
 const page = getRecordId( { kind: 'postType', name: 'page', key: 12 } );
 const styles = getRecordId( {
@@ -54,5 +58,58 @@ describe( 'getUnsavedBeforeEditSession', () => {
 				getRecordId( { kind: 'postType', name: 'page', key: '12' } )
 			).size
 		).toBe( 0 );
+	} );
+} );
+
+describe( 'getEditsBeforeEditSession', () => {
+	const record = { kind: 'postType', name: 'page', key: 12 };
+	const saved = { id: 12, modified: '2026-12-01T10:00:00' };
+	const edits = { title: 'Changed in its settings' };
+	const editsBefore = new Map( [
+		[ page, { edits, savedVersion: saved.modified } ],
+	] );
+
+	test( 'is nothing with no session', () => {
+		expect( getEditsBeforeEditSession( null, record, saved ) ).toBeNull();
+	} );
+
+	test( 'is nothing for a record unchanged before Edit', () => {
+		expect(
+			getEditsBeforeEditSession(
+				editsBefore,
+				{ ...record, key: 13 },
+				saved
+			)
+		).toBeNull();
+	} );
+
+	test( 'keeps what the page had unsaved before Edit', () => {
+		expect( getEditsBeforeEditSession( editsBefore, record, saved ) ).toBe(
+			edits
+		);
+	} );
+
+	test( 'is nothing once the page has been saved since Edit', () => {
+		expect(
+			getEditsBeforeEditSession( editsBefore, record, {
+				...saved,
+				modified: '2026-12-01T10:05:00',
+			} )
+		).toBeNull();
+	} );
+
+	test( 'tells a record without a modified time by the record', () => {
+		const layout = { kind: 'postType', name: 'wp_template', key: 'x//y' };
+		const savedLayout = { id: 'x//y' };
+		const before = new Map( [
+			[ getRecordId( layout ), { edits, savedVersion: savedLayout } ],
+		] );
+
+		expect( getEditsBeforeEditSession( before, layout, savedLayout ) ).toBe(
+			edits
+		);
+		expect(
+			getEditsBeforeEditSession( before, layout, { id: 'x//y' } )
+		).toBeNull();
 	} );
 } );
