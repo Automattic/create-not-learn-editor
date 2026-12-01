@@ -151,6 +151,55 @@ test.describe( 'Site canvas interactions', () => {
 		).toBeVisible();
 	} );
 
+	test.describe( 'a double click in Browse', () => {
+		// A section with room round its words, and a link in it.
+		const CONTENT =
+			'<!-- wp:group {"className":"double-click-test","style":{"spacing":{"padding":{"top":"160px","bottom":"160px"}}},"layout":{"type":"constrained"}} --><div class="wp-block-group double-click-test" style="padding-top:160px;padding-bottom:160px"><!-- wp:paragraph --><p>Some words and <a href="#somewhere">a link</a></p><!-- /wp:paragraph --></div><!-- /wp:group -->';
+
+		async function browsePage( page, rest ) {
+			const testPage = await rest.createPage( { content: CONTENT } );
+
+			await visitEditor(
+				page,
+				`/types/page/list/all?previewId=${ testPage.id }`
+			);
+			await expectCanvasMode( page, 'Browse' );
+
+			const frame = page.frameLocator( 'iframe[title="Site preview"]' );
+			await expect( frame.getByText( 'Some words' ) ).toBeVisible( {
+				timeout: 15000,
+			} );
+
+			return frame;
+		}
+
+		test( 'goes into Edit from anywhere on the page, not only its words', async ( {
+			page,
+			rest,
+		} ) => {
+			const frame = await browsePage( page, rest );
+			const section = frame.locator( '.double-click-test' );
+
+			// In the section's padding, well clear of its words.
+			await section.dblclick( { position: { x: 20, y: 40 } } );
+
+			await expectCanvasMode( page, 'Edit' );
+		} );
+
+		test( 'leaves links to work as they do on the site', async ( {
+			page,
+			rest,
+		} ) => {
+			const frame = await browsePage( page, rest );
+
+			await frame.getByRole( 'link', { name: 'a link' } ).dblclick();
+
+			// Give a double click time to have switched, had it.
+			await page.waitForTimeout( 1000 );
+			await expectCanvasMode( page, 'Browse' );
+		} );
+	} );
+
 	test( 'switches the canvas between desktop, tablet and mobile', async ( {
 		page,
 	} ) => {

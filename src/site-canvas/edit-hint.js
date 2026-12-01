@@ -3,10 +3,10 @@
  * on its words or a picture. The first time, it's an onboarding tip
  * (`src/onboarding/`). Otherwise Edit pulses, in every workspace and even
  * with hints turned off, as it answers the click rather than teaching. A
- * double click goes straight into Edit. Links, menus, buttons and other
- * controls are left to work as they do on the site, and nothing happens
- * while a menu, popover, dialog or the page finder is open. See "Pointing at
- * Edit" in this folder's README.
+ * double click anywhere on the page goes straight into Edit. Links, menus,
+ * buttons and other controls are left to work as they do on the site, and
+ * nothing happens while a menu, popover, dialog or the page finder is open.
+ * See "Pointing at Edit" in this folder's README.
  */
 
 /**
@@ -121,17 +121,28 @@ function isOverText( doc, x, y ) {
 
 /**
  * @param {MouseEvent} event A click on the page.
+ * @return {boolean} Whether it's a plain click on the page, not on anything
+ *                   that works on the site.
+ */
+export function isPageClick( event ) {
+	const { target } = event;
+
+	return (
+		event.button === 0 &&
+		Boolean( target?.closest ) &&
+		! target.closest( INTERACTIVE_SELECTOR )
+	);
+}
+
+/**
+ * @param {MouseEvent} event A click on the page.
  * @return {boolean} Whether it looks like a reach to change words or a
  *                   picture.
  */
 export function isEditIntent( event ) {
 	const { target } = event;
 
-	if (
-		event.button !== 0 ||
-		! target?.closest ||
-		target.closest( INTERACTIVE_SELECTOR )
-	) {
+	if ( ! isPageClick( event ) ) {
 		return false;
 	}
 
@@ -209,15 +220,26 @@ export function useEditHint( { anchorRef, frameDocument, isActive, onEdit } ) {
 			}
 		};
 		const onClick = ( event ) => {
-			if ( ! isEditIntent( event ) || wasSomethingOpen ) {
+			if ( ! isPageClick( event ) || wasSomethingOpen ) {
+				return;
+			}
+
+			// A double click anywhere on the page edits it. A single click
+			// only points at Edit when it's on words or a picture, since
+			// clicking the space between is how people read and scroll.
+			if ( event.detail === 2 ) {
+				window.clearTimeout( clickTimer );
+				onEditRef.current();
+				return;
+			}
+
+			if ( ! isEditIntent( event ) ) {
 				return;
 			}
 
 			window.clearTimeout( clickTimer );
 
-			if ( event.detail === 2 ) {
-				onEditRef.current();
-			} else if ( event.detail < 2 ) {
+			if ( event.detail < 2 ) {
 				clickTimer = window.setTimeout(
 					pointAtEdit,
 					DOUBLE_CLICK_WAIT_MS
