@@ -36,7 +36,7 @@ The AI plugin's other features, and the AI the site uses itself, need an AI prov
 | `cnl-connect` | Gives the agent's name, for the canvas toolbar's list of its changes |
 | `cnl-start-task` | Names what the agent is working on, so its changes are grouped under it |
 | `cnl-set-workspace` | Switches workspace, such as to Agent, where the canvas fills the screen so the person can watch, and keeps the page open |
-| `cnl-set-canvas` | Switches the canvas to Browse, Edit or Compose, and to desktop, tablet or mobile. Browse asks the person about unsaved changes first, as the canvas's own switch does |
+| `cnl-set-canvas` | Switches the canvas to Browse, Edit or Compose, and to desktop, tablet or mobile. Browse shows unsaved changes, and asks the person about any it can't show first, as the canvas's own switch does |
 | `cnl-list-pages` | Lists the pages, which one is the homepage and which one is open |
 | `cnl-open-page` | Opens a page in the canvas, by ID, title or `home` |
 | `cnl-get-page` | Lists the open page's sections by number, as the canvas names them, with the colours, layouts and widths each can take |

@@ -217,7 +217,7 @@ async function setCanvas( { mode, device } ) {
 			return {
 				...describeCanvas(),
 				waiting:
-					'Browse only shows what is saved, so the editor has asked the person to save or discard their unsaved changes. The canvas moves to Browse once they have. Leave the choice to them.',
+					"Browse can't show some of the unsaved changes, so the editor has asked the person to save or discard them. The canvas moves to Browse once they have. Leave the choice to them.",
 			};
 		}
 	}
@@ -231,7 +231,7 @@ async function setCanvas( { mode, device } ) {
 			: {} ),
 		...( getCanvasMode() === MODE_BROWSE
 			? {
-					note: 'Browse shows the saved site. The tools that change the page move the canvas back to Edit.',
+					note: 'Browse shows the site with its unsaved changes. The tools that change the page move the canvas back to Edit.',
 				}
 			: {} ),
 	};
