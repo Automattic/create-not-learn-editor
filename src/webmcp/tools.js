@@ -217,7 +217,7 @@ async function setCanvas( { mode, device } ) {
 			return {
 				...describeCanvas(),
 				waiting:
-					"Browse can't show some of the unsaved changes, so the editor has asked the person to save or discard them. The canvas moves to Browse once they have. Leave the choice to them.",
+					"Browse can't show the unsaved changes just now, so the editor has asked the person to save or discard them. The canvas moves to Browse once they have. Leave the choice to them.",
 			};
 		}
 	}
