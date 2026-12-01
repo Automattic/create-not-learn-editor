@@ -59,7 +59,7 @@ test.describe( 'Menus views', () => {
 			.getByRole( 'button', { name: 'Navigation menu options' } )
 			.click();
 		await expect(
-			page.getByRole( 'menuitem', { name: 'Add menu' } )
+			page.getByRole( 'menuitem', { exact: true, name: 'Add menu' } )
 		).toBeVisible();
 	} );
 
