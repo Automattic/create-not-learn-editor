@@ -408,10 +408,6 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	margin-top: $bar-padding;
 	padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-sm) var(--wpds-dimension-padding-sm);
 	border-top: $edge;
-
-	.cnl-section-modes__carousel-arrow {
-		border-radius: $button-radius;
-	}
 }
 
 .cnl-section-modes__swatches {
@@ -421,85 +417,34 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	gap: var(--wpds-dimension-gap-sm);
 }
 
-/*
- * Layouts as a carousel: a full row of cards at a time, moved along a card
- * at a time, with arrows beside and dots below once there are more.
- */
-.cnl-section-modes__carousel {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: var(--wpds-dimension-gap-sm);
-	max-width: 100%;
-}
-
-.cnl-section-modes__carousel-row {
-	display: flex;
-	align-items: center;
-	gap: var(--wpds-dimension-gap-xs);
-	max-width: 100%;
-}
-
-// Exactly a row's cards wide, so the arrows sit beside them, with room
-// round them for a card's ring, which sits just outside its edge. Less room
-// than the gap between cards, so none of the next card shows. Clipped
-// rather than hidden, so focus can never scroll it off a card's edge.
-.cnl-section-modes__carousel-viewport {
-	width: calc(var(--cnl-layouts-per-slide) * 136px + (var(--cnl-layouts-per-slide) - 1) * 8px + 6px);
-	min-width: 0;
-	max-width: 100%;
-	box-sizing: border-box;
-	margin: -3px;
-	padding: 3px;
-	overflow: clip;
-}
-
-// Every card in one strip, slid a card and its gap at a time.
+// Layouts as a grid, every one at once.
 .cnl-section-modes__options {
-	display: flex;
+	display: grid;
+	grid-template-columns: repeat(var(--cnl-layout-columns, 3), 176px);
 	gap: 8px;
-	transform: translateX(calc(var(--cnl-layouts-offset, 0) * (136px + 8px)));
-	transition: transform $duration-md $easing-balanced;
-
-	> .cnl-section-modes__option {
-		flex: none;
-	}
 }
 
-.cnl-section-modes .cnl-section-modes__carousel-arrow {
-	flex: none;
+/*
+ * Holding Shift fades the whole popover, so the section a layout is shown in
+ * can be seen under it, and leaves the layouts be until it is let go.
+ */
+.cnl-section-tool-popover .components-popover__content {
+	transition: opacity var(--wpds-motion-duration-sm) var(--wpds-motion-easing-subtle);
 }
 
-.cnl-section-modes__carousel-dots {
-	display: flex;
-	gap: var(--wpds-dimension-gap-sm);
+// Looked through, not used: the pointer passes through to the canvas.
+.cnl-section-tool-popover:has([data-peeking]) .components-popover__content {
+	opacity: 0.1;
+	pointer-events: none;
+	transition-duration: 600ms;
+	// Not for a Shift that turns out to be Shift+Tab or Shift+click.
+	transition-delay: 150ms;
 }
 
-.cnl-section-modes__carousel-dot {
-	width: 8px;
-	height: 8px;
-	padding: 0;
-	border: 0;
-	border-radius: 50%;
-	background: $stroke-control;
-
-	// A target larger than the dot.
-	position: relative;
-
-	&::before {
-		content: "";
-		position: absolute;
-		inset: -6px;
-	}
-
-	&[aria-current="true"] {
-		background: $theme;
-	}
-
-	&:focus-visible {
-		outline: $focus-ring;
-		outline-offset: 2px;
-	}
+// A one-line tip, so less padding than a notice's own.
+.cnl-section-modes__layouts-hint {
+	margin-top: var(--wpds-dimension-gap-sm);
+	padding-block: var(--wpds-dimension-padding-xs);
 }
 
 /*
@@ -507,11 +452,12 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * the brand colour when in use.
  */
 .cnl-section-modes__option {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-sm);
-	width: 136px;
+	width: 176px;
 	padding: var(--wpds-dimension-padding-sm);
 	border: var(--wpds-border-width-xs) solid $stroke-weak;
 	border-radius: var(--wpds-border-radius-lg);
@@ -546,11 +492,28 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
+// The layout the section had when the layouts opened, the way back to it.
+.cnl-section-modes__option-tag {
+	position: absolute;
+	inset-block-start: var(--wpds-dimension-padding-sm);
+	inset-inline-start: var(--wpds-dimension-padding-sm);
+	z-index: 1;
+	padding: 0 6px;
+	border-radius: var(--wpds-border-radius-sm);
+	background: $ink;
+	color: $surface;
+	font-size: 11px;
+	line-height: 18px;
+}
+
+// The card, not the preview's frame inside it, takes the pointer, so moving
+// off the card is always seen.
 .cnl-section-modes__preview {
 	position: relative;
+	pointer-events: none;
 	display: block;
-	width: 120px;
-	height: 76px;
+	width: 160px;
+	height: 100px;
 	overflow: hidden;
 	border-radius: var(--wpds-border-radius-md);
 	background: #fff;
@@ -708,6 +671,152 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 		max-height: 50vh;
 		overflow: auto;
 	}
+}
+
+/*
+ * Colours under the toolbar's Colour button: a list of choices, each its
+ * colours and name, ticked when in use, as a menu's choices are. The
+ * circles are core's, sized and overlapped as its block Color panel has them.
+ */
+.cnl-section-modes__color-list {
+	display: flex;
+	flex-direction: column;
+}
+
+.cnl-section-modes .components-button.cnl-section-modes__color-row {
+	width: 100%;
+	min-height: 36px;
+	padding-inline: var(--wpds-dimension-padding-sm);
+	border-radius: var(--wpds-border-radius-sm);
+	color: $ink;
+	font-weight: 400;
+
+	.components-menu-item__item {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: var(--wpds-dimension-gap-sm);
+	}
+
+	&:hover:not(:disabled) {
+		background: var(--wpds-color-background-interactive-neutral-weak-active);
+		color: $ink;
+	}
+
+	// The ring for keyboard focus only, so the colour in use, focused as
+	// the menu opens, isn't ringed when it was opened with a click.
+	&:focus:not(:focus-visible) {
+		box-shadow: none;
+		outline: none;
+	}
+
+	&:focus-visible {
+		box-shadow: none;
+		outline: var(--wpds-border-width-focus) solid var(--wpds-color-stroke-focus);
+		outline-offset: -2px;
+	}
+
+	svg {
+		flex-shrink: 0;
+		fill: currentcolor;
+	}
+}
+
+// The menu and Custom colours' screen, one at a time, as Global Styles'.
+.cnl-section-modes__color-navigator {
+	min-width: 220px;
+}
+
+.cnl-section-modes__color-header {
+	display: flex;
+	align-items: center;
+	gap: var(--wpds-dimension-gap-sm);
+	margin-bottom: var(--wpds-dimension-gap-sm);
+
+	.components-button:focus:not(:focus-visible) {
+		box-shadow: none;
+	}
+}
+
+.cnl-section-modes__color-title {
+	margin: 0;
+	color: $ink;
+	font-size: var(--wpds-typography-font-size-md);
+	font-weight: 500;
+}
+
+/*
+ * The custom colours as core's block Color panel lists colours: bordered
+ * rows of the colour and its use, each opening the palette beside them.
+ */
+.cnl-section-modes__custom-rows {
+	border: $edge;
+	border-radius: var(--wpds-border-radius-sm);
+
+	.cnl-color-well {
+		display: block;
+	}
+
+	.cnl-color-well + .cnl-color-well {
+		border-top: $edge;
+	}
+}
+
+.cnl-section-modes .components-button.cnl-section-modes__custom-row {
+	gap: var(--wpds-dimension-gap-sm);
+	width: 100%;
+	height: auto;
+	min-height: 40px;
+	padding-inline: var(--wpds-dimension-padding-sm);
+	border-radius: 0;
+	color: $ink;
+	font-weight: 400;
+
+	.cnl-color-well__label {
+		flex: 1;
+		text-align: start;
+	}
+
+	&:hover:not(:disabled),
+	&[aria-expanded="true"] {
+		background: var(--wpds-color-background-interactive-neutral-weak-active);
+		color: $ink;
+	}
+
+	&:focus:not(:focus-visible) {
+		box-shadow: none;
+	}
+
+	// Inset, so the rows' border doesn't cut it off.
+	&:focus-visible {
+		outline: none;
+		box-shadow: inset 0 0 0 var(--wpds-border-width-focus) var(--wpds-color-stroke-focus);
+	}
+}
+
+.cnl-section-modes__color-stack {
+	display: flex;
+	flex-shrink: 0;
+
+	.component-color-indicator + .component-color-indicator {
+		margin-inline-start: -8px;
+	}
+}
+
+.cnl-section-modes__color-wheel {
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background: conic-gradient(#f44, #fb3, #4c4, #3be, #46f, #c4e, #f44);
+	// Edged as core's ColorIndicator is.
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.cnl-section-modes__color-divider {
+	margin: var(--wpds-dimension-gap-xs) calc(-1 * var(--wpds-dimension-padding-sm));
+	border: 0;
+	border-top: $edge;
 }
 
 /*

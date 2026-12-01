@@ -1,0 +1,168 @@
+/*
+ * The document rail, and the panel it opens in core's Document Overview
+ * sidebar. See `document-panel.jsx`. Core's own tabs give way to the rail,
+ * and its panels show only while Layers is picked.
+ */
+
+.editor-list-view-sidebar:has(> .cnl-document-panel-host) {
+	display: flex;
+	flex-direction: column;
+
+	> .cnl-document-panel-host {
+		order: -1;
+	}
+
+	> .block-editor-tabbed-sidebar {
+		flex: 1;
+		min-height: 0;
+		height: auto;
+	}
+
+	.block-editor-tabbed-sidebar__tablist-and-close-button {
+		display: none;
+	}
+}
+
+.editor-list-view-sidebar:is([data-cnl-tab="details"], [data-cnl-tab="outline"]) {
+
+	> .cnl-document-panel-host {
+		flex: 1;
+		min-height: 0;
+	}
+
+	> .block-editor-tabbed-sidebar {
+		display: none;
+	}
+}
+
+.cnl-document-panel {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	background: var(--wpds-color-background-surface-neutral);
+}
+
+.cnl-document-panel__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wpds-dimension-gap-sm);
+	// The height of core's sidebar tabs, which it stands in for.
+	min-height: 48px;
+	padding-inline: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-sm);
+	border-bottom: 1px solid var(--wpds-color-stroke-surface-neutral);
+
+	h2 {
+		margin: 0;
+	}
+}
+
+.cnl-document-panel__panel {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+}
+
+.cnl-document-panel__outline {
+	padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-lg);
+}
+
+.cnl-document-panel__details,
+.cnl-document-panel__drilldown {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wpds-dimension-gap-lg);
+	padding: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-2xl);
+}
+
+.cnl-document-panel__summary {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wpds-dimension-gap-xs);
+	padding-inline: var(--wpds-dimension-padding-xs);
+}
+
+.cnl-document-panel__type,
+.cnl-document-panel__title {
+	margin: 0;
+}
+
+.cnl-document-panel__type,
+.cnl-document-panel__length {
+	color: var(--wpds-color-foreground-content-neutral-weak);
+}
+
+.cnl-document-panel__title {
+	overflow-wrap: anywhere;
+}
+
+.cnl-document-panel__drilldown-header {
+	display: flex;
+	align-items: center;
+	gap: var(--wpds-dimension-gap-xs);
+
+	h3 {
+		margin: 0;
+	}
+}
+
+// The rail, down the canvas's left edge, with the editor beside it.
+.cnl-site-canvas__body.has-document-rail > .cnl-site-canvas__editor {
+	inset-inline-start: 48px;
+}
+
+.cnl-document-rail {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--wpds-dimension-gap-xs);
+	align-items: center;
+	box-sizing: border-box;
+	width: 48px;
+	padding-block: var(--wpds-dimension-padding-xs);
+	border-inline-end: 1px solid var(--wpds-color-stroke-surface-neutral);
+	background: var(--wpds-color-background-surface-neutral);
+}
+
+.cnl-document-rail__item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--wpds-border-radius-sm);
+	background: none;
+	color: var(--wpds-color-foreground-content-neutral);
+	font: inherit;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--wpds-color-background-interactive-neutral-weak-active);
+	}
+
+	&.is-current {
+		background: var(--wpds-color-background-interactive-brand-weak-active);
+		color: var(--wpds-color-foreground-interactive-brand);
+	}
+
+	&:focus-visible {
+		outline: var(--wpds-border-width-focus) solid var(--wpds-color-stroke-focus);
+	}
+}
+
+// The rail's tooltips name the panel and say what it is for.
+.cnl-document-rail__tooltip {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	max-width: 220px;
+}
+
+// The shortcut for the panel picked, as core's tooltips show one.
+.cnl-document-rail__shortcut {
+	opacity: 0.7;
+}

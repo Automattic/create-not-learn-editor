@@ -27,7 +27,8 @@ import {
 	createContext,
 	forwardRef,
 	useContext,
-	useState,
+	useEffect,
+	useRef,
 } from '@wordpress/element';
 import {
 	alignNone as alignNoneIcon,
@@ -36,6 +37,7 @@ import {
 	settings as moreControlIcon,
 	stretchFullWidth as stretchFullWidthIcon,
 	stretchWide as stretchWideIcon,
+	tip as tipIcon,
 } from '@wordpress/icons';
 
 /**
@@ -50,16 +52,21 @@ import {
 	chevronRightIcon,
 	cloneBlock,
 	ColorIndicator,
+	createInterpolateElement,
 	coreDataStore,
 	Icon,
 	isRTL,
 	serialize,
 	sprintf,
-	UiIconButton,
 	useDispatch,
+	UiNotice,
 	useSelect,
 } from '../../wordpress-packages';
 import ColorWell from '../../pickers/color-well';
+import ColorList from './color-list';
+import { useLayoutChoice } from './use-layout-choice';
+import { useShiftHeld } from './use-shift-held';
+import { getLayoutGridColumns, MAX_LAYOUT_COLUMNS } from './layout-grid';
 import {
 	usePartColors,
 	usePartDesigns,
@@ -105,17 +112,14 @@ export function getParentView( view ) {
 	return view === VIEW_CUSTOM_COLOR ? VIEW_COLOR : null;
 }
 
-// The most layouts the carousel shows at once.
-export const MAX_PER_SLIDE = 4;
-
 /**
  * @return {Object} The design choices' names, by view.
  */
 function getViewLabels() {
 	return {
-		[ VIEW_LAYOUT ]: __( 'Layout' ),
-		[ VIEW_COLOR ]: __( 'Colour' ),
-		[ VIEW_WIDTH ]: __( 'Width' ),
+		[ VIEW_LAYOUT ]: __( 'Layout', 'create-not-learn-editor' ),
+		[ VIEW_COLOR ]: __( 'Colour', 'create-not-learn-editor' ),
+		[ VIEW_WIDTH ]: __( 'Width', 'create-not-learn-editor' ),
 	};
 }
 
@@ -135,119 +139,171 @@ function Preview( { blocks } ) {
 	);
 }
 
-// How many layouts the carousel shows at once, set by the bar.
-const PerSlideContext = createContext( MAX_PER_SLIDE );
+// The most layouts a row holds, set by the bar from the room it has.
+const ColumnsContext = createContext( MAX_LAYOUT_COLUMNS );
+
+// How long the pointer rests on a layout before the canvas shows it, so
+// passing over the others on the way doesn't show each in turn.
+const PREVIEW_DELAY = 120;
 
 /**
- * Layouts as a carousel, so the tray stays one row tall however many there
- * are. It shows a full row at a time and moves along one layout at a time,
- * so no layout is ever left on its own. It opens with the one in use in view.
+ * Every layout at once, in a grid, so how many there are can be seen at a
+ * glance and picking one moves nothing. The canvas shows each while it is
+ * pointed at or focused, and puts the section back when none is. The one
+ * the section had when they opened is marked, as the way back to it.
  *
- * @param {Object}   props
- * @param {?string}  props.current  The layout in use.
- * @param {Function} props.onSelect Called with the layout picked.
- * @param {Object[]} props.options  `{ blocks, label, name }` for each.
- * @return {Element} The carousel.
+ * Shift held fades the popover they are in, to see the section under it,
+ * and leaves the canvas be while it is held. Only the popover fades, so only
+ * it says so.
+ *
+ * @param {Object}    props
+ * @param {boolean}   props.canPeek   Whether Shift fades the layouts.
+ * @param {?string}   props.current   The layout in use.
+ * @param {?string}   props.original  The layout the section had to begin
+ *                                    with, if it can be gone back to.
+ * @param {Function}  props.onSelect  Called with the layout picked.
+ * @param {?Function} props.onPreview Called with the layout to show, or null
+ *                                    to show the section as it is.
+ * @param {Object[]}  props.options   `{ blocks, label, name }` for each.
+ * @return {Element} The layouts.
  */
-function LayoutOptions( { current, onSelect, options } ) {
-	const perSlide = useContext( PerSlideContext );
-	const visible = Math.min( perSlide, options.length );
-	const lastStart = options.length - visible;
-	const currentIndex = Math.max(
-		0,
-		options.findIndex( ( option ) => option.name === current )
+function LayoutOptions( {
+	canPeek = false,
+	current,
+	onPreview,
+	onSelect,
+	options,
+	original,
+} ) {
+	const maxColumns = useContext( ColumnsContext );
+	const columns = getLayoutGridColumns( options.length, maxColumns );
+	const timer = useRef();
+	const group = useRef();
+	// The layout under the pointer, kept while Shift is held so letting go
+	// knows whether anything still is.
+	const pointedAt = useRef( null );
+	const [ isPeeking, isPeekingRef ] = useShiftHeld(
+		canPeek && Boolean( onPreview )
 	);
-	const [ start, setStart ] = useState( () =>
-		Math.min( currentIndex, lastStart )
-	);
-	const shown = Math.min( start, lastStart );
-	const hasMore = lastStart > 0;
-	const direction = isRTL() ? 1 : -1;
+	const wasPeeking = useRef( false );
+
+	// While Shift is held the layouts are only looked through: what is shown
+	// on the canvas stays as it is, whatever the pointer passes over.
+	const preview = ( option, delay = 0 ) => {
+		if ( isPeekingRef.current ) {
+			return;
+		}
+
+		window.clearTimeout( timer.current );
+
+		if ( onPreview ) {
+			timer.current = window.setTimeout(
+				() => onPreview( option ),
+				delay
+			);
+		}
+	};
+
+	useEffect( () => {
+		if ( isPeeking ) {
+			window.clearTimeout( timer.current );
+		} else if (
+			wasPeeking.current &&
+			! pointedAt.current &&
+			! group.current?.contains(
+				group.current.ownerDocument.activeElement
+			)
+		) {
+			// Let go with nothing pointed at or focused, as moving off
+			// the layouts while it was held would have done.
+			preview( null );
+		}
+
+		wasPeeking.current = isPeeking;
+	}, [ isPeeking ] ); // eslint-disable-line react-hooks/exhaustive-deps
+
+	useEffect( () => () => window.clearTimeout( timer.current ), [] );
 
 	return (
-		<div
-			aria-roledescription={ hasMore ? __( 'carousel' ) : undefined }
-			className="cnl-section-modes__carousel"
-			role="group"
-			style={ {
-				'--cnl-layouts-per-slide': visible,
-				'--cnl-layouts-offset': direction * shown,
-			} }
-		>
-			<div className="cnl-section-modes__carousel-row">
-				{ hasMore && (
-					<UiIconButton
-						className="cnl-section-modes__carousel-arrow"
-						disabled={ shown === 0 }
-						icon={ isRTL() ? chevronRightIcon : chevronLeftIcon }
-						label={ __( 'Previous layout' ) }
-						onClick={ () => setStart( shown - 1 ) }
-						size="compact"
-						tone="neutral"
-						variant="outline"
-					/>
-				) }
-				<div className="cnl-section-modes__carousel-viewport">
-					<div className="cnl-section-modes__options">
-						{ options.map( ( option, index ) => {
-							const isHidden =
-								index < shown || index >= shown + visible;
+		<>
+			<div
+				aria-label={ __( 'Layouts', 'create-not-learn-editor' ) }
+				className="cnl-section-modes__options"
+				data-peeking={ isPeeking || undefined }
+				onBlur={ ( event ) => {
+					if (
+						! event.currentTarget.contains( event.relatedTarget )
+					) {
+						preview( null );
+					}
+				} }
+				onMouseLeave={ () => preview( null ) }
+				ref={ group }
+				role="group"
+				style={ { '--cnl-layout-columns': columns } }
+			>
+				{ options.map( ( option ) => (
+					<button
+						aria-pressed={ option.name === current }
+						className="cnl-section-modes__option"
+						key={ option.name ?? 'none' }
+						onClick={ () => {
+							window.clearTimeout( timer.current );
 
-							return (
-								<button
-									aria-hidden={ isHidden || undefined }
-									aria-pressed={ option.name === current }
-									className="cnl-section-modes__option"
-									inert={ isHidden ? '' : undefined }
-									key={ option.name ?? 'none' }
-									onClick={ () =>
-										option.name !== current &&
-										onSelect( option )
-									}
-									title={ option.label }
-									type="button"
-								>
-									<Preview blocks={ option.blocks } />
-									<span>{ option.label }</span>
-								</button>
-							);
-						} ) }
-					</div>
-				</div>
-				{ hasMore && (
-					<UiIconButton
-						className="cnl-section-modes__carousel-arrow"
-						disabled={ shown === lastStart }
-						icon={ isRTL() ? chevronLeftIcon : chevronRightIcon }
-						label={ __( 'Next layout' ) }
-						onClick={ () => setStart( shown + 1 ) }
-						size="compact"
-						tone="neutral"
-						variant="outline"
-					/>
-				) }
+							if ( option.name !== current ) {
+								onSelect( option );
+							}
+						} }
+						onFocus={ ( event ) => {
+							// Only moving from one layout to another: the
+							// popover focuses the first as it opens, which
+							// isn't a choice.
+							if (
+								event.currentTarget.parentElement.contains(
+									event.relatedTarget
+								)
+							) {
+								preview( option );
+							}
+						} }
+						onMouseEnter={ () => {
+							pointedAt.current = option;
+							preview( option, PREVIEW_DELAY );
+						} }
+						onMouseLeave={ () => {
+							pointedAt.current = null;
+						} }
+						title={ option.label }
+						type="button"
+					>
+						{ option.name === original && original !== current && (
+							<span className="cnl-section-modes__option-tag">
+								{ __( 'Original', 'create-not-learn-editor' ) }
+							</span>
+						) }
+						<Preview blocks={ option.blocks } />
+						<span>{ option.label }</span>
+					</button>
+				) ) }
 			</div>
-			{ hasMore && (
-				<div className="cnl-section-modes__carousel-dots">
-					{ Array.from( { length: lastStart + 1 }, ( _, index ) => (
-						<button
-							aria-current={ index === shown }
-							aria-label={ sprintf(
-								/* translators: 1: first layout shown, 2: last layout shown, 3: number of layouts. */
-								__( 'Show layouts %1$d to %2$d of %3$d' ),
-								index + 1,
-								index + visible,
-								options.length
-							) }
-							className="cnl-section-modes__carousel-dot"
-							key={ index }
-							onClick={ () => setStart( index ) }
-							type="button"
-						/>
-					) ) }
-				</div>
+			{ canPeek && onPreview && (
+				<UiNotice.Root
+					className="cnl-section-modes__layouts-hint"
+					icon={ tipIcon }
+					intent="info"
+				>
+					<UiNotice.Description>
+						{ createInterpolateElement(
+							__(
+								'Hold <kbd>Shift</kbd> to fade this panel and see the whole section.',
+								'create-not-learn-editor'
+							),
+							{ kbd: <kbd /> }
+						) }
+					</UiNotice.Description>
+				</UiNotice.Root>
 			) }
-		</div>
+		</>
 	);
 }
 
@@ -257,9 +313,9 @@ function LayoutOptions( { current, onSelect, options } ) {
  */
 function getWidthLabel( width ) {
 	return {
-		[ WIDTH_NARROW ]: __( 'Narrow' ),
-		[ WIDTH_WIDE ]: __( 'Wide' ),
-		[ WIDTH_FULL ]: __( 'Full width' ),
+		[ WIDTH_NARROW ]: __( 'Narrow', 'create-not-learn-editor' ),
+		[ WIDTH_WIDE ]: __( 'Wide', 'create-not-learn-editor' ),
+		[ WIDTH_FULL ]: __( 'Full width', 'create-not-learn-editor' ),
 	}[ width ];
 }
 
@@ -279,7 +335,7 @@ const WIDTH_ICONS = {
 function WidthOptions( { width } ) {
 	return (
 		<div
-			aria-label={ __( 'Width' ) }
+			aria-label={ __( 'Width', 'create-not-learn-editor' ) }
 			className="cnl-section-modes__swatches"
 			role="group"
 		>
@@ -326,7 +382,7 @@ function ColorOptions( { colors, isCustomOpen, onCustom } ) {
 
 	return (
 		<div
-			aria-label={ __( 'Colour' ) }
+			aria-label={ __( 'Colour', 'create-not-learn-editor' ) }
 			className="cnl-section-modes__swatches"
 			role="group"
 		>
@@ -377,7 +433,7 @@ function ColorOptions( { colors, isCustomOpen, onCustom } ) {
 					aria-expanded={ isCustomOpen }
 					aria-pressed={ isCustom }
 					className="cnl-section-modes__swatch cnl-section-modes__custom"
-					label={ __( 'Custom' ) }
+					label={ __( 'Custom', 'create-not-learn-editor' ) }
 					onClick={ onCustom }
 					// No tooltip to repeat the name while it is on the button.
 					showTooltip={ isCustom }
@@ -398,7 +454,10 @@ function ColorOptions( { colors, isCustomOpen, onCustom } ) {
 							<>
 								<span className="cnl-section-modes__swatch-wheel" />
 								<span className="cnl-section-modes__swatch-custom-label">
-									{ __( 'Custom' ) }
+									{ __(
+										'Custom',
+										'create-not-learn-editor'
+									) }
 								</span>
 							</>
 						) }
@@ -431,11 +490,15 @@ function hasContrast( a, b, min ) {
  * whichever of the other two reads on them. Each opens core's palette,
  * and each change shows at once.
  *
- * @param {Object} props
- * @param {Object} props.colors `{ palette, values, onChange }`.
+ * In the toolbar's Colour menu they are rows, as core's block Color panel
+ * lists colours, each opening the palette beside it.
+ *
+ * @param {Object}  props
+ * @param {Object}  props.colors `{ palette, values, onChange }`.
+ * @param {boolean} props.isList Whether to show them as rows.
  * @return {Element} The colours.
  */
-function CustomColors( { colors } ) {
+function CustomColors( { colors, isList = false } ) {
 	const { onChange, palette, values } = colors;
 	const resolved = Object.fromEntries(
 		Object.entries( values ).map( ( [ key, value ] ) => [
@@ -450,38 +513,68 @@ function CustomColors( { colors } ) {
 	);
 	const textNote =
 		! isTextReadable &&
-		__( 'Text may be hard to read on this background.' );
+		__(
+			'Text may be hard to read on this background.',
+			'create-not-learn-editor'
+		);
 	const buttonNote =
 		( ! hasContrast(
 			resolved.button,
 			resolved.background,
 			MIN_BUTTON_CONTRAST
 		) &&
-			__( 'Buttons may not stand out from the background.' ) ) ||
+			__(
+				'Buttons may not stand out from the background.',
+				'create-not-learn-editor'
+			) ) ||
 		( ! hasContrast(
 			resolved.button,
 			resolveColor( getButtonTextValue( values, palette ), palette ),
 			MIN_TEXT_CONTRAST
 		) &&
-			__( 'Words on buttons may be hard to read in this colour.' ) );
+			__(
+				'Words on buttons may be hard to read in this colour.',
+				'create-not-learn-editor'
+			) );
 	const wells = [
-		{ key: 'background', label: __( 'Background' ), note: textNote },
-		{ key: 'text', label: __( 'Text' ), note: textNote },
-		{ key: 'button', label: __( 'Button' ), note: buttonNote },
+		{
+			key: 'background',
+			label: __( 'Background', 'create-not-learn-editor' ),
+			note: textNote,
+		},
+		{
+			key: 'text',
+			label: __( 'Text', 'create-not-learn-editor' ),
+			note: textNote,
+		},
+		{
+			key: 'button',
+			label: __( 'Button', 'create-not-learn-editor' ),
+			note: buttonNote,
+		},
 	];
 
 	return (
 		<div
-			aria-label={ __( 'Custom colours' ) }
-			className="cnl-section-modes__swatches"
+			aria-label={ __( 'Custom colours', 'create-not-learn-editor' ) }
+			className={
+				isList
+					? 'cnl-section-modes__custom-rows'
+					: 'cnl-section-modes__swatches'
+			}
 			role="group"
 		>
 			{ wells.map( ( { key, label, note } ) => (
 				<ColorWell
-					className="cnl-section-modes__swatch cnl-section-modes__well"
+					className={
+						isList
+							? 'cnl-section-modes__custom-row'
+							: 'cnl-section-modes__swatch cnl-section-modes__well'
+					}
 					key={ key }
 					label={ label }
 					note={ note }
+					placement={ isList ? 'right-start' : undefined }
 					onChange={ ( value ) =>
 						onChange( { ...values, [ key ]: value } )
 					}
@@ -650,7 +743,7 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 		<div
 			aria-label={ sprintf(
 				/* translators: %s: section name. */
-				__( '%s design' ),
+				__( '%s design', 'create-not-learn-editor' ),
 				title
 			) }
 			className="cnl-section-modes__design"
@@ -663,13 +756,16 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 					<Button
 						className="cnl-section-modes__bar-button"
 						icon={ isRTL() ? chevronRightIcon : chevronLeftIcon }
-						label={ __( 'Back to Edit design' ) }
+						label={ __(
+							'Back to Edit design',
+							'create-not-learn-editor'
+						) }
 						onClick={ () => onView( null ) }
 						showTooltip
 						size="compact"
 						tooltipPosition="bottom"
 					>
-						{ __( 'Back' ) }
+						{ __( 'Back', 'create-not-learn-editor' ) }
 					</Button>
 				) : (
 					<>
@@ -679,7 +775,10 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 								icon={
 									isRTL() ? chevronRightIcon : chevronLeftIcon
 								}
-								label={ __( 'Back' ) }
+								label={ __(
+									'Back',
+									'create-not-learn-editor'
+								) }
 								onClick={ onClose }
 								showTooltip
 								size="compact"
@@ -701,13 +800,17 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 							<Button
 								className="cnl-section-modes__bar-button"
 								description={ __(
-									'Move, resize and restyle its blocks'
+									'Move, resize and restyle its blocks',
+									'create-not-learn-editor'
 								) }
 								icon={ moreControlIcon }
 								onClick={ onFreeform }
 								size="compact"
 							>
-								{ __( 'More control' ) }
+								{ __(
+									'More control',
+									'create-not-learn-editor'
+								) }
 							</Button>
 						) }
 					</>
@@ -786,14 +889,16 @@ export function useSectionDesignViews( clientId ) {
  * @return {Object} `{ colors, layouts, width }`.
  */
 function useSectionChoices( clientId, onReplace ) {
-	const { replaceBlock } = useDispatch( blockEditorStore );
 	const updateColors = useUpdateColors();
 	const updateCustomColors = useUpdateCustomColors();
 	const { block, choices, colors, layouts } = useSectionVariations(
 		clientId,
-		{ allowCustom: true }
+		{
+			allowCustom: true,
+		}
 	);
 	const width = useWidthChoice( clientId );
+	const layoutChoice = useLayoutChoice( block, layouts, onReplace );
 
 	return {
 		colors: withCustom(
@@ -802,15 +907,7 @@ function useSectionChoices( clientId, onReplace ) {
 			( name ) => updateColors( [ block ], name, colors.options ),
 			( values ) => updateCustomColors( [ block ], values, choices )
 		),
-		layouts: layouts && {
-			...layouts,
-			onSelect: ( option ) => {
-				const next = cloneBlock( option.block );
-
-				replaceBlock( clientId, next );
-				onReplace( next );
-			},
-		},
+		layouts: layoutChoice,
 		width,
 	};
 }
@@ -851,36 +948,21 @@ const SectionDesignBar = forwardRef( function UnforwardedSectionDesignBar(
  */
 export function SectionDesignOptions( { clientId, view, onReplace } ) {
 	const { colors, layouts, width } = useSectionChoices( clientId, onReplace );
-	const [ isCustomOpen, setIsCustomOpen ] = useState( false );
 
 	if ( view === VIEW_LAYOUT && layouts ) {
-		return <LayoutOptions { ...layouts } />;
+		return <LayoutOptions { ...layouts } canPeek />;
 	}
 
 	if ( view === VIEW_COLOR && colors ) {
 		return (
-			<>
-				<ColorOptions
-					colors={ {
-						...colors,
-						// Picking a colour closes the custom ones.
-						onSelect: ( name ) => {
-							colors.onSelect( name );
-							setIsCustomOpen( false );
-						},
-					} }
-					isCustomOpen={ isCustomOpen }
-					onCustom={
-						colors.custom &&
-						( () => setIsCustomOpen( ( isOpen ) => ! isOpen ) )
-					}
-				/>
-				{ isCustomOpen && colors.custom && (
-					<div className="cnl-section-modes__design-tray">
-						<CustomColors colors={ colors.custom } />
-					</div>
-				) }
-			</>
+			<ColorList
+				colors={ colors }
+				custom={
+					colors.custom && (
+						<CustomColors colors={ colors.custom } isList />
+					)
+				}
+			/>
 		);
 	}
 
@@ -977,7 +1059,7 @@ const PartDesignBar = forwardRef( function UnforwardedPartDesignBar(
  * @param {string}   props.clientId   The section.
  * @param {string}   props.title      Its name.
  * @param {?string}  props.view       The choice drilled into, if any.
- * @param {number}   props.perSlide   How many layouts a slide holds.
+ * @param {number}   props.columns    The most layouts a row holds.
  * @param {Object}   props.style      Where the bar sits.
  * @param {Function} props.onView     See `DesignBarView`.
  * @param {Function} props.onClose    Leaves Edit design.
@@ -988,11 +1070,11 @@ const PartDesignBar = forwardRef( function UnforwardedPartDesignBar(
  * @return {Element} The bar.
  */
 function DesignBar(
-	{ clientId, onReplace, part, perSlide = MAX_PER_SLIDE, ...props },
+	{ clientId, columns = MAX_LAYOUT_COLUMNS, onReplace, part, ...props },
 	ref
 ) {
 	return (
-		<PerSlideContext.Provider value={ perSlide }>
+		<ColumnsContext.Provider value={ columns }>
 			{ part ? (
 				<PartDesignBar { ...props } part={ part } ref={ ref } />
 			) : (
@@ -1003,7 +1085,7 @@ function DesignBar(
 					ref={ ref }
 				/>
 			) }
-		</PerSlideContext.Provider>
+		</ColumnsContext.Provider>
 	);
 }
 

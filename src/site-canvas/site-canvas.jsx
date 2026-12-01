@@ -20,24 +20,29 @@ import { getErrorMessage } from '../records';
 import {
 	__,
 	blockEditorStore,
+	coreDataStore,
 	Fragment,
 	Notice,
 	Spinner,
+	useCallback,
 	useEffect,
 	useMemo,
 	useRef,
 	useSelect,
+	useState,
 } from '../wordpress-packages';
 import { hasSections as hasSectionsFor } from '../sections';
 import { useComposeZoom } from './compose/use-compose-zoom';
 import { EDITOR_DEVICES } from './constants';
+import { useEditHint } from './edit-hint';
 import { useEditSectionControls } from './edit-section-controls';
-import { MODE_COMPOSE, MODE_EDIT } from './mode';
+import { MODE_BROWSE, MODE_COMPOSE, MODE_EDIT, setCanvasMode } from './mode';
 import { expandCanvas, useCanvasExpansion } from './expansion';
+import { DocumentPanel } from './document-panel/document-panel';
+import { DocumentRail } from './document-panel/rail';
+import { closeDocumentPanel } from './document-panel/state';
 import { SectionModesLayer } from './section-modes/section-modes-layer';
 import {
-	closeDocumentOverview,
-	DocumentOverviewToggle,
 	EditHistory,
 	EditButton,
 	ExitButton,
@@ -89,6 +94,7 @@ export function SiteCanvas( {
 } ) {
 	const ownEditorRef = useRef();
 	const bodyRef = useRef();
+	const editButtonRef = useRef();
 	const editorRef = givenEditorRef || ownEditorRef;
 	const { device, editorDevice, editorEntity, frame, mode } = canvas;
 	// Only what the site says is built from sections, like a page, has
@@ -107,9 +113,36 @@ export function SiteCanvas( {
 		[ editorEntity?.postType, editorEntity?.postId ]
 	);
 	const canCompose = canComposeSections && hasSections;
+	// Browse keeps unsaved changes, and shows them, so a post with any stays
+	// autosaved and locked there too.
+	const hasUnsavedEdits = useSelect(
+		( select ) =>
+			!! editorEntity?.postId &&
+			select( coreDataStore ).hasEditsForEntityRecord(
+				'postType',
+				editorEntity?.postType,
+				editorEntity?.postId
+			),
+		[ editorEntity?.postType, editorEntity?.postId ]
+	);
+	// The lock dialog's Exit editor shows the page, which someone else is
+	// editing, rather than leaving for wp-admin. This person's unsaved changes
+	// to it are kept, to save or discard as any others: they may have been
+	// made before the other person opened it, and never autosaved. Browse
+	// then stops watching over the page, which would only ask again, until
+	// it is edited again.
+	const editorEntityKey = editorEntity
+		? `${ editorEntity.postType }:${ editorEntity.postId }`
+		: null;
+	const [ exitedLockedKey, setExitedLockedKey ] = useState( null );
+	const exitLocked = useCallback( () => {
+		setExitedLockedKey( editorEntityKey );
+		setCanvasMode( MODE_BROWSE );
+	}, [ editorEntityKey ] );
 	const isPreviewing = canvas.isPreviewing;
 	const isEditing = mode === MODE_EDIT;
 	const isExpanded = useCanvasExpansion();
+	const hasDocumentRail = ! isPreviewing && Boolean( editorEntity );
 	// Editing fills the editor, and viewing puts the sidebar back, however
 	// the mode changed: Edit and Exit, a hint, or a screen opening a page.
 	// Not when the canvas only switched to show a change made beside it, as
@@ -122,7 +155,7 @@ export function SiteCanvas( {
 	// Document Overview's list closes as the canvas goes back.
 	useEffect( () => {
 		if ( ! isExpanded ) {
-			closeDocumentOverview();
+			closeDocumentPanel( { focusRail: false } );
 		}
 	}, [ isExpanded ] );
 	// A layout, like an archive's, changes every page made with it, so Edit
@@ -132,6 +165,19 @@ export function SiteCanvas( {
 			? GlobalScope
 			: Fragment;
 	const isComposing = canCompose && canvas.isComposing;
+
+	// Editing the page again asks for its lock again.
+	useEffect( () => {
+		if ( isEditing || isComposing ) {
+			setExitedLockedKey( null );
+		}
+	}, [ isEditing, isComposing ] );
+
+	// Edit, and a double click on the page's words or pictures in Browse.
+	const startEditing = () => {
+		canvas.requestMode( MODE_EDIT );
+		expandCanvas( true );
+	};
 
 	// A canvas without Compose, reached while composing, edits instead.
 	useEffect( () => {
@@ -158,6 +204,12 @@ export function SiteCanvas( {
 		onZoomOut: zoomOut,
 	} );
 	useEditSectionControls( isEditing && hasSections );
+	useEditHint( {
+		anchorRef: editButtonRef,
+		onEdit: startEditing,
+		frameDocument: frame.frameDocument,
+		isActive: isPreviewing && canvas.canEdit && ! frame.isLoading,
+	} );
 	/*
 	 * A section's blocks are changed directly, as anywhere in core's editor,
 	 * so core doesn't lock the ones patterns add to their content. A header
@@ -194,9 +246,6 @@ export function SiteCanvas( {
 			<header className="cnl-editor-canvas__toolbar cnl-editor-homepage-toolbar">
 				<div className="cnl-editor-homepage-toolbar__left">
 					{ ! isPreviewing && <EditHistory /> }
-					{ ! isPreviewing && editorEntity && (
-						<DocumentOverviewToggle />
-					) }
 					{ isPreviewing && (
 						<PreviewHistory
 							history={ frame.history }
@@ -210,7 +259,10 @@ export function SiteCanvas( {
 						>
 							<Spinner />
 							<span className="screen-reader-text">
-								{ __( 'Loading the preview' ) }
+								{ __(
+									'Loading the preview',
+									'create-not-learn-editor'
+								) }
 							</span>
 						</span>
 					) }
@@ -242,17 +294,21 @@ export function SiteCanvas( {
 					{ ! isExpanded && canvas.canEdit && (
 						<EditScope>
 							<EditButton
-								onEdit={ () => {
-									canvas.requestMode( MODE_EDIT );
-									expandCanvas( true );
-								} }
+								buttonRef={ editButtonRef }
+								onEdit={ startEditing }
 							/>
 						</EditScope>
 					) }
 					{ isExpanded && <ExitButton onExit={ canvas.exit } /> }
 				</div>
 			</header>
-			<div className="cnl-site-canvas__body" ref={ bodyRef }>
+			<div
+				className={ `cnl-site-canvas__body${
+					hasDocumentRail ? ' has-document-rail' : ''
+				}` }
+				ref={ bodyRef }
+			>
+				{ hasDocumentRail && <DocumentRail /> }
 				<div
 					className="cnl-site-canvas__editor cnl-inline-editor"
 					data-selected-block={ selectedBlockName || undefined }
@@ -261,7 +317,17 @@ export function SiteCanvas( {
 					{ editorEntity && (
 						<LazyEditor
 							initialViewport={ EDITOR_DEVICES[ editorDevice ] }
+							// Autosaves and the post's lock, while it is edited
+							// or has unsaved changes
+							// (`src/editor-layer/post-safety.jsx`).
+							isEditing={
+								isEditing ||
+								isComposing ||
+								( hasUnsavedEdits &&
+									exitedLockedKey !== editorEntityKey )
+							}
 							key={ `${ editorEntity.postType }:${ editorEntity.postId }` }
+							onExitLocked={ exitLocked }
 							postId={ editorEntity.postId }
 							postType={ editorEntity.postType }
 							settings={ ownEditorSettings || undefined }
@@ -269,6 +335,9 @@ export function SiteCanvas( {
 					) }
 					{ isEditing && editorChildren }
 				</div>
+				{ ! isPreviewing && editorEntity && (
+					<DocumentPanel editorRef={ editorRef } />
+				) }
 				{ /* One layer for Edit and Compose, kept as the canvas moves
 				between them, so what is picked carries over. Without
 				sections, it only opens the template parts, and every other
@@ -316,7 +385,10 @@ export function SiteCanvas( {
 						<iframe
 							{ ...frame.frameProps }
 							className="cnl-site-canvas__frame"
-							title={ __( 'Site preview' ) }
+							title={ __(
+								'Site preview',
+								'create-not-learn-editor'
+							) }
 						/>
 					) : (
 						emptyPreview

@@ -7,14 +7,8 @@
  */
 
 /**
- * WordPress dependencies
- */
-import { store as keyboardShortcutsStore } from '@wordpress/keyboard-shortcuts';
-
-/**
  * Internal dependencies
  */
-import { unlock } from '../lock-unlock';
 import { openRoute } from '../open-route';
 import {
 	__,
@@ -23,23 +17,18 @@ import {
 	chevronRightIcon,
 	coreDataStore,
 	desktopIcon,
-	dispatch,
 	displayShortcut,
 	isRTL,
-	listViewIcon,
 	Menu,
 	mobileIcon,
 	pencilIcon,
 	redoIcon,
-	select as selectFromStore,
 	squareIcon,
 	tabletIcon,
 	undoIcon,
 	useDispatch,
 	useSelect,
 } from '../wordpress-packages';
-
-const EDITOR_STORE = 'core/editor';
 
 const DEVICE_ICONS = {
 	desktop: desktopIcon,
@@ -50,18 +39,27 @@ const DEVICE_ICONS = {
 function getDeviceOptions() {
 	return [
 		{
-			description: __( 'How it looks on a computer.' ),
-			label: __( 'Desktop' ),
+			description: __(
+				'How it looks on a computer.',
+				'create-not-learn-editor'
+			),
+			label: __( 'Desktop', 'create-not-learn-editor' ),
 			value: 'desktop',
 		},
 		{
-			description: __( 'How it looks on a tablet.' ),
-			label: __( 'Tablet' ),
+			description: __(
+				'How it looks on a tablet.',
+				'create-not-learn-editor'
+			),
+			label: __( 'Tablet', 'create-not-learn-editor' ),
 			value: 'tablet',
 		},
 		{
-			description: __( 'How it looks on a phone.' ),
-			label: __( 'Mobile' ),
+			description: __(
+				'How it looks on a phone.',
+				'create-not-learn-editor'
+			),
+			label: __( 'Mobile', 'create-not-learn-editor' ),
 			value: 'mobile',
 		},
 	];
@@ -72,20 +70,22 @@ function getDeviceOptions() {
  * the page to change, filling the editor, where Save and Exit take its place.
  *
  * @param {Object}   props
- * @param {Function} props.onEdit Starts editing.
+ * @param {Function} props.onEdit    Starts editing.
+ * @param {?Object}  props.buttonRef Ref to the button, for pointing at it.
  * @return {Element} The button.
  */
-export function EditButton( { onEdit } ) {
+export function EditButton( { onEdit, buttonRef } ) {
 	return (
 		<Button
 			__next40pxDefaultSize
 			className="cnl-site-canvas__edit"
-			description={ __( 'Change this page' ) }
+			ref={ buttonRef }
+			description={ __( 'Change this page', 'create-not-learn-editor' ) }
 			icon={ pencilIcon }
 			onClick={ onEdit }
 			variant="primary"
 		>
-			{ __( 'Edit' ) }
+			{ __( 'Edit', 'create-not-learn-editor' ) }
 		</Button>
 	);
 }
@@ -103,11 +103,14 @@ export function ExitButton( { onExit } ) {
 		<Button
 			__next40pxDefaultSize
 			className="cnl-site-canvas__exit"
-			description={ __( 'Stop editing without saving' ) }
+			description={ __(
+				'Stop editing without saving',
+				'create-not-learn-editor'
+			) }
 			onClick={ onExit }
 			variant="secondary"
 		>
-			{ __( 'Exit' ) }
+			{ __( 'Exit', 'create-not-learn-editor' ) }
 		</Button>
 	);
 }
@@ -130,72 +133,21 @@ export function EditHistory() {
 
 	return (
 		<HistoryGroup
-			label={ __( 'Edit history' ) }
+			label={ __( 'Edit history', 'create-not-learn-editor' ) }
 			back={ {
 				disabled: ! hasUndo,
 				icon: isRTL() ? redoIcon : undoIcon,
-				label: __( 'Undo' ),
+				label: __( 'Undo', 'create-not-learn-editor' ),
 				onClick: undo,
 				shortcut: displayShortcut.primary( 'z' ),
 			} }
 			forward={ {
 				disabled: ! hasRedo,
 				icon: isRTL() ? undoIcon : redoIcon,
-				label: __( 'Redo' ),
+				label: __( 'Redo', 'create-not-learn-editor' ),
 				onClick: redo,
 				shortcut: displayShortcut.primaryShift( 'z' ),
 			} }
-		/>
-	);
-}
-
-/**
- * Close Document Overview's list, if it is open.
- */
-export function closeDocumentOverview() {
-	if ( selectFromStore( EDITOR_STORE )?.isListViewOpened?.() ) {
-		dispatch( EDITOR_STORE ).setIsListViewOpened( false );
-	}
-}
-
-/**
- * Document Overview, core's own toggle for its list view, as its editor's
- * header has it after undo and redo. The list opens in the editor's own
- * sidebar, at the canvas's left.
- *
- * The open state is core's, so the full-screen editor and the canvas share it,
- * as core's editors do. The canvas only offers it while expanded, and closes
- * the list with `closeDocumentOverview` when it goes back.
- *
- * @return {Element} The button.
- */
-export function DocumentOverviewToggle() {
-	const { isOpen, shortcut, toggleRef } = useSelect( ( select ) => {
-		const editor = select( EDITOR_STORE );
-
-		return {
-			isOpen: Boolean( editor?.isListViewOpened?.() ),
-			shortcut: select(
-				keyboardShortcutsStore
-			).getShortcutRepresentation( 'core/editor/toggle-list-view' ),
-			// Core hands focus back here when the list is closed from inside.
-			toggleRef: editor && unlock( editor ).getListViewToggleRef?.(),
-		};
-	}, [] );
-	return (
-		<Button
-			__next40pxDefaultSize
-			aria-expanded={ isOpen }
-			className="cnl-site-canvas__document-overview-toggle"
-			icon={ listViewIcon }
-			isPressed={ isOpen }
-			label={ __( 'Document Overview' ) }
-			onClick={ () =>
-				dispatch( EDITOR_STORE )?.setIsListViewOpened?.( ! isOpen )
-			}
-			ref={ toggleRef }
-			shortcut={ shortcut }
-			showTooltip
 		/>
 	);
 }
@@ -239,7 +191,7 @@ export function ViewMenu( {
 						__next40pxDefaultSize
 						className="cnl-site-canvas__view-menu-toggle"
 						icon={ DEVICE_ICONS[ shown ] }
-						label={ __( 'View' ) }
+						label={ __( 'View', 'create-not-learn-editor' ) }
 						showTooltip
 					/>
 				}
@@ -280,7 +232,10 @@ export function ViewMenu( {
 						}
 					>
 						<Menu.ItemLabel>
-							{ __( 'Open in a new tab' ) }
+							{ __(
+								'Open in a new tab',
+								'create-not-learn-editor'
+							) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 					{ editRoute && (
@@ -290,7 +245,10 @@ export function ViewMenu( {
 							}
 						>
 							<Menu.ItemLabel>
-								{ __( 'Open in advanced editor' ) }
+								{ __(
+									'Open in advanced editor',
+									'create-not-learn-editor'
+								) }
 							</Menu.ItemLabel>
 						</Menu.Item>
 					) }
@@ -316,7 +274,7 @@ export function ZoomOutToggle( { isComposing, onToggle } ) {
 			className="cnl-site-canvas__zoom-out-toggle"
 			icon={ squareIcon }
 			isPressed={ isComposing }
-			label={ __( 'Zoom out' ) }
+			label={ __( 'Zoom out', 'create-not-learn-editor' ) }
 			onClick={ onToggle }
 			showTooltip
 		/>
@@ -359,17 +317,17 @@ function HistoryGroup( { label, back, forward } ) {
 export function PreviewHistory( { history, onMove } ) {
 	return (
 		<HistoryGroup
-			label={ __( 'Preview history' ) }
+			label={ __( 'Preview history', 'create-not-learn-editor' ) }
 			back={ {
 				disabled: ! history.canGoBack,
 				icon: chevronLeftIcon,
-				label: __( 'Back in preview' ),
+				label: __( 'Back in preview', 'create-not-learn-editor' ),
 				onClick: () => onMove( 'back' ),
 			} }
 			forward={ {
 				disabled: ! history.canGoForward,
 				icon: chevronRightIcon,
-				label: __( 'Forward in preview' ),
+				label: __( 'Forward in preview', 'create-not-learn-editor' ),
 				onClick: () => onMove( 'forward' ),
 			} }
 		/>

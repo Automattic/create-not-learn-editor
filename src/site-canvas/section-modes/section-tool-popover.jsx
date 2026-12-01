@@ -54,24 +54,40 @@ export function SectionToolPopover( { tool, onReplaced } ) {
 	const lastRect = useRef( null );
 	const isReplacing = useRef( false );
 	// The button is drawn again whenever the toolbar is, so it is looked up
-	// each time rather than held.
-	const anchor = useMemo(
-		() => ( {
+	// each time rather than held. A pick swaps the section, and core draws
+	// its toolbar again, perhaps a little to one side, so the options stay
+	// where they opened rather than move under the pointer: across for as
+	// long as they are open, and down until the new section's toolbar has
+	// settled. They still follow the canvas as it scrolls.
+	const anchor = useMemo( () => {
+		let left = null;
+
+		return {
 			getBoundingClientRect() {
-				const button = document.querySelector(
-					ANCHORS[ view ] ?? `[data-cnl-section-tool="${ view }"]`
-				);
+				const button = isReplacing.current
+					? null
+					: document.querySelector(
+							ANCHORS[ view ] ??
+								`[data-cnl-section-tool="${ view }"]`
+						);
 
 				if ( button ) {
-					lastRect.current = button.getBoundingClientRect();
+					const rect = button.getBoundingClientRect();
+
+					left ??= rect.left;
+					lastRect.current = new window.DOMRect(
+						left,
+						rect.top,
+						rect.width,
+						rect.height
+					);
 				}
 
 				return lastRect.current ?? new window.DOMRect();
 			},
 			ownerDocument: document,
-		} ),
-		[ view ]
-	);
+		};
+	}, [ view ] );
 
 	return (
 		<Popover
@@ -98,16 +114,24 @@ export function SectionToolPopover( { tool, onReplaced } ) {
 				) : (
 					<SectionDesignOptions
 						clientId={ clientId }
-						onReplace={ ( next ) => {
-							// Core selects the new section and moves focus
-							// to it, which mustn't close its layouts.
+						onReplace={ ( next, { isClosing } = {} ) => {
+							// Core selects the new section, which mustn't
+							// close its layouts.
 							isReplacing.current = true;
 							window.setTimeout( () => {
 								isReplacing.current = false;
 							}, REPLACE_GRACE );
 
 							onReplaced( clientId, next );
-							setSectionTool( { clientId: next.clientId, view } );
+
+							// Putting the section back as they close
+							// mustn't open them again.
+							if ( ! isClosing ) {
+								setSectionTool( {
+									clientId: next.clientId,
+									view,
+								} );
+							}
 						} }
 						view={ view }
 					/>

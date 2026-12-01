@@ -38,8 +38,8 @@ const VIEW_ICONS = { layout, color };
 
 function getViewLabels() {
 	return {
-		layout: __( 'Layout' ),
-		color: __( 'Colour' ),
+		layout: __( 'Layout', 'create-not-learn-editor' ),
+		color: __( 'Colour', 'create-not-learn-editor' ),
 	};
 }
 
@@ -60,7 +60,7 @@ export function SectionControls( { clientId, title, views, isContainer } ) {
 			{ isContainer && (
 				<AddBlockButton
 					clientId={ clientId }
-					text={ __( 'Add' ) }
+					text={ __( 'Add', 'create-not-learn-editor' ) }
 					title={ title }
 				/>
 			) }
@@ -95,7 +95,7 @@ export function SectionControls( { clientId, title, views, isContainer } ) {
 				icon={ square }
 				onClick={ () => requestCanvasMode( MODE_COMPOSE ) }
 			>
-				{ __( 'Rearrange' ) }
+				{ __( 'Rearrange', 'create-not-learn-editor' ) }
 			</ToolbarButton>
 		</>
 	);

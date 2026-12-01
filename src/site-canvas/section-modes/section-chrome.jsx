@@ -103,10 +103,11 @@ export function getModes(
 			: [
 					{
 						description: __(
-							'Change the layout, colour and width'
+							'Change the layout, colour and width',
+							'create-not-learn-editor'
 						),
 						icon: designIcon,
-						label: __( 'Edit design' ),
+						label: __( 'Edit design', 'create-not-learn-editor' ),
 						mode: MODE_DESIGN,
 					},
 				];
@@ -123,14 +124,14 @@ export function getModes(
  */
 export function getPartTitle( part ) {
 	if ( part.area === 'header' ) {
-		return __( 'Header' );
+		return __( 'Header', 'create-not-learn-editor' );
 	}
 
 	if ( part.area === 'footer' ) {
-		return __( 'Footer' );
+		return __( 'Footer', 'create-not-learn-editor' );
 	}
 
-	return part.title || __( 'Template part' );
+	return part.title || __( 'Template part', 'create-not-learn-editor' );
 }
 
 /**
@@ -142,7 +143,7 @@ export function getPartTitle( part ) {
 export function getPartModeLabel( title ) {
 	return sprintf(
 		/* translators: %s: template part name, like header, lowercase. */
-		__( 'Edit %s' ),
+		__( 'Edit %s', 'create-not-learn-editor' ),
 		title.toLowerCase()
 	);
 }
@@ -156,7 +157,10 @@ export function getPartModeLabel( title ) {
 export function getSitewideText( title ) {
 	return sprintf(
 		/* translators: %s: template part name, like header, lowercase. */
-		__( 'Changes to the %s show on every page of your site' ),
+		__(
+			'Changes to the %s show on every page of your site',
+			'create-not-learn-editor'
+		),
 		title.toLowerCase()
 	);
 }
@@ -210,14 +214,17 @@ export function SectionTab( {
 			<span className="cnl-section-modes__tab-title">{ title }</span>
 			{ isPart && (
 				<span className="cnl-section-modes__tab-note">
-					{ __( 'shown on every page' ) }
+					{ __( 'shown on every page', 'create-not-learn-editor' ) }
 				</span>
 			) }
 			{ layout && (
 				<span className="cnl-section-modes__tab-note">
 					{ sprintf(
 						/* translators: %s: layout name, like Standard. */
-						__( 'part of the %s layout' ),
+						__(
+							'part of the %s layout',
+							'create-not-learn-editor'
+						),
 						layout
 					) }
 				</span>
@@ -289,7 +296,7 @@ function AddMenu( { onAdd, onToggle, title } ) {
 				<MenuGroup
 					label={ sprintf(
 						/* translators: %s: section name. */
-						__( 'Add to %s' ),
+						__( 'Add to %s', 'create-not-learn-editor' ),
 						title
 					) }
 				>
@@ -319,7 +326,7 @@ function AddMenu( { onAdd, onToggle, title } ) {
 						onClick={ toggle }
 						size="compact"
 					>
-						{ __( 'Add' ) }
+						{ __( 'Add', 'create-not-learn-editor' ) }
 					</Button>
 				</div>
 			) }
@@ -414,9 +421,7 @@ export function HoverBar( {
 
 	return (
 		<div
-			className={ `cnl-section-modes__bar${
-				isNarrow ? ' is-narrow' : ''
-			}` }
+			className={ `cnl-section-modes__bar${ isNarrow ? ' is-narrow' : '' }` }
 			style={ style }
 		>
 			<div className="cnl-section-modes__bar-start">
@@ -434,7 +439,7 @@ export function HoverBar( {
 				<div
 					aria-label={ sprintf(
 						/* translators: %s: section name. */
-						__( 'Edit %s' ),
+						__( 'Edit %s', 'create-not-learn-editor' ),
 						title
 					) }
 					className="cnl-section-modes__group"
@@ -463,31 +468,46 @@ export function HoverBar( {
 			<div className="cnl-section-modes__bar-end">
 				{ hasOwnTools && (
 					<div
-						aria-label={ __( 'Section' ) }
+						aria-label={ __(
+							'Section',
+							'create-not-learn-editor'
+						) }
 						className="cnl-section-modes__group"
 						role="group"
 					>
 						<BarButton
 							disabled={ ! canMoveUp }
 							icon={ arrowUpIcon }
-							label={ __( 'Move section up' ) }
+							label={ __(
+								'Move section up',
+								'create-not-learn-editor'
+							) }
 							onClick={ () => onMove( -1 ) }
 						/>
 						<BarButton
 							disabled={ ! canMoveDown }
 							icon={ arrowDownIcon }
-							label={ __( 'Move section down' ) }
+							label={ __(
+								'Move section down',
+								'create-not-learn-editor'
+							) }
 							onClick={ () => onMove( 1 ) }
 						/>
 						<BarButton
 							icon={ copyIcon }
-							label={ __( 'Duplicate section' ) }
+							label={ __(
+								'Duplicate section',
+								'create-not-learn-editor'
+							) }
 							onClick={ onDuplicate }
 						/>
 						<BarButton
 							className="is-delete"
 							icon={ trashIcon }
-							label={ __( 'Delete section' ) }
+							label={ __(
+								'Delete section',
+								'create-not-learn-editor'
+							) }
 							onClick={ onDelete }
 						/>
 					</div>
@@ -564,24 +584,30 @@ function ComposeBar( {
 				<BarButton
 					disabled={ ! canMoveUp }
 					icon={ arrowUpIcon }
-					label={ __( 'Move section up' ) }
+					label={ __( 'Move section up', 'create-not-learn-editor' ) }
 					onClick={ () => onMove( -1 ) }
 				/>
 				<BarButton
 					disabled={ ! canMoveDown }
 					icon={ arrowDownIcon }
-					label={ __( 'Move section down' ) }
+					label={ __(
+						'Move section down',
+						'create-not-learn-editor'
+					) }
 					onClick={ () => onMove( 1 ) }
 				/>
 				<BarButton
 					icon={ copyIcon }
-					label={ __( 'Duplicate section' ) }
+					label={ __(
+						'Duplicate section',
+						'create-not-learn-editor'
+					) }
 					onClick={ onDuplicate }
 				/>
 				<BarButton
 					className="is-delete"
 					icon={ trashIcon }
-					label={ __( 'Delete section' ) }
+					label={ __( 'Delete section', 'create-not-learn-editor' ) }
 					onClick={ onDelete }
 				/>
 			</div>
@@ -604,7 +630,7 @@ export function DoneButton( { onDone } ) {
 			size="compact"
 			variant="primary"
 		>
-			{ __( 'Done editing' ) }
+			{ __( 'Done editing', 'create-not-learn-editor' ) }
 		</Button>
 	);
 }
@@ -633,9 +659,7 @@ export const ModeBar = forwardRef( function UnforwardedModeBar(
 	return (
 		<div
 			aria-label={ label }
-			className={ `cnl-section-modes__mode-bar${
-				isSmall ? ' is-small' : ''
-			}` }
+			className={ `cnl-section-modes__mode-bar${ isSmall ? ' is-small' : '' }` }
 			ref={ ref }
 			role="group"
 			style={ style }
@@ -643,14 +667,17 @@ export const ModeBar = forwardRef( function UnforwardedModeBar(
 			{ removedCount > 0 && (
 				<Button
 					className="cnl-section-modes__text-button"
-					description={ __( 'Bring back removed items' ) }
+					description={ __(
+						'Bring back removed items',
+						'create-not-learn-editor'
+					) }
 					onClick={ onRestore }
 					size="compact"
 					variant="secondary"
 				>
 					{ sprintf(
 						/* translators: %d: number of items removed. */
-						__( 'Restore (%d)' ),
+						__( 'Restore (%d)', 'create-not-learn-editor' ),
 						removedCount
 					) }
 				</Button>

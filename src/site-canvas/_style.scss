@@ -4,6 +4,8 @@
 @use "../editor-layer/edit-original";
 @use "./section-modes/style" as section-modes;
 @use "./section-modes/canvas-overview";
+@use "./edit-hint";
+@use "./document-panel/style" as document-panel;
 
 .cnl-site-canvas {
 	height: 100%;
@@ -54,10 +56,16 @@
 	}
 }
 
-// Edit while viewing, and Exit beside Save while editing.
+/*
+ * Edit while viewing, and Exit beside Save while editing. Every toolbar
+ * button is 40px, so the text buttons line up with the icon cluster, and
+ * the first text button keeps a gap from that cluster, whose buttons sit
+ * flush and would otherwise touch it.
+ */
 .cnl-site-canvas__edit.components-button,
 .cnl-site-canvas__exit.components-button {
 	flex-shrink: 0;
+	margin-inline-start: var(--wpds-dimension-gap-sm);
 }
 
 .cnl-site-canvas__exit.components-button {
@@ -97,7 +105,6 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
 	}
 }
 
-.cnl-site-canvas__document-overview-toggle.components-button.has-icon,
 .cnl-site-canvas__view-menu-toggle.components-button.has-icon,
 .cnl-site-canvas__zoom-out-toggle.components-button.has-icon {
 	width: 40px;
@@ -106,8 +113,7 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
 	color: var(--wpds-color-foreground-content-neutral);
 }
 
-// Pressed while open or zoomed out, in core's own pressed colours.
-.cnl-site-canvas__document-overview-toggle.components-button.has-icon.is-pressed,
+// Pressed while zoomed out, in core's own pressed colours.
 .cnl-site-canvas__zoom-out-toggle.components-button.has-icon.is-pressed {
 	color: #fff;
 }
@@ -148,6 +154,11 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
 	 */
 	.interface-interface-skeleton__secondary-sidebar:not(:has(.editor-list-view-sidebar)) {
 		display: none;
+	}
+
+	// The canvas toolbar's border already runs along its top.
+	.interface-interface-skeleton__secondary-sidebar {
+		border-top: 0;
 	}
 }
 

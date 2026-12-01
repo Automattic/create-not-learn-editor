@@ -82,7 +82,7 @@ Both of those rules repeat the base rule's `:not()` chain. Without it the base r
 
 Core's `ListViewSidebar` hard-codes its List View tab, with no slot or filter for another list. The site canvas shows a list of the page's sections there instead (`src/site-canvas/section-modes/canvas-overview.jsx`), portalled into the tab's `.editor-list-view-sidebar__list-view-panel-content` panel, which `src/site-canvas/section-modes/_canvas-overview.scss` uses to hide core's list view beside it. Core's list still mounts, and its focus on opening lands on nothing, so ours moves focus into itself as it opens.
 
-This depends on that class name, on the panel being unmounted while Outline is shown, and on core's `isListViewOpened` selector. Remove it once the editor lets the List View tab's content be replaced.
+This depends on that class name and on core's `isListViewOpened` selector. Core's own tabs are hidden, so its Outline tab is never picked: the rail's Outline panel renders core's `DocumentOutline` itself. Remove it once the editor lets the List View tab's content be replaced.
 
 ## A section's block toolbar, and its unlocked blocks
 
@@ -94,3 +94,29 @@ A section of the page is worked on with core's own block toolbar (`src/site-canv
 - Core puts a block's toolbar above it, and has no setting to put it anywhere else. A section's is laid over its top instead (`src/site-canvas/section-modes/use-section-toolbar-place.js`): every frame, the popover's content is moved, with `translate`, from wherever core has placed the popover to where it should be. It finds the popover by core's classes, `block-editor-block-list__block-popover`, `components-popover__content` and `block-editor-block-contextual-toolbar`, and relies on core not setting `translate` on the content itself.
 
 Remove the first once core has a public way to say patterns aren't locked, move the second to a public List View once one takes a root, and drop the last if core's toolbar can be told where to sit.
+
+## Layers' nested rows
+
+Layers for a page built from sections (`src/site-canvas/section-modes/canvas-overview.jsx`) draws its own rows with core's list view class names (`block-editor-list-view-leaf`, `block-editor-list-view-block-contents`, `block-editor-list-view__expander` and the rest), so core's list view styles draw them, and reads the blocks inside each section from the private `getListViewClientIdsTree` selector, so it lists what core's list view would. A change to either in Gutenberg can change how the rows look or what they list. Remove this once core's ListView can be given its own top-level rows.
+
+## The document rail's icon
+
+The rail down the canvas's left edge (`src/site-canvas/document-panel/rail.jsx`) shows Details with the icon of the kind of document being edited. It asks core's private `getPostIcon` selector on `core/editor`, through `unlock`, so it picks the same icon as core's editor: a page's, a post's, a template part's area, or a custom post type's dashicon.
+
+This depends on that private selector and its arguments. Remove it once the editor offers the icon publicly, or copy its few lines if it goes.
+
+## Showing a section's layout while it is pointed at
+
+Pointing at one of a section's layouts puts it in the section's place on the canvas, and pointing away puts the section back (`src/site-canvas/section-modes/use-layout-choice.js`). Both swaps are marked with core's `__unstableMarkNextChangeAsNotPersistent` first, so the block editor hands them to the entity as a passing change: only its `blocks`, which core-data treats as a transient edit, so they make no undo level and don't count as unsaved. This relies on that action, on the post's `blocks` and `selection` staying transient edits, and on core-data's undo manager folding passing changes into the last undo level, which is why the section is always put back before a pick goes in. Replace it if core gets a public way to preview a change to the blocks.
+
+## Autosaves and post locks outside edit-post
+
+Boot and the lazy editor mount none of core's `AutosaveMonitor`, `LocalAutosaveMonitor` or `PostLockedModal`, and the CnL page has no heartbeat, so `PostSafety` (`src/editor-layer/post-safety.jsx`, mounted from `packages/lazy-editor-compat`) mounts them, and `includes/post-safety.php` mirrors `wp-admin/edit-form-blocks.php`. See "Autosaves and post locks" in `docs/architecture.md`. It leans on these:
+
+- **The `postLock` editor setting.** The editor provider dispatches `updatePostLock( settings.postLock )` on mount, and the lock selectors throw on the `undefined` the block editor settings endpoint leaves. The compat wrapper gives every editor `{ isLocked: false }`, and `PostSafety` dispatches the real lock once the server answers.
+- **The heartbeat's request and hooks.** Rather than load `heartbeat.js`, which needs jQuery and polls on every page, `src/editor-layer/post-heartbeat.js` sends what it sends: a POST to `admin-ajax.php` with `action=heartbeat`, `_nonce` (a `heartbeat-nonce`), `screen_id` and `data` in PHP's bracket notation, and fires `heartbeat.send` before and `heartbeat.tick` after, as `PostLockedModal` expects. The request has been the same since WordPress 3.6. If it changes, locks stop being kept or taken over, and nothing else breaks.
+- **Core's local backup key.** Discarding removes `wp-autosave-block-editor-post-<id>` (and `-auto-draft` for an auto-draft) from session storage, the key `@wordpress/editor`'s `store/local-autosave.js` uses, which isn't exported. If it changes, a discarded post's backup is offered back once, and core's own check clears it when it matches the post.
+- **The lock dialog's links.** Its Exit editor is an `edit.php` link, caught with a click listener on `.editor-post-locked-modal` while the dialog is open, so it leaves editing instead. Its Take over is a `post.php?get-post-lock=1` link, and `post.php` redirects to `get_edit_post_link()`, which `cnl_editor_return_after_post_lock_takeover()` filters for that one request when the referrer is this editor.
+- **The autosave notice.** Core shows "There is an autosave of this post that is more recent" from the provider's `settings.autosave`, read only on mount, so an editor boot has already mounted never sees it. `PostSafety` shows the notice itself, with the same ID and words. It also sets `settings.autosave`, which `LocalAutosaveMonitor` reads to defer to it.
+
+Remove these once boot or the lazy editor mounts core's monitors and lock dialog for post types, and its settings include the lock. The Gutenberg issue drafted in the pull request that added this asks for that.
