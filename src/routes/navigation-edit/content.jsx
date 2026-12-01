@@ -23,15 +23,18 @@ import {
 	pencilIcon,
 	postCategoriesIcon,
 	Page,
+	plusIcon,
 	Spinner,
 	sprintf,
 	trashIcon,
 	useDispatch,
 	useEffect,
 	useRef,
+	useSelect,
 	useState,
 	__,
 } from '../../wordpress-packages';
+import { AddNavigationModal } from '../navigation/add-navigation-modal';
 import { useMenuItemsEditor } from './menu-items-editor';
 import NavigationEditCanvas from './navigation-edit-canvas';
 import { ADD_MENU_ITEMS_SEARCH, NAVIGATION_POST_TYPE } from './shared';
@@ -44,6 +47,14 @@ function NavigationEditStage() {
 	const [ isRenaming, setIsRenaming ] = useState( false );
 	const [ isDeleting, setIsDeleting ] = useState( false );
 	const [ renameTitle, setRenameTitle ] = useState( '' );
+	const [ isAddingMenu, setIsAddingMenu ] = useState( false );
+	// The Menus screen shows the only menu instead of a list of one, so this
+	// is where another is added, and there's no Menus to go back to.
+	const isOnlyMenu = useSelect( ( select ) => {
+		const menus = select( cnlEditorStore ).getNavigationMenus();
+
+		return menus?.length === 1;
+	}, [] );
 	const { deleteEntityRecord, editEntityRecord } =
 		useDispatch( coreDataStore );
 	const { invalidateNavigationMenus } = useDispatch( cnlEditorStore );
@@ -207,6 +218,17 @@ function NavigationEditStage() {
 						>
 							{ __( 'Rename', 'create-not-learn-editor' ) }
 						</MenuItem>
+						{ isOnlyMenu && (
+							<MenuItem
+								icon={ plusIcon }
+								onClick={ () => {
+									setIsAddingMenu( true );
+									onClose();
+								} }
+							>
+								{ __( 'Add menu', 'create-not-learn-editor' ) }
+							</MenuItem>
+						) }
 						<MenuItem
 							onClick={ () =>
 								navigate( {
@@ -244,15 +266,17 @@ function NavigationEditStage() {
 			// A menu sits under the Menus screen, wherever it was opened
 			// from. Back retraces the way it was reached.
 			breadcrumbs={
-				<Breadcrumbs
-					items={ [
-						{
-							label: __( 'Menus', 'create-not-learn-editor' ),
-							to: '/navigation',
-						},
-						{ label: menuTitle },
-					] }
-				/>
+				! isOnlyMenu && (
+					<Breadcrumbs
+						items={ [
+							{
+								label: __( 'Menus', 'create-not-learn-editor' ),
+								to: '/navigation',
+							},
+							{ label: menuTitle },
+						] }
+					/>
+				)
 			}
 			className="cnl-editor-stage routes-navigation-edit"
 			hasPadding={ false }
@@ -261,6 +285,7 @@ function NavigationEditStage() {
 				'Manage this navigation menu.',
 				'create-not-learn-editor'
 			) }
+			title={ isOnlyMenu ? menuTitle : undefined }
 		>
 			{ ! isMenuReady && (
 				<div className="cnl-editor-spinner">
@@ -358,6 +383,11 @@ function NavigationEditStage() {
 						</Modal>
 					) }
 				</div>
+			) }
+			{ isAddingMenu && (
+				<AddNavigationModal
+					onClose={ () => setIsAddingMenu( false ) }
+				/>
 			) }
 		</Page>
 	);

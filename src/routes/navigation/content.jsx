@@ -24,6 +24,7 @@ import {
 	__,
 	sprintf,
 	useDispatch,
+	useEffect,
 	useMemo,
 	useState,
 } from '../../wordpress-packages';
@@ -79,6 +80,20 @@ function Stage() {
 		() => getCommonMenuLocations( templateParts, menus ),
 		[ menus, templateParts ]
 	);
+	// With only one menu, there's nothing to choose between: show it.
+	const onlyMenuId =
+		! isLoading && ! error && menus.length === 1
+			? getNavigationMenuId( menus[ 0 ] )
+			: null;
+
+	useEffect( () => {
+		if ( onlyMenuId ) {
+			navigate( {
+				replace: true,
+				to: `/navigation/edit/${ encodeURIComponent( onlyMenuId ) }`,
+			} );
+		}
+	}, [ navigate, onlyMenuId ] );
 	const [ isAddNavigationModalOpen, setIsAddNavigationModalOpen ] =
 		useState( false );
 	const [ menuToRename, setMenuToRename ] = useState( null );
@@ -318,13 +333,13 @@ function Stage() {
 					{ error || locationsError }
 				</Notice>
 			) }
-			{ isLoading && (
+			{ ( isLoading || onlyMenuId ) && (
 				<div className="cnl-editor-spinner">
 					<Spinner />
 				</div>
 			) }
 			{ ! isLoading && ! menus.length && navigationEmpty }
-			{ ! isLoading && !! menus.length && (
+			{ ! isLoading && ! onlyMenuId && !! menus.length && (
 				<div className="routes-navigation-list__rows">
 					{ ! isResolvingLocations && !! commonLocations.length && (
 						<section className="routes-navigation-list__group">

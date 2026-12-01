@@ -6,10 +6,9 @@
  * The menu stays an auto menu for as long as it can: pages can be switched
  * off, moved and added without it ever becoming a list of links set by hand.
  * Only Convert to menu, under the list, does that (`use-convert-to-menu.js`).
- * Once it is set by hand, it is changed on the
- * Menus screen, and the list is a plain DataViews list of pages
- * (`pages-data-view.jsx`), under a notice that says so, so it doesn't look
- * like the menu.
+ * Once it is set by hand, it is changed on the Menus screen, and the list is
+ * the same, without the switches. Manage all menus then takes Convert to
+ * menu's place under it.
  */
 
 /**
@@ -29,7 +28,6 @@ import { useMenuSwitches } from './menu-switches';
 import { useMenusShown } from '../../../menus-shown';
 import { countPageTree } from './page-tree';
 import { LIST_PATH, usePageTrash } from './page-tree-list';
-import PagesDataView from './pages-data-view';
 import PagesListView from './pages-list-view';
 import { DETAILS_VIEW } from './page-views';
 import { SYSTEM_PAGES_CONTENT } from './system-pages';
@@ -44,7 +42,6 @@ import {
 	Skeleton,
 	Stack,
 	UiButton,
-	UiNotice,
 	useMemo,
 	useState,
 } from '../../../wordpress-packages';
@@ -121,7 +118,7 @@ export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {
 	const { menuId } = mainMenu;
 	// Menus as a thing of their own wait for a menu set by hand.
 	const areMenusVisible = useMenusShown();
-	const { frontPageId, isLoading, pages, postsPageId } = usePages();
+	const { frontPageId, isLoading, pages } = usePages();
 	const homepage = useHomepageState();
 	const pageOrder = usePageOrder( { frontPageId, pages } );
 	const switches = useMenuSwitches( {
@@ -132,8 +129,6 @@ export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {
 	// The list only changes the main menu while it is an auto menu.
 	const menu =
 		menuId && switches.isReady && switches.isAutomatic ? switches : null;
-	const isMenuSetByHand =
-		Boolean( menuId ) && switches.isReady && ! switches.isAutomatic;
 	const [ search, setSearch ] = useState( '' );
 	// The canvas shows the homepage until something else is picked.
 	let previewedId = parseTarget( searchParams.previewId ) || HOMEPAGE;
@@ -156,12 +151,6 @@ export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {
 			pageId,
 			menuId ? () => switches.removePage( pageId ) : undefined
 		);
-	// Into a page's details, with it on the canvas.
-	const openPage = ( target ) =>
-		navigate( {
-			search: { ...searchParams, postId: target, previewId: target },
-			to: LIST_PATH,
-		} );
 	const openDetails = ( target ) =>
 		navigate( {
 			search: {
@@ -213,43 +202,7 @@ export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {
 	return (
 		<div className="cnl-pages-list">
 			<div className="cnl-pages-list__group">
-				{ isMenuSetByHand && (
-					<UiNotice.Root
-						className="cnl-pages-list__menu-notice"
-						intent="info"
-					>
-						<UiNotice.Description>
-							{ __(
-								'Your menu is set by hand, so new pages aren’t added to it. Change what’s in it on the Menus screen.',
-								'create-not-learn-editor'
-							) }
-						</UiNotice.Description>
-						<UiNotice.Actions>
-							<UiNotice.ActionButton
-								onClick={ () =>
-									navigate( {
-										to: `/navigation/edit/${ encodeURIComponent( menuId ) }`,
-									} )
-								}
-								variant="outline"
-							>
-								{ __( 'Edit menu', 'create-not-learn-editor' ) }
-							</UiNotice.ActionButton>
-						</UiNotice.Actions>
-					</UiNotice.Root>
-				) }
-				{ isMenuSetByHand && (
-					<PagesDataView
-						frontPageId={ frontPageId }
-						isLoading={ isLoading }
-						onDelete={ deletePage }
-						onOpen={ openPage }
-						pages={ pageOrder.effectivePages }
-						postsPageId={ postsPageId }
-						previewedId={ previewedId }
-					/>
-				) }
-				{ ! isMenuSetByHand && pageCount > SEARCH_THRESHOLD && (
+				{ pageCount > SEARCH_THRESHOLD && (
 					<SearchControl
 						__nextHasNoMarginBottom
 						label={ __( 'Find a page', 'create-not-learn-editor' ) }
@@ -261,20 +214,18 @@ export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {
 						value={ search }
 					/>
 				) }
-				{ ! isMenuSetByHand && (
-					<PagesListView
-						homepage={ homepage }
-						menu={ menu }
-						onAddPage={ canCreate ? () => onAddPage() : undefined }
-						onDelete={ deletePage }
-						onOpenDetails={ openDetails }
-						onPreview={ ( target ) => showPage( target ) }
-						pageOrder={ pageOrder }
-						previewedId={ previewedId }
-						search={ search }
-					/>
-				) }
-				{ menu && onConvertToMenu && (
+				<PagesListView
+					homepage={ homepage }
+					menu={ menu }
+					onAddPage={ canCreate ? () => onAddPage() : undefined }
+					onDelete={ deletePage }
+					onOpenDetails={ openDetails }
+					onPreview={ ( target ) => showPage( target ) }
+					pageOrder={ pageOrder }
+					previewedId={ previewedId }
+					search={ search }
+				/>
+				{ menu && onConvertToMenu && ! areMenusVisible && (
 					<UiButton
 						className="cnl-pages-list__convert"
 						onClick={ onConvertToMenu }
@@ -288,17 +239,7 @@ export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {
 			<ScreenLinks
 				label={ __( 'More options', 'create-not-learn-editor' ) }
 				links={ [
-					// Pages that are templates in WordPress, a step down.
-					{
-						description: __(
-							'Change pages your site makes for itself, like the 404 page.',
-							'create-not-learn-editor'
-						),
-						icon: pagesIcon,
-						search: { content: SYSTEM_PAGES_CONTENT },
-						title: __( 'System pages', 'create-not-learn-editor' ),
-						to: LIST_PATH,
-					},
+					// Once there are menus, in Convert to menu's place.
 					menuId &&
 						areMenusVisible && {
 							description: getOtherMenusDescription(
@@ -311,6 +252,17 @@ export default function PagesList( { canCreate, onAddPage, onConvertToMenu } ) {
 							),
 							to: '/navigation',
 						},
+					// Pages that are templates in WordPress, a step down.
+					{
+						description: __(
+							'Change pages your site makes for itself, like the 404 page.',
+							'create-not-learn-editor'
+						),
+						icon: pagesIcon,
+						search: { content: SYSTEM_PAGES_CONTENT },
+						title: __( 'System pages', 'create-not-learn-editor' ),
+						to: LIST_PATH,
+					},
 				].filter( Boolean ) }
 			/>
 			{ trash.modal }

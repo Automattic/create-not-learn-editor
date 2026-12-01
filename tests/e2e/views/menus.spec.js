@@ -10,7 +10,10 @@ const {
 test.describe( 'Menus views', () => {
 	test( 'Menus lists every menu, and leaves the main one to Pages', async ( {
 		page,
+		rest,
 	} ) => {
+		// With only one menu, Menus shows that menu, so make a second to list.
+		await rest.createNavigationMenu();
 		// The sidebar leaves Menus out until a menu is set by hand.
 		await visitEditor( page, '/navigation' );
 
@@ -28,6 +31,35 @@ test.describe( 'Menus views', () => {
 		).toBeVisible();
 		await expect(
 			stage.getByRole( 'button', { name: 'Add menu' } )
+		).toBeVisible();
+	} );
+
+	test( 'with only one menu, Menus shows it', async ( { page, rest } ) => {
+		const menus = await rest.fetch( '/wp/v2/navigation', {
+			params: { per_page: 20, status: 'publish,draft' },
+		} );
+
+		test.skip( menus.length !== 1, 'The site has more than one menu.' );
+
+		await visitEditor( page, '/navigation' );
+		await expect
+			.poll( () => getRoute( page ), { timeout: 15000 } )
+			.toBe( `/navigation/edit/${ menus[ 0 ].id }` );
+
+		const stage = getStage( page );
+
+		// Nowhere to go back to, and another menu is added from here.
+		await expect(
+			stage.getByText( 'Manage this navigation menu.' )
+		).toBeVisible( { timeout: 15000 } );
+		await expect(
+			stage.getByRole( 'link', { exact: true, name: 'Menus' } )
+		).toHaveCount( 0 );
+		await stage
+			.getByRole( 'button', { name: 'Navigation menu options' } )
+			.click();
+		await expect(
+			page.getByRole( 'menuitem', { name: 'Add menu' } )
 		).toBeVisible();
 	} );
 

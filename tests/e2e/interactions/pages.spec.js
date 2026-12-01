@@ -174,31 +174,20 @@ test.describe( 'Pages interactions', () => {
 			const stage = getStage( page );
 
 			await visitEditor( page, '/types/page' );
-			await expect(
-				stage.getByText( /Your menu is set by hand/ )
-			).toBeVisible( { timeout: 15000 } );
-			// A plain list of pages, not the tree that looks like a menu.
-			await expect(
-				stage.locator( '.dataviews-view-list__item' ).first()
-			).toBeVisible( { timeout: 15000 } );
-			await expect( stage.locator( '.cnl-pages-list-view' ) ).toHaveCount(
-				0
+			// The same list of pages, without the menu's switches.
+			await expect( stage.locator( '.cnl-pages-list-view' ) ).toBeVisible(
+				{ timeout: 15000 }
 			);
 			await expect( stage.getByRole( 'switch' ) ).toHaveCount( 0 );
-
-			// Picking a page opens its details.
-			await stage.locator( '.dataviews-view-list__item' ).first().click();
-			await expect( page ).toHaveURL( /postId%3D/ );
+			// Manage all menus takes Convert to menu's place.
 			await expect(
-				stage.getByRole( 'region', { name: /this page$/ } )
-			).toBeVisible( { timeout: 15000 } );
-
-			await visitEditor( page, '/types/page' );
-
-			await stage.getByRole( 'button', { name: 'Edit menu' } ).click();
-			await expect
-				.poll( () => getRoute( page ), { timeout: 15000 } )
-				.toBe( `/navigation/edit/${ menuId }` );
+				stage.getByRole( 'button', { name: 'Convert to menu' } )
+			).toHaveCount( 0 );
+			await expect(
+				stage
+					.getByRole( 'navigation', { name: 'More options' } )
+					.getByRole( 'button', { name: /^Manage all menus/ } )
+			).toBeVisible();
 		} finally {
 			await rest.fetch( menuPath, {
 				data: { content: content.raw },
@@ -245,12 +234,19 @@ test.describe( 'Pages interactions', () => {
 			await expect( allMenus ).toBeVisible( { timeout: 15000 } );
 			await expect( sidebarMenus ).toBeVisible();
 			await allMenus.click();
+
+			const menus = await rest.fetch( '/wp/v2/navigation', {
+				params: { per_page: 20, status: 'publish,draft' },
+			} );
+
+			// With only one menu, Menus shows it.
 			await expect
 				.poll( () => getRoute( page ), { timeout: 15000 } )
-				.toBe( '/navigation' );
-			await expect(
-				stage.getByRole( 'heading', { exact: true, name: 'Menus' } )
-			).toBeVisible();
+				.toBe(
+					menus.length === 1
+						? `/navigation/edit/${ menuId }`
+						: '/navigation'
+				);
 		} finally {
 			await rest.fetch( menuPath, {
 				data: { content: content.raw },
