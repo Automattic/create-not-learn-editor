@@ -1,0 +1,149 @@
+/**
+ * The block settings panel (`src/block-settings/`): core's block inspector in
+ * a card beside the selected block, drawn as the design system's overlays
+ * are, like the block toolbar it opens from.
+ */
+
+@use "../elevation" as *;
+
+.easel-block-settings {
+
+	@include easel-overlay-surface;
+
+	position: fixed;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	// Over the canvas, in the editor's content area; under the block
+	// toolbar, its menus and popovers.
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	width: 300px;
+	overflow: hidden;
+	transition: opacity 0.15s ease;
+
+	// With three tabs or more, wide enough for their names.
+	&.has-many-tabs:not(.is-sheet) {
+		width: 360px;
+	}
+
+	&.is-dragging {
+		transition: none;
+		box-shadow: $easel-drag-shadow;
+	}
+
+	// Out of the way of words being typed under it.
+	&.is-faded {
+		opacity: 0.25;
+		pointer-events: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
+}
+
+.easel-block-settings__head {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--wpds-dimension-gap-xs);
+	min-height: 48px;
+	box-sizing: border-box;
+	padding-block: var(--wpds-dimension-padding-xs);
+	padding-inline: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-xs);
+	border-block-end: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neutral);
+	cursor: grab;
+	user-select: none;
+	touch-action: none;
+
+	.is-dragging & {
+		cursor: grabbing;
+	}
+
+	.components-button {
+		cursor: pointer;
+	}
+}
+
+.easel-block-settings__title {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: var(--wpds-dimension-gap-sm);
+	min-width: 0;
+	margin: 0;
+	color: var(--wpds-color-foreground-content-neutral);
+	font-size: var(--wpds-typography-font-size-md);
+	font-weight: var(--wpds-typography-font-weight-emphasis);
+
+	.block-editor-block-icon {
+		flex: none;
+	}
+}
+
+.easel-block-settings__name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.easel-block-settings__body {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+
+	// The block's icon, name and description are the heading's.
+	.block-editor-block-card {
+		display: none;
+	}
+
+	// The inspector is made for the 280px sidebar; it fills the card.
+	.block-editor-block-inspector {
+		width: 100%;
+	}
+
+	// The tabs have their names beside their icons, at the tab's start.
+	// (Core's wrapper for the icon grows to fill the tab, which would centre
+	// the icon and push the name away.)
+	[role="tablist"] [role="tab"] {
+		justify-content: flex-start;
+		gap: var(--wpds-dimension-gap-xs);
+		padding-inline: var(--wpds-dimension-padding-sm) !important;
+
+		> :first-child {
+			flex: none !important;
+		}
+	}
+}
+
+.easel-block-settings__tab-label {
+	font-size: var(--wpds-typography-font-size-sm);
+	font-weight: var(--wpds-typography-font-weight-emphasis);
+	white-space: nowrap;
+}
+
+// On a narrow canvas, a sheet along the foot of it.
+.easel-block-settings.is-sheet {
+	border-end-start-radius: 0;
+	border-end-end-radius: 0;
+
+	.easel-block-settings__head {
+		cursor: default;
+	}
+}
+
+// A pop-out opened from the panel opens to its side, not over it
+// (`placePopout()` in `panel.jsx`). Core places popovers with inline styles.
+.components-popover.easel-block-settings__popout {
+	position: fixed !important;
+	inset: var(--easel-block-settings-popout-top) auto auto var(--easel-block-settings-popout-left) !important;
+	transform: none !important;
+	translate: none !important;
+
+	.components-popover__arrow {
+		display: none;
+	}
+}
