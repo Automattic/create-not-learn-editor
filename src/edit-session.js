@@ -9,7 +9,8 @@
  * else waits for Publish, at the foot of each screen, for the whole site.
  *
  * A record already unsaved when the session started stays out of it, even
- * if the session changes it further.
+ * if the session changes it further, except the page being edited, which is
+ * always the session's.
  *
  * It's kept in a data store, as the canvas's mode is (`src/site-canvas/
  * mode.js`): each route and app init are bundled with their own copy of this
@@ -28,6 +29,7 @@ import {
 	select,
 	useSelect,
 } from '@wordpress/data';
+import { useMemo } from '@wordpress/element';
 
 const STORE_NAME = 'create-not-learn-editor/edit-session';
 
@@ -88,13 +90,49 @@ export function endEditSession() {
 }
 
 /**
- * What was unsaved when the session started.
+ * What was unsaved when the session started, and stays out of it.
+ *
+ * The page being edited is never left out, even if it was unsaved before
+ * Edit, from its settings or an earlier session: its Save and Exit are for
+ * it above all.
+ *
+ * @param {?Set<string>} unsavedBefore  Record ids unsaved at Edit.
+ * @param {?string}      editedRecordId The page being edited.
+ * @return {?Set<string>} Record ids, or null with no session.
+ */
+export function getUnsavedBeforeEditSession( unsavedBefore, editedRecordId ) {
+	if ( ! unsavedBefore || ! unsavedBefore.has( editedRecordId ) ) {
+		return unsavedBefore;
+	}
+
+	const kept = new Set( unsavedBefore );
+	kept.delete( editedRecordId );
+
+	return kept;
+}
+
+/**
+ * What was unsaved when the session started, but the page being edited.
  *
  * @return {?Set<string>} Record ids, or null with no session.
  */
 export function useUnsavedBeforeEditSession() {
-	return useSelect(
-		( selectStore ) => selectStore( STORE_NAME ).getUnsavedBefore(),
-		[]
+	const { unsavedBefore, editedRecordId } = useSelect( ( selectStore ) => {
+		const editor = selectStore( 'core/editor' );
+		const name = editor?.getCurrentPostType();
+		const key = editor?.getCurrentPostId();
+
+		return {
+			unsavedBefore: selectStore( STORE_NAME ).getUnsavedBefore(),
+			editedRecordId:
+				name && key !== null && key !== undefined
+					? getRecordId( { kind: 'postType', name, key } )
+					: null,
+		};
+	}, [] );
+
+	return useMemo(
+		() => getUnsavedBeforeEditSession( unsavedBefore, editedRecordId ),
+		[ unsavedBefore, editedRecordId ]
 	);
 }
