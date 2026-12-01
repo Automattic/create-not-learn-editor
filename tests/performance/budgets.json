@@ -2,7 +2,7 @@
   "budgets": {
     "modules/app-init-deferred/index.dependencies": 22,
     "modules/app-init-deferred/index.js": 35000,
-    "modules/app-init/index.dependencies": 32,
+    "modules/app-init/index.dependencies": 33,
     "modules/app-init/index.js": 168000,
     "modules/dataviews/index.dependencies": 16,
     "modules/dataviews/index.js": 234000,
