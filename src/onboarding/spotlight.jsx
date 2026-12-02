@@ -18,6 +18,11 @@ import { setShowsHints } from './preferences';
 // Room between the control and the edge of the light round it.
 const PADDING = 6;
 
+// How long a click outside the tip is ignored once it shows. The click that
+// brings a tip is often one of a few in a row, and the next would close it
+// before it could be read.
+export const DISMISS_DELAY_MS = 2000;
+
 /**
  * Keeps an element's place on screen up to date, as the layout round it
  * changes, the window resizes or anything scrolls.
@@ -58,7 +63,8 @@ const prefersReducedMotion = () =>
  *
  * The dark layer catches clicks everywhere but a gap round the control, cut
  * out with `clip-path`, so the control can still be used straight away. Using
- * it, Got it, Escape or a click on the dark layer closes the tip. Its
+ * it, Got it, Escape or a click on the dark layer closes the tip, though a
+ * click outside it in its first `DISMISS_DELAY_MS` is ignored. Its
  * checkbox turns every hint off, for good, until Preferences turns them on.
  *
  * @param {Object}   props         Component props.
@@ -72,6 +78,17 @@ export function Spotlight( { tip, target, onClose } ) {
 	const reduceMotion = prefersReducedMotion();
 	const [ isOptedOut, setIsOptedOut ] = useState( false );
 	const gotItRef = useRef();
+	const shownAt = useRef( Date.now() );
+
+	// A click outside too soon keeps the tip, with focus back on Got it so
+	// Escape still closes it.
+	const onCloseFromOutside = () => {
+		if ( Date.now() - shownAt.current < DISMISS_DELAY_MS ) {
+			gotItRef.current?.focus();
+			return;
+		}
+		onClose();
+	};
 
 	// Got it first, not the opt-out before it, so a stray Space or Enter
 	// only closes the tip. Once the popover has placed itself.
@@ -104,7 +121,7 @@ export function Spotlight( { tip, target, onClose } ) {
 				<div
 					aria-hidden="true"
 					className="cnl-onboarding__backdrop"
-					onClick={ onClose }
+					onClick={ onCloseFromOutside }
 					style={ { clipPath } }
 				/>
 				<div
@@ -119,6 +136,7 @@ export function Spotlight( { tip, target, onClose } ) {
 				placement={ tip.placement ?? 'top' }
 				offset={ PADDING + 8 }
 				onClose={ onClose }
+				onFocusOutside={ onCloseFromOutside }
 				shift
 				resize={ false }
 				focusOnMount
