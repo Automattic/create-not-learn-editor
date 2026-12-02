@@ -101,7 +101,7 @@ Whatever the moment, a tip shows only when all of these hold.
 
 `spotlight.jsx` darkens the rest of the editor round the control, with core's `Popover` beside it. A ring round the control draws the dark with its wide shadow. A layer over everything catches clicks, with a gap round the control cut out by `clip-path`, so the control can still be used straight away.
 
-Using the control closes the tip, and so do Got it, Escape and a click on the dark. Got it takes focus first, so a stray Space or Enter can't tick the opt-out by mistake.
+Using the control closes the tip, and so do Got it, Escape and a click on the dark. A click outside the tip in its first two seconds (`DISMISS_DELAY_MS`) is ignored, since the click that brings a tip is often one of a few in a row and the next would close it before it could be read. Got it takes focus first, so a stray Space or Enter can't tick the opt-out by mistake.
 
 The video autoplays muted and loops. With reduced motion asked for, it doesn't autoplay and shows its controls instead, and the dark doesn't fade in.
 

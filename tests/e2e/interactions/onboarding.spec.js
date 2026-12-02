@@ -45,6 +45,18 @@ async function clickWords( words ) {
 }
 
 /**
+ * Click the middle of what's under a locator, by its place on screen, so the
+ * click lands on whatever is on top there, a tip's dark layer included.
+ *
+ * @param {import('@playwright/test').Page}    page
+ * @param {import('@playwright/test').Locator} locator
+ */
+async function clickWhereItIs( page, locator ) {
+	const box = await locator.boundingBox();
+	await page.mouse.click( box.x + 8, box.y + 8 );
+}
+
+/**
  * Change the site's name on Name & logo, a change only Publish saves.
  *
  * @param {import('@playwright/test').Page} page
@@ -158,6 +170,43 @@ test.describe( 'Onboarding hints', () => {
 
 		await clickWords( words );
 		await expect( edit ).toHaveClass( /is-pulsing/ );
+		await expect( tip ).toBeHidden();
+	} );
+
+	test( 'keeps the Edit tip through a quick second click on the page, then closes on a later one', async ( {
+		page,
+		rest,
+	} ) => {
+		const words = await browsePage( page, rest );
+		const tip = page.getByRole( 'dialog', { name: EDIT_TIP } );
+
+		await clickWords( words );
+		await expect( tip ).toBeVisible();
+
+		// Straight after it shows, as a double click would.
+		await clickWhereItIs( page, words );
+		await expect( tip ).toBeVisible();
+		await expect(
+			tip.getByRole( 'button', { name: 'Got it' } )
+		).toBeFocused();
+
+		await page.waitForTimeout( 2100 );
+		await clickWhereItIs( page, words );
+		await expect( tip ).toBeHidden();
+	} );
+
+	test( 'keeps the Publish tip through a quick click outside it', async ( {
+		page,
+	} ) => {
+		await changeSiteName( page );
+
+		const tip = page.getByRole( 'dialog', { name: TIP } );
+		await expect( tip ).toBeVisible( { timeout: 10000 } );
+
+		await page.mouse.click( 10, 10 );
+		await expect( tip ).toBeVisible();
+
+		await page.keyboard.press( 'Escape' );
 		await expect( tip ).toBeHidden();
 	} );
 
