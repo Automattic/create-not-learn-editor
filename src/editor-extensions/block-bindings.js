@@ -28,12 +28,21 @@ import {
 	store as blocksStore,
 } from '@wordpress/blocks';
 import { subscribe } from '@wordpress/data';
-import { privateApis as editorPrivateApis } from '@wordpress/editor';
+import * as editor from '@wordpress/editor';
 
 /**
  * Internal dependencies
  */
 import { unlock } from '../lock-unlock';
+
+// Public from Gutenberg 24.5, private before.
+function registerCoreSources() {
+	const register =
+		editor.registerCoreBlockBindingsSources ??
+		unlock( editor.privateApis ).registerCoreBlockBindingsSources;
+
+	register();
+}
 
 // Those `registerCoreBlockBindingsSources` registers.
 const CORE_SOURCES = [
@@ -64,7 +73,7 @@ function registerWhenMissing() {
 		isScheduled = false;
 
 		if ( isMissing() ) {
-			unlock( editorPrivateApis ).registerCoreBlockBindingsSources();
+			registerCoreSources();
 		}
 	} );
 }
