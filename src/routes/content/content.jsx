@@ -19,7 +19,7 @@ import { HOMEPAGE } from './pages/homepage-state';
 import { useLayoutForTitle } from './use-layout-for-title';
 import HomepageStage from './pages/homepage-stage';
 import PagesList from './pages/pages-list';
-import useAddMenuItem, { AddOptions } from './pages/use-add-menu-item';
+import useConvertToMenu from './pages/use-convert-to-menu';
 import AddPageFlow from './add-page-flow';
 import Canvas from './canvas';
 import { PostListDataViewsLayout } from './content-fields';
@@ -88,8 +88,8 @@ function Stage() {
 	} = useContentRecords();
 	const mainMenu = useMainMenu();
 	const homepage = useHomepageState();
-	// Pages adds to the main menu too: anything but a page goes on Menus.
-	const menuItemAdder = useAddMenuItem( mainMenu.menuId );
+	// An auto menu can be converted, from under the Pages list.
+	const convertToMenu = useConvertToMenu( mainMenu.menuId );
 	const {
 		contentActions,
 		contentFields,
@@ -280,40 +280,10 @@ function Stage() {
 			to: `/types/${ type.name }/new`,
 		} );
 	};
-	// Pages can add to the main menu too, so Add page is a menu while it is an
-	// auto menu, or might be: it doesn't change under the pointer as the menu
-	// loads. A menu set by hand is changed on the Menus screen.
 	const canAddToMenu = Boolean( mainMenu.menuId && mainMenu.isAutoMenu );
-	const hasAddMenu =
-		type.name === 'page' && ( mainMenu.isLoading || canAddToMenu );
 	const pageActions = (
 		<div className="routes-post-list__page-actions">
-			{ type.canCreate && hasAddMenu && (
-				<DropdownMenu
-					icon={ null }
-					label={ addLabel }
-					popoverProps={ { placement: 'bottom-end' } }
-					text={ addLabel }
-					toggleProps={ {
-						__next40pxDefaultSize: true,
-						showTooltip: false,
-						variant: 'primary',
-					} }
-				>
-					{ ( { onClose } ) => (
-						<AddOptions
-							onAddMenuItem={
-								canAddToMenu
-									? menuItemAdder.addMenuItem
-									: undefined
-							}
-							onAddPage={ openCreateFlow }
-							onClose={ onClose }
-						/>
-					) }
-				</DropdownMenu>
-			) }
-			{ type.canCreate && ! hasAddMenu && (
+			{ type.canCreate && (
 				<Button
 					__next40pxDefaultSize
 					onClick={ openCreateFlow }
@@ -488,9 +458,7 @@ function Stage() {
 		) : (
 			<PagesList
 				canCreate={ type.canCreate }
-				onAddMenuItem={
-					canAddToMenu ? menuItemAdder.addMenuItem : undefined
-				}
+				onConvertToMenu={ canAddToMenu ? convertToMenu : undefined }
 				onAddPage={ openCreateFlow }
 			/>
 		);
@@ -837,7 +805,6 @@ function Stage() {
 					templates={ templates }
 				/>
 			) }
-			{ menuItemAdder.modal }
 		</Page>
 	);
 }

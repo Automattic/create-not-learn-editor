@@ -592,8 +592,7 @@ async function writeParityScreenshot( locator, folder, name ) {
 }
 
 /**
- * Open the Add a page dialog from the Pages screen. With a main menu, Add page
- * is a menu, and Page is one of its options.
+ * Open the Add a page dialog from the Pages screen.
  *
  * @param {import('@playwright/test').Page} page
  */
@@ -603,14 +602,7 @@ async function openAddPage( page ) {
 		.getByRole( 'button', { name: 'Add page' } )
 		.click( { timeout: 15000 } );
 
-	const pageItem = page.getByRole( 'menuitem', { name: /^Page/ } );
-	const dialog = page.getByRole( 'dialog', { name: 'Add a page' } );
-
-	await pageItem.or( dialog ).first().waitFor();
-
-	if ( await pageItem.isVisible() ) {
-		await pageItem.click();
-	}
+	await page.getByRole( 'dialog', { name: 'Add a page' } ).waitFor();
 }
 
 module.exports = {

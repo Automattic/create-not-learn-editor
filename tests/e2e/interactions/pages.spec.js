@@ -129,7 +129,7 @@ test.describe( 'Pages interactions', () => {
 		await expect( menuSwitch ).toBeChecked();
 	} );
 
-	test( 'adding something other than a page opens the menu to add it', async ( {
+	test( 'converting to a menu opens it on the Menus screen', async ( {
 		page,
 	} ) => {
 		await visitEditor( page, '/types/page' );
@@ -138,29 +138,18 @@ test.describe( 'Pages interactions', () => {
 			getStage( page ).getByRole( 'switch' ).first()
 		).toBeVisible( { timeout: 15000 } );
 		await getStage( page )
-			.getByRole( 'button', { name: 'Add page' } )
-			.click( { timeout: 15000 } );
-		await page
-			.getByRole( 'menuitem', { name: /^Link or something else/ } )
+			.getByRole( 'button', { name: 'Convert to menu' } )
 			.click();
-
-		// A menu that updates by itself asks first.
-		const confirm = page.getByRole( 'dialog', {
-			name: 'Customize your menu?',
-		} );
-
-		if ( await confirm.isVisible() ) {
-			await confirm
-				.getByRole( 'button', { name: 'Customize menu' } )
-				.click();
-		}
 
 		await expect
 			.poll( () => getRoute( page ), { timeout: 15000 } )
 			.toMatch( /^\/navigation\/edit\// );
+		// Menus show from then on, though the change isn't saved.
 		await expect(
-			page.getByRole( 'dialog', { name: 'Add menu items' } )
-		).toBeVisible( { timeout: 15000 } );
+			page
+				.locator( '[class*="__sidebar"]' )
+				.getByRole( 'link', { exact: true, name: 'Menus' } )
+		).toBeVisible();
 	} );
 
 	test( 'a menu set by hand is changed on the Menus screen, not from Pages', async ( {
@@ -185,31 +174,34 @@ test.describe( 'Pages interactions', () => {
 			const stage = getStage( page );
 
 			await visitEditor( page, '/types/page' );
-			await expect(
-				stage.getByText( /Your menu is set by hand/ )
-			).toBeVisible( { timeout: 15000 } );
-			// A plain list of pages, not the tree that looks like a menu.
-			await expect(
-				stage.locator( '.dataviews-view-list__item' ).first()
-			).toBeVisible( { timeout: 15000 } );
-			await expect( stage.locator( '.cnl-pages-list-view' ) ).toHaveCount(
-				0
+			// The same list of pages, without the menu's switches.
+			await expect( stage.locator( '.cnl-pages-list-view' ) ).toBeVisible(
+				{ timeout: 15000 }
 			);
 			await expect( stage.getByRole( 'switch' ) ).toHaveCount( 0 );
-
-			// Picking a page opens its details.
-			await stage.locator( '.dataviews-view-list__item' ).first().click();
-			await expect( page ).toHaveURL( /postId%3D/ );
+			// The menu keeps its own order, so pages don't offer to move.
+			await stage
+				.getByRole( 'button', { name: /^Options for / } )
+				.first()
+				.click();
 			await expect(
-				stage.getByRole( 'region', { name: /this page$/ } )
-			).toBeVisible( { timeout: 15000 } );
-
-			await visitEditor( page, '/types/page' );
-
-			await stage.getByRole( 'button', { name: 'Edit menu' } ).click();
-			await expect
-				.poll( () => getRoute( page ), { timeout: 15000 } )
-				.toBe( `/navigation/edit/${ menuId }` );
+				page.getByRole( 'menuitem', { name: 'Move to Trash' } )
+			).toBeVisible();
+			await expect(
+				page.getByRole( 'menuitem', { name: /^Move (up|down)$/ } )
+			).toHaveCount( 0 );
+			await page.keyboard.press( 'Escape' );
+			// Managing menus takes Convert to menu's place.
+			await expect(
+				stage.getByRole( 'button', { name: 'Convert to menu' } )
+			).toHaveCount( 0 );
+			await expect(
+				stage
+					.getByRole( 'navigation', { name: 'More options' } )
+					.getByRole( 'button', {
+						name: /^Manage (all menus|menu)\b/,
+					} )
+			).toBeVisible();
 		} finally {
 			await rest.fetch( menuPath, {
 				data: { content: content.raw },
@@ -218,26 +210,63 @@ test.describe( 'Pages interactions', () => {
 		}
 	} );
 
-	test( 'Manage all menus leads on to the Menus screen', async ( {
+	test( 'menus stay out of sight until a menu is set by hand', async ( {
 		page,
+		rest,
 	} ) => {
-		await visitEditor( page, '/types/page' );
-
-		const allMenus = getStage( page )
+		const stage = getStage( page );
+		const allMenus = stage
 			.getByRole( 'navigation', { name: 'More options' } )
-			.getByRole( 'button', { name: /^Manage all menus/ } );
+			.getByRole( 'button', { name: /^Manage (all menus|menu)\b/ } );
+		const sidebarMenus = page
+			.locator( '[class*="__sidebar"]' )
+			.getByRole( 'link', { exact: true, name: 'Menus' } );
 
-		await expect( allMenus ).toBeVisible( { timeout: 15000 } );
-		await allMenus.click();
-		await expect
-			.poll( () => getRoute( page ), { timeout: 15000 } )
-			.toBe( '/navigation' );
+		await visitEditor( page, '/types/page' );
 		await expect(
-			getStage( page ).getByRole( 'heading', {
-				exact: true,
-				name: 'Menus',
-			} )
-		).toBeVisible();
+			stage.getByRole( 'button', { name: /^System pages/ } )
+		).toBeVisible( { timeout: 15000 } );
+		await expect( allMenus ).toBeHidden();
+		await expect( sidebarMenus ).toBeHidden();
+
+		const menuId = await rest.getMainMenuId();
+		const menuPath = `/wp/v2/navigation/${ menuId }`;
+		const { content } = await rest.fetch( menuPath, {
+			params: { context: 'edit' },
+		} );
+
+		await rest.fetch( menuPath, {
+			data: {
+				content:
+					'<!-- wp:page-list /--><!-- wp:navigation-link {"label":"Elsewhere","url":"https://example.com","kind":"custom"} /-->',
+			},
+			method: 'POST',
+		} );
+
+		try {
+			await visitEditor( page, '/types/page' );
+			await expect( allMenus ).toBeVisible( { timeout: 15000 } );
+			await expect( sidebarMenus ).toBeVisible();
+			await allMenus.click();
+
+			const menus = await rest.fetch( '/wp/v2/navigation', {
+				params: { per_page: 20, status: 'publish,draft' },
+			} );
+
+			// With only one menu, Menus shows it.
+			await expect
+				.poll( () => getRoute( page ), { timeout: 15000 } )
+				.toBe(
+					menus.length === 1
+						? `/navigation/edit/${ menuId }`
+						: '/navigation'
+				);
+		} finally {
+			await rest.fetch( menuPath, {
+				data: { content: content.raw },
+				method: 'POST',
+			} );
+		}
 	} );
 
 	test( 'System pages lists the pages the site makes for itself', async ( {
