@@ -3,7 +3,8 @@
  *
  * - Edit, the default: the page in the editor, with every block open to
  *   change.
- * - Browse: the saved site as visitors see it, turned on beside the device.
+ * - Browse: the site as visitors see it, with the unsaved changes it can
+ *   show, turned on beside the device.
  * - Compose: the same editor zoomed out, to work on the page's sections.
  *
  * Kept outside any one canvas so the mode carries over from page to page and
