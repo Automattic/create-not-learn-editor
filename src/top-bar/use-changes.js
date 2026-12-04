@@ -17,7 +17,12 @@ import { __, sprintf } from '@wordpress/i18n';
 /**
  * Internal dependencies
  */
-import { getRecordId, useUnsavedBeforeEditSession } from '../edit-session';
+import {
+	getEditsBeforeEditSession,
+	getRecordId,
+	selectEditsBeforeEditSession,
+	useUnsavedBeforeEditSession,
+} from '../edit-session';
 import { discardPostBackups } from '../editor-layer/post-backups';
 import { unlock } from '../lock-unlock';
 
@@ -357,11 +362,31 @@ export function useChanges( { inEditSession = false } = {} ) {
 	} );
 
 	/*
+	 * While editing, the page being edited may have had unsaved changes
+	 * before Edit, which it keeps (`src/edit-session.js`).
+	 */
+	const getEditsToKeep = ( { kind, name, key } ) => {
+		if ( ! inEditSession || kind !== 'postType' ) {
+			return null;
+		}
+
+		const registrySelect = registry.select;
+
+		return getEditsBeforeEditSession(
+			selectEditsBeforeEditSession( registrySelect ),
+			{ kind, name, key },
+			registrySelect( coreStore ).getRawEntityRecord( kind, name, key )
+		);
+	};
+
+	/*
 	 * A site setting is put back to its saved value, which core counts as no
 	 * edit at all, so the site's other settings keep their edits. Anything
-	 * else is one record, and loses all of its edits.
+	 * else is one record, and loses all of its edits, but those it had
+	 * before Edit, when Exit discards the page being edited: they are put
+	 * back, and its backup kept, as they were never the session's to lose.
 	 */
-	const discardOne = ( { kind, name, key, property } ) => {
+	const discardOne = ( { kind, name, key, property }, editsToKeep ) => {
 		if ( kind === 'root' && name === 'site' ) {
 			const properties =
 				property === 'show_on_front' ? HOMEPAGE_SETTINGS : [ property ];
@@ -378,7 +403,7 @@ export function useChanges( { inEditSession = false } = {} ) {
 				)
 			);
 		} else {
-			if ( kind === 'postType' ) {
+			if ( kind === 'postType' && ! editsToKeep ) {
 				discardPostBackups( {
 					postId: key,
 					postType: name,
@@ -389,18 +414,32 @@ export function useChanges( { inEditSession = false } = {} ) {
 			}
 
 			clearEntityRecordEdits( kind, name, key );
+
+			if ( editsToKeep ) {
+				editEntityRecord( kind, name, key, editsToKeep, {
+					undoIgnore: true,
+				} );
+			}
 		}
 	};
 
 	const discardRecords = ( records ) => {
-		const discarded = new Set( records.map( getRecordId ) );
+		const editsToKeep = records.map( getEditsToKeep );
+		// Put back as saved, unless they keep what they had before Edit.
+		const discarded = new Set(
+			records
+				.filter( ( record, index ) => ! editsToKeep[ index ] )
+				.map( getRecordId )
+		);
 		const kept = new Set(
 			allDirtyEntityRecords
 				.map( getRecordId )
 				.filter( ( id ) => ! discarded.has( id ) )
 		);
 
-		records.forEach( discardOne );
+		records.forEach( ( record, index ) =>
+			discardOne( record, editsToKeep[ index ] )
+		);
 		putBackWhileSettling( registry, kept );
 	};
 
