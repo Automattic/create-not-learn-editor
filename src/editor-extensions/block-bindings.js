@@ -28,12 +28,23 @@ import {
 	store as blocksStore,
 } from '@wordpress/blocks';
 import { subscribe } from '@wordpress/data';
-import { privateApis as editorPrivateApis } from '@wordpress/editor';
+// The whole package, since `registerCoreBlockBindingsSources` may not be in
+// it: the installed `@wordpress/editor`, and Gutenberg before 24.5, lack it.
+import * as editor from '@wordpress/editor';
 
 /**
  * Internal dependencies
  */
 import { unlock } from '../lock-unlock';
+
+// Public from Gutenberg 24.5, which took it out of the private APIs.
+function registerCoreBlockBindingsSources() {
+	const register =
+		editor.registerCoreBlockBindingsSources ??
+		unlock( editor.privateApis ).registerCoreBlockBindingsSources;
+
+	register();
+}
 
 // Those `registerCoreBlockBindingsSources` registers.
 const CORE_SOURCES = [
@@ -64,7 +75,7 @@ function registerWhenMissing() {
 		isScheduled = false;
 
 		if ( isMissing() ) {
-			unlock( editorPrivateApis ).registerCoreBlockBindingsSources();
+			registerCoreBlockBindingsSources();
 		}
 	} );
 }

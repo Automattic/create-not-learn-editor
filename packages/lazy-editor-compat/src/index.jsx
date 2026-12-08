@@ -89,6 +89,19 @@ function CompatibleEditor( {
 		},
 		[ givenPostId, givenPostType ]
 	);
+	/*
+	 * Core's template panels read the active theme's stylesheet as they first
+	 * render, and throw while it is still loading, so the editor waits for it.
+	 * See "The active theme, before the editor mounts" in
+	 * `docs/editor-workarounds.md`.
+	 */
+	const isResolvingTheme = useSelect( ( select ) => {
+		const { getCurrentTheme, hasFinishedResolution } =
+			select( coreDataStore );
+		return (
+			! getCurrentTheme() && ! hasFinishedResolution( 'getCurrentTheme' )
+		);
+	}, [] );
 	const postId = givenPostId || homePageId || undefined;
 	const postType = givenPostType || ( homePageId ? 'page' : undefined );
 	const initializedEntities = useRef( new Set() );
@@ -194,8 +207,8 @@ function CompatibleEditor( {
 	] );
 
 	// Waits for the homepage, so the editor doesn't start on one entity and
-	// remount on another.
-	if ( isResolvingHomePage ) {
+	// remount on another, and for the theme.
+	if ( isResolvingHomePage || isResolvingTheme ) {
 		return null;
 	}
 
