@@ -175,6 +175,8 @@ export default function useMainMenu() {
 			typeof menuContent === 'string' && isAutoMenuContent( menuContent ),
 		isLoading,
 		menuArea,
+		// How many menus the Menus screen lists. With one, it shows that menu.
+		menuCount: menus.length,
 		menuId,
 		menuPages,
 		menuTitle: getMenuTitleText( menu ),

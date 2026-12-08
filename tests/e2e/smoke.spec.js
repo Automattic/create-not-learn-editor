@@ -39,8 +39,11 @@ test( 'every main screen loads without errors', async ( { page, rest } ) => {
 		} );
 	} );
 
+	// The sidebar leaves Menus out until a menu is set by hand. With only one
+	// menu, Menus shows that menu, so make a second to list.
 	await test.step( 'Menus', async () => {
-		await openSidebarLink( page, 'Menus' );
+		await rest.createNavigationMenu();
+		await visitEditor( page, '/navigation' );
 		await expect.poll( () => getRoute( page ) ).toMatch( /^\/navigation/ );
 		await expect(
 			// Exact, as "All menus" is a heading too.
