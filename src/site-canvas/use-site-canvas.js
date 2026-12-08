@@ -30,6 +30,7 @@
  * Internal dependencies
  */
 import { unlock } from '../lock-unlock';
+import { getRecordId } from '../edit-session';
 import { easelEditorStore } from '../records';
 import { namespace, settings } from '../settings';
 import { useChanges } from '../top-bar/use-changes';
@@ -289,11 +290,15 @@ export function useSiteCanvas( {
 	const [ savedVersion, setSavedVersion ] = useState( 0 );
 	const savedVersionRef = useRef( 0 );
 	const waitRef = useRef( 0 );
-	const { changes, isSaving, save, discardAll } = useChanges();
-	// Exit only discards what changed while editing (`src/edit-session.js`).
-	const { discardAll: discardEditSession } = useChanges( {
-		inEditSession: true,
-	} );
+	const { changes, isSaving } = useChanges();
+	// Exit, and the dialog on the way to Browse, only reach what changed
+	// while editing (`src/edit-session.js`). Outside a session, that is
+	// every change.
+	const {
+		changes: editSessionChanges,
+		discardAll: discardEditSession,
+		save: saveEditSession,
+	} = useChanges( { inEditSession: true } );
 	/*
 	 * Counted in a selector so that it follows a record's own edits: a page
 	 * already changed is the same one change whatever else is edited on it.
@@ -648,12 +653,16 @@ export function useSiteCanvas( {
 	}, [ modeRequest ] );
 
 	const saveAndShowPreview = async () => {
-		await save();
+		const saving = new Set( editSessionChanges.map( getRecordId ) );
+
+		await saveEditSession();
 
 		// Core reports a failed save in a snackbar and leaves the changes in
 		// place. Stay in the editor with them.
 		if (
-			select( coreDataStore ).__experimentalGetDirtyEntityRecords().length
+			select( coreDataStore )
+				.__experimentalGetDirtyEntityRecords()
+				.some( ( record ) => saving.has( getRecordId( record ) ) )
 		) {
 			setIsDialogOpen( false );
 			return;
@@ -663,10 +672,10 @@ export function useSiteCanvas( {
 		showPreviewWhenLoaded( getEditorDestination() );
 	};
 
-	const discardAndShowPreview = async ( discard = discardAll ) => {
+	const discardAndShowPreview = async () => {
 		const destination = getEditorDestination();
 
-		discard();
+		discardEditSession();
 		setIsDialogOpen( false );
 		cancelWait();
 
@@ -719,8 +728,8 @@ export function useSiteCanvas( {
 		previewEntity,
 		requestMode,
 		// Exit: leave editing without saving what changed while editing, as
-		// Discard in the dialog does for every change.
-		exit: () => discardAndShowPreview( discardEditSession ),
+		// Discard in the dialog does.
+		exit: discardAndShowPreview,
 		setDevice: setCanvasDevice,
 		showEditor,
 	};

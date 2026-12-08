@@ -451,7 +451,7 @@ export function useChanges( { inEditSession = false } = {} ) {
 	 * and publishes menus, and reports success or failure in a snackbar.
 	 * Changes left out are skipped as core's review skips unticked ones, and
 	 * stay unsaved. Leaving out the homepage leaves out all three of its
-	 * settings, as it is listed and discarded as one.
+	 * settings, as it is listed and discarded as one. Resolves once saved.
 	 */
 	const save = ( leftOut = [] ) => {
 		const skipped = new Set( leftOut.map( getChangeId ) );
@@ -462,7 +462,7 @@ export function useChanges( { inEditSession = false } = {} ) {
 			);
 		}
 
-		saveDirtyEntities( {
+		return saveDirtyEntities( {
 			dirtyEntityRecords,
 			entitiesToSkip: dirtyEntityRecords.filter( ( record ) =>
 				skipped.has( getChangeId( record ) )
