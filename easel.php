@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Easel
- * Description: A standalone experimental site editor built on released WordPress and Gutenberg editor packages.
+ * Description: Create, not learn. A standalone experimental site editor built on released WordPress and Gutenberg editor packages.
  * Version: 0.5.0
  * Requires at least: 7.0
  * Requires PHP: 7.4

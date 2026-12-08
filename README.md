@@ -2,6 +2,8 @@
 
 # Easel
 
+**Create, not learn.**
+
 [![CI](https://github.com/Automattic/easel/actions/workflows/ci.yml/badge.svg?branch=trunk)](https://github.com/Automattic/easel/actions/workflows/ci.yml)
 
 Easel is an experimental WordPress plugin that reimagines the Site Editor around what people want to do, not how WordPress works. The goal is simple. Someone who has never used WordPress should be able to set up their site without needing any help.
