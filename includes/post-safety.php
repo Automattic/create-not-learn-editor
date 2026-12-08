@@ -121,7 +121,7 @@ function easel_editor_lock_post( $post ) {
 	}
 
 	/** This filter is documented in wp-admin/includes/post.php */
-	$locked = (bool) apply_filters( 'show_post_locked_dialog', true, $post, $user_id );
+	$locked = (bool) apply_filters( 'show_post_locked_dialog', true, $post, $user_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own filter.
 
 	$user_details = null;
 	if ( $locked ) {
