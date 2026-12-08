@@ -15,11 +15,6 @@
  * again after each such reload. A Gutenberg that registers it itself is
  * left to.
  *
- * Gutenberg made the registration public in `@wordpress/editor` 16.2.0
- * (WordPress/gutenberg#86896) and took it out of the editor's private APIs,
- * so the public one is used where it exists and the private one on older
- * releases.
- *
  * Imported package by package rather than through `src/wordpress-packages`,
  * for the same reason as `template-part-editing.jsx`: this is registered from
  * app init, and the barrel would make the editor a static dependency of boot.
@@ -33,12 +28,23 @@ import {
 	store as blocksStore,
 } from '@wordpress/blocks';
 import { subscribe } from '@wordpress/data';
+// The whole package, since `registerCoreBlockBindingsSources` may not be in
+// it: the installed `@wordpress/editor`, and Gutenberg before 24.5, lack it.
 import * as editor from '@wordpress/editor';
 
 /**
  * Internal dependencies
  */
 import { unlock } from '../lock-unlock';
+
+// Public from Gutenberg 24.5, which took it out of the private APIs.
+function registerCoreBlockBindingsSources() {
+	const register =
+		editor.registerCoreBlockBindingsSources ??
+		unlock( editor.privateApis ).registerCoreBlockBindingsSources;
+
+	register();
+}
 
 // Those `registerCoreBlockBindingsSources` registers.
 const CORE_SOURCES = [
@@ -49,14 +55,6 @@ const CORE_SOURCES = [
 ];
 
 let isScheduled = false;
-
-function registerCoreSources() {
-	const register =
-		editor.registerCoreBlockBindingsSources ??
-		unlock( editor.privateApis ).registerCoreBlockBindingsSources;
-
-	register?.();
-}
 
 function isMissing() {
 	const sources = getBlockBindingsSources();
@@ -77,7 +75,7 @@ function registerWhenMissing() {
 		isScheduled = false;
 
 		if ( isMissing() ) {
-			registerCoreSources();
+			registerCoreBlockBindingsSources();
 		}
 	} );
 }

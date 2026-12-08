@@ -46,6 +46,14 @@ Remove it if the editor gains its own click-into-section behaviour for template 
 
 `src/editor-extensions/` imports each `@wordpress/*` package directly rather than through `src/wordpress-packages.js`, which is the convention everywhere else. The barrel reaches `@wordpress/lazy-editor`, and these modules are registered from app init, so going through it would make the editor a static dependency of page boot and stop it loading lazily.
 
+## Core's block bindings sources
+
+The lazy editor doesn't register the editor half of core's block bindings sources, what reads and writes a bound value, so `src/editor-extensions/block-bindings.js` calls `registerCoreBlockBindingsSources()` whenever a core source is there without it. Gutenberg 24.5 made the function a public export of `@wordpress/editor` and took it out of the private APIs, and from then on registers it itself once the editor's assets load. The module calls the public export when there is one and falls back to the private API before 24.5. Drop the fallback once the minimum Gutenberg is 24.5, and the module once app init no longer needs the sources before the editor's assets load.
+
+## The active theme, before the editor mounts
+
+The editor sidebar's Design panel for a layout or template part (`PostTransformPanel`), and the pattern picker for an empty layout (`StartTemplateOptions`), read `getCurrentTheme().stylesheet` on their first render with no check for a theme still loading. Boot's own canvas waits for the theme before it mounts the editor on the homepage. The Easel site canvas mounted it straight away, and with Gutenberg's trunk of December 2026 the editor started rendering before the theme arrived: the canvas on Home, which edits the home layout, crashed into "This view stopped working". So the lazy editor's compat wrapper (`packages/lazy-editor-compat`) renders nothing until `getCurrentTheme` has resolved. Remove the wait once both components handle a missing theme.
+
 ## Dragging a block from anywhere on it
 
 `src/editor-layer/drag-from-anywhere.js` lets a block that isn't being edited be dragged from anywhere on it, its text included. Core has no option for this, but it already drags the selected block by its body, in `useBlockProps`'s event handlers, so the layer arranges for core's handler to accept the press rather than running a drag of its own.
@@ -108,10 +116,6 @@ This depends on that private selector and its arguments. Remove it once the edit
 ## Showing a section's layout while it is pointed at
 
 Pointing at one of a section's layouts puts it in the section's place on the canvas, and pointing away puts the section back (`src/site-canvas/section-modes/use-layout-choice.js`). Both swaps are marked with core's `__unstableMarkNextChangeAsNotPersistent` first, so the block editor hands them to the entity as a passing change: only its `blocks`, which core-data treats as a transient edit, so they make no undo level and don't count as unsaved. This relies on that action, on the post's `blocks` and `selection` staying transient edits, and on core-data's undo manager folding passing changes into the last undo level, which is why the section is always put back before a pick goes in. Replace it if core gets a public way to preview a change to the blocks.
-
-## Core's block bindings sources in the lazy editor
-
-Core's editors register what reads and writes a bound value for core's block bindings sources as they start, and the lazy editor doesn't, so `src/editor-extensions/block-bindings.js` registers them whenever a source is there without them. It calls `registerCoreBlockBindingsSources` from `@wordpress/editor`, public since WordPress/gutenberg#86896, and on older Gutenberg releases the same function from the editor's private APIs, through `unlock`. Drop the private fallback once the minimum Gutenberg version has the public one, and the whole file once the lazy editor registers the sources itself.
 
 ## Autosaves and post locks outside edit-post
 
