@@ -36,7 +36,7 @@ The AI plugin's other features, and the AI the site uses itself, need an AI prov
 | `easel-connect` | Gives the agent's name, for the canvas toolbar's list of its changes |
 | `easel-start-task` | Names what the agent is working on, so its changes are grouped under it |
 | `easel-set-workspace` | Switches workspace, such as to Agent, where the canvas fills the screen so the person can watch, and keeps the page open |
-| `easel-set-canvas` | Switches the canvas to Browse, Edit or Compose, and to desktop, tablet or mobile. Browse asks the person about unsaved changes first, as the canvas's own switch does |
+| `easel-set-canvas` | Switches the canvas to Browse, Edit or Compose, and to desktop, tablet or mobile. Browse shows unsaved changes, and asks the person about any it can't show first, as the canvas's own switch does |
 | `easel-list-pages` | Lists the pages, which one is the homepage and which one is open |
 | `easel-open-page` | Opens a page in the canvas, by ID, title or `home` |
 | `easel-get-page` | Lists the open page's sections by number, as the canvas names them, with the colours, layouts and widths each can take |

@@ -2,7 +2,7 @@
  * A site canvas's state: which mode it is in, what the preview shows, what
  * the editor underneath it has open, and the rules for moving between them.
  *
- * Browse, the default, lays the saved site in an iframe over the editor, and
+ * Browse, the default, lays the site in an iframe over the editor, and
  * is where the site can be browsed. Edit and Compose show the editor, zoomed
  * out in Compose. Both surfaces stay mounted, and the editor quietly follows
  * the page the preview is on, so leaving Browse is instant. The mode is shared

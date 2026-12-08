@@ -69,7 +69,7 @@ export const TOOLS = [
 	{
 		name: 'easel-set-canvas',
 		description:
-			"Change how the editor's canvas shows the page open in it, as the canvas's own toolbar does: its mode, its device, or both. Browse shows the saved site as visitors see it, with links that can be followed; it only shows what is saved, so with unsaved changes the editor asks the person to save or discard them first, and the canvas moves to Browse only once they have. Edit is where the page is changed. Compose zooms out, to see the page's sections as a whole, and always shows it on a desktop. The tools that change the page move the canvas to Edit themselves. Returns the mode and device the canvas is on.",
+			"Change how the editor's canvas shows the page open in it, as the canvas's own toolbar does: its mode, its device, or both. Browse shows the site as visitors see it, with the unsaved changes in place and links that can be followed; only for changes it can't show, like a page's parent or order, does the editor first ask the person to save or discard them, and the canvas moves to Browse once they have. Edit is where the page is changed. Compose zooms out, to see the page's sections as a whole, and always shows it on a desktop. The tools that change the page move the canvas to Edit themselves. Returns the mode and device the canvas is on.",
 		inputSchema: {
 			type: 'object',
 			properties: {
