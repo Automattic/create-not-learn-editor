@@ -71,7 +71,7 @@ When a pull request opens, `.github/workflows/playground-links.yml` comments the
 
 The trunk demo changes with every push, which is no good for a user test. For a demo that stays put, cut a release.
 
-1. Bump the version in `easel.php`, `package.json` and the top two entries of `package-lock.json`, on the commit you want to release. That's usually trunk, through a pull request. To release older work, commit the bump on a detached checkout of that commit instead, so it lives only on the tag.
+1. Bump the version in `easel.php` (the `Version` header and `EASEL_EDITOR_VERSION`), the `Stable tag` in `readme.txt`, `package.json` and the top two entries of `package-lock.json`, on the commit you want to release, and add the release to the changelog in `readme.txt`. That's usually trunk, through a pull request. To release older work, commit the bump on a detached checkout of that commit instead, so it lives only on the tag.
 2. Tag that commit and push the tag.
 
    ```sh

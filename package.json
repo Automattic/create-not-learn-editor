@@ -1,6 +1,6 @@
 {
 	"name": "easel",
-	"version": "0.5.0",
+	"version": "0.8.0",
 	"description": "A standalone experimental WordPress site editor plugin.",
 	"private": true,
 	"license": "GPL-2.0-or-later",
@@ -10,6 +10,8 @@
 		"easel.php",
 		"includes",
 		"patterns",
+		"LICENSE",
+		"readme.txt",
 		"README.md"
 	],
 	"scripts": {

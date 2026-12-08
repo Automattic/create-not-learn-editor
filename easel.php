@@ -1,21 +1,24 @@
 <?php
 /**
  * Plugin Name: Easel
+ * Plugin URI: https://github.com/Automattic/easel
  * Description: Create, not learn. A standalone experimental site editor built on released WordPress and Gutenberg editor packages.
- * Version: 0.5.0
+ * Version: 0.8.0
  * Requires at least: 7.0
  * Requires PHP: 7.4
  * Requires Plugins: gutenberg
  * Author: Automattic
+ * Author URI: https://automattic.com
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: easel
- * Update URI: false
  *
  * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EASEL_EDITOR_VERSION', '0.5.0' );
+define( 'EASEL_EDITOR_VERSION', '0.8.0' );
 define( 'EASEL_EDITOR_MIN_GUTENBERG_VERSION', '24.0.0' );
 define( 'EASEL_EDITOR_FILE', __FILE__ );
 define( 'EASEL_EDITOR_PATH', plugin_dir_path( __FILE__ ) );
