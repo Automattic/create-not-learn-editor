@@ -6,7 +6,7 @@ Some behaviour the prototype needs has no supported extension point in the relea
 
 Template parts are edited through this plugin's own "Edit Header" button instead, so core's is redundant. Core renders it whenever the `onNavigateToEntityRecord` editor setting is present, and offers no way to suppress it for one block type. Dropping that setting would work but would also take the button away from synced patterns, which still need it.
 
-Instead `src/editor-extensions/template-part-editing.js` adds a `easel-editor-template-part-selected` class to the admin document body while a template part is the selected block, and `src/style.scss` hides the button's toolbar group in that state.
+Instead `src/editor-extensions/template-part-editing.js` adds an `easel-editor-template-part-selected` class to the admin document body while a template part is the selected block, and `src/style.scss` hides the button's toolbar group in that state.
 
 The whole group is hidden rather than the slot inside it, because a group emptied of its contents still draws its own borders and reads as a broken gap in the toolbar.
 

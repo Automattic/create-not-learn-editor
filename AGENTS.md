@@ -89,7 +89,7 @@ For runtime checks, use the `wp-env` instance above.
 ## Editor Architecture
 
 - PHP full-page shell lives in `includes/admin-page.php`. The routes and sidebar items it boots with are registered in `includes/editor-registry.php`, its scripts, modules and styles in `includes/editor-assets.php`, and `window.easel` is built in `includes/app-settings.php`.
-- Every `includes/*.php` file adds its hooks in a `easel_editor_register_*_hooks()` function that `easel_editor_bootstrap()` calls, never when the file loads. Paths and URLs into Gutenberg go through `easel_editor_get_gutenberg_path()` and `easel_editor_get_gutenberg_url()`.
+- Every `includes/*.php` file adds its hooks in an `easel_editor_register_*_hooks()` function that `easel_editor_bootstrap()` calls, never when the file loads. Paths and URLs into Gutenberg go through `easel_editor_get_gutenberg_path()` and `easel_editor_get_gutenberg_url()`.
 - Route implementations live under `src/routes/`.
 - Build entry wrappers live under root `routes/` for `@wordpress/build`.
 - Shared client settings live in `src/settings.js`.
