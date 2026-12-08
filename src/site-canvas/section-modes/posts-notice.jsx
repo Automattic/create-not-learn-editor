@@ -24,7 +24,7 @@ import {
 	useSelect,
 } from '../../wordpress-packages';
 
-const PREFERENCES_SCOPE = 'create-not-learn-editor';
+const PREFERENCES_SCOPE = 'easel';
 const PREFERENCE_NAME = 'postsScreenExplained';
 
 /**
@@ -58,11 +58,11 @@ function getExplanation( type, label ) {
 		return [
 			__(
 				'Posts are the news, stories and updates you publish over time, like the entries in a blog. Each one gets its own page on your site.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			__(
 				'Your posts show up in this section by themselves, so there’s nothing to type here. To write a post or change one, go to Posts.',
-				'create-not-learn-editor'
+				'easel'
 			),
 		];
 	}
@@ -72,7 +72,7 @@ function getExplanation( type, label ) {
 			/* translators: 1: the posts' plural name, lowercase, like products. 2: their screen's name, like Products. */
 			__(
 				'Your %1$s show up in this section by themselves, so there’s nothing to type here. To add or change them, go to %2$s.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			label.toLowerCase(),
 			label
@@ -94,12 +94,12 @@ export function PostsNotice( { label, onCancel, onGo, type } ) {
 
 	return (
 		<Modal
-			className="cnl-section-modes__posts-notice"
+			className="easel-section-modes__posts-notice"
 			onRequestClose={ onCancel }
 			size="small"
 			title={ sprintf(
 				/* translators: %s: the posts' plural name, lowercase, like posts. */
-				__( 'This section shows your %s', 'create-not-learn-editor' ),
+				__( 'This section shows your %s', 'easel' ),
 				label.toLowerCase()
 			) }
 		>
@@ -111,14 +111,14 @@ export function PostsNotice( { label, onCancel, onGo, type } ) {
 					/* translators: %s: the posts' screen's name, like Posts. */
 					__(
 						'Your changes to this page are kept, and you can come back to it from %s.',
-						'create-not-learn-editor'
+						'easel'
 					),
 					label
 				) }
 			</p>
-			<div className="cnl-section-modes__posts-notice-actions">
+			<div className="easel-section-modes__posts-notice-actions">
 				<Button onClick={ onCancel } variant="secondary">
-					{ __( 'Stay here', 'create-not-learn-editor' ) }
+					{ __( 'Stay here', 'easel' ) }
 				</Button>
 				<Button
 					onClick={ () => {
@@ -129,7 +129,7 @@ export function PostsNotice( { label, onCancel, onGo, type } ) {
 				>
 					{ sprintf(
 						/* translators: %s: the posts' screen's name, like Posts. */
-						__( 'Go to %s', 'create-not-learn-editor' ),
+						__( 'Go to %s', 'easel' ),
 						label
 					) }
 				</Button>

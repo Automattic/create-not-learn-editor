@@ -1,5 +1,5 @@
 {
-	"name": "@create-not-learn-editor/app-init",
+	"name": "@easel/app-init",
 	"version": "0.1.0",
 	"private": true,
 	"dependencies": {

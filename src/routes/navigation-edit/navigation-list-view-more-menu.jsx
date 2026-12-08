@@ -97,7 +97,7 @@ function AddSubmenuItem( {
 				onClose();
 			} }
 		>
-			{ __( 'Add submenu link', 'create-not-learn-editor' ) }
+			{ __( 'Add submenu link', 'easel' ) }
 		</MenuItem>
 	);
 }
@@ -172,7 +172,7 @@ export default function NavigationListViewMoreMenu( props ) {
 
 	const removeLabel = sprintf(
 		/* translators: %s: block name. */
-		__( 'Remove %s', 'create-not-learn-editor' ),
+		__( 'Remove %s', 'easel' ),
 		BlockTitle( { clientId, maximumLength: 25 } )
 	);
 
@@ -181,7 +181,7 @@ export default function NavigationListViewMoreMenu( props ) {
 			className="block-editor-block-settings-menu"
 			disableOpenOnArrowDown={ props.disableOpenOnArrowDown }
 			icon={ moreVerticalIcon }
-			label={ __( 'Options', 'create-not-learn-editor' ) }
+			label={ __( 'Options', 'easel' ) }
 			noIcons
 			popoverProps={ {
 				...POPOVER_PROPS,
@@ -201,7 +201,7 @@ export default function NavigationListViewMoreMenu( props ) {
 								onClose();
 							} }
 						>
-							{ __( 'Move up', 'create-not-learn-editor' ) }
+							{ __( 'Move up', 'easel' ) }
 						</MenuItem>
 						<MenuItem
 							accessibleWhenDisabled
@@ -212,7 +212,7 @@ export default function NavigationListViewMoreMenu( props ) {
 								onClose();
 							} }
 						>
-							{ __( 'Move down', 'create-not-learn-editor' ) }
+							{ __( 'Move down', 'easel' ) }
 						</MenuItem>
 						<AddSubmenuItem
 							block={ block }
@@ -237,7 +237,7 @@ export default function NavigationListViewMoreMenu( props ) {
 									onClose();
 								} }
 							>
-								{ __( 'Duplicate', 'create-not-learn-editor' ) }
+								{ __( 'Duplicate', 'easel' ) }
 							</MenuItem>
 						) }
 						{ canInsertBlock && (
@@ -247,10 +247,7 @@ export default function NavigationListViewMoreMenu( props ) {
 									onClose();
 								} }
 							>
-								{ __(
-									'Add before',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Add before', 'easel' ) }
 							</MenuItem>
 						) }
 						{ canInsertBlock && (
@@ -260,7 +257,7 @@ export default function NavigationListViewMoreMenu( props ) {
 									onClose();
 								} }
 							>
-								{ __( 'Add after', 'create-not-learn-editor' ) }
+								{ __( 'Add after', 'easel' ) }
 							</MenuItem>
 						) }
 					</MenuGroup>

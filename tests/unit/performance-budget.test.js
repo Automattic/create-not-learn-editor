@@ -13,7 +13,7 @@ import {
 const dirs = [];
 
 function makeBuild( files ) {
-	const dir = fs.mkdtempSync( path.join( os.tmpdir(), 'cnl-budget-' ) );
+	const dir = fs.mkdtempSync( path.join( os.tmpdir(), 'easel-budget-' ) );
 	dirs.push( dir );
 	for ( const [ file, content ] of Object.entries( files ) ) {
 		fs.mkdirSync( path.dirname( path.join( dir, file ) ), {

@@ -38,17 +38,17 @@ export const RAIL_ITEMS = [
 		tab: DETAILS_TAB,
 		// The document's own icon, picked as core's editor picks it.
 		icon: null,
-		label: __( 'Details', 'create-not-learn-editor' ),
+		label: __( 'Details', 'easel' ),
 	},
 	{
 		tab: LAYERS_TAB,
 		icon: layersIcon,
-		label: __( 'Layers', 'create-not-learn-editor' ),
+		label: __( 'Layers', 'easel' ),
 	},
 	{
 		tab: OUTLINE_TAB,
 		icon: tableOfContentsIcon,
-		label: __( 'Outline', 'create-not-learn-editor' ),
+		label: __( 'Outline', 'easel' ),
 	},
 ];
 
@@ -98,8 +98,8 @@ export function DocumentRail() {
 
 	return (
 		<nav
-			aria-label={ __( 'Document panels', 'create-not-learn-editor' ) }
-			className="cnl-document-rail"
+			aria-label={ __( 'Document panels', 'easel' ) }
+			className="easel-document-rail"
 		>
 			{ RAIL_ITEMS.map( ( item ) => {
 				const isPicked = tab === item.tab;
@@ -112,7 +112,7 @@ export function DocumentRail() {
 							aria-description={ description }
 							aria-label={ item.label }
 							aria-pressed={ isCurrent }
-							className={ `cnl-document-rail__item${
+							className={ `easel-document-rail__item${
 								isCurrent ? ' is-current' : ''
 							}` }
 							onClick={ () => toggleDocumentPanel( item.tab ) }
@@ -123,13 +123,13 @@ export function DocumentRail() {
 							<RailIcon icon={ item.icon ?? documentIcon } />
 						</Tooltip.Trigger>
 						<Tooltip.Popup
-							className="cnl-document-rail__tooltip"
+							className="easel-document-rail__tooltip"
 							positioner={ <Tooltip.Positioner side="right" /> }
 						>
 							<strong>{ item.label }</strong>
 							<span>{ description }</span>
 							{ isPicked && shortcut && (
-								<span className="cnl-document-rail__shortcut">
+								<span className="easel-document-rail__shortcut">
 									{ shortcut }
 								</span>
 							) }

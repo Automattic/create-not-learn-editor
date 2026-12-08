@@ -45,7 +45,7 @@ export function PickedChrome( {
 
 	return (
 		<Scope>
-			<div className="cnl-section-modes__outline" style={ box } />
+			<div className="easel-section-modes__outline" style={ box } />
 			{ /* Core's toolbar names a section that has it. */ }
 			{ ! usesToolbar( pickedId ) && (
 				<SectionTab

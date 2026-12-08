@@ -30,24 +30,21 @@ function getCopy( pendingComments ) {
 							'%d waiting for you to approve.',
 							'%d waiting for you to approve.',
 							pendingComments,
-							'create-not-learn-editor'
+							'easel'
 						),
 						pendingComments
 					)
-				: __(
-						'Approve, reply to and remove comments.',
-						'create-not-learn-editor'
-					),
+				: __( 'Approve, reply to and remove comments.', 'easel' ),
 			icon: commentIcon,
-			title: __( 'Comments', 'create-not-learn-editor' ),
+			title: __( 'Comments', 'easel' ),
 		},
 		categories: {
 			description: __(
 				'Group your posts so readers can find more like them.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			icon: postCategoriesIcon,
-			title: __( 'Categories', 'create-not-learn-editor' ),
+			title: __( 'Categories', 'easel' ),
 		},
 	};
 }

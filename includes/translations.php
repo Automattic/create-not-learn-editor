@@ -7,7 +7,7 @@
  * the plugin's language pack (`wp-content/languages/plugins`). See
  * "Translations" in CONTRIBUTING.md for how the files are made.
  *
- * @package create-not-learn-editor
+ * @package easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -21,11 +21,11 @@ defined( 'ABSPATH' ) || exit;
  * @param string $id Module ID.
  * @return bool Whether the module's translations are the editor's.
  */
-function cnl_editor_set_script_module_translations( $id ) {
-	$is_own = 0 === strpos( $id, '@' . CNL_EDITOR_SLUG . '/' )
-		|| 0 === strpos( $id, CNL_EDITOR_SLUG . '/' );
+function easel_editor_set_script_module_translations( $id ) {
+	$is_own = 0 === strpos( $id, '@' . EASEL_EDITOR_SLUG . '/' )
+		|| 0 === strpos( $id, EASEL_EDITOR_SLUG . '/' );
 
-	return $is_own && wp_set_script_module_translations( $id, CNL_EDITOR_SLUG );
+	return $is_own && wp_set_script_module_translations( $id, EASEL_EDITOR_SLUG );
 }
 
 /**
@@ -34,7 +34,7 @@ function cnl_editor_set_script_module_translations( $id ) {
  * Core prints them on `admin_print_footer_scripts`, which the full-page
  * editor doesn't fire, so the editor prints them itself.
  */
-function cnl_editor_print_script_module_translations() {
+function easel_editor_print_script_module_translations() {
 	wp_script_modules()->print_script_module_translations();
 }
 
@@ -51,7 +51,7 @@ function cnl_editor_print_script_module_translations() {
  *
  * @return string JavaScript.
  */
-function cnl_editor_get_core_translation_fallback_script() {
+function easel_editor_get_core_translation_fallback_script() {
 	return sprintf(
 		<<<'JS'
 ( function ( i18n, hooks, domain ) {
@@ -74,6 +74,6 @@ function cnl_editor_get_core_translation_fallback_script() {
 } )( window.wp.i18n, window.wp.hooks, %s );
 JS
 		,
-		wp_json_encode( CNL_EDITOR_SLUG )
+		wp_json_encode( EASEL_EDITOR_SLUG )
 	);
 }

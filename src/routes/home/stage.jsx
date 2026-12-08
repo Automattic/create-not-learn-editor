@@ -97,7 +97,7 @@ export default function Stage() {
 
 	return (
 		<Page
-			className="cnl-editor-stage cnl-editor-content-page"
+			className="easel-editor-stage easel-editor-content-page"
 			hasPadding={ false }
 			headingLevel={ 1 }
 			// Above every other screen, so it has no Back.
@@ -106,19 +106,14 @@ export default function Stage() {
 			subTitle={
 				<SiteAddress fallbackLabel={ workspace.home.viewLabel } />
 			}
-			title={
-				site.name || __( 'Untitled site', 'create-not-learn-editor' )
-			}
+			title={ site.name || __( 'Untitled site', 'easel' ) }
 			visual={ <SiteMark { ...site } /> }
 		>
-			<div className="cnl-editor-stage cnl-site-hub">
+			<div className="easel-editor-stage easel-site-hub">
 				<HomepageNotice />
 				<Stack direction="column" gap="sm">
 					<ScreenLinks
-						label={ __(
-							'Start working on your site',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'Start working on your site', 'easel' ) }
 						links={ getStartLinks( workspace, {
 							isAskingKind,
 							onPickPostKind: () => setIsPickingPostKind( true ),
@@ -129,7 +124,7 @@ export default function Stage() {
 					<BlogAdmin ids={ workspace.home.adminLinks } />
 				) }
 				{ workspace.home.hint && (
-					<Text className="cnl-site-hub__hint" variant="body-sm">
+					<Text className="easel-site-hub__hint" variant="body-sm">
 						{ workspace.home.hint }
 					</Text>
 				) }

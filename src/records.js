@@ -15,7 +15,7 @@ import {
 	select,
 } from './wordpress-packages';
 
-export const STORE_NAME = 'create-not-learn-editor/editor';
+export const STORE_NAME = 'easel/editor';
 
 const DEFAULT_STATE = {
 	navigationMenus: {
@@ -83,15 +83,11 @@ async function getLayoutContext( url ) {
 			editPostId: data.id,
 			editPostType: 'wp_template',
 			previewCanEdit: true,
-			previewLabel:
-				data.title || __( 'Layout', 'create-not-learn-editor' ),
-			previewStatusLabel: __(
-				'Changes everywhere it is used',
-				'create-not-learn-editor'
-			),
+			previewLabel: data.title || __( 'Layout', 'easel' ),
+			previewStatusLabel: __( 'Changes everywhere it is used', 'easel' ),
 			previewTone: 'global',
 			previewType: 'template',
-			previewTypeLabel: __( 'Layout', 'create-not-learn-editor' ),
+			previewTypeLabel: __( 'Layout', 'easel' ),
 		};
 	} catch {
 		return {};
@@ -485,7 +481,7 @@ function reducer( state = DEFAULT_STATE, action ) {
 	return state;
 }
 
-export const cnlEditorStore = createReduxStore( STORE_NAME, {
+export const easelEditorStore = createReduxStore( STORE_NAME, {
 	actions,
 	reducer,
 	resolvers,
@@ -493,7 +489,7 @@ export const cnlEditorStore = createReduxStore( STORE_NAME, {
 } );
 
 if ( ! select( STORE_NAME ) ) {
-	register( cnlEditorStore );
+	register( easelEditorStore );
 }
 
 export function getTitleText( title ) {
@@ -514,15 +510,15 @@ export function getTitleText( title ) {
 export function getTemplateDisplayTitle( template ) {
 	switch ( template?.slug ) {
 		case 'home':
-			return __( 'Posts Listing', 'create-not-learn-editor' );
+			return __( 'Posts Listing', 'easel' );
 		case 'single':
-			return __( 'Single Post', 'create-not-learn-editor' );
+			return __( 'Single Post', 'easel' );
 		case 'index':
-			return __( 'Fallback', 'create-not-learn-editor' );
+			return __( 'Fallback', 'easel' );
 		case 'front-page':
-			return __( 'Homepage', 'create-not-learn-editor' );
+			return __( 'Homepage', 'easel' );
 		case '404':
-			return __( 'Page not found', 'create-not-learn-editor' );
+			return __( 'Page not found', 'easel' );
 	}
 
 	return getTitleText( template?.title );
@@ -531,53 +527,26 @@ export function getTemplateDisplayTitle( template ) {
 const TEMPLATE_DESCRIPTIONS = {
 	404: __(
 		'What people see when a link is broken or a page is gone.',
-		'create-not-learn-editor'
+		'easel'
 	),
 	archive: __(
 		'Lists of posts, such as every post in one category or by one author.',
-		'create-not-learn-editor'
+		'easel'
 	),
-	attachment: __(
-		'An image or file shown on a page of its own.',
-		'create-not-learn-editor'
-	),
-	author: __( 'Lists of posts by one author.', 'create-not-learn-editor' ),
-	category: __(
-		'Lists of posts in one category.',
-		'create-not-learn-editor'
-	),
-	date: __(
-		'Lists of posts from one month or year.',
-		'create-not-learn-editor'
-	),
-	'front-page': __( 'Your homepage.', 'create-not-learn-editor' ),
-	home: __( 'Your blog posts, newest first.', 'create-not-learn-editor' ),
-	index: __(
-		'Used for anything that has no layout of its own.',
-		'create-not-learn-editor'
-	),
-	page: __( 'Your pages, like About or Contact.', 'create-not-learn-editor' ),
-	'privacy-policy': __(
-		'Your privacy policy page.',
-		'create-not-learn-editor'
-	),
-	search: __(
-		'What people see after they search your site.',
-		'create-not-learn-editor'
-	),
-	single: __(
-		'Each blog post, shown on its own.',
-		'create-not-learn-editor'
-	),
-	singular: __(
-		'Each post and page, shown on its own.',
-		'create-not-learn-editor'
-	),
-	tag: __( 'Lists of posts with one tag.', 'create-not-learn-editor' ),
-	taxonomy: __(
-		'Lists of posts that share a topic.',
-		'create-not-learn-editor'
-	),
+	attachment: __( 'An image or file shown on a page of its own.', 'easel' ),
+	author: __( 'Lists of posts by one author.', 'easel' ),
+	category: __( 'Lists of posts in one category.', 'easel' ),
+	date: __( 'Lists of posts from one month or year.', 'easel' ),
+	'front-page': __( 'Your homepage.', 'easel' ),
+	home: __( 'Your blog posts, newest first.', 'easel' ),
+	index: __( 'Used for anything that has no layout of its own.', 'easel' ),
+	page: __( 'Your pages, like About or Contact.', 'easel' ),
+	'privacy-policy': __( 'Your privacy policy page.', 'easel' ),
+	search: __( 'What people see after they search your site.', 'easel' ),
+	single: __( 'Each blog post, shown on its own.', 'easel' ),
+	singular: __( 'Each post and page, shown on its own.', 'easel' ),
+	tag: __( 'Lists of posts with one tag.', 'easel' ),
+	taxonomy: __( 'Lists of posts that share a topic.', 'easel' ),
 };
 
 /**
@@ -613,7 +582,7 @@ export function getTemplateAuthorText( template ) {
 		return getTitleCasedSlug( template.theme );
 	}
 
-	return __( 'Site editor', 'create-not-learn-editor' );
+	return __( 'Site editor', 'easel' );
 }
 
 export function getNavigationMenuItemCount( menu ) {
@@ -624,5 +593,5 @@ export function getNavigationMenuItemCount( menu ) {
 }
 
 export function getErrorMessage( error ) {
-	return error?.message || __( 'Request failed.', 'create-not-learn-editor' );
+	return error?.message || __( 'Request failed.', 'easel' );
 }

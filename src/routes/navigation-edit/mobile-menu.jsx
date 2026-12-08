@@ -288,7 +288,7 @@ export function PreviewOverlay( { blocks, frameBody, height, width } ) {
 
 	return createPortal(
 		<div
-			className="cnl-navigation-preview-overlay"
+			className="easel-navigation-preview-overlay"
 			// The preview's document doesn't have the editor's stylesheets.
 			style={ {
 				position: 'fixed',

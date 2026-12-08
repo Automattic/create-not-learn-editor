@@ -2,7 +2,7 @@
 /**
  * Explicit site setup actions.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,8 +10,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register hooks for the defaults WordPress makes by itself.
  */
-function cnl_editor_register_setup_default_hooks() {
-	add_filter( 'wp_navigation_should_create_fallback', 'cnl_editor_watch_for_fallback_navigation_menu', PHP_INT_MAX );
+function easel_editor_register_setup_default_hooks() {
+	add_filter( 'wp_navigation_should_create_fallback', 'easel_editor_watch_for_fallback_navigation_menu', PHP_INT_MAX );
 }
 
 /**
@@ -27,9 +27,9 @@ function cnl_editor_register_setup_default_hooks() {
  * @param bool $should_create Whether WordPress may make a menu.
  * @return bool Whether WordPress may make a menu, untouched.
  */
-function cnl_editor_watch_for_fallback_navigation_menu( $should_create ) {
+function easel_editor_watch_for_fallback_navigation_menu( $should_create ) {
 	if ( $should_create ) {
-		add_filter( 'wp_insert_post_data', 'cnl_editor_name_fallback_navigation_menu', 10, 4 );
+		add_filter( 'wp_insert_post_data', 'easel_editor_name_fallback_navigation_menu', 10, 4 );
 	}
 
 	return $should_create;
@@ -45,7 +45,7 @@ function cnl_editor_watch_for_fallback_navigation_menu( $should_create ) {
  * @param bool  $update              Whether an existing post is being updated.
  * @return array Post data to insert.
  */
-function cnl_editor_name_fallback_navigation_menu( $data, $postarr, $unsanitized_postarr, $update ) {
+function easel_editor_name_fallback_navigation_menu( $data, $postarr, $unsanitized_postarr, $update ) {
 	if (
 		$update ||
 		'wp_navigation' !== $data['post_type'] ||
@@ -56,9 +56,9 @@ function cnl_editor_name_fallback_navigation_menu( $data, $postarr, $unsanitized
 		return $data;
 	}
 
-	remove_filter( 'wp_insert_post_data', 'cnl_editor_name_fallback_navigation_menu', 10 );
+	remove_filter( 'wp_insert_post_data', 'easel_editor_name_fallback_navigation_menu', 10 );
 
-	$data['post_title'] = wp_slash( __( 'Main menu', 'create-not-learn-editor' ) );
+	$data['post_title'] = wp_slash( __( 'Main menu', 'easel' ) );
 	$data['post_name']  = wp_unique_post_slug( 'main-menu', 0, $data['post_status'], 'wp_navigation', 0 );
 
 	return $data;
@@ -69,7 +69,7 @@ function cnl_editor_name_fallback_navigation_menu( $data, $postarr, $unsanitized
  *
  * @return int Home page ID, or 0 if it could not be created.
  */
-function cnl_editor_get_or_create_home_page() {
+function easel_editor_get_or_create_home_page() {
 	// Only a page visitors can already see is reused. A draft or private
 	// "Home" is left as it is, never published for its owner.
 	$found = array(
@@ -123,7 +123,7 @@ function cnl_editor_get_or_create_home_page() {
  *
  * @return bool Whether a navigation menu post exists.
  */
-function cnl_editor_has_navigation_menu() {
+function easel_editor_has_navigation_menu() {
 	$navigation_menus = get_posts(
 		array(
 			'fields'         => 'ids',
@@ -142,8 +142,8 @@ function cnl_editor_has_navigation_menu() {
  *
  * @return array Navigation setup result.
  */
-function cnl_editor_ensure_default_navigation_menu() {
-	if ( cnl_editor_has_navigation_menu() ) {
+function easel_editor_ensure_default_navigation_menu() {
+	if ( easel_editor_has_navigation_menu() ) {
 		return array(
 			'created' => false,
 			'id'      => 0,
@@ -164,7 +164,7 @@ function cnl_editor_ensure_default_navigation_menu() {
 		}
 	}
 
-	if ( cnl_editor_has_navigation_menu() ) {
+	if ( easel_editor_has_navigation_menu() ) {
 		return array(
 			'created' => false,
 			'id'      => 0,
@@ -176,7 +176,7 @@ function cnl_editor_ensure_default_navigation_menu() {
 			'post_content' => '<!-- wp:page-list /-->',
 			'post_name'    => 'main-menu',
 			'post_status'  => 'publish',
-			'post_title'   => __( 'Main menu', 'create-not-learn-editor' ),
+			'post_title'   => __( 'Main menu', 'easel' ),
 			'post_type'    => 'wp_navigation',
 		),
 		true
@@ -193,13 +193,13 @@ function cnl_editor_ensure_default_navigation_menu() {
  *
  * @return array Setup result.
  */
-function cnl_editor_setup_site_defaults() {
-	$home_page_id = cnl_editor_get_or_create_home_page();
+function easel_editor_setup_site_defaults() {
+	$home_page_id = easel_editor_get_or_create_home_page();
 
 	if ( ! $home_page_id ) {
 		return array(
 			'success' => false,
-			'message' => __( 'A Home page could not be created.', 'create-not-learn-editor' ),
+			'message' => __( 'A Home page could not be created.', 'easel' ),
 		);
 	}
 
@@ -207,7 +207,7 @@ function cnl_editor_setup_site_defaults() {
 	update_option( 'page_on_front', $home_page_id );
 	update_option( 'page_for_posts', 0 );
 
-	$navigation = cnl_editor_ensure_default_navigation_menu();
+	$navigation = easel_editor_ensure_default_navigation_menu();
 
 	return array(
 		'success'           => true,

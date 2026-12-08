@@ -21,7 +21,7 @@ const ROOT = path.join(
 	path.dirname( fileURLToPath( import.meta.url ) ),
 	'..'
 );
-const EDITOR_PATH = '/wp-admin/admin.php?page=create-not-learn-editor';
+const EDITOR_PATH = '/wp-admin/admin.php?page=easel';
 
 const HELP = `Usage: npm run ui -- [path] [options]
 

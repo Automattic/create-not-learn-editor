@@ -12,16 +12,16 @@
  * app init and each has its own copy of this module.
  */
 
-const STORAGE_KEY = 'cnl-editor-home-trip';
+const STORAGE_KEY = 'easel-editor-home-trip';
 
 /*
  * Where going somewhere else is a fresh start rather than a step further
  * on: the sidebar, the admin bar, the save controls and the command palette.
  */
 const OUTSIDE_SELECTOR = [
-	'#create-not-learn-editor-app [class*="__layout"] > [class*="__sidebar"]',
+	'#easel-app [class*="__layout"] > [class*="__sidebar"]',
 	'#wpadminbar',
-	'.cnl-canvas-save-host',
+	'.easel-canvas-save-host',
 	'.commands-command-menu',
 ].join( ', ' );
 

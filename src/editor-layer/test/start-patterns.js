@@ -80,7 +80,7 @@ describe( 'isStartPatternsAllowed', () => {
 			store === 'core'
 				? {
 						getEntityRecord: ( kind, name ) => ( {
-							cnl_has_sections: SECTIONED[ name ],
+							easel_has_sections: SECTIONED[ name ],
 						} ),
 					}
 				: {

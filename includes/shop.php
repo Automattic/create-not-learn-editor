@@ -6,7 +6,7 @@
  * editor. What they don't, like orders and payments, stays in WP Admin, and
  * the editor links to it there.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return bool Whether WooCommerce is active.
  */
-function cnl_editor_has_shop() {
+function easel_editor_has_shop() {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return false;
 	}
@@ -27,16 +27,16 @@ function cnl_editor_has_shop() {
 	 *
 	 * @param bool $has_shop Whether to offer the shop. Default true.
 	 */
-	return (bool) apply_filters( CNL_EDITOR_SLUG . '_has_shop', true );
+	return (bool) apply_filters( EASEL_EDITOR_SLUG . '_has_shop', true );
 }
 
 /**
  * Register the shop's hooks.
  */
-function cnl_editor_register_shop_hooks() {
-	add_action( 'init', 'cnl_editor_set_product_default_rendering_mode', 20 );
-	add_filter( 'block_editor_settings_all', 'cnl_editor_add_product_canvas_style' );
-	add_filter( CNL_EDITOR_SLUG . '_has_sections', 'cnl_editor_shop_pages_have_no_sections', 10, 2 );
+function easel_editor_register_shop_hooks() {
+	add_action( 'init', 'easel_editor_set_product_default_rendering_mode', 20 );
+	add_filter( 'block_editor_settings_all', 'easel_editor_add_product_canvas_style' );
+	add_filter( EASEL_EDITOR_SLUG . '_has_sections', 'easel_editor_shop_pages_have_no_sections', 10, 2 );
 }
 
 /**
@@ -48,13 +48,13 @@ function cnl_editor_register_shop_hooks() {
  * @param WP_Post|WP_Block_Template $post         The post.
  * @return bool Whether it is edited as sections.
  */
-function cnl_editor_shop_pages_have_no_sections( $has_sections, $post ) {
-	if ( ! $has_sections || ! $post instanceof WP_Post || ! cnl_editor_has_shop() ) {
+function easel_editor_shop_pages_have_no_sections( $has_sections, $post ) {
+	if ( ! $has_sections || ! $post instanceof WP_Post || ! easel_editor_has_shop() ) {
 		return $has_sections;
 	}
 
 	foreach ( array( 'cart', 'checkout', 'myaccount' ) as $page ) {
-		if ( cnl_editor_get_shop_page_id( $page ) === $post->ID ) {
+		if ( easel_editor_get_shop_page_id( $page ) === $post->ID ) {
 			return false;
 		}
 	}
@@ -74,8 +74,8 @@ function cnl_editor_shop_pages_have_no_sections( $has_sections, $post ) {
  * @param array $settings Editor settings.
  * @return array Filtered editor settings.
  */
-function cnl_editor_add_product_canvas_style( $settings ) {
-	if ( ! cnl_editor_has_shop() ) {
+function easel_editor_add_product_canvas_style( $settings ) {
+	if ( ! easel_editor_has_shop() ) {
 		return $settings;
 	}
 
@@ -84,8 +84,8 @@ function cnl_editor_add_product_canvas_style( $settings ) {
 		'css' => '.wp-block-post-excerpt__more-text:has([data-rich-text-placeholder]):not(:focus-within){display:none}'
 			// A block changed from the Products screen flashes, with a tint
 			// on top of core's highlight outline, so it's seen.
-			. '@keyframes cnl-block-flash{from{background:color-mix(in srgb,var(--wp-admin-theme-color) 22%,transparent)}to{background:transparent}}'
-			. '.block-editor-block-list__layout .block-editor-block-list__block.is-highlighted::after{animation:cnl-block-flash 1.8s ease-out}',
+			. '@keyframes easel-block-flash{from{background:color-mix(in srgb,var(--wp-admin-theme-color) 22%,transparent)}to{background:transparent}}'
+			. '.block-editor-block-list__layout .block-editor-block-list__block.is-highlighted::after{animation:easel-block-flash 1.8s ease-out}',
 	);
 
 	return $settings;
@@ -97,8 +97,8 @@ function cnl_editor_add_product_canvas_style( $settings ) {
  * placeholders. Only the block editor reads this; WooCommerce's own product
  * editor in WP Admin is unaffected.
  */
-function cnl_editor_set_product_default_rendering_mode() {
-	if ( cnl_editor_has_shop() && post_type_exists( 'product' ) ) {
+function easel_editor_set_product_default_rendering_mode() {
+	if ( easel_editor_has_shop() && post_type_exists( 'product' ) ) {
 		add_post_type_support( 'product', 'editor', array( 'default-mode' => 'template-locked' ) );
 	}
 }
@@ -109,8 +109,8 @@ function cnl_editor_set_product_default_rendering_mode() {
  * @param string $page WooCommerce page name.
  * @return string|null Permalink, or null when the page isn't set up.
  */
-function cnl_editor_get_shop_page_url( $page ) {
-	$page_id = cnl_editor_get_shop_page_id( $page );
+function easel_editor_get_shop_page_url( $page ) {
+	$page_id = easel_editor_get_shop_page_id( $page );
 
 	return $page_id ? get_permalink( $page_id ) : null;
 }
@@ -121,7 +121,7 @@ function cnl_editor_get_shop_page_url( $page ) {
  * @param string $page WooCommerce page name.
  * @return int|null Page ID, or null when the page isn't set up.
  */
-function cnl_editor_get_shop_page_id( $page ) {
+function easel_editor_get_shop_page_id( $page ) {
 	if ( ! function_exists( 'wc_get_page_id' ) || wc_get_page_id( $page ) <= 0 ) {
 		return null;
 	}
@@ -135,7 +135,7 @@ function cnl_editor_get_shop_page_id( $page ) {
  *
  * @return string|null Permalink, or null when there are no products.
  */
-function cnl_editor_get_sample_product_url() {
+function easel_editor_get_sample_product_url() {
 	$products = get_posts(
 		array(
 			'fields'         => 'ids',
@@ -154,7 +154,7 @@ function cnl_editor_get_sample_product_url() {
  *
  * @return string Admin URL.
  */
-function cnl_editor_get_orders_admin_url() {
+function easel_editor_get_orders_admin_url() {
 	if (
 		class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) &&
 		\Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled()
@@ -170,8 +170,8 @@ function cnl_editor_get_orders_admin_url() {
  *
  * @return array|null Shop settings, or null when there is no shop.
  */
-function cnl_editor_get_shop_settings() {
-	if ( ! cnl_editor_has_shop() ) {
+function easel_editor_get_shop_settings() {
+	if ( ! easel_editor_has_shop() ) {
 		return null;
 	}
 
@@ -192,19 +192,19 @@ function cnl_editor_get_shop_settings() {
 			'manageShop'   => current_user_can( 'manage_woocommerce' ),
 		),
 		'pages'          => array(
-			'shop'     => cnl_editor_get_shop_page_url( 'shop' ),
-			'product'  => cnl_editor_get_sample_product_url(),
-			'cart'     => cnl_editor_get_shop_page_url( 'cart' ),
-			'checkout' => cnl_editor_get_shop_page_url( 'checkout' ),
+			'shop'     => easel_editor_get_shop_page_url( 'shop' ),
+			'product'  => easel_editor_get_sample_product_url(),
+			'cart'     => easel_editor_get_shop_page_url( 'cart' ),
+			'checkout' => easel_editor_get_shop_page_url( 'checkout' ),
 		),
 		// The pages themselves, for the editor to open rather than whatever
 		// their address shows: an empty cart's checkout redirects to the cart.
 		'pageIds'        => array(
-			'cart'     => cnl_editor_get_shop_page_id( 'cart' ),
-			'checkout' => cnl_editor_get_shop_page_id( 'checkout' ),
+			'cart'     => easel_editor_get_shop_page_id( 'cart' ),
+			'checkout' => easel_editor_get_shop_page_id( 'checkout' ),
 		),
 		'adminUrls'      => array(
-			'orders'     => cnl_editor_get_orders_admin_url(),
+			'orders'     => easel_editor_get_orders_admin_url(),
 			'payments'   => admin_url( 'admin.php?page=wc-settings&tab=checkout' ),
 			'shipping'   => admin_url( 'admin.php?page=wc-settings&tab=shipping' ),
 			'tax'        => admin_url( 'admin.php?page=wc-settings&tab=tax' ),
@@ -221,26 +221,26 @@ function cnl_editor_get_shop_settings() {
  *
  * @return array[] Route definitions, none when there is no shop.
  */
-function cnl_editor_get_shop_routes() {
-	if ( ! cnl_editor_has_shop() ) {
+function easel_editor_get_shop_routes() {
+	if ( ! easel_editor_has_shop() ) {
 		return array();
 	}
 
 	return array(
 		array(
 			'path'           => '/shop',
-			'route_module'   => 'create-not-learn-editor/routes/shop/route',
-			'content_module' => 'create-not-learn-editor/routes/shop/content',
+			'route_module'   => 'easel/routes/shop/route',
+			'content_module' => 'easel/routes/shop/content',
 		),
 		array(
 			'path'           => '/shop/products',
-			'route_module'   => 'create-not-learn-editor/routes/shop-products/route',
-			'content_module' => 'create-not-learn-editor/routes/shop-products/content',
+			'route_module'   => 'easel/routes/shop-products/route',
+			'content_module' => 'easel/routes/shop-products/content',
 		),
 		array(
 			'path'           => '/shop/pages',
-			'route_module'   => 'create-not-learn-editor/routes/shop-pages/route',
-			'content_module' => 'create-not-learn-editor/routes/shop-pages/content',
+			'route_module'   => 'easel/routes/shop-pages/route',
+			'content_module' => 'easel/routes/shop-pages/content',
 		),
 	);
 }
@@ -255,10 +255,10 @@ function cnl_editor_get_shop_routes() {
  *
  * @return array[] Menu item definitions, none when there is no shop.
  */
-function cnl_editor_get_shop_extension_menu_items() {
+function easel_editor_get_shop_extension_menu_items() {
 	global $menu;
 
-	if ( ! cnl_editor_has_shop() ) {
+	if ( ! easel_editor_has_shop() ) {
 		return array();
 	}
 
@@ -274,7 +274,7 @@ function cnl_editor_get_shop_extension_menu_items() {
 		array(
 			'id'      => 'woocommerce',
 			'icon'    => $icon,
-			'label'   => __( 'WooCommerce', 'create-not-learn-editor' ),
+			'label'   => __( 'WooCommerce', 'easel' ),
 			'to'      => '/shop',
 			'section' => 'plugins',
 		),

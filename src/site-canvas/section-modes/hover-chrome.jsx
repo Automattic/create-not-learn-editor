@@ -11,12 +11,7 @@ import { plus as plusIcon } from '@wordpress/icons';
  * Internal dependencies
  */
 import { __, blockEditorStore, Button } from '../../wordpress-packages';
-import {
-	HoverBar,
-	MODE_CONTENT,
-	MODE_ZOOM_IN,
-	SectionTab,
-} from './section-chrome';
+import { HoverBar, MODE_CONTENT, SectionTab } from './section-chrome';
 import { INSET, local, placeTab, stickyTop } from './placement';
 import {
 	BAR_HEIGHT,
@@ -64,7 +59,6 @@ export function HoverChrome( {
 	setMenuOpenFor,
 	shownHoverId,
 	usesToolbar,
-	zoomInTo,
 } ) {
 	const rect = ! drag && shownHoverId && rects[ shownHoverId ];
 
@@ -86,18 +80,18 @@ export function HoverChrome( {
 	 * what would be clicked.
 	 */
 	// A header's or footer's bar is one button, a row however narrow.
-	const isNarrow = ! isPart && box.width < NARROW_WIDTH;
+	// In Compose, the bar is a toolbar at the section's left, a row however
+	// narrow, its name giving way.
+	const isNarrow = ! isPart && ! isComposing && box.width < NARROW_WIDTH;
 	const showsAddSection =
 		! isPart && ! isLayoutItem && ! active && ! inlineAdd;
 	// A section worked on with core's block toolbar, which has its tools
 	// and names it once it is picked.
 	const hasToolbar = usesToolbar( shownHoverId );
 	// A layout item has nothing to change but its words or picture,
-	// reached by clicking, so it has a bar only zoomed out, to zoom in. A
-	// section with core's toolbar has one only for Manage posts.
-	const showsBar = hasToolbar
-		? Boolean( hoverPosts )
-		: ! isLayoutItem || isComposing;
+	// reached by clicking in Edit, so it has no bar. A section with core's
+	// toolbar has one only for Manage posts.
+	const showsBar = hasToolbar ? Boolean( hoverPosts ) : ! isLayoutItem;
 	// Clear of the "Add section" buttons on its edges, where they show.
 	const barInset = showsAddSection ? ADD_SECTION_HEIGHT / 2 + BAR_GAP : INSET;
 	/*
@@ -133,30 +127,33 @@ export function HoverChrome( {
 
 	// Remade for each section pointed at, so it fades in afresh.
 	return (
-		<div className="cnl-section-modes__hover" key={ shownHoverId }>
+		<div className="easel-section-modes__hover" key={ shownHoverId }>
 			<Scope>
 				{ /* Tinted while pointed at, as a click picks it; only
 				outlined once picked, as a click goes into it. */ }
 				<div
-					className={ `cnl-section-modes__tint${
+					className={ `easel-section-modes__tint${
 						shownHoverId === pickedId && menuOpenFor !== pickedId
 							? ' is-picked'
 							: ''
 					}` }
 					style={ box }
 				/>
-				{ ! ( hasToolbar && shownHoverId === pickedId ) && (
-					<SectionTab
-						{ ...placeTab(
-							box,
-							hangsTabBelow( shownHoverId ),
-							frame.height
-						) }
-						isPart={ isPart }
-						layout={ isLayoutItem ? layoutName : null }
-						title={ title }
-					/>
-				) }
+				{ /* Core's toolbar names a picked section in Edit, and the
+				bar names every section but a header or footer in Compose. */ }
+				{ ! ( hasToolbar && shownHoverId === pickedId ) &&
+					! ( isComposing && showsBar && ! isPart ) && (
+						<SectionTab
+							{ ...placeTab(
+								box,
+								hangsTabBelow( shownHoverId ),
+								frame.height
+							) }
+							isPart={ isPart }
+							layout={ isLayoutItem ? layoutName : null }
+							title={ title }
+						/>
+					) }
 				<div { ...holdHover }>
 					{ showsAddSection &&
 						[
@@ -164,7 +161,7 @@ export function HoverChrome( {
 							[ box.top + box.height, index + 1 ],
 						].map( ( [ top, at ] ) => (
 							<Button
-								className="cnl-section-modes__add-section"
+								className="easel-section-modes__add-section"
 								icon={ plusIcon }
 								key={ at }
 								onClick={ () => openInlineAdd( at ) }
@@ -175,10 +172,7 @@ export function HoverChrome( {
 								} }
 								variant="primary"
 							>
-								{ __(
-									'Add section',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Add section', 'easel' ) }
 							</Button>
 						) ) }
 					{ showsBar && (
@@ -212,9 +206,7 @@ export function HoverChrome( {
 								)
 							}
 							onMode={ ( mode ) => {
-								if ( mode === MODE_ZOOM_IN ) {
-									zoomInTo( shownHoverId );
-								} else if ( mode === MODE_CONTENT ) {
+								if ( mode === MODE_CONTENT ) {
 									leaveCompose( () =>
 										enterMode( shownHoverId, mode )
 									);

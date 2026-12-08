@@ -11,7 +11,7 @@
  * than wp-admin's. New itself only opens its menu, and adding a user is left
  * to wp-admin's Users screen.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return string Admin colour scheme class.
  */
-function cnl_editor_get_admin_color_class() {
+function easel_editor_get_admin_color_class() {
 	$admin_color = get_user_option( 'admin_color' );
 
 	return 'admin-color-' . sanitize_html_class( $admin_color ? $admin_color : 'fresh' );
@@ -34,23 +34,23 @@ function cnl_editor_get_admin_color_class() {
  *
  * @return bool Whether the admin bar is rendered.
  */
-function cnl_editor_enable_admin_bar() {
+function easel_editor_enable_admin_bar() {
 	if ( ! is_admin_bar_showing() ) {
 		return false;
 	}
 
 	// The bar's menu toggle opens wp-admin's menu, which this page doesn't have.
 	remove_action( 'admin_bar_menu', 'wp_admin_bar_sidebar_toggle', 0 );
-	add_action( 'admin_bar_menu', 'cnl_editor_admin_bar_command_palette', 56 );
+	add_action( 'admin_bar_menu', 'easel_editor_admin_bar_command_palette', 56 );
 	// Late, after every plugin has added to New, so its items are there to change.
-	add_action( 'admin_bar_menu', 'cnl_editor_admin_bar_new_content', PHP_INT_MAX );
+	add_action( 'admin_bar_menu', 'easel_editor_admin_bar_new_content', PHP_INT_MAX );
 
 	wp_enqueue_script( 'admin-bar' );
 	wp_enqueue_style( 'admin-bar' );
 	wp_enqueue_style( 'colors' );
 
 	$css = <<<CSS
-body.admin-bar #create-not-learn-editor-app {
+body.admin-bar #easel-app {
 	position: fixed;
 	inset: var(--wp-admin--admin-bar--height, 0) 0 0;
 	height: auto !important;
@@ -81,15 +81,15 @@ CSS;
  *
  * @param WP_Admin_Bar $wp_admin_bar The admin bar.
  */
-function cnl_editor_admin_bar_command_palette( WP_Admin_Bar $wp_admin_bar ) {
+function easel_editor_admin_bar_command_palette( WP_Admin_Bar $wp_admin_bar ) {
 	if ( $wp_admin_bar->get_node( 'command-palette' ) ) {
 		return;
 	}
 
 	$user_agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
 	$shortcut   = preg_match( '/Macintosh|Mac OS X|Mac_PowerPC/i', $user_agent )
-		? _x( '⌘K', 'keyboard shortcut to open the command palette', 'create-not-learn-editor' )
-		: _x( 'Ctrl+K', 'keyboard shortcut to open the command palette', 'create-not-learn-editor' );
+		? _x( '⌘K', 'keyboard shortcut to open the command palette', 'easel' )
+		: _x( 'Ctrl+K', 'keyboard shortcut to open the command palette', 'easel' );
 
 	$wp_admin_bar->add_node(
 		array(
@@ -97,7 +97,7 @@ function cnl_editor_admin_bar_command_palette( WP_Admin_Bar $wp_admin_bar ) {
 			'title' => sprintf(
 				'<span class="ab-icon" aria-hidden="true"></span><span class="ab-label"><kbd>%s</kbd><span class="screen-reader-text"> %s</span></span>',
 				esc_html( $shortcut ),
-				esc_html__( 'Open command palette', 'create-not-learn-editor' )
+				esc_html__( 'Open command palette', 'easel' )
 			),
 			'href'  => '#',
 			'meta'  => array( 'class' => 'hide-if-no-js' ),
@@ -120,7 +120,7 @@ function cnl_editor_admin_bar_command_palette( WP_Admin_Bar $wp_admin_bar ) {
  *
  * @param WP_Admin_Bar $wp_admin_bar The admin bar.
  */
-function cnl_editor_admin_bar_new_content( WP_Admin_Bar $wp_admin_bar ) {
+function easel_editor_admin_bar_new_content( WP_Admin_Bar $wp_admin_bar ) {
 	if ( ! $wp_admin_bar->get_node( 'new-content' ) ) {
 		return;
 	}
@@ -135,7 +135,7 @@ function cnl_editor_admin_bar_new_content( WP_Admin_Bar $wp_admin_bar ) {
 		return;
 	}
 
-	foreach ( cnl_editor_get_content_post_types() as $post_type ) {
+	foreach ( easel_editor_get_content_post_types() as $post_type ) {
 		$id = 'new-' . $post_type->name;
 
 		if ( ! $wp_admin_bar->get_node( $id ) ) {
@@ -147,7 +147,7 @@ function cnl_editor_admin_bar_new_content( WP_Admin_Bar $wp_admin_bar ) {
 				'id'   => $id,
 				'href' => add_query_arg(
 					array(
-						'page' => 'create-not-learn-editor',
+						'page' => 'easel',
 						'p'    => rawurlencode( '/types/' . $post_type->name . '/list/all?add=1' ),
 					),
 					admin_url( 'admin.php' )

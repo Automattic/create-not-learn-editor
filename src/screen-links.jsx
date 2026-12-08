@@ -44,7 +44,7 @@ export default function ScreenLinks( { label, links } ) {
 	const navigate = useNavigate();
 
 	return (
-		<nav aria-label={ label } className="cnl-screen-links">
+		<nav aria-label={ label } className="easel-screen-links">
 			{ links.map(
 				( {
 					description,
@@ -60,8 +60,8 @@ export default function ScreenLinks( { label, links } ) {
 					<Button
 						className={
 							isAction
-								? 'cnl-screen-links__link is-action'
-								: 'cnl-screen-links__link'
+								? 'easel-screen-links__link is-action'
+								: 'easel-screen-links__link'
 						}
 						key={ title }
 						{ ...( href
@@ -83,19 +83,19 @@ export default function ScreenLinks( { label, links } ) {
 								} ) }
 					>
 						<Icon
-							className="cnl-screen-links__icon"
+							className="easel-screen-links__icon"
 							icon={ icon }
 						/>
-						<span className="cnl-screen-links__text">
-							<span className="cnl-screen-links__title">
+						<span className="easel-screen-links__text">
+							<span className="easel-screen-links__title">
 								{ title }
 							</span>
-							<span className="cnl-screen-links__description">
+							<span className="easel-screen-links__description">
 								{ description }
 							</span>
 						</span>
 						<Icon
-							className="cnl-screen-links__chevron"
+							className="easel-screen-links__chevron"
 							icon={
 								( href && externalIcon ) ||
 								( isAction ? plusIcon : chevronRightIcon )
@@ -103,10 +103,7 @@ export default function ScreenLinks( { label, links } ) {
 						/>
 						{ href && (
 							<span className="screen-reader-text">
-								{ __(
-									'(opens in a new tab)',
-									'create-not-learn-editor'
-								) }
+								{ __( '(opens in a new tab)', 'easel' ) }
 							</span>
 						) }
 					</Button>

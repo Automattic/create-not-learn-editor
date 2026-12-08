@@ -6,22 +6,22 @@
  * `wp eval-file`. Each version of the demo runs once per site: a version
  * number in the options table records which have, so later starts only add
  * what is new, and leave anything changed on the site since alone. Delete the
- * `cnl_demo_site_version` option to run it all again.
+ * `easel_demo_site_version` option to run it all again.
  *
  * Everything it adds is additive. It never overwrites a page someone has
  * changed, and only takes over the front page when the site still shows its
  * latest posts there, or a blank Home page from the editor's setup step.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const CNL_DEMO_SITE_VERSION = 4;
+const EASEL_DEMO_SITE_VERSION = 4;
 
-$cnl_demo_installed_version = (int) get_option( 'cnl_demo_site_version' );
+$easel_demo_installed_version = (int) get_option( 'easel_demo_site_version' );
 
-if ( $cnl_demo_installed_version >= CNL_DEMO_SITE_VERSION ) {
+if ( $easel_demo_installed_version >= EASEL_DEMO_SITE_VERSION ) {
 	WP_CLI::log( 'Demo site already set up, leaving it alone.' );
 	return;
 }
@@ -38,7 +38,7 @@ require_once ABSPATH . 'wp-admin/includes/image.php';
  *
  * @return int User ID, or 0 if the site has no administrator.
  */
-function cnl_demo_author_id() {
+function easel_demo_author_id() {
 	$administrators = get_users(
 		array(
 			'role'    => 'administrator',
@@ -53,7 +53,7 @@ function cnl_demo_author_id() {
 
 // `wp eval-file` runs as nobody, and posts take their author from whoever is
 // logged in, so the demo's posts and pages would have no author.
-wp_set_current_user( cnl_demo_author_id() );
+wp_set_current_user( easel_demo_author_id() );
 
 /**
  * Block markup that renders the given theme patterns in order.
@@ -61,7 +61,7 @@ wp_set_current_user( cnl_demo_author_id() );
  * @param string[] $slugs Pattern slugs, without the `mainstay/` prefix.
  * @return string Block markup.
  */
-function cnl_demo_patterns( $slugs ) {
+function easel_demo_patterns( $slugs ) {
 	return implode(
 		"\n\n",
 		array_map(
@@ -81,7 +81,7 @@ function cnl_demo_patterns( $slugs ) {
  *
  * @return array[] Slug, title and pattern slugs of each page, in menu order.
  */
-function cnl_demo_pages() {
+function easel_demo_pages() {
 	return array(
 		array(
 			'slug'     => 'home',
@@ -120,7 +120,7 @@ function cnl_demo_pages() {
  * @param int    $menu_order Position in automatic menus.
  * @return int Page ID, or 0 on failure.
  */
-function cnl_demo_page( $slug, $title, $content, $menu_order ) {
+function easel_demo_page( $slug, $title, $content, $menu_order ) {
 	$page = get_page_by_path( $slug, OBJECT, 'page' );
 
 	if ( $page ) {
@@ -170,7 +170,7 @@ function cnl_demo_page( $slug, $title, $content, $menu_order ) {
  * @param array  $args Optional `title` and `date` (local time, MySQL format).
  * @return int Attachment ID, or 0 on failure.
  */
-function cnl_demo_attachment( $name, $alt, $args = array() ) {
+function easel_demo_attachment( $name, $alt, $args = array() ) {
 	$existing = get_posts(
 		array(
 			'post_type'   => 'attachment',
@@ -224,7 +224,7 @@ function cnl_demo_attachment( $name, $alt, $args = array() ) {
  *
  * @param array $post Slug, title, excerpt, content, date, category, image and alt.
  */
-function cnl_demo_post( $post ) {
+function easel_demo_post( $post ) {
 	if ( get_page_by_path( $post['slug'], OBJECT, 'post' ) ) {
 		return;
 	}
@@ -253,7 +253,7 @@ function cnl_demo_post( $post ) {
 		return;
 	}
 
-	$attachment_id = cnl_demo_attachment( $post['image'], $post['alt'] );
+	$attachment_id = easel_demo_attachment( $post['image'], $post['alt'] );
 
 	if ( $attachment_id ) {
 		set_post_thumbnail( $post_id, $attachment_id );
@@ -266,7 +266,7 @@ function cnl_demo_post( $post ) {
  * @param string[] $paragraphs Paragraph text.
  * @return string Block markup.
  */
-function cnl_demo_paragraphs( $paragraphs ) {
+function easel_demo_paragraphs( $paragraphs ) {
 	return implode(
 		"\n\n",
 		array_map(
@@ -283,7 +283,7 @@ function cnl_demo_paragraphs( $paragraphs ) {
  * No menu is added, so the theme's Navigation blocks fall back to WordPress's
  * default page list.
  */
-function cnl_demo_content() {
+function easel_demo_content() {
 	switch_theme( 'mainstay' );
 
 	update_option( 'blogname', 'Fernhouse' );
@@ -292,8 +292,8 @@ function cnl_demo_content() {
 	// The pages, as stacks of theme sections.
 	$home_id = 0;
 
-	foreach ( cnl_demo_pages() as $menu_order => $page ) {
-		$page_id = cnl_demo_page( $page['slug'], $page['title'], cnl_demo_patterns( $page['patterns'] ), $menu_order );
+	foreach ( easel_demo_pages() as $menu_order => $page ) {
+		$page_id = easel_demo_page( $page['slug'], $page['title'], easel_demo_patterns( $page['patterns'] ), $menu_order );
 
 		if ( 'home' === $page['slug'] ) {
 			$home_id = $page_id;
@@ -329,7 +329,7 @@ function cnl_demo_content() {
 			'image'    => 'trowel-and-soil',
 			'alt'      => 'A trowel, a pot and fresh compost on a table',
 			'date'     => '2026-09-28 09:00:00',
-			'content'  => cnl_demo_paragraphs(
+			'content'  => easel_demo_paragraphs(
 				array(
 					'Most plants want a new pot every year or two, when roots start to circle the bottom or poke out of the drainage holes. Go up one size, no more. A pot that is too big holds water the roots can\'t reach yet, and that is how rot starts.',
 					'Water the day before, so the root ball slides out in one piece. Loosen the outer roots with your fingers, sit the plant at the same depth it was before, and fill around it with fresh compost. Press it down gently and water it in.',
@@ -345,7 +345,7 @@ function cnl_demo_content() {
 			'image'    => 'hands-in-soil',
 			'alt'      => 'Two hands holding a scoop of dark soil',
 			'date'     => '2026-10-02 09:00:00',
-			'content'  => cnl_demo_paragraphs(
+			'content'  => easel_demo_paragraphs(
 				array(
 					'This season we are running our terrarium mornings every other Saturday, wreath making from the middle of November, and something new: a Thursday evening class for people who have never kept a plant alive.',
 					'Every workshop is eight people at most, with tea, cake and everything you need included. You take home what you make.',
@@ -361,7 +361,7 @@ function cnl_demo_content() {
 			'image'    => 'cornflowers',
 			'alt'      => 'A bunch of bright blue cornflowers',
 			'date'     => '2026-10-09 09:00:00',
-			'content'  => cnl_demo_paragraphs(
+			'content'  => easel_demo_paragraphs(
 				array(
 					'Every week our growers send a list, and every week we order more than we meant to. This month it has been cornflowers, the last of the dahlias, and carnations, which we used to walk straight past.',
 					'Grown locally and cut the day before, they last far longer than you would think. Strip the lower leaves, recut the stems at an angle and change the water every couple of days.',
@@ -372,7 +372,7 @@ function cnl_demo_content() {
 	);
 
 	foreach ( $demo_posts as $demo_post ) {
-		cnl_demo_post( $demo_post );
+		easel_demo_post( $demo_post );
 	}
 
 }
@@ -382,7 +382,7 @@ function cnl_demo_content() {
  * library. Photos already there, such as the posts' featured images, are
  * left as they are.
  */
-function cnl_demo_media_library() {
+function easel_demo_media_library() {
 	$photos = array(
 		'aloe-in-white-pot'    => 'A small aloe in a white square pot',
 		'bakery-counter'       => 'A bakery counter piled with loaves and pastries',
@@ -430,12 +430,12 @@ function cnl_demo_media_library() {
 			$args['title'] = 'Portrait of ' . ucfirst( substr( $name, strlen( 'portrait-' ) ) );
 		}
 
-		cnl_demo_attachment( $name, $alt, $args );
+		easel_demo_attachment( $name, $alt, $args );
 	}
 
 	// Only added to the library, not set as the site logo, so picking one is
 	// still left to whoever is trying the editor.
-	cnl_demo_attachment(
+	easel_demo_attachment(
 		'logo',
 		'Fernhouse',
 		array(
@@ -466,7 +466,7 @@ function cnl_demo_media_library() {
  * pages still exactly as it left them get their new sections. Pages changed
  * since are left alone.
  */
-function cnl_demo_page_sections() {
+function easel_demo_page_sections() {
 	$version_1_patterns = array(
 		'home'      => array( 'hero-split', 'services-cards', 'about-story', 'gallery-mosaic', 'testimonial-large', 'events-list', 'posts-latest', 'cta-banner' ),
 		'about'     => array( 'hero-centred', 'text-statement', 'about-values', 'about-stats', 'team-grid', 'testimonials-grid' ),
@@ -474,18 +474,18 @@ function cnl_demo_page_sections() {
 		'visit'     => array( 'contact-split', 'contact-details', 'services-list', 'text-faq' ),
 	);
 
-	foreach ( cnl_demo_pages() as $page ) {
+	foreach ( easel_demo_pages() as $page ) {
 		if ( ! isset( $version_1_patterns[ $page['slug'] ] ) ) {
 			continue;
 		}
 
 		$existing = get_page_by_path( $page['slug'], OBJECT, 'page' );
 
-		if ( $existing && cnl_demo_patterns( $version_1_patterns[ $page['slug'] ] ) === $existing->post_content ) {
+		if ( $existing && easel_demo_patterns( $version_1_patterns[ $page['slug'] ] ) === $existing->post_content ) {
 			wp_update_post(
 				array(
 					'ID'           => $existing->ID,
-					'post_content' => cnl_demo_patterns( $page['patterns'] ),
+					'post_content' => easel_demo_patterns( $page['patterns'] ),
 				)
 			);
 		}
@@ -496,10 +496,10 @@ function cnl_demo_page_sections() {
  * Version 4: give the posts and pages earlier versions added an author, as
  * they were added with none. Only posts and pages without an author change.
  */
-function cnl_demo_post_authors() {
+function easel_demo_post_authors() {
 	global $wpdb;
 
-	$author_id = cnl_demo_author_id();
+	$author_id = easel_demo_author_id();
 
 	if ( ! $author_id ) {
 		return;
@@ -515,22 +515,22 @@ function cnl_demo_post_authors() {
 	}
 }
 
-if ( $cnl_demo_installed_version < 1 ) {
-	cnl_demo_content();
+if ( $easel_demo_installed_version < 1 ) {
+	easel_demo_content();
 }
 
-if ( $cnl_demo_installed_version < 2 ) {
-	cnl_demo_media_library();
+if ( $easel_demo_installed_version < 2 ) {
+	easel_demo_media_library();
 }
 
-if ( $cnl_demo_installed_version < 3 ) {
-	cnl_demo_page_sections();
+if ( $easel_demo_installed_version < 3 ) {
+	easel_demo_page_sections();
 }
 
-if ( $cnl_demo_installed_version < 4 ) {
-	cnl_demo_post_authors();
+if ( $easel_demo_installed_version < 4 ) {
+	easel_demo_post_authors();
 }
 
-update_option( 'cnl_demo_site_version', CNL_DEMO_SITE_VERSION );
+update_option( 'easel_demo_site_version', EASEL_DEMO_SITE_VERSION );
 
 WP_CLI::success( 'Set up the Fernhouse demo site with the Mainstay theme.' );

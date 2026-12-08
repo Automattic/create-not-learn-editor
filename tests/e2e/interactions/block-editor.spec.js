@@ -34,13 +34,13 @@ async function watchStartPatterns( page ) {
 				.querySelector( selector )
 				?.closest( '.components-modal__screen-overlay' );
 
-		window.__cnlStartPatterns = openings;
+		window.__easelStartPatterns = openings;
 
 		new window.MutationObserver( () => {
 			const overlay = findOverlay();
 
-			if ( overlay && ! overlay.dataset.cnlSeen ) {
-				overlay.dataset.cnlSeen = 'true';
+			if ( overlay && ! overlay.dataset.easelSeen ) {
+				overlay.dataset.easelSeen = 'true';
 				openings.push( { visible: false } );
 			}
 		} ).observe( document, { childList: true, subtree: true } );
@@ -76,7 +76,7 @@ async function createEmptyPage( rest ) {
 }
 
 function getStartPatternsOpenings( page ) {
-	return page.evaluate( () => window.__cnlStartPatterns );
+	return page.evaluate( () => window.__easelStartPatterns );
 }
 
 /**
@@ -261,7 +261,7 @@ test.describe( 'Drag from anywhere', () => {
 
 		await paragraph.hover();
 
-		await expect( paragraph ).toHaveClass( /cnl-drag-from-anywhere/ );
+		await expect( paragraph ).toHaveClass( /easel-drag-from-anywhere/ );
 		await expect( paragraph ).toHaveCSS( 'cursor', 'grab' );
 	} );
 
@@ -399,16 +399,16 @@ test.describe( 'Drag from anywhere on a page', () => {
 
 		// Before a section is opened, a press picks it.
 		await alphaOne.hover( { force: true } );
-		await expect( alphaOne ).not.toHaveClass( /cnl-drag-from-anywhere/ );
+		await expect( alphaOne ).not.toHaveClass( /easel-drag-from-anywhere/ );
 
 		// Clicked into, at Alpha two., so Alpha one. isn't the block being
 		// edited, whose text a drag selects instead.
 		await clickIntoSection( page, canvas.getByText( 'Alpha two.' ) );
 
 		await alphaOne.hover( { force: true } );
-		await expect( alphaOne ).toHaveClass( /cnl-drag-from-anywhere/ );
+		await expect( alphaOne ).toHaveClass( /easel-drag-from-anywhere/ );
 		await betaOne.hover( { force: true } );
-		await expect( betaOne ).not.toHaveClass( /cnl-drag-from-anywhere/ );
+		await expect( betaOne ).not.toHaveClass( /easel-drag-from-anywhere/ );
 
 		const from = await alphaOne.boundingBox();
 		const target = await canvas.getByText( 'Alpha two.' ).boundingBox();

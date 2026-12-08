@@ -37,8 +37,8 @@ import { Flyout, useSearchLabel } from './menu-search';
 import { useLeaveFocus } from './toolbar-menu';
 
 const LABELS = {
-	text: __( 'Text color', 'create-not-learn-editor' ),
-	background: __( 'Background color', 'create-not-learn-editor' ),
+	text: __( 'Text color', 'easel' ),
+	background: __( 'Background color', 'easel' ),
 };
 
 /**
@@ -227,8 +227,8 @@ function Swatch( { color } ) {
 		<span
 			className={
 				color
-					? 'cnl-block-options__swatch'
-					: 'cnl-block-options__swatch is-unknown'
+					? 'easel-block-options__swatch'
+					: 'easel-block-options__swatch is-unknown'
 			}
 			style={ { background: color ?? undefined } }
 			aria-hidden="true"
@@ -266,7 +266,7 @@ export function ColorSubmenu( {
 	const options = [
 		{
 			value: NONE,
-			label: __( 'Default', 'create-not-learn-editor' ),
+			label: __( 'Default', 'easel' ),
 			color: canvas.initial,
 		},
 		...choices.map( ( choice ) => ( {
@@ -280,13 +280,13 @@ export function ColorSubmenu( {
 	return (
 		<Flyout
 			label={ LABELS[ kind ] }
-			popupClassName="cnl-block-options__colors"
+			popupClassName="easel-block-options__colors"
 			trigger={
 				<Menu.SubmenuTrigger
 					prefix={ <Swatch color={ color ?? canvas.initial } /> }
 					suffix={
 						value === CUSTOM
-							? __( 'Custom', 'create-not-learn-editor' )
+							? __( 'Custom', 'easel' )
 							: options.find(
 									( option ) => option.value === value
 								)?.label
@@ -365,10 +365,7 @@ function ColorItems( {
 						suffix={
 							option.choice &&
 							isChoiceHardToRead( kind, option.color, canvas )
-								? __(
-										'Hard to read',
-										'create-not-learn-editor'
-									)
+								? __( 'Hard to read', 'easel' )
 								: undefined
 						}
 					>
@@ -380,12 +377,10 @@ function ColorItems( {
 				<>
 					<Menu.Separator />
 					<Menu.Item
-						label={ searchLabel(
-							__( 'Custom', 'create-not-learn-editor' )
-						) }
+						label={ searchLabel( __( 'Custom', 'easel' ) ) }
 						prefix={
 							<span
-								className="cnl-block-options__swatch is-wheel"
+								className="easel-block-options__swatch is-wheel"
 								aria-hidden="true"
 							/>
 						}
@@ -400,7 +395,7 @@ function ColorItems( {
 						} }
 					>
 						<Menu.ItemLabel>
-							{ __( 'Custom…', 'create-not-learn-editor' ) }
+							{ __( 'Custom…', 'easel' ) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 				</>
@@ -440,7 +435,7 @@ export function ColorPickerPopover( {
 	return (
 		<Popover
 			anchor={ anchor }
-			className="cnl-block-options__color-picker"
+			className="easel-block-options__color-picker"
 			placement="bottom-start"
 			offset={ 8 }
 			focusOnMount="firstElement"
@@ -450,7 +445,7 @@ export function ColorPickerPopover( {
 			} }
 			onFocusOutside={ onClose }
 		>
-			<div className="cnl-block-options__color-picker-content">
+			<div className="easel-block-options__color-picker-content">
 				<Text render={ <h2 /> } variant="heading-sm">
 					{ LABELS[ kind ] }
 				</Text>
@@ -466,7 +461,7 @@ export function ColorPickerPopover( {
 				/>
 				{ isChoiceHardToRead( kind, color, canvas ) && (
 					<Text
-						className="cnl-color-well__note"
+						className="easel-color-well__note"
 						render={ <p /> }
 						variant="body-sm"
 					>
@@ -474,11 +469,11 @@ export function ColorPickerPopover( {
 						{ kind === 'text'
 							? __(
 									'This color may be hard to read on the background.',
-									'create-not-learn-editor'
+									'easel'
 								)
 							: __(
 									'Text may be hard to read on this color.',
-									'create-not-learn-editor'
+									'easel'
 								) }
 					</Text>
 				) }

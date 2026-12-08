@@ -85,13 +85,13 @@ class RestClient {
 
 	/**
 	 * Set some of the editor's own preferences for the logged-in user, the
-	 * `create-not-learn-editor` scope of core's persisted preferences, and put
+	 * `easel` scope of core's persisted preferences, and put
 	 * them all back when the test ends.
 	 *
 	 * @param {Object} changes Preferences to set, by name.
 	 */
 	async setEditorPreferences( changes ) {
-		const scope = 'create-not-learn-editor';
+		const scope = 'easel';
 		const user = await this.fetch( '/wp/v2/users/me', {
 			params: { context: 'edit' },
 		} );

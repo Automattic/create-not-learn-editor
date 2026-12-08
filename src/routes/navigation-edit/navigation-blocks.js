@@ -37,13 +37,13 @@ function getNavigationItemLabel( block ) {
 
 	switch ( getBlockName( block ) ) {
 		case 'core/home-link':
-			return __( 'Home', 'create-not-learn-editor' );
+			return __( 'Home', 'easel' );
 		case 'core/navigation-submenu':
-			return __( 'Submenu', 'create-not-learn-editor' );
+			return __( 'Submenu', 'easel' );
 		case 'core/navigation-link':
-			return __( 'Link', 'create-not-learn-editor' );
+			return __( 'Link', 'easel' );
 		default:
-			return __( 'Menu item', 'create-not-learn-editor' );
+			return __( 'Menu item', 'easel' );
 	}
 }
 
@@ -198,7 +198,7 @@ function getNavigationPageTitle( page ) {
 		return decodeEntities( title.replace( /<[^>]*>/g, '' ) ).trim();
 	}
 
-	return __( '(no title)', 'create-not-learn-editor' );
+	return __( '(no title)', 'easel' );
 }
 
 function appendNavigationBlocksToContent( content, blocksToAppend ) {

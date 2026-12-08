@@ -15,7 +15,7 @@ const {
  */
 function getGridColumnCount( picker ) {
 	return picker
-		.locator( '.cnl-add-page-layout-grid' )
+		.locator( '.easel-add-page-layout-grid' )
 		.first()
 		.evaluate(
 			( element ) =>
@@ -34,7 +34,7 @@ test.describe( 'Add a page interactions', () => {
 
 		picker = page.getByRole( 'dialog', { name: 'Add a page' } );
 		await expect(
-			picker.locator( '.cnl-add-page-layout-card' ).first()
+			picker.locator( '.easel-add-page-layout-card' ).first()
 		).toBeVisible( { timeout: 15000 } );
 	} );
 
@@ -63,7 +63,7 @@ test.describe( 'Add a page interactions', () => {
 		await picker.getByRole( 'radio', { name: 'Large previews' } ).click();
 		await expect.poll( () => getGridColumnCount( picker ) ).toBe( 1 );
 		await expect(
-			picker.locator( '.cnl-add-page-layout-card' )
+			picker.locator( '.easel-add-page-layout-card' )
 		).toHaveCount( 1 );
 
 		await picker.getByRole( 'radio', { name: 'Medium previews' } ).click();
@@ -75,7 +75,7 @@ test.describe( 'Add a page interactions', () => {
 
 	test( 'scrolls a design preview without scrolling the rest', async () => {
 		const preview = picker
-			.locator( '.cnl-add-page-layout-preview-page' )
+			.locator( '.easel-add-page-layout-preview-page' )
 			.first();
 
 		// Designs load in, so wait until there is something to scroll.
@@ -98,7 +98,7 @@ test.describe( 'Add a page interactions', () => {
 		page,
 	} ) => {
 		await picker
-			.locator( '.cnl-add-page-layout-card' )
+			.locator( '.easel-add-page-layout-card' )
 			.first()
 			.getByRole( 'button', { name: 'Use design' } )
 			.click();
@@ -113,7 +113,7 @@ test.describe( 'Add a page interactions', () => {
 					(
 						await getFrameTexts(
 							page,
-							'.cnl-add-page-form__preview iframe'
+							'.easel-add-page-form__preview iframe'
 						)
 					).some( ( text ) => text.includes( title ) ),
 				{ timeout: 20000 }
@@ -155,7 +155,7 @@ test.describe( 'Add a page interactions', () => {
 			timeout: 15000,
 		} );
 		await expect(
-			page.locator( '.cnl-editor-homepage-document__title' )
+			page.locator( '.easel-editor-homepage-document__title' )
 		).toHaveText( title, { timeout: 15000 } );
 	} );
 

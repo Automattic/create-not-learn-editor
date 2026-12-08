@@ -48,20 +48,17 @@ const GROUPS = [
 		id: 'site-wide',
 		isSiteWide: true,
 		icon: symbolFilledIcon,
-		title: __( 'Site-wide changes', 'create-not-learn-editor' ),
-		description: __(
-			'These change every page of your site.',
-			'create-not-learn-editor'
-		),
+		title: __( 'Site-wide changes', 'easel' ),
+		description: __( 'These change every page of your site.', 'easel' ),
 	},
 	{
 		id: 'page',
 		isSiteWide: false,
 		icon: pageIcon,
-		title: __( 'Page changes', 'create-not-learn-editor' ),
+		title: __( 'Page changes', 'easel' ),
 		description: __(
 			'These change only the page or post they were made on.',
-			'create-not-learn-editor'
+			'easel'
 		),
 	},
 ];
@@ -86,7 +83,7 @@ function ChangeGroup( { group, changes, leftOut, onToggle, onDiscard } ) {
 		setIsExpanded( true );
 		window.requestAnimationFrame( () => {
 			listRef.current
-				?.querySelectorAll( '.cnl-review-changes__discard' )
+				?.querySelectorAll( '.easel-review-changes__discard' )
 				[ VISIBLE_CHANGES ]?.focus();
 		} );
 	};
@@ -97,12 +94,12 @@ function ChangeGroup( { group, changes, leftOut, onToggle, onDiscard } ) {
 	return (
 		<Scope>
 			<section
-				className={ `cnl-review-changes__group is-${ group.id }` }
+				className={ `easel-review-changes__group is-${ group.id }` }
 				aria-labelledby={ headingId }
 			>
-				<div className="cnl-review-changes__group-header">
+				<div className="easel-review-changes__group-header">
 					<Icon
-						className="cnl-review-changes__group-icon"
+						className="easel-review-changes__group-icon"
 						icon={ group.icon }
 						size={ 24 }
 					/>
@@ -111,29 +108,29 @@ function ChangeGroup( { group, changes, leftOut, onToggle, onDiscard } ) {
 							id={ headingId }
 							render={ <h3 /> }
 							variant="heading-md"
-							className="cnl-review-changes__group-title"
+							className="easel-review-changes__group-title"
 						>
 							{ group.title }
-							<span className="cnl-review-changes__group-count">
+							<span className="easel-review-changes__group-count">
 								{ changes.length }
 							</span>
 						</Text>
 						<Text
-							className="cnl-review-changes__group-description"
+							className="easel-review-changes__group-description"
 							variant="body-sm"
 						>
 							{ group.description }
 						</Text>
 					</div>
 				</div>
-				<ul className="cnl-review-changes__list" ref={ listRef }>
+				<ul className="easel-review-changes__list" ref={ listRef }>
 					{ visibleChanges.map( ( change ) => (
 						<li
 							key={ change.id }
-							className="cnl-review-changes__item"
+							className="easel-review-changes__item"
 						>
 							<CheckboxControl
-								className="cnl-review-changes__text"
+								className="easel-review-changes__text"
 								__nextHasNoMarginBottom
 								label={ change.label }
 								help={ change.detail }
@@ -143,27 +140,24 @@ function ChangeGroup( { group, changes, leftOut, onToggle, onDiscard } ) {
 								}
 							/>
 							<Button
-								className="cnl-review-changes__discard"
+								className="easel-review-changes__discard"
 								variant="tertiary"
 								size="compact"
 								onClick={ () => onDiscard( change ) }
 								aria-label={ sprintf(
 									/* translators: %s: What was changed, like "Site name". */
-									__(
-										'Discard change to %s',
-										'create-not-learn-editor'
-									),
+									__( 'Discard change to %s', 'easel' ),
 									change.label
 								) }
 							>
-								{ __( 'Discard', 'create-not-learn-editor' ) }
+								{ __( 'Discard', 'easel' ) }
 							</Button>
 						</li>
 					) ) }
 				</ul>
 				{ hiddenCount > 0 && (
 					<Button
-						className="cnl-review-changes__show-more"
+						className="easel-review-changes__show-more"
 						variant="link"
 						onClick={ showAll }
 					>
@@ -173,7 +167,7 @@ function ChangeGroup( { group, changes, leftOut, onToggle, onDiscard } ) {
 								'Show %d more change',
 								'Show %d more changes',
 								hiddenCount,
-								'create-not-learn-editor'
+								'easel'
 							),
 							hiddenCount
 						) }
@@ -211,7 +205,7 @@ function ChangeGroups( { changes, leftOut, onToggle, onDiscard } ) {
 		}
 
 		const buttons =
-			ref.current?.querySelectorAll( '.cnl-review-changes__discard' ) ??
+			ref.current?.querySelectorAll( '.easel-review-changes__discard' ) ??
 			[];
 		buttons[
 			Math.min( discardedIndex.current, buttons.length - 1 )
@@ -220,7 +214,7 @@ function ChangeGroups( { changes, leftOut, onToggle, onDiscard } ) {
 	}, [ changes.length ] );
 
 	return (
-		<div className="cnl-review-changes__groups" ref={ ref }>
+		<div className="easel-review-changes__groups" ref={ ref }>
 			{ grouped.map( ( { group, changes: groupChanges } ) => (
 				<ChangeGroup
 					key={ group.id }
@@ -295,12 +289,9 @@ export function ReviewChanges( {
 
 	const onDiscardAll = () => {
 		discardAll();
-		createSuccessNotice(
-			__( 'Changes discarded.', 'create-not-learn-editor' ),
-			{
-				type: 'snackbar',
-			}
-		);
+		createSuccessNotice( __( 'Changes discarded.', 'easel' ), {
+			type: 'snackbar',
+		} );
 	};
 
 	if ( isConfirmingDiscard ) {
@@ -309,10 +300,10 @@ export function ReviewChanges( {
 				// A new dialog for each step, so focus moves into it: here
 				// onto Keep changes, the safe choice.
 				key="discard"
-				title={ __( 'Discard changes?', 'create-not-learn-editor' ) }
+				title={ __( 'Discard changes?', 'easel' ) }
 				onRequestClose={ onClose }
 				size="small"
-				className="cnl-review-changes"
+				className="easel-review-changes"
 				focusOnMount="firstContentElement"
 			>
 				<Stack direction="column" gap="xl">
@@ -323,13 +314,13 @@ export function ReviewChanges( {
 								'Your %d unsaved change will be lost, and your site goes back to how visitors see it now. This can’t be undone.',
 								'All %d unsaved changes will be lost, and your site goes back to how visitors see it now. This can’t be undone.',
 								count,
-								'create-not-learn-editor'
+								'easel'
 							),
 							count
 						) }
 					</Text>
-					<div className="cnl-review-changes__footer">
-						<div className="cnl-review-changes__footer-end">
+					<div className="easel-review-changes__footer">
+						<div className="easel-review-changes__footer-end">
 							<Button
 								__next40pxDefaultSize
 								variant="tertiary"
@@ -337,10 +328,7 @@ export function ReviewChanges( {
 									setIsConfirmingDiscard( false )
 								}
 							>
-								{ __(
-									'Keep changes',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Keep changes', 'easel' ) }
 							</Button>
 							<Button
 								__next40pxDefaultSize
@@ -348,10 +336,7 @@ export function ReviewChanges( {
 								isDestructive
 								onClick={ onDiscardAll }
 							>
-								{ __(
-									'Discard changes',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Discard changes', 'easel' ) }
 							</Button>
 						</div>
 					</div>
@@ -365,23 +350,23 @@ export function ReviewChanges( {
 			key="review"
 			title={
 				isPublishing
-					? __( 'Publish changes', 'create-not-learn-editor' )
-					: __( 'Review changes', 'create-not-learn-editor' )
+					? __( 'Publish changes', 'easel' )
+					: __( 'Review changes', 'easel' )
 			}
 			onRequestClose={ onClose }
 			size="medium"
-			className="cnl-review-changes"
+			className="easel-review-changes"
 		>
 			<Stack direction="column" gap="xl">
-				<Text className="cnl-review-changes__intro">
+				<Text className="easel-review-changes__intro">
 					{ isPublishing
 						? __(
 								'Visitors see these once you publish them. Untick any you want to keep working on, or discard any you don’t want.',
-								'create-not-learn-editor'
+								'easel'
 							)
 						: __(
 								'Visitors see these once you save them. Untick any you want to keep working on, or discard any you don’t want.',
-								'create-not-learn-editor'
+								'easel'
 							) }
 				</Text>
 				<ChangeGroups
@@ -390,7 +375,7 @@ export function ReviewChanges( {
 					onToggle={ onToggle }
 					onDiscard={ discard }
 				/>
-				<div className="cnl-review-changes__footer">
+				<div className="easel-review-changes__footer">
 					<Button
 						__next40pxDefaultSize
 						variant="tertiary"
@@ -399,15 +384,15 @@ export function ReviewChanges( {
 						disabled={ isSaving }
 						accessibleWhenDisabled
 					>
-						{ __( 'Discard all', 'create-not-learn-editor' ) }
+						{ __( 'Discard all', 'easel' ) }
 					</Button>
-					<div className="cnl-review-changes__footer-end">
+					<div className="easel-review-changes__footer-end">
 						<Button
 							__next40pxDefaultSize
 							variant="tertiary"
 							onClick={ onClose }
 						>
-							{ __( 'Cancel', 'create-not-learn-editor' ) }
+							{ __( 'Cancel', 'easel' ) }
 						</Button>
 						<Button
 							__next40pxDefaultSize
@@ -424,7 +409,7 @@ export function ReviewChanges( {
 											'Publish %d change',
 											'Publish %d changes',
 											saveCount,
-											'create-not-learn-editor'
+											'easel'
 										),
 										saveCount
 									)
@@ -434,7 +419,7 @@ export function ReviewChanges( {
 											'Save %d change',
 											'Save %d changes',
 											saveCount,
-											'create-not-learn-editor'
+											'easel'
 										),
 										saveCount
 									) }

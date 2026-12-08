@@ -36,17 +36,17 @@ export function Publish() {
 					'%d unpublished change',
 					'%d unpublished changes',
 					count,
-					'create-not-learn-editor'
+					'easel'
 				),
 				count
 			)
-		: __( 'Nothing to publish', 'create-not-learn-editor' );
+		: __( 'Nothing to publish', 'easel' );
 
 	return (
 		<>
 			<Button
 				__next40pxDefaultSize
-				className="cnl-publish"
+				className="easel-publish"
 				variant="primary"
 				icon={ cloudUploadIcon }
 				onClick={ () => setIsReviewOpen( true ) }
@@ -55,13 +55,13 @@ export function Publish() {
 				isBusy={ isSaving }
 				description={ status }
 			>
-				<span className="cnl-publish__label">
+				<span className="easel-publish__label">
 					{ isSaving
-						? __( 'Publishing…', 'create-not-learn-editor' )
-						: __( 'Publish', 'create-not-learn-editor' ) }
+						? __( 'Publishing…', 'easel' )
+						: __( 'Publish', 'easel' ) }
 				</span>
 				{ count > 0 && (
-					<span className="cnl-publish__count" aria-hidden="true">
+					<span className="easel-publish__count" aria-hidden="true">
 						{ count }
 					</span>
 				) }

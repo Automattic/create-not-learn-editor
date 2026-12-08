@@ -2,7 +2,7 @@
 /**
  * Admin page registration and rendering.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,31 +10,31 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register admin page hooks.
  */
-function cnl_editor_register_admin_page_hooks() {
-	add_action( 'admin_menu', 'cnl_editor_register_admin_menu' );
-	add_action( 'admin_init', 'cnl_editor_intercept_full_page_render' );
+function easel_editor_register_admin_page_hooks() {
+	add_action( 'admin_menu', 'easel_editor_register_admin_menu' );
+	add_action( 'admin_init', 'easel_editor_intercept_full_page_render' );
 }
 
 /**
  * Register the hidden full-page editor and visible Appearance link.
  */
-function cnl_editor_register_admin_menu() {
-	$GLOBALS['cnl_editor_admin_hook'] = add_submenu_page(
+function easel_editor_register_admin_menu() {
+	$GLOBALS['easel_editor_admin_hook'] = add_submenu_page(
 		'nothing',
-		__( 'Create Not Learn Editor', 'create-not-learn-editor' ),
-		__( 'Create Not Learn Editor', 'create-not-learn-editor' ),
+		__( 'Easel', 'easel' ),
+		__( 'Easel', 'easel' ),
 		'edit_theme_options',
-		CNL_EDITOR_SLUG,
-		'cnl_editor_render_full_page'
+		EASEL_EDITOR_SLUG,
+		'easel_editor_render_full_page'
 	);
 
 	global $submenu;
 
 	if ( isset( $submenu['themes.php'] ) ) {
 		$submenu['themes.php'][] = array(
-			__( 'Create Not Learn', 'create-not-learn-editor' ),
+			__( 'Easel', 'easel' ),
 			'edit_theme_options',
-			'admin.php?page=' . CNL_EDITOR_SLUG,
+			'admin.php?page=' . EASEL_EDITOR_SLUG,
 		);
 	}
 }
@@ -44,7 +44,7 @@ function cnl_editor_register_admin_menu() {
  *
  * @return bool Whether this is the full-page editor request.
  */
-function cnl_editor_is_full_page_request() {
+function easel_editor_is_full_page_request() {
 	// `admin_init` fires for `admin-ajax.php` and `admin-post.php` too.
 	if ( wp_doing_ajax() || 'admin.php' !== ( $GLOBALS['pagenow'] ?? '' ) ) {
 		return false;
@@ -57,30 +57,30 @@ function cnl_editor_is_full_page_request() {
 	 *
 	 * @param bool $is_full_page Whether `admin.php` was asked for the editor's page.
 	 */
-	return (bool) apply_filters( CNL_EDITOR_SLUG . '_is_full_page_request', CNL_EDITOR_SLUG === $page );
+	return (bool) apply_filters( EASEL_EDITOR_SLUG . '_is_full_page_request', EASEL_EDITOR_SLUG === $page );
 }
 
 /**
  * Render the full-page editor before WordPress prints the standard admin shell.
  */
-function cnl_editor_intercept_full_page_render() {
-	if ( cnl_editor_is_full_page_request() ) {
-		cnl_editor_render_full_page();
+function easel_editor_intercept_full_page_render() {
+	if ( easel_editor_is_full_page_request() ) {
+		easel_editor_render_full_page();
 	}
 }
 
 /**
  * Render the editor as a generated full-page admin document.
  */
-function cnl_editor_render_full_page() {
+function easel_editor_render_full_page() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'create-not-learn-editor' ) );
+		wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'easel' ) );
 	}
 
-	// Every site editable here needs a menu to edit. `cnl_editor_has_navigation_menu()`
+	// Every site editable here needs a menu to edit. `easel_editor_has_navigation_menu()`
 	// makes this a cheap no-op once one exists, so it is safe to check on every visit
 	// rather than only behind the explicit setup action, which is for the homepage.
-	cnl_editor_ensure_default_navigation_menu();
+	easel_editor_ensure_default_navigation_menu();
 
 	// Core sends these from `admin_init` too, but adds them after this
 	// plugin's hook, so the page exits before they run. Without them another
@@ -103,19 +103,19 @@ function cnl_editor_render_full_page() {
 		wp_dequeue_style( $style );
 	}
 
-	$has_admin_bar = cnl_editor_enable_admin_bar();
+	$has_admin_bar = easel_editor_enable_admin_bar();
 
-	cnl_editor_reset_editor_registry();
+	easel_editor_reset_editor_registry();
 
 	/**
 	 * Fires when the full-page editor is initialized so extensions can register
 	 * routes and menu items.
 	 */
-	do_action( CNL_EDITOR_SLUG . '_init' );
+	do_action( EASEL_EDITOR_SLUG . '_init' );
 
-	$menu_items   = cnl_editor_get_registered_menu_items();
-	$routes       = cnl_editor_get_registered_routes();
-	$assets_ready = cnl_editor_enqueue_full_page_assets( $routes, $menu_items );
+	$menu_items   = easel_editor_get_registered_menu_items();
+	$routes       = easel_editor_get_registered_routes();
+	$assets_ready = easel_editor_enqueue_full_page_assets( $routes, $menu_items );
 
 	?>
 	<!DOCTYPE html>
@@ -144,9 +144,9 @@ function cnl_editor_render_full_page() {
 	<?php
 	global $hook_suffix;
 	// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-	$hook_suffix = CNL_EDITOR_SLUG;
+	$hook_suffix = EASEL_EDITOR_SLUG;
 
-	cnl_editor_print_ui_theme_font_preload();
+	easel_editor_print_ui_theme_font_preload();
 	print_admin_styles();
 	// Core prints these on `admin_print_styles`, which this page doesn't fire.
 	// The font pickers show the theme's fonts, so they need them loaded.
@@ -161,11 +161,11 @@ function cnl_editor_render_full_page() {
 	do_action( 'admin_head' );
 	?>
 	</head>
-	<body class="<?php echo esc_attr( 'create-not-learn-editor cnl-ui-theme-' . cnl_editor_get_ui_theme() . ( $has_admin_bar ? ' admin-bar ' . cnl_editor_get_admin_color_class() : '' ) ); ?>"<?php echo 'modern' === cnl_editor_get_ui_theme() ? ' data-wpds-corner-radius="moderate"' : ''; ?>>
-		<div id="create-not-learn-editor-app" style="height: 100vh; box-sizing: border-box;">
+	<body class="<?php echo esc_attr( 'easel easel-ui-theme-' . easel_editor_get_ui_theme() . ( $has_admin_bar ? ' admin-bar ' . easel_editor_get_admin_color_class() : '' ) ); ?>"<?php echo 'modern' === easel_editor_get_ui_theme() ? ' data-wpds-corner-radius="moderate"' : ''; ?>>
+		<div id="easel-app" style="height: 100vh; box-sizing: border-box;">
 			<?php if ( ! $assets_ready ) : ?>
-				<div class="cnl-editor-loading">
-					<?php esc_html_e( 'Create Not Learn Editor assets are missing. Run npm install and npm run build in the plugin directory.', 'create-not-learn-editor' ); ?>
+				<div class="easel-editor-loading">
+					<?php esc_html_e( 'Easel assets are missing. Run npm install and npm run build in the plugin directory.', 'easel' ); ?>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -177,9 +177,9 @@ function cnl_editor_render_full_page() {
 	/** This action is documented in wp-admin/admin-footer.php */
 	do_action( 'admin_footer', '' );
 
-	cnl_editor_register_lazy_editor_compat_module();
+	easel_editor_register_lazy_editor_compat_module();
 	wp_script_modules()->print_import_map();
-	cnl_editor_print_script_module_translations();
+	easel_editor_print_script_module_translations();
 	print_footer_scripts();
 	wp_script_modules()->print_enqueued_script_modules();
 	wp_script_modules()->print_script_module_preloads();

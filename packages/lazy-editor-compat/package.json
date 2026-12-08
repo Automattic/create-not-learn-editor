@@ -1,5 +1,5 @@
 {
-	"name": "@create-not-learn-editor/lazy-editor-compat",
+	"name": "@easel/lazy-editor-compat",
 	"version": "0.1.0",
 	"private": true,
 	"dependencies": {

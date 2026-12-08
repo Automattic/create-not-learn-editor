@@ -70,9 +70,9 @@ import {
 	useSelect,
 	useState,
 } from '../../wordpress-packages';
-import { scrollCanvasTo, useBlockRects } from '../compose/use-block-rects';
+import { useBlockRects } from '../compose/use-block-rects';
 import { useComposeStructure } from '../compose/use-compose-structure';
-import { afterZoomIn, whenZoomSettles } from '../compose/use-compose-zoom';
+import { afterZoomIn } from '../compose/use-compose-zoom';
 import {
 	PART_CONTENT,
 	setOpenPart,
@@ -317,20 +317,6 @@ export function SectionModesLayer( {
 
 		afterZoomIn( () => then() );
 		onExitCompose();
-	};
-
-	// Compose's Edit content: back into Edit with the section picked, as a
-	// click there picks it, and in view, as the page moves as it zooms in.
-	const zoomInTo = ( clientId ) => {
-		setMenuOpenFor( null );
-		setInlineAdd( null );
-		setActiveRowId( null );
-		setPickedSection( clientId );
-		leaveCompose( () =>
-			whenZoomSettles( editorRef, () =>
-				scrollCanvasTo( editorRef, clientId )
-			)
-		);
 	};
 
 	const { enterFreeform, escapeMode, setDesignView } = useDesignMode( {
@@ -813,7 +799,7 @@ export function SectionModesLayer( {
 
 	const layer = createPortal(
 		<div
-			className="cnl-section-modes"
+			className="easel-section-modes"
 			// How far into the section picked the clicks have gone.
 			data-level={ getLevel() }
 			onKeyDown={ ( event ) => {
@@ -835,7 +821,7 @@ export function SectionModesLayer( {
 			role="presentation"
 		>
 			{ frame && (
-				<div className="cnl-section-modes__clip" style={ frame }>
+				<div className="easel-section-modes__clip" style={ frame }>
 					{ isEmpty && rects[ rootClientId ] && (
 						<EmptyPage
 							onAddSection={ () =>
@@ -908,7 +894,6 @@ export function SectionModesLayer( {
 						sectionIds={ sectionIds }
 						setMenuOpenFor={ setMenuOpenFor }
 						shownHoverId={ shownHoverId }
-						zoomInTo={ zoomInTo }
 					/>
 					<InlineAdd
 						frame={ frame }
@@ -974,7 +959,7 @@ export function SectionModesLayer( {
 					/>
 					{ freshRect && (
 						<div
-							className="cnl-section-modes__fresh"
+							className="easel-section-modes__fresh"
 							style={ local( freshRect, frame ) }
 						/>
 					) }

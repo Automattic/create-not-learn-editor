@@ -193,8 +193,8 @@ export function ActiveChrome( {
 				isSmall={ isSmall }
 				label={
 					active.mode === MODE_FREEFORM
-						? __( 'Freeform', 'create-not-learn-editor' )
-						: __( 'Edit content', 'create-not-learn-editor' )
+						? __( 'Freeform', 'easel' )
+						: __( 'Edit content', 'easel' )
 				}
 				onDone={ exitMode }
 				onRestore={ restore }
@@ -207,7 +207,7 @@ export function ActiveChrome( {
 
 	return (
 		<Scope>
-			<div className="cnl-section-modes__outline" style={ box } />
+			<div className="easel-section-modes__outline" style={ box } />
 			<SectionTab
 				{ ...tab }
 				isPart={ Boolean( activePart ) }

@@ -53,7 +53,7 @@ describe( 'template preview URLs', () => {
 				records: POSTS,
 				template: { slug: 'single' },
 			} )
-		).toBe( `${ ORIGIN }/plain/?cnl-editor-layout=single` );
+		).toBe( `${ ORIGIN }/plain/?easel-editor-layout=single` );
 	} );
 
 	test( 'shows a layout of lists at the site’s address, listing posts', () => {
@@ -64,7 +64,7 @@ describe( 'template preview URLs', () => {
 				template: { slug: 'home' },
 			} )
 		).toBe(
-			`${ ORIGIN }/?cnl-editor-show-on-front=posts&cnl-editor-layout=home`
+			`${ ORIGIN }/?easel-editor-show-on-front=posts&easel-editor-layout=home`
 		);
 	} );
 
@@ -75,7 +75,7 @@ describe( 'template preview URLs', () => {
 				records: POSTS,
 				template: { slug: 'front-page' },
 			} )
-		).toBe( `${ ORIGIN }/?cnl-editor-layout=front-page` );
+		).toBe( `${ ORIGIN }/?easel-editor-layout=front-page` );
 	} );
 
 	test( 'falls back to the site’s address with nothing published', () => {
@@ -86,7 +86,7 @@ describe( 'template preview URLs', () => {
 				template: { slug: 'single' },
 			} )
 		).toBe(
-			`${ ORIGIN }/?cnl-editor-show-on-front=posts&cnl-editor-layout=single`
+			`${ ORIGIN }/?easel-editor-show-on-front=posts&easel-editor-layout=single`
 		);
 	} );
 

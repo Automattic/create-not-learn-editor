@@ -26,7 +26,7 @@ const HIDDEN_INTERVAL = 60 * 1000;
 
 // The screen the heartbeat says it comes from. Core's lock filters don't
 // read it.
-const SCREEN_ID = 'create-not-learn-editor';
+const SCREEN_ID = 'easel';
 
 /**
  * Add a value to form data in PHP's bracket notation, as jQuery serialises

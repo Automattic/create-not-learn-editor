@@ -3,4 +3,4 @@
 // or image the layout adds. Core's own colour for synced blocks and template
 // parts, so ours matches the outlines core draws on them. `GLOBAL_COLOR` in
 // `src/global-scope` is the same colour for scripts.
-$cnl-global: var(--wp-block-synced-color, #7a00df);
+$easel-global: var(--wp-block-synced-color, #7a00df);

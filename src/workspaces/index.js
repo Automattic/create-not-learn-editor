@@ -14,7 +14,7 @@
  * preferences store.
  *
  * A link can open the editor in a workspace with `&workspace=<id>`, such as
- * `admin.php?page=create-not-learn-editor&workspace=writing`, for demos and
+ * `admin.php?page=easel&workspace=writing`, for demos and
  * for the end of an onboarding flow. It switches to that workspace as if it
  * had been picked from the switcher, so it stays picked afterwards.
  */
@@ -120,7 +120,7 @@ export function mountWorkspaces() {
 		}
 		appliedId = workspace.id;
 
-		document.body.dataset.cnlWorkspace = workspace.id;
+		document.body.dataset.easelWorkspace = workspace.id;
 		// Core's own preference, so a choice made on the step itself wins.
 		dispatch( preferencesStore ).setDefaults( 'core', {
 			isPublishSidebarEnabled: workspace.publishStep,

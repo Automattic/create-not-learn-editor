@@ -73,50 +73,45 @@ export function getLocationLabel( part ) {
 
 	switch ( part?.area ) {
 		case 'header':
-			return __( 'Header', 'create-not-learn-editor' );
+			return __( 'Header', 'easel' );
 		case 'footer':
-			return __( 'Footer', 'create-not-learn-editor' );
+			return __( 'Footer', 'easel' );
 		case 'sidebar':
-			return __( 'Side area', 'create-not-learn-editor' );
+			return __( 'Side area', 'easel' );
 		case 'navigation-overlay':
-			return __( 'Navigation overlay', 'create-not-learn-editor' );
+			return __( 'Navigation overlay', 'easel' );
 		case 'uncategorized':
-			return __( 'General area', 'create-not-learn-editor' );
+			return __( 'General area', 'easel' );
 		default:
-			return __( 'Site area', 'create-not-learn-editor' );
+			return __( 'Site area', 'easel' );
 	}
 }
 
 export function getLocationAreaLabel( part ) {
 	switch ( part?.area ) {
 		case 'header':
-			return __( 'Header', 'create-not-learn-editor' );
+			return __( 'Header', 'easel' );
 		case 'footer':
-			return __( 'Footer', 'create-not-learn-editor' );
+			return __( 'Footer', 'easel' );
 		case 'sidebar':
-			return __( 'Side area', 'create-not-learn-editor' );
+			return __( 'Side area', 'easel' );
 		case 'navigation-overlay':
-			return __( 'Navigation overlay', 'create-not-learn-editor' );
+			return __( 'Navigation overlay', 'easel' );
 		case 'uncategorized':
-			return __( 'General area', 'create-not-learn-editor' );
+			return __( 'General area', 'easel' );
 		default:
-			return part?.area || __( 'Site area', 'create-not-learn-editor' );
+			return part?.area || __( 'Site area', 'easel' );
 	}
 }
 
 export function getLocationsSummary( locations ) {
 	if ( ! locations?.length ) {
-		return __( 'Not used', 'create-not-learn-editor' );
+		return __( 'Not used', 'easel' );
 	}
 
 	return sprintf(
 		/* translators: %d: Number of locations where this navigation menu is shown. */
-		_n(
-			'%d location',
-			'%d locations',
-			locations.length,
-			'create-not-learn-editor'
-		),
+		_n( '%d location', '%d locations', locations.length, 'easel' ),
 		locations.length
 	);
 }
@@ -550,11 +545,11 @@ export const COMMON_MENU_LOCATION_AREAS = [ 'header', 'footer', 'sidebar' ];
 function getCommonMenuLocationLabel( area ) {
 	switch ( area ) {
 		case 'header':
-			return __( 'Header menu', 'create-not-learn-editor' );
+			return __( 'Header menu', 'easel' );
 		case 'footer':
-			return __( 'Footer menu', 'create-not-learn-editor' );
+			return __( 'Footer menu', 'easel' );
 		default:
-			return __( 'Side area menu', 'create-not-learn-editor' );
+			return __( 'Side area menu', 'easel' );
 	}
 }
 

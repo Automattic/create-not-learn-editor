@@ -30,7 +30,7 @@
  * Internal dependencies
  */
 import { unlock } from '../lock-unlock';
-import { cnlEditorStore } from '../records';
+import { easelEditorStore } from '../records';
 import { namespace, settings } from '../settings';
 import { useChanges } from '../top-bar/use-changes';
 import {
@@ -98,7 +98,7 @@ function usePreviewContext( url ) {
 
 	return useSelect(
 		( selectStore ) => {
-			const store = selectStore( cnlEditorStore );
+			const store = selectStore( easelEditorStore );
 
 			return {
 				isLoadingContext:
@@ -339,7 +339,7 @@ export function useSiteCanvas( {
 	 */
 	useEffect( () => {
 		const onSiteChanged = () => {
-			dispatch( cnlEditorStore ).invalidateResolutionForStoreSelector(
+			dispatch( easelEditorStore ).invalidateResolutionForStoreSelector(
 				'getPreviewContext'
 			);
 			savedVersionRef.current += 1;

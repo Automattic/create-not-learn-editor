@@ -11,15 +11,12 @@ export function NavigationLocationsEmptyState( {
 		<EmptyState.Root className="routes-navigation-locations-canvas__empty-state">
 			<EmptyState.Icon icon={ compassIcon } />
 			<EmptyState.Title>
-				{ __(
-					'This menu is not shown on your site yet',
-					'create-not-learn-editor'
-				) }
+				{ __( 'This menu is not shown on your site yet', 'easel' ) }
 			</EmptyState.Title>
 			<EmptyState.Description>
 				{ __(
 					'Choose where this menu should appear, such as your header or footer.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</EmptyState.Description>
 			<EmptyState.Actions>
@@ -29,7 +26,7 @@ export function NavigationLocationsEmptyState( {
 					onClick={ onChooseLocation }
 					variant="primary"
 				>
-					{ __( 'Choose location', 'create-not-learn-editor' ) }
+					{ __( 'Choose location', 'easel' ) }
 				</Button>
 			</EmptyState.Actions>
 		</EmptyState.Root>
@@ -41,7 +38,7 @@ export function NavigationNoMenuSelectedEmptyState() {
 		<EmptyState.Root className="routes-navigation-locations-canvas__empty-state">
 			<EmptyState.Icon icon={ compassIcon } />
 			<EmptyState.Title>
-				{ __( 'No menu selected', 'create-not-learn-editor' ) }
+				{ __( 'No menu selected', 'easel' ) }
 			</EmptyState.Title>
 		</EmptyState.Root>
 	);

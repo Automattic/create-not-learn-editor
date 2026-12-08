@@ -11,9 +11,9 @@ const BAR_HEIGHT = 11;
 const MAX_SECTIONS = 4;
 const SECTION_HEIGHT = { max: 12, min: 4 };
 
-const GLOBAL = 'var(--cnl-layout-sketch-global)';
-const GLOBAL_TINT = 'var(--cnl-layout-sketch-global-tint)';
-const PAGE = 'var(--cnl-layout-sketch-page)';
+const GLOBAL = 'var(--easel-layout-sketch-global)';
+const GLOBAL_TINT = 'var(--easel-layout-sketch-global-tint)';
+const PAGE = 'var(--easel-layout-sketch-page)';
 const LINE = 'currentColor';
 
 // Fixed heights of what a layout adds, to share out what is left between the
@@ -338,7 +338,7 @@ export default function LayoutSketch( { outline, sectionCount } ) {
 	return (
 		<svg
 			aria-hidden
-			className="cnl-layout-sketch"
+			className="easel-layout-sketch"
 			focusable={ false }
 			preserveAspectRatio="xMidYMin meet"
 			viewBox={ `0 0 ${ WIDTH } ${ HEIGHT }` }

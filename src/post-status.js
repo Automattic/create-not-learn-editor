@@ -31,19 +31,19 @@ export const POST_STATUS_ICONS = {
 export function getStatusLabel( status ) {
 	switch ( status ) {
 		case 'publish':
-			return __( 'Published', 'create-not-learn-editor' );
+			return __( 'Published', 'easel' );
 		case 'draft':
 		case 'auto-draft':
-			return __( 'Draft', 'create-not-learn-editor' );
+			return __( 'Draft', 'easel' );
 		case 'future':
-			return __( 'Scheduled', 'create-not-learn-editor' );
+			return __( 'Scheduled', 'easel' );
 		case 'pending':
-			return __( 'Pending review', 'create-not-learn-editor' );
+			return __( 'Pending review', 'easel' );
 		case 'private':
-			return __( 'Private', 'create-not-learn-editor' );
+			return __( 'Private', 'easel' );
 		case 'trash':
-			return __( 'Trash', 'create-not-learn-editor' );
+			return __( 'Trash', 'easel' );
 		default:
-			return status || __( 'Unknown', 'create-not-learn-editor' );
+			return status || __( 'Unknown', 'easel' );
 	}
 }

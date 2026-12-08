@@ -43,8 +43,8 @@ function Stage() {
 	const screen = getStaticScreen();
 
 	return (
-		<div className="cnl-editor-stage">
-			<div className="cnl-editor-stage__header">
+		<div className="easel-editor-stage">
+			<div className="easel-editor-stage__header">
 				<span aria-hidden className={ `dashicons ${ screen.icon }` } />
 				<div>
 					<h1>{ screen.title }</h1>
@@ -72,30 +72,30 @@ function Canvas() {
 	const screen = getStaticScreen();
 
 	return (
-		<section className="cnl-editor-canvas">
-			<header className="cnl-editor-canvas__toolbar">
+		<section className="easel-editor-canvas">
+			<header className="easel-editor-canvas__toolbar">
 				<div>
-					<div className="cnl-editor-canvas__label">
+					<div className="easel-editor-canvas__label">
 						{ screen.title }
 					</div>
-					<div className="cnl-editor-canvas__status">
+					<div className="easel-editor-canvas__status">
 						{ screen.section }
 					</div>
 				</div>
 			</header>
-			<div className="cnl-editor-canvas__frame-wrap">
-				<div className="cnl-editor-canvas-placeholder">
+			<div className="easel-editor-canvas__frame-wrap">
+				<div className="easel-editor-canvas-placeholder">
 					<span
 						aria-hidden
-						className={ `cnl-editor-canvas-placeholder__icon dashicons ${ screen.icon }` }
+						className={ `easel-editor-canvas-placeholder__icon dashicons ${ screen.icon }` }
 					/>
-					<h2 className="cnl-editor-canvas-placeholder__title">
+					<h2 className="easel-editor-canvas-placeholder__title">
 						{ screen.title }
 					</h2>
-					<p className="cnl-editor-canvas-placeholder__description">
+					<p className="easel-editor-canvas-placeholder__description">
 						{ screen.description }
 					</p>
-					<div className="cnl-editor-canvas-placeholder__meta">
+					<div className="easel-editor-canvas-placeholder__meta">
 						{ screen.status }
 					</div>
 				</div>

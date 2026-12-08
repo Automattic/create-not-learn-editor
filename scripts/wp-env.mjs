@@ -14,9 +14,9 @@
  * into the cache. WordPress is copied, because wp-env writes `wp-config.php`
  * and uploads into it.
  *
- * Set CNL_WP_ENV_CACHE to move the cache.
+ * Set EASEL_WP_ENV_CACHE to move the cache.
  *
- * Set CNL_GUTENBERG_VERSION to try another Gutenberg: a release such as
+ * Set EASEL_GUTENBERG_VERSION to try another Gutenberg: a release such as
  * `24.4.2`, a release candidate such as `24.5.0-rc.1`, `latest` for the
  * newest release, or `trunk` for the newest build of Gutenberg's trunk
  * (`trunk-<commit>` for one build of it), which needs a GitHub token in
@@ -42,9 +42,9 @@ const repoRoot = path.resolve(
 	fileURLToPath( new URL( '..', import.meta.url ) )
 );
 const sourcesDir = path.join( repoRoot, '.wp-env', 'sources' );
-const cacheDir = process.env.CNL_WP_ENV_CACHE
-	? path.resolve( process.env.CNL_WP_ENV_CACHE )
-	: path.join( os.homedir(), '.cache', 'create-not-learn-editor', 'wp-env' );
+const cacheDir = process.env.EASEL_WP_ENV_CACHE
+	? path.resolve( process.env.EASEL_WP_ENV_CACHE )
+	: path.join( os.homedir(), '.cache', 'easel', 'wp-env' );
 
 /*
  * Zipped sources. `link` is where each one appears under `.wp-env/sources/`,
@@ -59,7 +59,7 @@ const WORDPRESS = {
 	link: 'wordpress',
 };
 // The minimum Gutenberg the editor supports, and the one every checkout and
-// pull request runs, unless CNL_GUTENBERG_VERSION says otherwise.
+// pull request runs, unless EASEL_GUTENBERG_VERSION says otherwise.
 const GUTENBERG_PIN = '24.0.0';
 const GUTENBERG_LINK = 'plugins/gutenberg';
 const GUTENBERG_REPO = 'WordPress/gutenberg';
@@ -265,13 +265,13 @@ async function resolveGutenbergTrunk( commit = '' ) {
 }
 
 /**
- * The Gutenberg to run: the pin, or CNL_GUTENBERG_VERSION.
+ * The Gutenberg to run: the pin, or EASEL_GUTENBERG_VERSION.
  *
  * @param {string} [requested] Version asked for.
  * @return {Promise<Object>} A zipped source.
  */
 async function resolveGutenberg(
-	requested = process.env.CNL_GUTENBERG_VERSION
+	requested = process.env.EASEL_GUTENBERG_VERSION
 ) {
 	let version = ( requested || '' ).trim() || GUTENBERG_PIN;
 
@@ -314,7 +314,7 @@ async function resolveGutenberg(
 	}
 
 	throw new Error(
-		`CNL_GUTENBERG_VERSION should be a release such as ${ GUTENBERG_PIN }, a release candidate such as 24.5.0-rc.1, "latest", "trunk" or "trunk-<commit>", not "${ version }".`
+		`EASEL_GUTENBERG_VERSION should be a release such as ${ GUTENBERG_PIN }, a release candidate such as 24.5.0-rc.1, "latest", "trunk" or "trunk-<commit>", not "${ version }".`
 	);
 }
 
@@ -405,7 +405,7 @@ async function linkSource( link, target ) {
  */
 async function copyWordPress( cached ) {
 	const target = path.join( sourcesDir, WORDPRESS.link );
-	const marker = path.join( target, '.cnl-source' );
+	const marker = path.join( target, '.easel-source' );
 	const current = await fs.readFile( marker, 'utf8' ).catch( () => '' );
 
 	if ( current.trim() === WORDPRESS.key ) {
@@ -520,7 +520,9 @@ async function prepareSources() {
 
 	const gutenberg = await resolveGutenberg();
 	if ( gutenberg.version !== GUTENBERG_PIN ) {
-		console.log( `Using ${ gutenberg.name }, from CNL_GUTENBERG_VERSION.` );
+		console.log(
+			`Using ${ gutenberg.name }, from EASEL_GUTENBERG_VERSION.`
+		);
 	}
 
 	const wordpress = await copyWordPress( await ensureZip( WORDPRESS ) );

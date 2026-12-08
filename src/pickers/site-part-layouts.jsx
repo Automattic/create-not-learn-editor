@@ -43,11 +43,11 @@ import { usePreviewBlocks } from './preview-blocks';
 const NO_LAYOUTS = {
 	footer: __(
 		'Your theme doesn’t offer any layouts for its footer.',
-		'create-not-learn-editor'
+		'easel'
 	),
 	header: __(
 		'Your theme doesn’t offer any layouts for its header.',
-		'create-not-learn-editor'
+		'easel'
 	),
 };
 
@@ -59,21 +59,21 @@ function LayoutCard( { isCurrent, onSelect, pattern, Preview } ) {
 		<li>
 			<button
 				aria-pressed={ isCurrent }
-				className={ `cnl-site-part__layout${ isCurrent ? ' is-current' : '' }` }
+				className={ `easel-site-part__layout${ isCurrent ? ' is-current' : '' }` }
 				onClick={ () => ! isCurrent && onSelect( pattern ) }
 				type="button"
 			>
-				<span aria-hidden className="cnl-site-part__layout-preview">
+				<span aria-hidden className="easel-site-part__layout-preview">
 					<Preview blocks={ previewBlocks } description={ title } />
 				</span>
-				<span className="cnl-site-part__layout-footer">
-					<span className="cnl-site-part__layout-title">
+				<span className="easel-site-part__layout-footer">
+					<span className="easel-site-part__layout-title">
 						{ title }
 					</span>
 					{ isCurrent && (
-						<span className="cnl-site-part__layout-current">
+						<span className="easel-site-part__layout-current">
 							<Icon icon={ checkIcon } size={ 16 } />
-							{ __( 'Current', 'create-not-learn-editor' ) }
+							{ __( 'Current', 'easel' ) }
 						</span>
 					) }
 				</span>
@@ -126,7 +126,7 @@ export function SitePartLayouts( {
 
 	if ( ! hasResolved ) {
 		return (
-			<div className="cnl-editor-spinner">
+			<div className="easel-editor-spinner">
 				<Spinner />
 			</div>
 		);
@@ -154,8 +154,8 @@ export function SitePartLayouts( {
 
 	return (
 		<ul
-			aria-label={ __( 'Layouts', 'create-not-learn-editor' ) }
-			className="cnl-site-part__layouts"
+			aria-label={ __( 'Layouts', 'easel' ) }
+			className="easel-site-part__layouts"
 		>
 			{ orderedLayouts.map( ( pattern ) => (
 				<LayoutCard

@@ -36,7 +36,7 @@ const { usePostFields } = unlock( editorPrivateApis );
 // The page's status, and what goes with it, as the editor groups them.
 const STATUS_GROUP = {
 	id: 'status',
-	label: __( 'Status', 'create-not-learn-editor' ),
+	label: __( 'Status', 'easel' ),
 	children: [
 		{
 			id: 'status',
@@ -49,7 +49,7 @@ const STATUS_GROUP = {
 
 const SUMMARY_FORM = {
 	layout: { type: 'panel' },
-	fields: [ STATUS_GROUP, 'slug', 'cnl_menus' ],
+	fields: [ STATUS_GROUP, 'slug', 'easel_menus' ],
 };
 
 // Everything in the editor's summary that applies to a page, but its
@@ -65,9 +65,9 @@ const DETAILS_FORM = {
 		STATUS_GROUP,
 		'date',
 		'slug',
-		'cnl_menus',
+		'easel_menus',
 		'author',
-		'cnl_layout',
+		'easel_layout',
 		'parent',
 		// Its value says what it is, as in the editor's summary.
 		{
@@ -90,8 +90,8 @@ const DETAILS_FORM_WITH_TITLE = {
 
 // Plain words for the editor's labels.
 const LABELS = {
-	parent: __( 'Parent page', 'create-not-learn-editor' ),
-	slug: __( 'Address', 'create-not-learn-editor' ),
+	parent: __( 'Parent page', 'easel' ),
+	slug: __( 'Address', 'easel' ),
 };
 
 /**
@@ -157,7 +157,7 @@ function usePageFields( layoutName, onOpenLayouts ) {
 						...next,
 						render: ( props ) => (
 							<Text
-								className="cnl-page-details__note"
+								className="easel-page-details__note"
 								variant="body-sm"
 							>
 								<FieldView { ...props } />
@@ -182,19 +182,19 @@ function usePageFields( layoutName, onOpenLayouts ) {
 			// Which menus the page is in. Its switches change the menus
 			// themselves, not the page, so nothing goes through `onChange`.
 			{
-				id: 'cnl_menus',
-				label: __( 'Menus', 'create-not-learn-editor' ),
+				id: 'easel_menus',
+				label: __( 'Menus', 'easel' ),
 				Edit: PageMenusEdit,
 				render: PageMenusView,
 			},
 			{
-				id: 'cnl_layout',
-				label: __( 'Layout', 'create-not-learn-editor' ),
+				id: 'easel_layout',
+				label: __( 'Layout', 'easel' ),
 				readOnly: true,
 				render: () =>
 					layoutName ? (
 						<Button
-							className="cnl-page-details__button"
+							className="easel-page-details__button"
 							onClick={ onOpenLayouts }
 							variant="link"
 						>
@@ -245,12 +245,12 @@ function PageDetailsForm( {
 	);
 	const { editEntityRecord } = useDispatch( coreDataStore );
 
-	const className = `cnl-page-details${ isPlain ? ' is-plain' : '' }`;
+	const className = `easel-page-details${ isPlain ? ' is-plain' : '' }`;
 
 	if ( ! dataviews || ! fields || ! page ) {
 		return (
 			<Card.Root aria-hidden className={ className }>
-				<Card.Content className="cnl-page-details__content is-loading">
+				<Card.Content className="easel-page-details__content is-loading">
 					<Skeleton style={ { height: 20, width: '70%' } } />
 					<Skeleton style={ { height: 20, width: '55%' } } />
 				</Card.Content>
@@ -285,7 +285,7 @@ function PageDetailsForm( {
 			className={ className }
 			render={ <section /> }
 		>
-			<Card.Content className="cnl-page-details__content">
+			<Card.Content className="easel-page-details__content">
 				<dataviews.DataForm
 					data={ page }
 					fields={ fields }
@@ -309,7 +309,7 @@ export function PageSummary( { pageId } ) {
 	return (
 		<PageDetailsForm
 			form={ SUMMARY_FORM }
-			label={ __( 'About this page', 'create-not-learn-editor' ) }
+			label={ __( 'About this page', 'easel' ) }
 			pageId={ pageId }
 		/>
 	);
@@ -337,7 +337,7 @@ export function PageDetails( {
 		<PageDetailsForm
 			form={ withTitle ? DETAILS_FORM_WITH_TITLE : DETAILS_FORM }
 			isPlain
-			label={ __( 'Details', 'create-not-learn-editor' ) }
+			label={ __( 'Details', 'easel' ) }
 			layoutName={ layoutName }
 			onOpenLayouts={ onOpenLayouts }
 			pageId={ pageId }

@@ -3,9 +3,9 @@
 @use "../../../colors" as *;
 @use "../../../elevation" as *;
 
-$cnl-accent: var(--wp-admin-theme-color, #3858e9);
+$easel-accent: var(--wp-admin-theme-color, #3858e9);
 
-@keyframes cnl-pages-slide-in {
+@keyframes easel-pages-slide-in {
 
 	from {
 		opacity: 0;
@@ -13,7 +13,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-@keyframes cnl-pages-fade-up {
+@keyframes easel-pages-fade-up {
 
 	from {
 		opacity: 0;
@@ -25,7 +25,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 // Every page, in the Menus screen's list view.
 // ---------------------------------------------------------------------------
 
-.cnl-pages-list {
+.easel-pages-list {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-xl);
@@ -35,25 +35,25 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 // The list scrolls on its own, under the screen's title and Add page, as a
 // DataViews list does. The screen gives way to anything below it in the
 // stage, rather than the list running on under it.
-.cnl-editor-content-page:has(> .cnl-pages-list) {
+.easel-editor-content-page:has(> .easel-pages-list) {
 	min-height: 0;
 }
 
-.cnl-editor-content-page > .cnl-pages-list {
+.easel-editor-content-page > .easel-pages-list {
 	flex: 1 1 auto;
 	min-height: 0;
 	overflow-y: auto;
 }
 
-.cnl-pages-list--loading {
+.easel-pages-list--loading {
 	padding: var(--wpds-dimension-padding-2xl);
 }
 
-.cnl-pages-list__empty {
+.easel-pages-list__empty {
 	margin: var(--wpds-dimension-padding-3xl) auto;
 }
 
-.cnl-pages-list__group {
+.easel-pages-list__group {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-md);
@@ -63,7 +63,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 // The switch and badge always show; the options wait for the row to be
 // hovered, focused or picked, as the list view's own options do.
 // Scoped by the table too, to outrank the list view's own row styles.
-.cnl-pages-list-view .block-editor-list-view-tree tr.block-editor-list-view-leaf {
+.easel-pages-list-view .block-editor-list-view-tree tr.block-editor-list-view-leaf {
 
 	// As narrow as what's in it, leaving the page's title the rest.
 	.block-editor-list-view-block__menu-cell {
@@ -71,7 +71,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 		white-space: nowrap;
 	}
 
-	.block-editor-list-view-block__menu-cell > .cnl-pages-list-view__row-end {
+	.block-editor-list-view-block__menu-cell > .easel-pages-list-view__row-end {
 		opacity: 1;
 	}
 
@@ -81,7 +81,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 		display: none;
 	}
 
-	.cnl-pages-list-view__options {
+	.easel-pages-list-view__options {
 		opacity: 0;
 		transition: opacity var(--wpds-motion-duration-sm) var(--wpds-motion-easing-subtle);
 	}
@@ -90,7 +90,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	&:focus-within,
 	&.is-selected {
 
-		.cnl-pages-list-view__options {
+		.easel-pages-list-view__options {
 			opacity: 1;
 		}
 	}
@@ -124,7 +124,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-pages-list-view__row-end {
+.easel-pages-list-view__row-end {
 	display: flex;
 	align-items: center;
 	// Ends at the row's end, so the switches line up whatever is beside them.
@@ -135,11 +135,11 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	padding-inline-end: var(--wpds-dimension-padding-2xl);
 }
 
-.cnl-pages-list-view__switch {
+.easel-pages-list-view__switch {
 	margin-inline-start: var(--wpds-dimension-gap-xs);
 }
 
-.cnl-homepage-problem {
+.easel-homepage-problem {
 	margin: 0;
 }
 
@@ -147,12 +147,12 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 // A page, opened up.
 // ---------------------------------------------------------------------------
 
-.cnl-editor-stage.cnl-pages-detail {
+.easel-editor-stage.easel-pages-detail {
 	gap: 0;
 	min-height: 0;
 	overflow: hidden;
 	padding: 0;
-	animation: cnl-pages-slide-in var(--wpds-motion-duration-lg) var(--wpds-motion-easing-expressive);
+	animation: easel-pages-slide-in var(--wpds-motion-duration-lg) var(--wpds-motion-easing-expressive);
 
 	nav[aria-label="Breadcrumbs"],
 	nav[aria-label="Breadcrumbs"] ul,
@@ -161,7 +161,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-pages-detail__body {
+.easel-pages-detail__body {
 	display: flex;
 	flex: 1 1 auto;
 	flex-direction: column;
@@ -173,7 +173,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 
 // Until the summary has loaded, nothing sits above the links to divide them
 // from.
-.cnl-pages-detail__body > .cnl-screen-links:first-child {
+.easel-pages-detail__body > .easel-screen-links:first-child {
 	border-top: 0;
 	padding-top: 0;
 }
@@ -182,13 +182,13 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 // What the homepage shows.
 // ---------------------------------------------------------------------------
 
-.cnl-homepage-shows {
+.easel-homepage-shows {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-md);
 }
 
-.cnl-homepage-shows__options {
+.easel-homepage-shows__options {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-sm);
@@ -198,22 +198,22 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 }
 
 // "A page" has options of its own, sat inside its card at the end.
-.cnl-homepage-shows__choice.has-options {
+.easel-homepage-shows__choice.has-options {
 	position: relative;
 
-	.cnl-homepage-shows__option {
+	.easel-homepage-shows__option {
 		padding-inline-end: calc(var(--wpds-dimension-padding-md) + 36px);
 	}
 }
 
-.cnl-homepage-shows__more {
+.easel-homepage-shows__more {
 	position: absolute;
 	inset-inline-end: var(--wpds-dimension-padding-sm);
 	top: 50%;
 	transform: translateY(-50%);
 }
 
-.cnl-homepage-shows__option {
+.easel-homepage-shows__option {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-md);
@@ -235,8 +235,8 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 
 	&[aria-pressed="true"] {
-		border-color: $cnl-accent;
-		box-shadow: 0 0 0 1px $cnl-accent;
+		border-color: $easel-accent;
+		box-shadow: 0 0 0 1px $easel-accent;
 	}
 
 	&:focus-visible {
@@ -245,31 +245,31 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-homepage-shows__icon {
+.easel-homepage-shows__icon {
 	flex: 0 0 auto;
 	fill: currentcolor;
 }
 
-.cnl-homepage-shows__text {
+.easel-homepage-shows__text {
 	display: flex;
 	flex: 1 1 auto;
 	flex-direction: column;
 	min-width: 0;
 }
 
-.cnl-homepage-shows__label {
+.easel-homepage-shows__label {
 	font-size: var(--wpds-typography-font-size-sm);
 	font-weight: var(--wpds-typography-font-weight-emphasis);
 }
 
-.cnl-homepage-shows__description {
+.easel-homepage-shows__description {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: var(--wpds-typography-font-size-sm);
 }
 
-.cnl-homepage-shows__check {
+.easel-homepage-shows__check {
 	flex: 0 0 auto;
-	color: $cnl-accent;
+	color: $easel-accent;
 	fill: currentcolor;
 }
 
@@ -277,13 +277,13 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 // Layout picker.
 // ---------------------------------------------------------------------------
 
-.cnl-page-layouts {
+.easel-page-layouts {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-lg);
 }
 
-.cnl-page-layouts__grid {
+.easel-page-layouts__grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--wpds-dimension-gap-md);
@@ -292,7 +292,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	list-style: none;
 }
 
-.cnl-page-layout {
+.easel-page-layout {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -314,8 +314,8 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 
 	&[aria-pressed="true"] {
-		border-color: $cnl-accent;
-		box-shadow: 0 0 0 1px $cnl-accent;
+		border-color: $easel-accent;
+		box-shadow: 0 0 0 1px $easel-accent;
 	}
 
 	&:disabled {
@@ -330,10 +330,10 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 
 // A wireframe of the layout: what the template adds in the purple used for
 // everything that is the same on every page, around the page's own sections.
-.cnl-page-layout__preview {
-	--cnl-layout-sketch-global: #{$cnl-global};
-	--cnl-layout-sketch-global-tint: color-mix(in srgb, #{$cnl-global} 14%, transparent);
-	--cnl-layout-sketch-page: color-mix(in srgb, var(--wpds-color-foreground-content-neutral) 8%, transparent);
+.easel-page-layout__preview {
+	--easel-layout-sketch-global: #{$easel-global};
+	--easel-layout-sketch-global-tint: color-mix(in srgb, #{$easel-global} 14%, transparent);
+	--easel-layout-sketch-page: color-mix(in srgb, var(--wpds-color-foreground-content-neutral) 8%, transparent);
 	display: block;
 	overflow: hidden;
 	height: 110px;
@@ -345,7 +345,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	pointer-events: none;
 }
 
-.cnl-layout-sketch {
+.easel-layout-sketch {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -354,7 +354,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	box-shadow: 0 0 0 1px var(--wpds-color-stroke-surface-neutral-weak);
 }
 
-.cnl-page-layout__footer {
+.easel-page-layout__footer {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -363,7 +363,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	padding: 0 var(--wpds-dimension-padding-md);
 }
 
-.cnl-page-layout__name {
+.easel-page-layout__name {
 	overflow: hidden;
 	font-size: var(--wpds-typography-font-size-sm);
 	font-weight: var(--wpds-typography-font-weight-emphasis);
@@ -371,9 +371,9 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	white-space: nowrap;
 }
 
-.cnl-page-layout__check {
+.easel-page-layout__check {
 	flex: 0 0 auto;
-	color: $cnl-accent;
+	color: $easel-accent;
 	fill: currentcolor;
 }
 
@@ -381,7 +381,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 // Headings and hints on a page's views.
 // ---------------------------------------------------------------------------
 
-.cnl-page-sections__title {
+.easel-page-sections__title {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-sm);
@@ -391,7 +391,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	line-height: var(--wpds-typography-line-height-lg);
 }
 
-.cnl-page-sections__hint {
+.easel-page-sections__hint {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
@@ -401,7 +401,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 
 // Inset as far as the ways on below it, so the details' labels line up with
 // their icons.
-.cnl-page-details .cnl-page-details__content {
+.easel-page-details .easel-page-details__content {
 	padding: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-md);
 
 	&.is-loading {
@@ -413,24 +413,24 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 
 // Every detail, alone in the Details panel or the canvas's page settings, sits
 // on the panel itself rather than in a card.
-.cnl-page-details.is-plain {
+.easel-page-details.is-plain {
 	border: 0;
 	border-radius: 0;
 	background: none;
 
-	.cnl-page-details__content {
+	.easel-page-details__content {
 		padding: 0;
 	}
 }
 
-.cnl-page-details__note,
-.cnl-page-details__note * {
+.easel-page-details__note,
+.easel-page-details__note * {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
 // The menus a page is in. Menu names can be long: in the row, one is cut
 // short; in its switches, they wrap, however long the words.
-.cnl-page-menus__value {
+.easel-page-menus__value {
 	display: block;
 	overflow: hidden;
 	max-width: 100%;
@@ -438,13 +438,13 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	white-space: nowrap;
 }
 
-.cnl-page-menus__loading {
+.easel-page-menus__loading {
 	display: block;
 }
 
 // It scrolls, which clips anything drawn outside it, so it keeps a gutter for
 // the switches' focus rings, taken back from its margin to stay in line.
-.cnl-page-menus {
+.easel-page-menus {
 	display: flex;
 	flex-direction: column;
 	width: min(280px, 100%);
@@ -455,7 +455,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	list-style: none;
 }
 
-.cnl-page-menus__item {
+.easel-page-menus__item {
 	display: flex;
 	align-items: flex-start;
 	gap: var(--wpds-dimension-gap-lg);
@@ -475,7 +475,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-page-menus__text {
+.easel-page-menus__text {
 	display: flex;
 	flex: 1 1 auto;
 	flex-direction: column;
@@ -484,31 +484,31 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	overflow-wrap: anywhere;
 }
 
-.cnl-page-menus__name {
+.easel-page-menus__name {
 	font-size: var(--wpds-typography-font-size-md);
 	line-height: var(--wpds-typography-line-height-sm);
 }
 
-.cnl-page-menus__description {
+.easel-page-menus__description {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: var(--wpds-typography-font-size-sm);
 	line-height: var(--wpds-typography-line-height-xs);
 }
 
 // Level with the name's first line, however many lines it runs to.
-.cnl-page-menus__switch {
+.easel-page-menus__switch {
 	flex: 0 0 auto;
 	margin-top: 2px;
 }
 
 // The card sets the details apart from the ways on below it, so they need no
 // rule between them as well.
-.cnl-page-details + .cnl-screen-links {
+.easel-page-details + .easel-screen-links {
 	border-top: 0;
 	padding-top: 0;
 }
 
-.components-button.is-link.cnl-page-details__button {
+.components-button.is-link.easel-page-details__button {
 	text-align: start;
 	text-decoration: none;
 
@@ -521,7 +521,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 // Canvas.
 // ---------------------------------------------------------------------------
 
-.cnl-pages-canvas {
+.easel-pages-canvas {
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr);
 	height: 100%;
@@ -529,7 +529,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	background: var(--wpds-color-background-surface-neutral);
 }
 
-.cnl-pages-canvas--empty {
+.easel-pages-canvas--empty {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -537,7 +537,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 
 @media (prefers-reduced-motion: reduce) {
 
-	.cnl-editor-stage.cnl-pages-detail {
+	.easel-editor-stage.easel-pages-detail {
 		animation: none;
 	}
 }
@@ -547,7 +547,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 // with rows only as tall as their title and status.
 // ---------------------------------------------------------------------------
 
-.cnl-pages-data-view .dataviews-view-list {
+.easel-pages-data-view .dataviews-view-list {
 
 	div[role="row"] .dataviews-view-list__item-wrapper {
 		padding-block: var(--wpds-dimension-padding-sm);
@@ -559,7 +559,7 @@ $cnl-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-pages-data-view__status {
+.easel-pages-data-view__status {
 	display: inline-flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-xs);

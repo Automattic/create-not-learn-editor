@@ -4,11 +4,11 @@
  * and its panels show only while Layers is picked.
  */
 
-.editor-list-view-sidebar:has(> .cnl-document-panel-host) {
+.editor-list-view-sidebar:has(> .easel-document-panel-host) {
 	display: flex;
 	flex-direction: column;
 
-	> .cnl-document-panel-host {
+	> .easel-document-panel-host {
 		order: -1;
 	}
 
@@ -23,9 +23,9 @@
 	}
 }
 
-.editor-list-view-sidebar:is([data-cnl-tab="details"], [data-cnl-tab="outline"]) {
+.editor-list-view-sidebar:is([data-easel-tab="details"], [data-easel-tab="outline"]) {
 
-	> .cnl-document-panel-host {
+	> .easel-document-panel-host {
 		flex: 1;
 		min-height: 0;
 	}
@@ -35,14 +35,14 @@
 	}
 }
 
-.cnl-document-panel {
+.easel-document-panel {
 	display: flex;
 	flex-direction: column;
 	height: 100%;
 	background: var(--wpds-color-background-surface-neutral);
 }
 
-.cnl-document-panel__header {
+.easel-document-panel__header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -57,46 +57,46 @@
 	}
 }
 
-.cnl-document-panel__panel {
+.easel-document-panel__panel {
 	flex: 1;
 	min-height: 0;
 	overflow: auto;
 }
 
-.cnl-document-panel__outline {
+.easel-document-panel__outline {
 	padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-lg);
 }
 
-.cnl-document-panel__details,
-.cnl-document-panel__drilldown {
+.easel-document-panel__details,
+.easel-document-panel__drilldown {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-lg);
 	padding: var(--wpds-dimension-padding-lg) var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-2xl);
 }
 
-.cnl-document-panel__summary {
+.easel-document-panel__summary {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-xs);
 	padding-inline: var(--wpds-dimension-padding-xs);
 }
 
-.cnl-document-panel__type,
-.cnl-document-panel__title {
+.easel-document-panel__type,
+.easel-document-panel__title {
 	margin: 0;
 }
 
-.cnl-document-panel__type,
-.cnl-document-panel__length {
+.easel-document-panel__type,
+.easel-document-panel__length {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-document-panel__title {
+.easel-document-panel__title {
 	overflow-wrap: anywhere;
 }
 
-.cnl-document-panel__drilldown-header {
+.easel-document-panel__drilldown-header {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-xs);
@@ -107,11 +107,11 @@
 }
 
 // The rail, down the canvas's left edge, with the editor beside it.
-.cnl-site-canvas__body.has-document-rail > .cnl-site-canvas__editor {
+.easel-site-canvas__body.has-document-rail > .easel-site-canvas__editor {
 	inset-inline-start: 48px;
 }
 
-.cnl-document-rail {
+.easel-document-rail {
 	position: absolute;
 	inset-block: 0;
 	inset-inline-start: 0;
@@ -126,7 +126,7 @@
 	background: var(--wpds-color-background-surface-neutral);
 }
 
-.cnl-document-rail__item {
+.easel-document-rail__item {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -155,7 +155,7 @@
 }
 
 // The rail's tooltips name the panel and say what it is for.
-.cnl-document-rail__tooltip {
+.easel-document-rail__tooltip {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
@@ -163,6 +163,6 @@
 }
 
 // The shortcut for the panel picked, as core's tooltips show one.
-.cnl-document-rail__shortcut {
+.easel-document-rail__shortcut {
 	opacity: 0.7;
 }

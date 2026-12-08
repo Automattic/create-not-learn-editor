@@ -52,12 +52,12 @@ export default function PostKindPicker( { onClose, isFocusedOpen } ) {
 
 	return (
 		<Modal
-			className="cnl-post-kinds"
+			className="easel-post-kinds"
 			focusOnMount="firstContentElement"
 			onRequestClose={ onClose }
-			title={ __( 'What are you posting?', 'create-not-learn-editor' ) }
+			title={ __( 'What are you posting?', 'easel' ) }
 		>
-			<div className="cnl-post-kinds__grid" role="list">
+			<div className="easel-post-kinds__grid" role="list">
 				{ kinds.map( ( kind, index ) => {
 					// The plain post leads, a tall tile of its own, as the
 					// one most posts are.
@@ -65,25 +65,25 @@ export default function PostKindPicker( { onClose, isFocusedOpen } ) {
 
 					return (
 						<div
-							className={ `cnl-post-kinds__item${ isLead ? ' is-lead' : '' }` }
+							className={ `easel-post-kinds__item${ isLead ? ' is-lead' : '' }` }
 							key={ kind.name }
 							role="listitem"
 						>
 							<button
-								className="cnl-post-kinds__kind"
+								className="easel-post-kinds__kind"
 								onClick={ () => pick( kind ) }
 								type="button"
 							>
-								<span className="cnl-post-kinds__panel">
+								<span className="easel-post-kinds__panel">
 									<PostKindSketch
 										isTall={ isLead }
 										name={ kind.sketch }
 									/>
 								</span>
-								<span className="cnl-post-kinds__title">
+								<span className="easel-post-kinds__title">
 									{ kind.title }
 								</span>
-								<span className="cnl-post-kinds__description">
+								<span className="easel-post-kinds__description">
 									{ kind.description }
 								</span>
 							</button>
@@ -93,12 +93,12 @@ export default function PostKindPicker( { onClose, isFocusedOpen } ) {
 			</div>
 			<CheckboxControl
 				checked={ ! isAsking }
-				className="cnl-post-kinds__skip"
+				className="easel-post-kinds__skip"
 				help={ __(
 					'Start every post as a plain post. You can turn this back on in Preferences, in the ⋮ menu at the top right.',
-					'create-not-learn-editor'
+					'easel'
 				) }
-				label={ __( 'Don’t ask me again', 'create-not-learn-editor' ) }
+				label={ __( 'Don’t ask me again', 'easel' ) }
 				onChange={ ( isSkipping ) => setAskingPostKind( ! isSkipping ) }
 			/>
 		</Modal>

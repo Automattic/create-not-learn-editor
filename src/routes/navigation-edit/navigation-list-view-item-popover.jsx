@@ -49,26 +49,26 @@ const LINK_BLOCKS = [ 'core/navigation-link', 'core/navigation-submenu' ];
 const TEXT_ONLY_BLOCKS = [ 'core/home-link' ];
 const STATUS_BADGES = {
 	publish: {
-		label: __( 'Published', 'create-not-learn-editor' ),
+		label: __( 'Published', 'easel' ),
 		intent: 'success',
 	},
 	future: {
-		label: __( 'Scheduled', 'create-not-learn-editor' ),
+		label: __( 'Scheduled', 'easel' ),
 		intent: 'warning',
 	},
 	draft: {
-		label: __( 'Draft', 'create-not-learn-editor' ),
+		label: __( 'Draft', 'easel' ),
 		intent: 'warning',
 	},
 	pending: {
-		label: __( 'Pending', 'create-not-learn-editor' ),
+		label: __( 'Pending', 'easel' ),
 		intent: 'warning',
 	},
 	private: {
-		label: __( 'Private', 'create-not-learn-editor' ),
+		label: __( 'Private', 'easel' ),
 		intent: 'default',
 	},
-	trash: { label: __( 'Trash', 'create-not-learn-editor' ), intent: 'error' },
+	trash: { label: __( 'Trash', 'easel' ), intent: 'error' },
 };
 
 function getPlainText( value = '' ) {
@@ -84,10 +84,7 @@ function getEntityTitle( record ) {
 	}
 
 	if ( title && 'rendered' in title ) {
-		return (
-			decodeEntities( title.rendered ) ||
-			__( '(no title)', 'create-not-learn-editor' )
-		);
+		return decodeEntities( title.rendered ) || __( '(no title)', 'easel' );
 	}
 
 	return record?.name;
@@ -98,26 +95,26 @@ function getEntityTypeName( type, kind ) {
 	if ( kind === 'post-type' ) {
 		switch ( type ) {
 			case 'post':
-				return __( 'post', 'create-not-learn-editor' );
+				return __( 'post', 'easel' );
 			case 'page':
-				return __( 'page', 'create-not-learn-editor' );
+				return __( 'page', 'easel' );
 			default:
-				return type || __( 'post', 'create-not-learn-editor' );
+				return type || __( 'post', 'easel' );
 		}
 	}
 
 	if ( kind === 'taxonomy' ) {
 		switch ( type ) {
 			case 'category':
-				return __( 'category', 'create-not-learn-editor' );
+				return __( 'category', 'easel' );
 			case 'tag':
-				return __( 'tag', 'create-not-learn-editor' );
+				return __( 'tag', 'easel' );
 			default:
-				return type || __( 'term', 'create-not-learn-editor' );
+				return type || __( 'term', 'easel' );
 		}
 	}
 
-	return type || __( 'item', 'create-not-learn-editor' );
+	return type || __( 'item', 'easel' );
 }
 
 // After core's `isHomepage` in `use-link-preview.js`, except that an address
@@ -189,17 +186,17 @@ function getBadges( {
 	if ( url ) {
 		if ( isExternal ) {
 			badges.push( {
-				label: __( 'External link', 'create-not-learn-editor' ),
+				label: __( 'External link', 'easel' ),
 				intent: 'default',
 			} );
 		} else if ( isHashLink( url ) ) {
 			badges.push( {
-				label: __( 'Internal link', 'create-not-learn-editor' ),
+				label: __( 'Internal link', 'easel' ),
 				intent: 'default',
 			} );
 		} else if ( isHomepage( url, homeUrl ) ) {
 			badges.push( {
-				label: __( 'Homepage', 'create-not-learn-editor' ),
+				label: __( 'Homepage', 'easel' ),
 				intent: 'default',
 			} );
 		} else if ( type && type !== 'custom' ) {
@@ -209,7 +206,7 @@ function getBadges( {
 			} );
 		} else {
 			badges.push( {
-				label: __( 'Page', 'create-not-learn-editor' ),
+				label: __( 'Page', 'easel' ),
 				intent: 'default',
 			} );
 		}
@@ -219,14 +216,14 @@ function getBadges( {
 		badges.push( {
 			label: sprintf(
 				/* translators: %s is the entity type (e.g., "page", "post", "category") */
-				__( 'Missing %s', 'create-not-learn-editor' ),
+				__( 'Missing %s', 'easel' ),
 				type
 			),
 			intent: 'error',
 		} );
 	} else if ( ! url ) {
 		badges.push( {
-			label: __( 'No link selected', 'create-not-learn-editor' ),
+			label: __( 'No link selected', 'easel' ),
 			intent: 'error',
 		} );
 	} else if ( STATUS_BADGES[ entityStatus ] ) {
@@ -369,7 +366,7 @@ function useLinkPreview( { link, type } ) {
 		image,
 		title: url
 			? title || richData?.title || safeDecodeURI( url )
-			: __( 'Add link', 'create-not-learn-editor' ),
+			: __( 'Add link', 'easel' ),
 		url: displayUrl,
 	};
 }
@@ -413,7 +410,7 @@ function MenuItemLinkFields( { attributes, clientId, onUpdate } ) {
 	if ( link.isInvalid ) {
 		help = __(
 			'This link is invalid and will not appear on your site. Please update the link.',
-			'create-not-learn-editor'
+			'easel'
 		);
 	} else if ( link.isDraft ) {
 		const entityType = getEntityTypeName( type, kind );
@@ -421,7 +418,7 @@ function MenuItemLinkFields( { attributes, clientId, onUpdate } ) {
 			/* translators: %1$s is the entity type (e.g., "page", "post", "category") */
 			__(
 				'This link is to a draft %1$s and will not appear on your site until the %1$s is published.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			entityType
 		);
@@ -495,14 +492,14 @@ function MenuItemLinkFields( { attributes, clientId, onUpdate } ) {
 		<>
 			<LinkPicker
 				help={ help }
-				label={ __( 'Link to', 'create-not-learn-editor' ) }
+				label={ __( 'Link to', 'easel' ) }
 				onSelect={ onSelect }
 				preview={ preview }
 				suggestionsQuery={ getSuggestionsQuery( type, kind ) }
 			/>
 			<CheckboxControl
 				checked={ !! opensInNewTab }
-				label={ __( 'Open in new tab', 'create-not-learn-editor' ) }
+				label={ __( 'Open in new tab', 'easel' ) }
 				onChange={ ( value ) => onUpdate( { opensInNewTab: value } ) }
 			/>
 		</>
@@ -561,12 +558,11 @@ export default function NavigationListViewItemPopover( {
 					render={ <h2 /> }
 					variant="heading-md"
 				>
-					{ text.trim() ||
-						__( 'Menu item', 'create-not-learn-editor' ) }
+					{ text.trim() || __( 'Menu item', 'easel' ) }
 				</Text>
 				<InputControl
 					autoComplete="off"
-					label={ __( 'Text', 'create-not-learn-editor' ) }
+					label={ __( 'Text', 'easel' ) }
 					onValueChange={ ( value ) => onUpdate( { label: value } ) }
 					value={ text }
 				/>

@@ -5,15 +5,15 @@
  * `@wordpress/i18n-text-domain` rule; this does the same for PHP.
  *
  * Usage: php scripts/check-php-text-domain.php [file-or-dir ...]
- * Defaults to create-not-learn-editor.php and includes/.
+ * Defaults to easel.php and includes/.
  *
- * @package create-not-learn-editor
+ * @package easel
  */
 
-const CNL_TEXT_DOMAIN = 'create-not-learn-editor';
+const EASEL_TEXT_DOMAIN = 'easel';
 
 // Each translation function, by the position of its text domain argument.
-const CNL_DOMAIN_ARG = array(
+const EASEL_DOMAIN_ARG = array(
 	'__'                   => 1,
 	'_e'                   => 1,
 	'esc_html__'           => 1,
@@ -38,7 +38,7 @@ const CNL_DOMAIN_ARG = array(
  * @param string $file Path.
  * @return string[] Problems, as `file:line message`.
  */
-function cnl_check_file( $file ) {
+function easel_check_file( $file ) {
 	$source   = file_get_contents( $file );
 	$lines    = explode( "\n", $source );
 	$tokens   = token_get_all( $source );
@@ -47,7 +47,7 @@ function cnl_check_file( $file ) {
 
 	for ( $i = 0; $i < $count; $i++ ) {
 		$token = $tokens[ $i ];
-		if ( ! is_array( $token ) || T_STRING !== $token[0] || ! isset( CNL_DOMAIN_ARG[ $token[1] ] ) ) {
+		if ( ! is_array( $token ) || T_STRING !== $token[0] || ! isset( EASEL_DOMAIN_ARG[ $token[1] ] ) ) {
 			continue;
 		}
 
@@ -95,7 +95,7 @@ function cnl_check_file( $file ) {
 			continue;
 		}
 
-		$position = CNL_DOMAIN_ARG[ $token[1] ];
+		$position = EASEL_DOMAIN_ARG[ $token[1] ];
 		$domain   = $args[ $position ] ?? array();
 		$where    = $file . ':' . $token[2] . ' ' . $token[1] . '()';
 
@@ -103,7 +103,7 @@ function cnl_check_file( $file ) {
 			$problems[] = $where . ' has no text domain.';
 		} elseif ( 1 !== count( $domain ) || ! is_array( $domain[0] ) || T_CONSTANT_ENCAPSED_STRING !== $domain[0][0] ) {
 			$problems[] = $where . ' has a text domain that is not a string literal.';
-		} elseif ( trim( $domain[0][1], '\'"' ) !== CNL_TEXT_DOMAIN ) {
+		} elseif ( trim( $domain[0][1], '\'"' ) !== EASEL_TEXT_DOMAIN ) {
 			$problems[] = $where . ' uses the text domain ' . $domain[0][1] . '.';
 		}
 	}
@@ -112,7 +112,7 @@ function cnl_check_file( $file ) {
 }
 
 $root    = dirname( __DIR__ );
-$targets = array_slice( $argv, 1 ) ? array_slice( $argv, 1 ) : array( $root . '/create-not-learn-editor.php', $root . '/includes' );
+$targets = array_slice( $argv, 1 ) ? array_slice( $argv, 1 ) : array( $root . '/easel.php', $root . '/includes' );
 $files   = array();
 
 foreach ( $targets as $target ) {
@@ -130,12 +130,12 @@ foreach ( $targets as $target ) {
 
 $problems = array();
 foreach ( $files as $file ) {
-	$problems = array_merge( $problems, cnl_check_file( $file ) );
+	$problems = array_merge( $problems, easel_check_file( $file ) );
 }
 
 if ( $problems ) {
-	fwrite( STDERR, implode( "\n", $problems ) . "\n\nUse the '" . CNL_TEXT_DOMAIN . "' text domain. See \"Translations\" in CONTRIBUTING.md.\n" );
+	fwrite( STDERR, implode( "\n", $problems ) . "\n\nUse the '" . EASEL_TEXT_DOMAIN . "' text domain. See \"Translations\" in CONTRIBUTING.md.\n" );
 	exit( 1 );
 }
 
-echo 'Every PHP translation call uses the ' . CNL_TEXT_DOMAIN . " text domain.\n";
+echo 'Every PHP translation call uses the ' . EASEL_TEXT_DOMAIN . " text domain.\n";

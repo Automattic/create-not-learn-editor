@@ -20,7 +20,7 @@ import {
 	useSelect,
 } from '@wordpress/data';
 
-export const STORE_NAME = 'create-not-learn-editor/section-picker';
+export const STORE_NAME = 'easel/section-picker';
 
 if ( ! select( STORE_NAME ) ) {
 	register(

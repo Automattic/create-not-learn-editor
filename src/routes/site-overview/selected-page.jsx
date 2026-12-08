@@ -64,7 +64,7 @@ export function SelectedPage( {
 		node.layout
 			? sprintf(
 					/* translators: %s: Layout (template) name. */
-					__( 'Uses the “%s” layout.', 'create-not-learn-editor' ),
+					__( 'Uses the “%s” layout.', 'easel' ),
 					node.layout
 				)
 			: '',
@@ -75,7 +75,7 @@ export function SelectedPage( {
 		<aside
 			aria-label={ node.title }
 			className={ [
-				'cnl-site-overview__selected',
+				'easel-site-overview__selected',
 				isAnimating && 'is-animating',
 				// Measured before it is placed, so it doesn't flash in the corner.
 				( ! popoverSize.width || isOffScreen ) && 'is-hidden',
@@ -95,7 +95,7 @@ export function SelectedPage( {
 				<Stack align="center" gap="sm">
 					<Icon icon={ getNodeIcon( node ) } size={ 20 } />
 					<Text
-						className="cnl-site-overview__selected-title"
+						className="easel-site-overview__selected-title"
 						render={ <h2 /> }
 						variant="heading-md"
 					>
@@ -104,7 +104,7 @@ export function SelectedPage( {
 				</Stack>
 				<Button
 					icon={ closeSmallIcon }
-					label={ __( 'Close', 'create-not-learn-editor' ) }
+					label={ __( 'Close', 'easel' ) }
 					onClick={ onClose }
 					size="small"
 				/>
@@ -114,7 +114,7 @@ export function SelectedPage( {
 					{ isDynamic
 						? sprintf(
 								/* translators: %s: Kind of dynamic page, e.g. "Collection". */
-								__( 'Dynamic · %s', 'create-not-learn-editor' ),
+								__( 'Dynamic · %s', 'easel' ),
 								getNodeKindLabel( node )
 							)
 						: getNodeKindLabel( node ) }
@@ -128,7 +128,7 @@ export function SelectedPage( {
 			</Stack>
 			{ details.map( ( detail ) => (
 				<Text
-					className="cnl-site-overview__selected-detail"
+					className="easel-site-overview__selected-detail"
 					key={ detail }
 					variant="body-sm"
 				>
@@ -141,11 +141,11 @@ export function SelectedPage( {
 					onClick={ onEdit }
 					size="compact"
 				>
-					{ __( 'Edit', 'create-not-learn-editor' ) }
+					{ __( 'Edit', 'easel' ) }
 				</UiButton>
 				{ node.url && (
 					<Link href={ node.url } openInNewTab>
-						{ __( 'View', 'create-not-learn-editor' ) }
+						{ __( 'View', 'easel' ) }
 					</Link>
 				) }
 			</Stack>

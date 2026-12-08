@@ -41,7 +41,7 @@ test.describe( 'Site overview interactions', () => {
 			steps: 10,
 		} );
 		await expect(
-			page.locator( '.cnl-site-overview__drag-label' )
+			page.locator( '.easel-site-overview__drag-label' )
 		).toContainText( `Put under “${ parent.title }”` );
 		await page.mouse.up();
 
@@ -104,7 +104,7 @@ test.describe( 'Site overview interactions', () => {
 		// The homepage always loads, and is swapped for a copy of itself
 		// that can't run scripts once it has.
 		const homepage = page.locator(
-			'[data-node-id="home"] .cnl-site-overview-card__frame'
+			'[data-node-id="home"] .easel-site-overview-card__frame'
 		);
 		await expect( homepage ).toHaveAttribute( 'data-tier', 'snapshot', {
 			timeout: 15000,

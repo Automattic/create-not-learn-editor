@@ -31,7 +31,7 @@ async function openPage( page, rest, options = {} ) {
 		`/types/page/list/all?previewId=${ testPage.id }`
 	);
 	await expect(
-		page.locator( '.cnl-editor-homepage-document__title' )
+		page.locator( '.easel-editor-homepage-document__title' )
 	).toHaveText( testPage.title, { timeout: 15000 } );
 
 	return testPage;
@@ -79,7 +79,7 @@ async function openFirstSection( page ) {
 	await expect( inside ).toBeVisible( { timeout: 15000 } );
 	await expect( async () => {
 		await inside.click( { position: { x: 8, y: 8 } } );
-		await expect( page.locator( '.cnl-section-modes' ) ).toHaveAttribute(
+		await expect( page.locator( '.easel-section-modes' ) ).toHaveAttribute(
 			'data-level',
 			'section',
 			{ timeout: 1000 }
@@ -136,11 +136,11 @@ test.describe( 'Canvas styles', () => {
 	} ) => {
 		await openPage( page, rest, { content: EMPTY_PAGE } );
 		await setCanvasMode( page, 'Edit' );
-		await expect( page.locator( '.cnl-section-modes__empty' ) ).toBeVisible(
-			{
-				timeout: 15000,
-			}
-		);
+		await expect(
+			page.locator( '.easel-section-modes__empty' )
+		).toBeVisible( {
+			timeout: 15000,
+		} );
 
 		const root = getCanvasEditor( page )
 			.contentFrame()
@@ -174,7 +174,7 @@ test.describe( 'Canvas styles', () => {
 		await openPage( page, rest, { content: TWO_SECTIONS } );
 		await setCanvasMode( page, 'Edit' );
 
-		const addSection = page.locator( '.cnl-section-modes__add-section' );
+		const addSection = page.locator( '.easel-section-modes__add-section' );
 
 		await expect( getWords( page, 'Another section' ) ).toBeVisible( {
 			timeout: 15000,
@@ -262,7 +262,7 @@ test.describe( 'Canvas styles', () => {
 			await pointAtSection( page, header, { timeout: 1000 } );
 			await expect(
 				page
-					.locator( '.cnl-section-modes__bar' )
+					.locator( '.easel-section-modes__bar' )
 					.getByRole( 'button', { name: 'Edit header' } )
 			).toBeVisible( { timeout: 1000 } );
 		} ).toPass( { timeout: 20000 } );

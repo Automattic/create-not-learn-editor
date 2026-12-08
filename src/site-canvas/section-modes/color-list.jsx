@@ -21,7 +21,7 @@ import {
 import { CUSTOM_COLOR } from '../compose/section-colors';
 
 const CUSTOM_PATH = '/custom';
-const CUSTOM_ROW = 'cnl-section-modes__color-custom';
+const CUSTOM_ROW = 'easel-section-modes__color-custom';
 
 /**
  * Overlapping colour circles, as core's block Color panel draws them
@@ -33,7 +33,7 @@ const CUSTOM_ROW = 'cnl-section-modes__color-custom';
  */
 function ColorStack( { colors } ) {
 	return (
-		<span aria-hidden className="cnl-section-modes__color-stack">
+		<span aria-hidden className="easel-section-modes__color-stack">
 			{ colors.map( ( color, index ) => (
 				<ColorIndicator colorValue={ color } key={ index } />
 			) ) }
@@ -62,8 +62,8 @@ function ColorMenu( { colors, hasCustom } ) {
 
 	return (
 		<NavigableMenu
-			aria-label={ __( 'Colour', 'create-not-learn-editor' ) }
-			className="cnl-section-modes__color-list"
+			aria-label={ __( 'Colour', 'easel' ) }
+			className="easel-section-modes__color-list"
 		>
 			{ colors.options.map( ( option, index ) => {
 				const isSelected = option.name === colors.current;
@@ -71,7 +71,7 @@ function ColorMenu( { colors, hasCustom } ) {
 
 				return (
 					<MenuItem
-						className="cnl-section-modes__color-row"
+						className="easel-section-modes__color-row"
 						icon={ isSelected ? checkIcon : null }
 						isSelected={ isSelected }
 						key={ option.name ?? 'none' }
@@ -88,9 +88,9 @@ function ColorMenu( { colors, hasCustom } ) {
 			} ) }
 			{ hasCustom && (
 				<>
-					<hr className="cnl-section-modes__color-divider" />
+					<hr className="easel-section-modes__color-divider" />
 					<MenuItem
-						className={ `cnl-section-modes__color-row ${ CUSTOM_ROW }` }
+						className={ `easel-section-modes__color-row ${ CUSTOM_ROW }` }
 						isSelected={ isCustom }
 						onClick={ openCustom }
 						// The arrow pointing forward drills in. In capture,
@@ -125,10 +125,10 @@ function ColorMenu( { colors, hasCustom } ) {
 						) : (
 							<span
 								aria-hidden
-								className="cnl-section-modes__color-wheel"
+								className="easel-section-modes__color-wheel"
 							/>
 						) }
-						{ __( 'Custom colours', 'create-not-learn-editor' ) }
+						{ __( 'Custom colours', 'easel' ) }
 					</MenuItem>
 				</>
 			) }
@@ -169,14 +169,14 @@ function CustomScreen( { children } ) {
 				}
 			} }
 		>
-			<div className="cnl-section-modes__color-header">
+			<div className="easel-section-modes__color-header">
 				<Navigator.BackButton
 					icon={ isRTL() ? chevronRightIcon : chevronLeftIcon }
-					label={ __( 'Back', 'create-not-learn-editor' ) }
+					label={ __( 'Back', 'easel' ) }
 					size="small"
 				/>
-				<h2 className="cnl-section-modes__color-title">
-					{ __( 'Custom colours', 'create-not-learn-editor' ) }
+				<h2 className="easel-section-modes__color-title">
+					{ __( 'Custom colours', 'easel' ) }
 				</h2>
 			</div>
 			{ children }
@@ -199,7 +199,7 @@ function CustomScreen( { children } ) {
 export default function ColorList( { colors, custom } ) {
 	return (
 		<Navigator
-			className="cnl-section-modes__color-navigator"
+			className="easel-section-modes__color-navigator"
 			initialPath="/"
 		>
 			<Navigator.Screen path="/">

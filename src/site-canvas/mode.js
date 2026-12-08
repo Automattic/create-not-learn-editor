@@ -56,7 +56,7 @@ export const MODE_BROWSE = 'browse';
 export const MODE_EDIT = 'edit';
 export const MODE_COMPOSE = 'compose';
 
-export const STORE_NAME = 'create-not-learn-editor/canvas-mode';
+export const STORE_NAME = 'easel/canvas-mode';
 
 // How a header or footer is open: Edit content, its words and images only,
 // or Freeform, core's full block tools.

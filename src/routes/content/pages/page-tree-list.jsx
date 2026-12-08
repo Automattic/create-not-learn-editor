@@ -109,7 +109,7 @@ export function usePageTrash( { pages: effectivePages, previewedId } ) {
 			createSuccessNotice(
 				sprintf(
 					/* translators: %s: page title. */
-					__( '“%s” moved to Trash.', 'create-not-learn-editor' ),
+					__( '“%s” moved to Trash.', 'easel' ),
 					title
 				),
 				{ type: 'snackbar' }
@@ -119,10 +119,7 @@ export function usePageTrash( { pages: effectivePages, previewedId } ) {
 			createErrorNotice(
 				sprintf(
 					/* translators: 1: page title, 2: error message. */
-					__(
-						'Unable to delete “%1$s” (%2$s).',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to delete “%1$s” (%2$s).', 'easel' ),
 					title,
 					getErrorMessage( error )
 				),
@@ -138,14 +135,14 @@ export function usePageTrash( { pages: effectivePages, previewedId } ) {
 			<Modal
 				className="routes-navigation-edit__item-modal"
 				onRequestClose={ closeDeleteModal }
-				title={ __( 'Delete page', 'create-not-learn-editor' ) }
+				title={ __( 'Delete page', 'easel' ) }
 			>
 				<p>
 					{ sprintf(
 						/* translators: %s: page title. */
 						__(
 							'Are you sure you want to delete “%s”? It will be moved to the Trash.',
-							'create-not-learn-editor'
+							'easel'
 						),
 						getPageTitle(
 							effectivePages.find(
@@ -160,7 +157,7 @@ export function usePageTrash( { pages: effectivePages, previewedId } ) {
 						onClick={ closeDeleteModal }
 						variant="tertiary"
 					>
-						{ __( 'Cancel', 'create-not-learn-editor' ) }
+						{ __( 'Cancel', 'easel' ) }
 					</Button>
 					<Button
 						disabled={ isDeleting }
@@ -169,7 +166,7 @@ export function usePageTrash( { pages: effectivePages, previewedId } ) {
 						onClick={ deletePage }
 						variant="primary"
 					>
-						{ __( 'Move to Trash', 'create-not-learn-editor' ) }
+						{ __( 'Move to Trash', 'easel' ) }
 					</Button>
 				</div>
 			</Modal>

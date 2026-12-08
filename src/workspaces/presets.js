@@ -26,7 +26,7 @@ import { store as preferencesStore } from '@wordpress/preferences';
 import { sparkleIcon } from './icons';
 import { settings } from '../settings';
 
-export const PREFERENCES_SCOPE = 'create-not-learn-editor';
+export const PREFERENCES_SCOPE = 'easel';
 export const PREFERENCE_NAME = 'workspace';
 
 /**
@@ -78,19 +78,16 @@ const DEFAULTS = {
 		adminLinks: [],
 		hint: __(
 			'Tip: follow links to look around your site, and press Edit to change the page you’re on. Zoom out while editing to add and arrange its sections.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		preview: 'home',
-		viewLabel: __( 'View site', 'create-not-learn-editor' ),
+		viewLabel: __( 'View site', 'easel' ),
 		expectsHomepage: 'page',
 	},
 	posts: {
 		addLabel: null,
 		statusFilter: false,
-		description: __(
-			'Your blog posts, newest first.',
-			'create-not-learn-editor'
-		),
+		description: __( 'Your blog posts, newest first.', 'easel' ),
 		layout: 'activity',
 	},
 	writeInFocus: false,
@@ -113,13 +110,13 @@ const DEFAULTS = {
 const PRESETS = [
 	{
 		id: 'simple',
-		label: __( 'Default', 'create-not-learn-editor' ),
+		label: __( 'Default', 'easel' ),
 		icon: layout,
 	},
 	{
 		id: 'writing',
 		aliases: [ 'blogging' ],
-		label: __( 'Writing', 'create-not-learn-editor' ),
+		label: __( 'Writing', 'easel' ),
 		icon: pencil,
 		home: {
 			// The homepage is the same place, and the same screen, as in
@@ -131,10 +128,7 @@ const PRESETS = [
 			places: [ 'write', 'posts', 'style', 'home' ],
 			copy: {
 				style: {
-					description: __(
-						'Pick the look of your blog.',
-						'create-not-learn-editor'
-					),
+					description: __( 'Pick the look of your blog.', 'easel' ),
 				},
 			},
 			// Kept to two, most used first. Every other setting is one
@@ -142,19 +136,19 @@ const PRESETS = [
 			adminLinks: [ 'comments', 'categories' ],
 			hint: __(
 				'Tip: follow links on your blog to read it here as visitors do. Open a post to change it.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			preview: 'posts',
-			viewLabel: __( 'View blog', 'create-not-learn-editor' ),
+			viewLabel: __( 'View blog', 'easel' ),
 			// Visitors to a blog come for the latest posts.
 			expectsHomepage: 'posts',
 		},
 		posts: {
-			addLabel: __( 'Write a post', 'create-not-learn-editor' ),
+			addLabel: __( 'Write a post', 'easel' ),
 			statusFilter: true,
 			description: __(
 				'Everything you’ve written. Pick up a draft, or change something you’ve published.',
-				'create-not-learn-editor'
+				'easel'
 			),
 		},
 		writeInFocus: true,
@@ -163,7 +157,7 @@ const PRESETS = [
 	},
 	{
 		id: 'selling',
-		label: __( 'Selling', 'create-not-learn-editor' ),
+		label: __( 'Selling', 'easel' ),
 		icon: store,
 		isAvailable: () => !! settings.shop,
 		// The shop first on Home. The rest is as Default has it, so the site
@@ -181,7 +175,7 @@ const PRESETS = [
 	},
 	{
 		id: 'builder',
-		label: __( 'Builder', 'create-not-learn-editor' ),
+		label: __( 'Builder', 'easel' ),
 		icon: tool,
 		// For agencies, in-house developers and theme authors, who know what
 		// they've come to change: Home goes straight to the site editor's
@@ -196,11 +190,8 @@ const PRESETS = [
 			],
 			copy: {
 				pages: {
-					description: __(
-						'Add and edit pages.',
-						'create-not-learn-editor'
-					),
-					title: __( 'Pages', 'create-not-learn-editor' ),
+					description: __( 'Add and edit pages.', 'easel' ),
+					title: __( 'Pages', 'easel' ),
 				},
 			},
 			hint: null,
@@ -213,7 +204,7 @@ const PRESETS = [
 	},
 	{
 		id: 'agent',
-		label: __( 'Agent', 'create-not-learn-editor' ),
+		label: __( 'Agent', 'easel' ),
 		icon: sparkleIcon,
 		// The site canvas is the point, so it gets the room:
 		// `src/styles/_stage.scss` hides the stage wherever a screen has a

@@ -41,30 +41,21 @@ import {
  */
 const DESIGN_LINKS = [
 	{
-		description: __(
-			'Pick the colors your whole site uses.',
-			'create-not-learn-editor'
-		),
+		description: __( 'Pick the colors your whole site uses.', 'easel' ),
 		icon: colorIcon,
-		title: __( 'Colors', 'create-not-learn-editor' ),
+		title: __( 'Colors', 'easel' ),
 		to: '/design/colors',
 	},
 	{
-		description: __(
-			'Pick the fonts your whole site uses.',
-			'create-not-learn-editor'
-		),
+		description: __( 'Pick the fonts your whole site uses.', 'easel' ),
 		icon: typographyIcon,
-		title: __( 'Fonts', 'create-not-learn-editor' ),
+		title: __( 'Fonts', 'easel' ),
 		to: '/design/fonts',
 	},
 	{
-		description: __(
-			'Name your site and add a logo.',
-			'create-not-learn-editor'
-		),
+		description: __( 'Name your site and add a logo.', 'easel' ),
 		icon: siteLogoIcon,
-		title: __( 'Name & logo', 'create-not-learn-editor' ),
+		title: __( 'Name & logo', 'easel' ),
 		to: '/design/identity',
 	},
 ];
@@ -82,10 +73,10 @@ function FullStylesLink() {
 		<Text className="routes-styles__muted" variant="body-sm">
 			{ __(
 				'Want more control? Every style setting is in the',
-				'create-not-learn-editor'
+				'easel'
 			) }{ ' ' }
 			<Link href={ href } onClick={ onClick }>
-				{ __( 'full Styles editor', 'create-not-learn-editor' ) }
+				{ __( 'full Styles editor', 'easel' ) }
 			</Link>
 			.
 		</Text>
@@ -129,35 +120,35 @@ function FontLibraryLinks() {
 		link( FONT_LIBRARY_TABS.library, {
 			description: __(
 				'Turn fonts and their styles on or off, or remove them.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			icon: typographyIcon,
-			title: __( 'Configure fonts', 'create-not-learn-editor' ),
+			title: __( 'Configure fonts', 'easel' ),
 		} ),
 		canAddFonts &&
 			collection &&
 			link( collection.slug, {
 				description: __(
 					'Choose from hundreds of free fonts.',
-					'create-not-learn-editor'
+					'easel'
 				),
 				icon: cloudDownloadIcon,
-				title: __( 'Install fonts', 'create-not-learn-editor' ),
+				title: __( 'Install fonts', 'easel' ),
 			} ),
 		canAddFonts &&
 			link( FONT_LIBRARY_TABS.upload, {
 				description: __(
 					'Add font files from your computer.',
-					'create-not-learn-editor'
+					'easel'
 				),
 				icon: uploadIcon,
-				title: __( 'Upload fonts', 'create-not-learn-editor' ),
+				title: __( 'Upload fonts', 'easel' ),
 			} ),
 	].filter( Boolean );
 
 	return (
 		<ScreenLinks
-			label={ __( 'More font options', 'create-not-learn-editor' ) }
+			label={ __( 'More font options', 'easel' ) }
 			links={ links }
 		/>
 	);
@@ -192,7 +183,7 @@ function StylesScreen( {
 			title={ title }
 		>
 			{ isLoading && (
-				<div className="cnl-editor-spinner">
+				<div className="easel-editor-spinner">
 					<Spinner />
 				</div>
 			) }
@@ -207,17 +198,14 @@ export function DesignStage() {
 
 	return (
 		<StylesScreen
-			description={ __(
-				'How your whole site looks.',
-				'create-not-learn-editor'
-			) }
+			description={ __( 'How your whole site looks.', 'easel' ) }
 			isLoading={ isLoading }
 			isTopLevel
-			title={ __( 'Design', 'create-not-learn-editor' ) }
+			title={ __( 'Design', 'easel' ) }
 		>
 			<LookPicker />
 			<ScreenLinks
-				label={ __( 'More design options', 'create-not-learn-editor' ) }
+				label={ __( 'More design options', 'easel' ) }
 				links={ DESIGN_LINKS }
 			/>
 		</StylesScreen>
@@ -227,7 +215,7 @@ export function DesignStage() {
 function getThemeDescription( themeName, template ) {
 	return themeName
 		? sprintf( template, themeName )
-		: __( 'Changes the whole site at once.', 'create-not-learn-editor' );
+		: __( 'Changes the whole site at once.', 'easel' );
 }
 
 export function ColorsStage() {
@@ -240,11 +228,11 @@ export function ColorsStage() {
 				/* translators: %s: Theme name. */
 				__(
 					'Changes the whole site at once. Your theme, %s, provides these palettes.',
-					'create-not-learn-editor'
+					'easel'
 				)
 			) }
 			isLoading={ isLoading }
-			title={ __( 'Colors', 'create-not-learn-editor' ) }
+			title={ __( 'Colors', 'easel' ) }
 		>
 			<PalettePicker allowCustom />
 		</StylesScreen>
@@ -261,12 +249,12 @@ export function FontsStage() {
 				/* translators: %s: Theme name. */
 				__(
 					'Changes the whole site at once. Your theme, %s, provides these pairings.',
-					'create-not-learn-editor'
+					'easel'
 				)
 			) }
 			isLoading={ isLoading }
 			moreLink={ <FontLibraryLinks /> }
-			title={ __( 'Fonts', 'create-not-learn-editor' ) }
+			title={ __( 'Fonts', 'easel' ) }
 		>
 			<FontPicker />
 		</StylesScreen>

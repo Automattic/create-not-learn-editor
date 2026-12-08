@@ -53,7 +53,7 @@ export function DocumentTitle( { title, hint = '' } ) {
 	return (
 		<Tooltip.Root disabled={ ! hasTooltip }>
 			<Tooltip.Trigger
-				className="cnl-editor-homepage-document__title"
+				className="easel-editor-homepage-document__title"
 				ref={ ref }
 				render={ <h1 /> }
 				// Focusable while there is more to read than shows.

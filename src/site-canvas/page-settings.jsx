@@ -57,9 +57,9 @@ function PageSettingsContent( { pageId, onClose } ) {
 	} );
 
 	return (
-		<div className="cnl-page-settings__content">
-			<h2 className="cnl-page-settings__heading">
-				{ __( 'Page settings', 'create-not-learn-editor' ) }
+		<div className="easel-page-settings__content">
+			<h2 className="easel-page-settings__heading">
+				{ __( 'Page settings', 'easel' ) }
 			</h2>
 			<PageDetails
 				layoutName={ layoutName }
@@ -93,8 +93,8 @@ export function PageSettings( { pageId, status, statusLabel, statusIcon } ) {
 
 	return (
 		<Dropdown
-			className={ `cnl-page-switcher__status is-${ status } is-settings` }
-			contentClassName="cnl-page-settings"
+			className={ `easel-page-switcher__status is-${ status } is-settings` }
+			contentClassName="easel-page-settings"
 			onToggle={ setIsOpen }
 			open={ isOpen }
 			popoverProps={ {
@@ -113,7 +113,7 @@ export function PageSettings( { pageId, status, statusLabel, statusIcon } ) {
 					if (
 						! focused ||
 						! focused.closest?.(
-							'.components-popover, [role="dialog"], .cnl-page-switcher__status.is-settings'
+							'.components-popover, [role="dialog"], .easel-page-switcher__status.is-settings'
 						)
 					) {
 						setIsOpen( false );
@@ -127,13 +127,10 @@ export function PageSettings( { pageId, status, statusLabel, statusIcon } ) {
 						aria-haspopup="dialog"
 						aria-label={ sprintf(
 							/* translators: %s: The page's status, like Published. */
-							__(
-								'Page settings. %s',
-								'create-not-learn-editor'
-							),
+							__( 'Page settings. %s', 'easel' ),
 							statusLabel
 						) }
-						className="cnl-page-switcher__settings-toggle"
+						className="easel-page-switcher__settings-toggle"
 						onClick={ onToggle }
 						render={ <button type="button" /> }
 					>
@@ -144,10 +141,7 @@ export function PageSettings( { pageId, status, statusLabel, statusIcon } ) {
 					>
 						{ sprintf(
 							/* translators: %s: The page's status, like Published. */
-							__(
-								'%s · Page settings',
-								'create-not-learn-editor'
-							),
+							__( '%s · Page settings', 'easel' ),
 							statusLabel
 						) }
 					</Tooltip.Popup>

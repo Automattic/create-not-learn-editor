@@ -19,27 +19,24 @@ import { sectionsIcon } from '../icons';
  */
 export function EmptyPage( { onAddSection, onStartBlank, style } ) {
 	return (
-		<div className="cnl-section-modes__empty" style={ style }>
+		<div className="easel-section-modes__empty" style={ style }>
 			<EmptyState.Root>
 				<EmptyState.Icon icon={ sectionsIcon } />
 				<EmptyState.Title>
-					{ __(
-						'This page has nothing on it yet',
-						'create-not-learn-editor'
-					) }
+					{ __( 'This page has nothing on it yet', 'easel' ) }
 				</EmptyState.Title>
 				<EmptyState.Description>
 					{ __(
 						'Add a ready-made section, like a banner or a few columns, or start with a blank one and type.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</EmptyState.Description>
 				<EmptyState.Actions>
 					<UiButton onClick={ onStartBlank } variant="outline">
-						{ __( 'Start blank', 'create-not-learn-editor' ) }
+						{ __( 'Start blank', 'easel' ) }
 					</UiButton>
 					<UiButton onClick={ onAddSection }>
-						{ __( 'Add a section', 'create-not-learn-editor' ) }
+						{ __( 'Add a section', 'easel' ) }
 					</UiButton>
 				</EmptyState.Actions>
 			</EmptyState.Root>

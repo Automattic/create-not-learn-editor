@@ -45,6 +45,18 @@ async function clickWords( words ) {
 }
 
 /**
+ * Click the middle of what's under a locator, by its place on screen, so the
+ * click lands on whatever is on top there, a tip's dark layer included.
+ *
+ * @param {import('@playwright/test').Page}    page
+ * @param {import('@playwright/test').Locator} locator
+ */
+async function clickWhereItIs( page, locator ) {
+	const box = await locator.boundingBox();
+	await page.mouse.click( box.x + 8, box.y + 8 );
+}
+
+/**
  * Change the site's name on Name & logo, a change only Publish saves.
  *
  * @param {import('@playwright/test').Page} page
@@ -61,14 +73,14 @@ async function changeSiteName( page ) {
  * Read the editor's own preferences as they're saved for the user.
  *
  * @param {import('./../utils/rest').RestClient} rest
- * @return {Promise<Object>} The `create-not-learn-editor` scope.
+ * @return {Promise<Object>} The `easel` scope.
  */
 async function getSavedPreferences( rest ) {
 	const user = await rest.fetch( '/wp/v2/users/me', {
 		params: { context: 'edit' },
 	} );
 
-	return user.meta?.persisted_preferences?.[ 'create-not-learn-editor' ];
+	return user.meta?.persisted_preferences?.easel;
 }
 
 test.describe( 'Onboarding hints', () => {
@@ -149,7 +161,7 @@ test.describe( 'Onboarding hints', () => {
 	} ) => {
 		const words = await browsePage( page, rest );
 		const tip = page.getByRole( 'dialog', { name: EDIT_TIP } );
-		const edit = page.locator( '.cnl-site-canvas__edit' );
+		const edit = page.locator( '.easel-site-canvas__edit' );
 
 		await clickWords( words );
 		await expect( tip ).toBeVisible();
@@ -161,12 +173,49 @@ test.describe( 'Onboarding hints', () => {
 		await expect( tip ).toBeHidden();
 	} );
 
+	test( 'keeps the Edit tip through a quick second click on the page, then closes on a later one', async ( {
+		page,
+		rest,
+	} ) => {
+		const words = await browsePage( page, rest );
+		const tip = page.getByRole( 'dialog', { name: EDIT_TIP } );
+
+		await clickWords( words );
+		await expect( tip ).toBeVisible();
+
+		// Straight after it shows, as a double click would.
+		await clickWhereItIs( page, words );
+		await expect( tip ).toBeVisible();
+		await expect(
+			tip.getByRole( 'button', { name: 'Got it' } )
+		).toBeFocused();
+
+		await page.waitForTimeout( 2100 );
+		await clickWhereItIs( page, words );
+		await expect( tip ).toBeHidden();
+	} );
+
+	test( 'keeps the Publish tip through a quick click outside it', async ( {
+		page,
+	} ) => {
+		await changeSiteName( page );
+
+		const tip = page.getByRole( 'dialog', { name: TIP } );
+		await expect( tip ).toBeVisible( { timeout: 10000 } );
+
+		await page.mouse.click( 10, 10 );
+		await expect( tip ).toBeVisible();
+
+		await page.keyboard.press( 'Escape' );
+		await expect( tip ).toBeHidden();
+	} );
+
 	test( 'only pulses Edit in Builder', async ( { page, rest } ) => {
 		await rest.setEditorPreferences( { workspace: 'builder' } );
 		const words = await browsePage( page, rest );
 
 		await clickWords( words );
-		await expect( page.locator( '.cnl-site-canvas__edit' ) ).toHaveClass(
+		await expect( page.locator( '.easel-site-canvas__edit' ) ).toHaveClass(
 			/is-pulsing/
 		);
 		await expect(
@@ -179,7 +228,7 @@ test.describe( 'Onboarding hints', () => {
 		rest,
 	} ) => {
 		await browsePage( page, rest );
-		await page.locator( '.cnl-site-canvas__edit' ).click();
+		await page.locator( '.easel-site-canvas__edit' ).click();
 
 		await expect
 			.poll(

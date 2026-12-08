@@ -1,7 +1,7 @@
 /**
  * Visual themes layered on top of the WordPress Design System.
  *
- * The active theme comes from the PHP `CNL_EDITOR_UI_THEME` constant, passed
+ * The active theme comes from the PHP `EASEL_EDITOR_UI_THEME` constant, passed
  * through as `settings.uiTheme`. Each theme is a set of `ThemeProvider`
  * settings, so it changes design token values through the design system's
  * own API. Styles for components that do not read tokens yet live alongside

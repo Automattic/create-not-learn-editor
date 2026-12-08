@@ -32,7 +32,7 @@ jobs:
           blueprints="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/refs/playground/${BRANCH}"
           # Playground's `url` overrides where the blueprint lands, here the
           # editor with `workspace` added, which switches to that workspace.
-          in_workspace="&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Dcreate-not-learn-editor%26workspace%3D"
+          in_workspace="&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Deasel%26workspace%3D"
           gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file - <<EOF
           [Try this branch in WordPress Playground](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint.json), [with a WooCommerce shop](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint-shop.json), [for an AI agent to drive](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint-ai.json), or [on a blank site](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint-blank.json) with WordPress's default theme. All run the latest build of \`${BRANCH}\` and update with every push, a few minutes after the [Plugin zip](https://github.com/${GITHUB_REPOSITORY}/actions/workflows/plugin-zip.yml) build finishes.
 

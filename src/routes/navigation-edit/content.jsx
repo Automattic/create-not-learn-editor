@@ -8,7 +8,7 @@ import { useNavigate, useParams, useSearch } from '@wordpress/route';
  */
 import { withCanvasRecovery } from '../../canvas-recovery';
 import { withUiTheme } from '../../theme';
-import { cnlEditorStore, getErrorMessage } from '../../records';
+import { easelEditorStore, getErrorMessage } from '../../records';
 import {
 	Breadcrumbs,
 	Button,
@@ -46,7 +46,7 @@ function NavigationEditStage() {
 	const [ renameTitle, setRenameTitle ] = useState( '' );
 	const { deleteEntityRecord, editEntityRecord } =
 		useDispatch( coreDataStore );
-	const { invalidateNavigationMenus } = useDispatch( cnlEditorStore );
+	const { invalidateNavigationMenus } = useDispatch( easelEditorStore );
 	const { createErrorNotice, createSuccessNotice } =
 		useDispatch( noticesStore );
 	const {
@@ -112,7 +112,7 @@ function NavigationEditStage() {
 			createSuccessNotice(
 				__(
 					'Navigation menu renamed. Review and save changes when you are ready.',
-					'create-not-learn-editor'
+					'easel'
 				),
 				{ type: 'snackbar' }
 			);
@@ -120,10 +120,7 @@ function NavigationEditStage() {
 			createErrorNotice(
 				sprintf(
 					/* translators: %s: error message. */
-					__(
-						'Unable to rename navigation menu (%s).',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to rename navigation menu (%s).', 'easel' ),
 					getErrorMessage( error )
 				),
 				{ type: 'snackbar' }
@@ -151,21 +148,15 @@ function NavigationEditStage() {
 				{ throwOnError: true }
 			);
 			invalidateNavigationMenus();
-			createSuccessNotice(
-				__( 'Navigation menu deleted.', 'create-not-learn-editor' ),
-				{
-					type: 'snackbar',
-				}
-			);
+			createSuccessNotice( __( 'Navigation menu deleted.', 'easel' ), {
+				type: 'snackbar',
+			} );
 			navigate( { to: '/navigation' } );
 		} catch ( error ) {
 			createErrorNotice(
 				sprintf(
 					/* translators: %s: error message. */
-					__(
-						'Unable to delete navigation menu (%s).',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to delete navigation menu (%s).', 'easel' ),
 					getErrorMessage( error )
 				),
 				{ type: 'snackbar' }
@@ -178,7 +169,7 @@ function NavigationEditStage() {
 	const menuOptions = isMenuReady && (
 		<DropdownMenu
 			icon={ moreVerticalIcon }
-			label={ __( 'Navigation menu options', 'create-not-learn-editor' ) }
+			label={ __( 'Navigation menu options', 'easel' ) }
 			popoverProps={ { placement: 'bottom-end' } }
 			toggleProps={ { variant: 'tertiary' } }
 		>
@@ -193,10 +184,7 @@ function NavigationEditStage() {
 								onClose();
 							} }
 						>
-							{ __(
-								'Add menu items',
-								'create-not-learn-editor'
-							) }
+							{ __( 'Add menu items', 'easel' ) }
 						</MenuItem>
 						<MenuItem
 							icon={ pencilIcon }
@@ -205,7 +193,7 @@ function NavigationEditStage() {
 								onClose();
 							} }
 						>
-							{ __( 'Rename', 'create-not-learn-editor' ) }
+							{ __( 'Rename', 'easel' ) }
 						</MenuItem>
 						<MenuItem
 							onClick={ () =>
@@ -214,10 +202,7 @@ function NavigationEditStage() {
 								} )
 							}
 						>
-							{ __(
-								'Open block editor',
-								'create-not-learn-editor'
-							) }
+							{ __( 'Open block editor', 'easel' ) }
 						</MenuItem>
 					</MenuGroup>
 					<MenuGroup>
@@ -229,7 +214,7 @@ function NavigationEditStage() {
 								onClose();
 							} }
 						>
-							{ __( 'Delete', 'create-not-learn-editor' ) }
+							{ __( 'Delete', 'easel' ) }
 						</MenuItem>
 					</MenuGroup>
 				</div>
@@ -247,23 +232,20 @@ function NavigationEditStage() {
 				<Breadcrumbs
 					items={ [
 						{
-							label: __( 'Menus', 'create-not-learn-editor' ),
+							label: __( 'Menus', 'easel' ),
 							to: '/navigation',
 						},
 						{ label: menuTitle },
 					] }
 				/>
 			}
-			className="cnl-editor-stage routes-navigation-edit"
+			className="easel-editor-stage routes-navigation-edit"
 			hasPadding={ false }
 			headingLevel={ 2 }
-			subTitle={ __(
-				'Manage this navigation menu.',
-				'create-not-learn-editor'
-			) }
+			subTitle={ __( 'Manage this navigation menu.', 'easel' ) }
 		>
 			{ ! isMenuReady && (
-				<div className="cnl-editor-spinner">
+				<div className="easel-editor-spinner">
 					<Spinner />
 				</div>
 			) }
@@ -274,17 +256,11 @@ function NavigationEditStage() {
 						<Modal
 							className="routes-navigation-edit__item-modal"
 							onRequestClose={ closeRenameModal }
-							title={ __(
-								'Rename navigation menu',
-								'create-not-learn-editor'
-							) }
+							title={ __( 'Rename navigation menu', 'easel' ) }
 						>
 							<InputControl
 								disabled={ isSaving }
-								label={ __(
-									'Name',
-									'create-not-learn-editor'
-								) }
+								label={ __( 'Name', 'easel' ) }
 								onValueChange={ setRenameTitle }
 								value={ renameTitle }
 							/>
@@ -294,10 +270,7 @@ function NavigationEditStage() {
 									onClick={ closeRenameModal }
 									variant="tertiary"
 								>
-									{ __(
-										'Cancel',
-										'create-not-learn-editor'
-									) }
+									{ __( 'Cancel', 'easel' ) }
 								</Button>
 								<Button
 									disabled={
@@ -307,7 +280,7 @@ function NavigationEditStage() {
 									onClick={ renameNavigationMenu }
 									variant="primary"
 								>
-									{ __( 'Save', 'create-not-learn-editor' ) }
+									{ __( 'Save', 'easel' ) }
 								</Button>
 							</div>
 						</Modal>
@@ -316,17 +289,14 @@ function NavigationEditStage() {
 						<Modal
 							className="routes-navigation-edit__item-modal"
 							onRequestClose={ closeDeleteModal }
-							title={ __(
-								'Delete navigation menu',
-								'create-not-learn-editor'
-							) }
+							title={ __( 'Delete navigation menu', 'easel' ) }
 						>
 							<p>
 								{ sprintf(
 									/* translators: %s: navigation menu title. */
 									__(
 										'Are you sure you want to delete "%s"? This cannot be undone.',
-										'create-not-learn-editor'
+										'easel'
 									),
 									menuTitle
 								) }
@@ -337,10 +307,7 @@ function NavigationEditStage() {
 									onClick={ closeDeleteModal }
 									variant="tertiary"
 								>
-									{ __(
-										'Cancel',
-										'create-not-learn-editor'
-									) }
+									{ __( 'Cancel', 'easel' ) }
 								</Button>
 								<Button
 									disabled={ isSaving }
@@ -349,10 +316,7 @@ function NavigationEditStage() {
 									onClick={ deleteNavigationMenu }
 									variant="primary"
 								>
-									{ __(
-										'Delete',
-										'create-not-learn-editor'
-									) }
+									{ __( 'Delete', 'easel' ) }
 								</Button>
 							</div>
 						</Modal>

@@ -43,17 +43,17 @@ export const fromRadio = ( value ) => ( value === NONE ? undefined : value );
 export const TEXT_ALIGNMENTS = [
 	{
 		value: 'left',
-		label: __( 'Left', 'create-not-learn-editor' ),
+		label: __( 'Left', 'easel' ),
 		icon: alignLeft,
 	},
 	{
 		value: 'center',
-		label: __( 'Center', 'create-not-learn-editor' ),
+		label: __( 'Center', 'easel' ),
 		icon: alignCenter,
 	},
 	{
 		value: 'right',
-		label: __( 'Right', 'create-not-learn-editor' ),
+		label: __( 'Right', 'easel' ),
 		icon: alignRight,
 	},
 ];
@@ -168,25 +168,25 @@ export function useBlockWidths( clientId, name ) {
 	const hint = ( size ) =>
 		size &&
 		/* translators: %s: a width, like 645px. */
-		sprintf( __( 'Max. %s', 'create-not-learn-editor' ), size );
+		sprintf( __( 'Max. %s', 'easel' ), size );
 
 	return [
 		{
 			value: NONE,
-			label: __( 'None', 'create-not-learn-editor' ),
+			label: __( 'None', 'easel' ),
 			icon: positionCenter,
 			hint: hint( contentSize ),
 		},
 		allows( 'wide' ) &&
 			wideSize && {
 				value: 'wide',
-				label: __( 'Wide width', 'create-not-learn-editor' ),
+				label: __( 'Wide width', 'easel' ),
 				icon: stretchWide,
 				hint: hint( wideSize ),
 			},
 		allows( 'full' ) && {
 			value: 'full',
-			label: __( 'Full width', 'create-not-learn-editor' ),
+			label: __( 'Full width', 'easel' ),
 			icon: stretchFullWidth,
 		},
 	].filter( Boolean );
@@ -203,7 +203,7 @@ export function useBlockWidths( clientId, name ) {
 export function getChoiceLabel(
 	options,
 	value,
-	none = __( 'Default', 'create-not-learn-editor' )
+	none = __( 'Default', 'easel' )
 ) {
 	return options.find( ( option ) => option.value === value )?.label ?? none;
 }

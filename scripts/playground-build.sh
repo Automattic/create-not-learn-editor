@@ -34,7 +34,7 @@ kind=$1
 name=$2
 ref=$3
 out=$4
-repo=${GITHUB_REPOSITORY:-Automattic/create-not-learn-editor}
+repo=${GITHUB_REPOSITORY:-Automattic/easel}
 sha=${GITHUB_SHA:-$(git rev-parse HEAD)}
 
 case $kind in
@@ -47,7 +47,7 @@ esac
 
 mkdir "$out"
 out=$(cd "$out" && pwd)
-cp "${ZIP_NAME:-create-not-learn-editor.zip}" "$out/create-not-learn-editor.zip"
+cp "${ZIP_NAME:-easel.zip}" "$out/easel.zip"
 cp scripts/demo-site/seed.php scripts/demo-site/seed-shop.php demos/playground-canvas-fix.php "$out/"
 (cd themes && zip -qr "$out/mainstay.zip" mainstay)
 
@@ -59,8 +59,8 @@ case $kind in
 		;;
 	branch)
 		# Replaces the start of each blueprint's description, "The latest
-		# Create Not Learn Editor from trunk".
-		version="Create Not Learn Editor from the $name branch"
+		# Easel from trunk".
+		version="Easel from the $name branch"
 		about="It is the Playground build of the [\`$name\`](https://github.com/$repo/tree/$name) branch, replaced on every push to it and deleted with it. Do not edit or commit to this ref."
 		files="[\`blueprint.json\`](blueprint.json), [\`blueprint-shop.json\`](blueprint-shop.json), [\`blueprint-ai.json\`](blueprint-ai.json), [\`blueprint-blank.json\`](blueprint-blank.json) and [\`blueprint-ipsum.json\`](blueprint-ipsum.json)"
 		;;
@@ -71,8 +71,8 @@ case $kind in
 			echo "Could not find the WordPress version in scripts/wp-env.mjs" >&2
 			exit 1
 		fi
-		version="Create Not Learn Editor $name, on WordPress $wp"
-		beta_version="Create Not Learn Editor $name"
+		version="Easel $name, on WordPress $wp"
+		beta_version="Easel $name"
 		about="It is the Playground build of the \`$name\` release. Do not edit or move this tag."
 		files="[\`blueprint.json\`](blueprint.json), [\`blueprint-shop.json\`](blueprint-shop.json), [\`blueprint-ai.json\`](blueprint-ai.json), [\`blueprint-blank.json\`](blueprint-blank.json) and [\`blueprint-ipsum.json\`](blueprint-ipsum.json)"
 		;;
@@ -95,7 +95,7 @@ if [ "$kind" != trunk ]; then
 			--arg wp "$blueprint_wp" '
 				walk(if type == "string" then sub("/playground-build/"; "/\($ref)/") else . end)
 				| .meta.title = "\(.meta.title) (\($name))"
-				| .meta.description |= sub("^The latest Create Not Learn Editor from trunk"; $version)
+				| .meta.description |= sub("^The latest Easel from trunk"; $version)
 				| if $wp != "" then .preferredVersions.wp = $wp else . end
 			' "$blueprint" > "$target"
 
@@ -104,7 +104,7 @@ if [ "$kind" != trunk ]; then
 			exit 1
 		fi
 		if ! jq -e --arg version "$blueprint_version" '.meta.description | startswith($version)' "$target" > /dev/null; then
-			echo "The description in $blueprint must start \"The latest Create Not Learn Editor from trunk\"." >&2
+			echo "The description in $blueprint must start \"The latest Easel from trunk\"." >&2
 			exit 1
 		fi
 	done

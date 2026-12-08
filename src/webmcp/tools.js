@@ -165,7 +165,7 @@ const MODE_WAIT_MS = 20000;
 
 function isAskingAboutChanges() {
 	return Boolean(
-		document.querySelector( '.cnl-site-canvas__unsaved-dialog' )
+		document.querySelector( '.easel-site-canvas__unsaved-dialog' )
 	);
 }
 
@@ -281,7 +281,7 @@ async function openPageTool( { page } ) {
 			( typeof id !== 'number' || canvas.postId === id ) &&
 			areSectionsReady( canvas )
 		);
-	}, "The page didn't open in the canvas in time. Try cnl-get-page in a moment." );
+	}, "The page didn't open in the canvas in time. Try easel-get-page in a moment." );
 
 	return describePage();
 }
@@ -373,7 +373,7 @@ async function addSection( { design, after } ) {
 	const index = getBlockIndex( sections, -1, place );
 	let blocks = [ createBlankSection() ];
 	let added = 'Added a blank section';
-	let note = __( 'Added a blank section', 'create-not-learn-editor' );
+	let note = __( 'Added a blank section', 'easel' );
 
 	if ( design ) {
 		const designs = await getDesigns();
@@ -391,7 +391,7 @@ async function addSection( { design, after } ) {
 		added = `Added "${ getPatternTitle( pattern ) }"`;
 		note = sprintf(
 			/* translators: %s: A section design's name. */
-			__( 'Added “%s”', 'create-not-learn-editor' ),
+			__( 'Added “%s”', 'easel' ),
 			getPatternTitle( pattern )
 		);
 	}
@@ -434,7 +434,7 @@ function moveSection( { section, to } ) {
 	);
 	changed(
 		/* translators: %s: A section's name. */
-		sprintf( __( 'Moved “%s”', 'create-not-learn-editor' ), name ),
+		sprintf( __( 'Moved “%s”', 'easel' ), name ),
 		moved.clientIds[ 0 ]
 	);
 
@@ -453,7 +453,7 @@ function duplicateSection( { section } ) {
 	dispatch( blockEditorStore ).duplicateBlocks( copied.clientIds, false );
 	changed(
 		/* translators: %s: A section's name. */
-		sprintf( __( 'Copied “%s”', 'create-not-learn-editor' ), name ),
+		sprintf( __( 'Copied “%s”', 'easel' ), name ),
 		getSections( canvas )[ Number( section ) ]?.clientIds[ 0 ]
 	);
 
@@ -472,7 +472,7 @@ function removeSection( { section } ) {
 	dispatch( blockEditorStore ).removeBlocks( removed.clientIds, false );
 	recordChange(
 		/* translators: %s: A section's name. */
-		sprintf( __( 'Removed “%s”', 'create-not-learn-editor' ), name )
+		sprintf( __( 'Removed “%s”', 'easel' ), name )
 	);
 
 	return { done: `Removed section ${ section }.`, ...describePage() };
@@ -492,7 +492,7 @@ function describeStyleChange( { color, layout, width }, name ) {
 	if ( [ color, layout, width ].filter( Boolean ).length > 1 ) {
 		return sprintf(
 			/* translators: %s: A section's name. */
-			__( 'Changed the design of “%s”', 'create-not-learn-editor' ),
+			__( 'Changed the design of “%s”', 'easel' ),
 			name
 		);
 	}
@@ -500,7 +500,7 @@ function describeStyleChange( { color, layout, width }, name ) {
 	if ( color ) {
 		return sprintf(
 			/* translators: %s: A section's name. */
-			__( 'Changed the colour of “%s”', 'create-not-learn-editor' ),
+			__( 'Changed the colour of “%s”', 'easel' ),
 			name
 		);
 	}
@@ -508,14 +508,14 @@ function describeStyleChange( { color, layout, width }, name ) {
 	if ( layout ) {
 		return sprintf(
 			/* translators: %s: A section's name. */
-			__( 'Changed the layout of “%s”', 'create-not-learn-editor' ),
+			__( 'Changed the layout of “%s”', 'easel' ),
 			name
 		);
 	}
 
 	return sprintf(
 		/* translators: %s: A section's name. */
-		__( 'Changed the width of “%s”', 'create-not-learn-editor' ),
+		__( 'Changed the width of “%s”', 'easel' ),
 		name
 	);
 }
@@ -592,7 +592,7 @@ function styleSection( { section, color, layout, width } ) {
 
 		if ( ! change ) {
 			throw new Error(
-				`Section ${ section } can't run ${ width }. Its width options are in cnl-get-page.`
+				`Section ${ section } can't run ${ width }. Its width options are in easel-get-page.`
 			);
 		}
 
@@ -618,7 +618,7 @@ async function setSiteStyleTool( input ) {
 		throw new Error( 'Give a look, a palette or fonts.' );
 	}
 
-	recordChange( __( "Changed the site's look", 'create-not-learn-editor' ) );
+	recordChange( __( "Changed the site's look", 'easel' ) );
 
 	return {
 		done: `Changed the site's ${ done.join( ', ' ) }, on every page.`,
@@ -646,11 +646,11 @@ async function setSiteTitle( { title, tagline } ) {
 
 	if ( edits.title !== undefined ) {
 		changed(
-			__( 'Changed the site title', 'create-not-learn-editor' ),
+			__( 'Changed the site title', 'easel' ),
 			select( blockEditorStore ).getBlocksByName( 'core/site-title' )[ 0 ]
 		);
 	} else {
-		recordChange( __( 'Changed the tagline', 'create-not-learn-editor' ) );
+		recordChange( __( 'Changed the tagline', 'easel' ) );
 	}
 
 	return {
@@ -660,23 +660,23 @@ async function setSiteTitle( { title, tagline } ) {
 }
 
 const RUN = {
-	'cnl-connect': connect,
-	'cnl-start-task': startTaskTool,
-	'cnl-set-workspace': setWorkspace,
-	'cnl-set-canvas': setCanvas,
-	'cnl-list-pages': listPages,
-	'cnl-open-page': openPageTool,
-	'cnl-get-page': () => describePage(),
-	'cnl-get-designs': listDesigns,
-	'cnl-get-site-style': () => describeSiteStyle(),
-	'cnl-get-changes': listChanges,
-	'cnl-add-section': addSection,
-	'cnl-move-section': moveSection,
-	'cnl-duplicate-section': duplicateSection,
-	'cnl-remove-section': removeSection,
-	'cnl-style-section': styleSection,
-	'cnl-set-site-style': setSiteStyleTool,
-	'cnl-set-site-title': setSiteTitle,
+	'easel-connect': connect,
+	'easel-start-task': startTaskTool,
+	'easel-set-workspace': setWorkspace,
+	'easel-set-canvas': setCanvas,
+	'easel-list-pages': listPages,
+	'easel-open-page': openPageTool,
+	'easel-get-page': () => describePage(),
+	'easel-get-designs': listDesigns,
+	'easel-get-site-style': () => describeSiteStyle(),
+	'easel-get-changes': listChanges,
+	'easel-add-section': addSection,
+	'easel-move-section': moveSection,
+	'easel-duplicate-section': duplicateSection,
+	'easel-remove-section': removeSection,
+	'easel-style-section': styleSection,
+	'easel-set-site-style': setSiteStyleTool,
+	'easel-set-site-title': setSiteTitle,
 };
 
 /**

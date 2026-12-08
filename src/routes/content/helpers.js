@@ -103,7 +103,7 @@ export { getStatusLabel } from '../../post-status';
 export function getTemplateTitle( template ) {
 	return (
 		getTemplateDisplayTitle( template ) ||
-		__( 'Untitled template', 'create-not-learn-editor' )
+		__( 'Untitled template', 'easel' )
 	);
 }
 

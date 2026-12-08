@@ -21,7 +21,7 @@ import { useEffect } from '@wordpress/element';
 import { addFilter, removeFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 
-const NAMESPACE = 'create-not-learn-editor/section-wording';
+const NAMESPACE = 'easel/section-wording';
 
 /**
  * Separates a string's context from its text, as in gettext.
@@ -29,67 +29,58 @@ const NAMESPACE = 'create-not-learn-editor/section-wording';
 const CONTEXT_SEPARATOR = '\u0004';
 
 const SECTION_WORDING = {
-	Patterns: () => __( 'Sections', 'create-not-learn-editor' ),
-	Pattern: () => __( 'Section', 'create-not-learn-editor' ),
-	'Patterns list': () => __( 'Sections list', 'create-not-learn-editor' ),
-	'My patterns': () => __( 'My sections', 'create-not-learn-editor' ),
-	'My pattern': () => __( 'My section', 'create-not-learn-editor' ),
-	'A block pattern.': () => __( 'A section.', 'create-not-learn-editor' ),
-	'Explore all patterns': () =>
-		__( 'Explore all sections', 'create-not-learn-editor' ),
-	'Filter patterns': () => __( 'Filter sections', 'create-not-learn-editor' ),
+	Patterns: () => __( 'Sections', 'easel' ),
+	Pattern: () => __( 'Section', 'easel' ),
+	'Patterns list': () => __( 'Sections list', 'easel' ),
+	'My patterns': () => __( 'My sections', 'easel' ),
+	'My pattern': () => __( 'My section', 'easel' ),
+	'A block pattern.': () => __( 'A section.', 'easel' ),
+	'Explore all patterns': () => __( 'Explore all sections', 'easel' ),
+	'Filter patterns': () => __( 'Filter sections', 'easel' ),
 	'Drag and drop patterns into the canvas.': () =>
-		__(
-			'Drag and drop sections into the canvas.',
-			'create-not-learn-editor'
-		),
-	'Drop pattern.': () => __( 'Drop section.', 'create-not-learn-editor' ),
-	'Next pattern': () => __( 'Next section', 'create-not-learn-editor' ),
-	'Previous pattern': () =>
-		__( 'Previous section', 'create-not-learn-editor' ),
+		__( 'Drag and drop sections into the canvas.', 'easel' ),
+	'Drop pattern.': () => __( 'Drop section.', 'easel' ),
+	'Next pattern': () => __( 'Next section', 'easel' ),
+	'Previous pattern': () => __( 'Previous section', 'easel' ),
 	'Pattern "%s" inserted.': () =>
 		/* translators: %s: section name. */
-		__( 'Section "%s" inserted.', 'create-not-learn-editor' ),
-	'Edit pattern': () => __( 'Edit section', 'create-not-learn-editor' ),
-	'Exit pattern': () => __( 'Exit section', 'create-not-learn-editor' ),
+		__( 'Section "%s" inserted.', 'easel' ),
+	'Edit pattern': () => __( 'Edit section', 'easel' ),
+	'Exit pattern': () => __( 'Exit section', 'easel' ),
 	'Enable editing all patterns': () =>
-		__( 'Enable editing all sections', 'create-not-learn-editor' ),
+		__( 'Enable editing all sections', 'easel' ),
 	'Disable editing all patterns': () =>
-		__( 'Disable editing all sections', 'create-not-learn-editor' ),
-	'Create pattern': () => __( 'Create section', 'create-not-learn-editor' ),
-	'Duplicate pattern': () =>
-		__( 'Duplicate section', 'create-not-learn-editor' ),
-	'Rename pattern': () => __( 'Rename section', 'create-not-learn-editor' ),
-	'Pattern renamed': () => __( 'Section renamed', 'create-not-learn-editor' ),
-	'Manage patterns': () => __( 'Manage sections', 'create-not-learn-editor' ),
+		__( 'Disable editing all sections', 'easel' ),
+	'Create pattern': () => __( 'Create section', 'easel' ),
+	'Duplicate pattern': () => __( 'Duplicate section', 'easel' ),
+	'Rename pattern': () => __( 'Rename section', 'easel' ),
+	'Pattern renamed': () => __( 'Section renamed', 'easel' ),
+	'Manage patterns': () => __( 'Manage sections', 'easel' ),
 	'Sync this pattern across multiple locations.': () =>
-		__(
-			'Sync this section across multiple locations.',
-			'create-not-learn-editor'
-		),
+		__( 'Sync this section across multiple locations.', 'easel' ),
 	'Synced pattern created: %s': () =>
 		/* translators: %s: section name. */
-		__( 'Synced section created: %s', 'create-not-learn-editor' ),
+		__( 'Synced section created: %s', 'easel' ),
 	'Unsynced pattern created: %s': () =>
 		/* translators: %s: section name. */
-		__( 'Unsynced section created: %s', 'create-not-learn-editor' ),
-	'Detach pattern?': () => __( 'Detach section?', 'create-not-learn-editor' ),
+		__( 'Unsynced section created: %s', 'easel' ),
+	'Detach pattern?': () => __( 'Detach section?', 'easel' ),
 	'Blocks will no longer be associated with this pattern and will be fully editable.':
 		() =>
 			__(
 				'Blocks will no longer be associated with this section and will be fully editable.',
-				'create-not-learn-editor'
+				'easel'
 			),
 	'The blocks will be separated from the original pattern and will be fully editable. Future changes to the pattern will not apply here.':
 		() =>
 			__(
 				'The blocks will be separated from the original section and will be fully editable. Future changes to the section will not apply here.',
-				'create-not-learn-editor'
+				'easel'
 			),
 	[ `Generic label for pattern inserter button${ CONTEXT_SEPARATOR }Add pattern` ]:
-		() => __( 'Add section', 'create-not-learn-editor' ),
+		() => __( 'Add section', 'easel' ),
 	[ `block title${ CONTEXT_SEPARATOR }Pattern` ]: () =>
-		__( 'Section', 'create-not-learn-editor' ),
+		__( 'Section', 'easel' ),
 };
 
 /**

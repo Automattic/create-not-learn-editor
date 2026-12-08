@@ -44,14 +44,14 @@
 	flex: 1 1 auto;
 }
 
-.cnl-editor-panel__notice {
+.easel-editor-panel__notice {
 	margin: 14px 0 0;
 }
 
 /*
  * The menu canvas stacks a fixed header over whichever view is showing, plus an
  * optional notice between them, so it lays out as a column rather than with the
- * two-row grid `.cnl-editor-canvas` uses.
+ * two-row grid `.easel-editor-canvas` uses.
  */
 .routes-navigation-canvas {
 	display: flex;

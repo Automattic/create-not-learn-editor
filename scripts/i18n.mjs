@@ -17,13 +17,13 @@ const ROOT = path.join(
 	path.dirname( fileURLToPath( import.meta.url ) ),
 	'..'
 );
-const DOMAIN = 'create-not-learn-editor';
-const FIXTURE = 'tests/e2e/fixtures/mu-plugins/cnl-e2e-languages';
+const DOMAIN = 'easel';
+const FIXTURE = 'tests/e2e/fixtures/mu-plugins/easel-e2e-languages';
 
 // What the plugin zip ships with strings in it. Excluding the source folders
 // instead would leave out `build/routes` too, as WP-CLI matches folder names
 // at any depth.
-const INCLUDE = 'build,includes,create-not-learn-editor.php';
+const INCLUDE = 'build,includes,easel.php';
 // The minified modules hold the same strings as the unminified ones.
 const EXCLUDE = '*.min.js';
 

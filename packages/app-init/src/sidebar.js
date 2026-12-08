@@ -32,12 +32,12 @@ import { openPreferences } from '../../../src/preferences';
  * What can be pointed at in the sidebar while it is a strip of icons, the
  * sidebar not being expanded. Matches the rule in `_sidebar.scss`.
  */
-const STRIP_ITEM_SELECTOR = `body:not(.cnl-sidebar-is-expanded) #create-not-learn-editor-app [class*="__layout"] > [class*="__sidebar"] :is([class*="__item-wrapper"] > *, .cnl-menu-section-stand-in__button, .cnl-sidebar-workspace__toggle)`;
+const STRIP_ITEM_SELECTOR = `body:not(.easel-sidebar-is-expanded) #easel-app [class*="__layout"] > [class*="__sidebar"] :is([class*="__item-wrapper"] > *, .easel-menu-section-stand-in__button, .easel-sidebar-workspace__toggle)`;
 
-const EXPANDED_CLASS = 'cnl-sidebar-is-expanded';
+const EXPANDED_CLASS = 'easel-sidebar-is-expanded';
 
 const SIDEBAR_SELECTOR =
-	'#create-not-learn-editor-app [class*="__layout"] > [class*="__sidebar"]';
+	'#easel-app [class*="__layout"] > [class*="__sidebar"]';
 
 /*
  * The parts of the sidebar that keep their place while it expands or folds,
@@ -47,11 +47,11 @@ const SIDEBAR_SELECTOR =
  */
 const GLIDING_PARTS_SELECTOR = [
 	'[class*="__item-wrapper"] > * > * > :first-child',
-	'.cnl-sidebar-toggle__button',
-	'.cnl-sidebar-workspace__toggle > :first-child',
+	'.easel-sidebar-toggle__button',
+	'.easel-sidebar-workspace__toggle > :first-child',
 ].join( ', ' );
 
-const TRANSITION_CLASS = 'cnl-sidebar-is-transitioning';
+const TRANSITION_CLASS = 'easel-sidebar-is-transitioning';
 
 let latestTransition = null;
 
@@ -103,12 +103,12 @@ function animateExpansion( update ) {
 		return;
 	}
 
-	sidebar.style.viewTransitionName = 'cnl-sidebar';
+	sidebar.style.viewTransitionName = 'easel-sidebar';
 	namedParts.add( sidebar );
 	sidebar
 		.querySelectorAll( GLIDING_PARTS_SELECTOR )
 		.forEach( ( part, index ) => {
-			part.style.viewTransitionName = `cnl-sidebar-part-${ index }`;
+			part.style.viewTransitionName = `easel-sidebar-part-${ index }`;
 			namedParts.add( part );
 		} );
 
@@ -187,11 +187,11 @@ function SidebarToggle() {
 	return el( Button, {
 		__next40pxDefaultSize: true,
 		'aria-expanded': isExpanded,
-		className: 'cnl-sidebar-toggle__button',
+		className: 'easel-sidebar-toggle__button',
 		icon: drawerLeft,
 		label: isExpanded
-			? __( 'Collapse sidebar', 'create-not-learn-editor' )
-			: __( 'Expand sidebar', 'create-not-learn-editor' ),
+			? __( 'Collapse sidebar', 'easel' )
+			: __( 'Expand sidebar', 'easel' ),
 		onClick: () => expansion.set( ! isExpanded ),
 		showTooltip: true,
 		tooltipPosition: 'middle right',
@@ -306,21 +306,21 @@ function WorkspaceSwitcher() {
 				Button,
 				{
 					size: 'compact',
-					className: 'cnl-sidebar-workspace__toggle',
+					className: 'easel-sidebar-workspace__toggle',
 					onClick: onToggle,
 					'aria-expanded': isOpen,
 					'aria-haspopup': 'true',
 					// The visible text is only the workspace's name.
 					'aria-label': sprintf(
 						/* translators: %s: The active workspace's name. */
-						__( 'Workspace: %s', 'create-not-learn-editor' ),
+						__( 'Workspace: %s', 'easel' ),
 						workspace.label
 					),
 				},
 				el( Icon, { icon: category, size: 16 } ),
 				el(
 					'span',
-					{ className: 'cnl-sidebar-workspace__value' },
+					{ className: 'easel-sidebar-workspace__value' },
 					workspace.label
 				),
 				el( Icon, { icon: chevronUpDown, size: 16 } )
@@ -330,7 +330,7 @@ function WorkspaceSwitcher() {
 				MenuGroup,
 				{
 					key: 'workspaces',
-					label: __( 'Workspace', 'create-not-learn-editor' ),
+					label: __( 'Workspace', 'easel' ),
 				},
 				getAvailableWorkspaces().map( ( { id, label, icon } ) =>
 					el(
@@ -344,7 +344,7 @@ function WorkspaceSwitcher() {
 							suffix:
 								id === workspace.id &&
 								el( Icon, { icon: check } ),
-							className: 'cnl-sidebar-workspace__option',
+							className: 'easel-sidebar-workspace__option',
 							onClick: () => {
 								if ( id !== workspace.id ) {
 									resetRouteToHome();
@@ -369,7 +369,7 @@ function WorkspaceSwitcher() {
 							openPreferences();
 						},
 					},
-					__( 'Preferences', 'create-not-learn-editor' )
+					__( 'Preferences', 'easel' )
 				)
 			),
 		],
@@ -434,7 +434,7 @@ function openSidebarHomeOnBack() {
  */
 function createSidebarFoot() {
 	const container = document.createElement( 'div' );
-	container.className = 'cnl-sidebar-workspace';
+	container.className = 'easel-sidebar-workspace';
 	createRoot( container ).render(
 		el(
 			Fragment,
@@ -442,7 +442,7 @@ function createSidebarFoot() {
 			el( WorkspaceSwitcher ),
 			el(
 				'div',
-				{ className: 'cnl-sidebar-toggle' },
+				{ className: 'easel-sidebar-toggle' },
 				el( SidebarToggle )
 			)
 		)

@@ -19,7 +19,7 @@ vi.mock( '@wordpress/core-data', async () => {
 	return { store };
 } );
 
-const SCOPE = 'create-not-learn-editor';
+const SCOPE = 'easel';
 const TARGET_CLASS = 'test-onboarding-target';
 
 let data;
@@ -95,9 +95,7 @@ const openScreen = ( screen ) =>
 	window.history.replaceState(
 		null,
 		'',
-		`/wp-admin/admin.php?page=create-not-learn-editor&p=${ encodeURIComponent(
-			screen
-		) }`
+		`/wp-admin/admin.php?page=easel&p=${ encodeURIComponent( screen ) }`
 	);
 
 const act = () => window.dispatchEvent( new window.Event( 'pointerdown' ) );

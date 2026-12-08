@@ -14,8 +14,8 @@ const {
 	visitEditor,
 } = require( '../utils' );
 
-const EDITOR_PATH = '/wp-admin/admin.php?page=create-not-learn-editor';
-const PREFERENCES_SCOPE = 'create-not-learn-editor';
+const EDITOR_PATH = '/wp-admin/admin.php?page=easel';
+const PREFERENCES_SCOPE = 'easel';
 const READING = [ 'show_on_front', 'page_on_front', 'page_for_posts' ];
 const HOMEPAGE_ROUTE = '/types/page/list/all?postId=home&previewId=home';
 

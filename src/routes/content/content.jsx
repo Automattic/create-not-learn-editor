@@ -245,7 +245,7 @@ function Stage() {
 		postsSettings?.addLabel ||
 		sprintf(
 			/* translators: %s: post type singular label. */
-			__( 'Add %s', 'create-not-learn-editor' ),
+			__( 'Add %s', 'easel' ),
 			( type.singular || type.name ).toLowerCase()
 		);
 	const openCreateFlow = ( menuPlacement ) => {
@@ -326,7 +326,7 @@ function Stage() {
 				<DropdownMenu
 					className="routes-post-list__more-options"
 					icon={ moreVerticalIcon }
-					label={ __( 'Page options', 'create-not-learn-editor' ) }
+					label={ __( 'Page options', 'easel' ) }
 					popoverProps={ { placement: 'bottom-end' } }
 					toggleProps={ {
 						__next40pxDefaultSize: true,
@@ -341,10 +341,7 @@ function Stage() {
 									onClose();
 								} }
 							>
-								{ __(
-									'Manage pages',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Manage pages', 'easel' ) }
 							</MenuItem>
 							<MenuItem
 								onClick={ () => {
@@ -352,10 +349,7 @@ function Stage() {
 									onClose();
 								} }
 							>
-								{ __(
-									'Manage layouts',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Manage layouts', 'easel' ) }
 							</MenuItem>
 							<MenuItem
 								onClick={ () => {
@@ -363,10 +357,7 @@ function Stage() {
 									onClose();
 								} }
 							>
-								{ __(
-									'Manage homepage',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Manage homepage', 'easel' ) }
 							</MenuItem>
 						</MenuGroup>
 					) }
@@ -386,7 +377,7 @@ function Stage() {
 	}
 
 	const contentEmpty = tabEmpty ? (
-		<div className="cnl-editor-empty-state">
+		<div className="easel-editor-empty-state">
 			<EmptyState.Root>
 				<EmptyState.Icon icon={ emptyIcon } />
 				<EmptyState.Title>{ tabEmpty.title }</EmptyState.Title>
@@ -407,7 +398,7 @@ function Stage() {
 			</EmptyState.Root>
 		</div>
 	) : (
-		<div className="cnl-editor-empty-state">
+		<div className="easel-editor-empty-state">
 			<EmptyState.Root>
 				<EmptyState.Icon
 					icon={ type.name === 'page' ? pageIcon : postListIcon }
@@ -415,7 +406,7 @@ function Stage() {
 				<EmptyState.Title>
 					{ sprintf(
 						/* translators: %s: post type plural label. */
-						__( 'No %s yet', 'create-not-learn-editor' ),
+						__( 'No %s yet', 'easel' ),
 						( type.label || type.name ).toLowerCase()
 					) }
 				</EmptyState.Title>
@@ -424,7 +415,7 @@ function Stage() {
 						/* translators: %s: post type singular label. */
 						__(
 							'Create your first %s to start adding content here.',
-							'create-not-learn-editor'
+							'easel'
 						),
 						( type.singular || type.name ).toLowerCase()
 					) }
@@ -444,33 +435,33 @@ function Stage() {
 		</div>
 	);
 	const templateEmpty = isSystemPages ? (
-		<div className="cnl-editor-empty-state">
+		<div className="easel-editor-empty-state">
 			<EmptyState.Root>
 				<EmptyState.Icon icon={ pageIcon } />
 				<EmptyState.Title>
-					{ __( 'No system pages', 'create-not-learn-editor' ) }
+					{ __( 'No system pages', 'easel' ) }
 				</EmptyState.Title>
 				<EmptyState.Description>
 					{ __(
 						'Your theme leaves these to WordPress, so there is nothing of its own to change here.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</EmptyState.Description>
 			</EmptyState.Root>
 		</div>
 	) : (
-		<div className="cnl-editor-empty-state">
+		<div className="easel-editor-empty-state">
 			<EmptyState.Root>
 				<EmptyState.Icon icon={ layoutIcon } />
 				<EmptyState.Title>
-					{ __( 'No templates found', 'create-not-learn-editor' ) }
+					{ __( 'No templates found', 'easel' ) }
 				</EmptyState.Title>
 				<EmptyState.Description>
 					{ sprintf(
 						/* translators: %s: post type label. */
 						__(
 							'No templates are currently available for %s.',
-							'create-not-learn-editor'
+							'easel'
 						),
 						( type.label || type.name ).toLowerCase()
 					) }
@@ -500,7 +491,7 @@ function Stage() {
 
 	if ( ! isPages && ! dataViews ) {
 		contentList = (
-			<div className="cnl-editor-spinner">
+			<div className="easel-editor-spinner">
 				<Spinner />
 			</div>
 		);
@@ -570,11 +561,11 @@ function Stage() {
 	let subScreenLabel = null;
 
 	if ( isLayoutsStep ) {
-		subScreenLabel = __( 'Layouts', 'create-not-learn-editor' );
+		subScreenLabel = __( 'Layouts', 'easel' );
 	} else if ( isSystemPages && isPages ) {
-		subScreenLabel = __( 'System pages', 'create-not-learn-editor' );
+		subScreenLabel = __( 'System pages', 'easel' );
 	} else if ( isPagesTable ) {
-		subScreenLabel = __( 'All pages', 'create-not-learn-editor' );
+		subScreenLabel = __( 'All pages', 'easel' );
 	}
 
 	const title = type.menuName || type.label;
@@ -608,7 +599,7 @@ function Stage() {
 						] }
 					/>
 				),
-				className: 'cnl-editor-stage cnl-editor-content-page',
+				className: 'easel-editor-stage easel-editor-content-page',
 			}
 		: {
 				actions: pageActions,
@@ -619,26 +610,23 @@ function Stage() {
 							items={ [ ...siteCrumbs, { label: title } ] }
 						/>
 					) : undefined,
-				className: 'cnl-editor-stage cnl-editor-content-page',
+				className: 'easel-editor-stage easel-editor-content-page',
 				subTitle:
 					( type.name === 'page' &&
 						( canAddToMenu
 							? __(
 									'Every page on your site. Pick one to see it, and switch it on to show it in your menu.',
-									'create-not-learn-editor'
+									'easel'
 								)
 							: __(
 									'Every page on your site. Pick one to see it.',
-									'create-not-learn-editor'
+									'easel'
 								) ) ) ||
 					postsSettings?.description ||
 					type.description ||
 					sprintf(
 						/* translators: %s: post type label. */
-						__(
-							'Browse, preview, and edit %s.',
-							'create-not-learn-editor'
-						),
+						__( 'Browse, preview, and edit %s.', 'easel' ),
 						( type.label || type.name ).toLowerCase()
 					),
 				title: siteCrumbs.length > 0 ? undefined : title,
@@ -662,10 +650,7 @@ function Stage() {
 							<Tabs.Tab value="templates">
 								<TabLabel
 									icon="dashicons-layout"
-									label={ __(
-										'Layouts',
-										'create-not-learn-editor'
-									) }
+									label={ __( 'Layouts', 'easel' ) }
 								/>
 							</Tabs.Tab>
 						</Tabs.List>
@@ -678,7 +663,7 @@ function Stage() {
 						__next40pxDefaultSize
 						hideLabelFromVision
 						isBlock
-						label={ __( 'Show posts', 'create-not-learn-editor' ) }
+						label={ __( 'Show posts', 'easel' ) }
 						onChange={ ( slug ) =>
 							navigate( {
 								to: `/types/${ type.name }/list/${ slug }`,
@@ -697,30 +682,30 @@ function Stage() {
 				</div>
 			) }
 			{ isSystemPages && (
-				<p className="cnl-editor-stage__description">
+				<p className="easel-editor-stage__description">
 					{ __(
 						'Your site makes these pages for itself, so they aren’t in your list of pages. WordPress calls these templates. Pick one to see it, and change how it looks.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</p>
 			) }
 			{ showTemplates && ! isSystemPages && (
-				<p className="cnl-editor-stage__description">
+				<p className="easel-editor-stage__description">
 					{ sprintf(
 						/* translators: %s: post type label. */
 						__(
 							'Layouts decide how your %s are arranged, like where the title and image go. WordPress calls these templates. Changing a layout changes every page that uses it.',
-							'create-not-learn-editor'
+							'easel'
 						),
 						( type.label || type.name ).toLowerCase()
 					) }
 				</p>
 			) }
-			{ error && <div className="cnl-editor-empty">{ error }</div> }
+			{ error && <div className="easel-editor-empty">{ error }</div> }
 			{ showTemplates ? (
 				<div className="routes-post-list__templates">
 					{ isLoading && (
-						<div className="cnl-editor-spinner">
+						<div className="easel-editor-spinner">
 							<Spinner />
 						</div>
 					) }
@@ -728,11 +713,8 @@ function Stage() {
 						// Drawn as the homepage's choices are: picking a
 						// layout shows it on the canvas.
 						<ul
-							aria-label={ __(
-								'Layouts',
-								'create-not-learn-editor'
-							) }
-							className="cnl-homepage-shows__options"
+							aria-label={ __( 'Layouts', 'easel' ) }
+							className="easel-homepage-shows__options"
 							role="list"
 						>
 							{ templates.map( ( template ) => {
@@ -750,35 +732,35 @@ function Stage() {
 									<li key={ template.id }>
 										<button
 											aria-pressed={ isSelected }
-											className="cnl-homepage-shows__option"
+											className="easel-homepage-shows__option"
 											onClick={ () =>
 												selectTemplate( template.id )
 											}
 											type="button"
 										>
 											<Icon
-												className="cnl-homepage-shows__icon"
+												className="easel-homepage-shows__icon"
 												icon={
 													systemPage?.icon ||
 													getTemplateIcon( template )
 												}
 											/>
-											<span className="cnl-homepage-shows__text">
-												<span className="cnl-homepage-shows__label">
+											<span className="easel-homepage-shows__text">
+												<span className="easel-homepage-shows__label">
 													{ systemPage?.title ||
 														getTemplateTitle(
 															template
 														) }
 												</span>
 												{ description && (
-													<span className="cnl-homepage-shows__description">
+													<span className="easel-homepage-shows__description">
 														{ description }
 													</span>
 												) }
 											</span>
 											{ isSelected && (
 												<Icon
-													className="cnl-homepage-shows__check"
+													className="easel-homepage-shows__check"
 													icon={ checkIcon }
 													size={ 20 }
 												/>
@@ -800,13 +782,13 @@ function Stage() {
 						isSystemPages
 							? __(
 									'For more advanced control <a>view all layouts</a>',
-									'create-not-learn-editor'
+									'easel'
 								)
 							: sprintf(
 									/* translators: %s: post type singular label, like "Post". */
 									__(
 										'For more advanced control <a>view all %s layouts</a>',
-										'create-not-learn-editor'
+										'easel'
 									),
 									type.singular || type.name
 								),

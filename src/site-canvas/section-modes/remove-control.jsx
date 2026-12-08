@@ -30,9 +30,9 @@ export function RemoveControl( { onRemove } ) {
 		<BlockToolbarLastItem>
 			<ToolbarGroup>
 				<ToolbarButton
-					className="cnl-remove-control"
+					className="easel-remove-control"
 					icon={ trashIcon }
-					label={ __( 'Remove', 'create-not-learn-editor' ) }
+					label={ __( 'Remove', 'easel' ) }
 					onClick={ onRemove }
 				/>
 			</ToolbarGroup>

@@ -129,7 +129,7 @@ export function useMenuItemsEditor( navigationId ) {
 	const isMenuReady = ! isLoadingMenu && !! menu;
 	const menuTitle = isMenuReady
 		? getMenuTitle( menu )
-		: __( 'Navigation', 'create-not-learn-editor' );
+		: __( 'Navigation', 'easel' );
 	const isEmptyManualMenu = ! isAutoMenu && manualItems.length === 0;
 
 	useEffect( () => {
@@ -146,10 +146,7 @@ export function useMenuItemsEditor( navigationId ) {
 			createErrorNotice(
 				sprintf(
 					/* translators: %s: error message. */
-					__(
-						'Unable to update navigation menu (%s).',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to update navigation menu (%s).', 'easel' ),
 					getErrorMessage( error )
 				),
 				{ type: 'snackbar' }
@@ -203,10 +200,7 @@ export function useMenuItemsEditor( navigationId ) {
 			createErrorNotice(
 				sprintf(
 					/* translators: %s: error message. */
-					__(
-						'Unable to update navigation menu (%s).',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to update navigation menu (%s).', 'easel' ),
 					getErrorMessage( error )
 				),
 				{ type: 'snackbar' }
@@ -229,11 +223,11 @@ export function useMenuItemsEditor( navigationId ) {
 			mode === 'submenu-page'
 				? __(
 						'Submenu added to menu. Review and save changes when you are ready.',
-						'create-not-learn-editor'
+						'easel'
 					)
 				: __(
 						'Page added to menu. Review and save changes when you are ready.',
-						'create-not-learn-editor'
+						'easel'
 					)
 		);
 
@@ -255,11 +249,11 @@ export function useMenuItemsEditor( navigationId ) {
 			isSubmenu
 				? __(
 						'Submenu added to menu. Review and save changes when you are ready.',
-						'create-not-learn-editor'
+						'easel'
 					)
 				: __(
 						'Link added to menu. Review and save changes when you are ready.',
-						'create-not-learn-editor'
+						'easel'
 					)
 		);
 
@@ -273,7 +267,7 @@ export function useMenuItemsEditor( navigationId ) {
 			],
 			__(
 				'Submenu added to menu. Review and save changes when you are ready.',
-				'create-not-learn-editor'
+				'easel'
 			)
 		);
 
@@ -282,7 +276,7 @@ export function useMenuItemsEditor( navigationId ) {
 			blocks,
 			__(
 				'Menu items added. Review and save changes when you are ready.',
-				'create-not-learn-editor'
+				'easel'
 			)
 		);
 
@@ -305,7 +299,7 @@ export function useMenuItemsEditor( navigationId ) {
 			editEntityRecord,
 			message: __(
 				'Menu customized. New pages won’t be added to it automatically.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			navigationId,
 			previousContent,
@@ -334,12 +328,12 @@ export function useMenuItemsEditor( navigationId ) {
 					<EmptyState.Root className="routes-navigation-edit__auto-summary">
 						<EmptyState.Icon icon={ updateIcon } />
 						<EmptyState.Title>
-							{ __( 'Auto menu', 'create-not-learn-editor' ) }
+							{ __( 'Auto menu', 'easel' ) }
 						</EmptyState.Title>
 						<EmptyState.Description>
 							{ __(
 								'This menu is kept in sync with your pages. When you add, rename, or remove a page, it updates automatically.',
-								'create-not-learn-editor'
+								'easel'
 							) }
 						</EmptyState.Description>
 						<EmptyState.Actions>
@@ -351,7 +345,7 @@ export function useMenuItemsEditor( navigationId ) {
 								}
 								variant="primary"
 							>
-								{ __( 'Customize', 'create-not-learn-editor' ) }
+								{ __( 'Customize', 'easel' ) }
 							</Button>
 						</EmptyState.Actions>
 					</EmptyState.Root>
@@ -360,15 +354,12 @@ export function useMenuItemsEditor( navigationId ) {
 					<EmptyState.Root className="routes-navigation-edit__empty-summary">
 						<EmptyState.Icon icon={ compassIcon } />
 						<EmptyState.Title>
-							{ __(
-								'No menu items yet',
-								'create-not-learn-editor'
-							) }
+							{ __( 'No menu items yet', 'easel' ) }
 						</EmptyState.Title>
 						<EmptyState.Description>
 							{ __(
 								'Add pages, links, or other content to start building this navigation menu.',
-								'create-not-learn-editor'
+								'easel'
 							) }
 						</EmptyState.Description>
 						<EmptyState.Actions>
@@ -380,10 +371,7 @@ export function useMenuItemsEditor( navigationId ) {
 								onClick={ () => setAddMode( 'more' ) }
 								variant="primary"
 							>
-								{ __(
-									'Add menu items',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Add menu items', 'easel' ) }
 							</Button>
 						</EmptyState.Actions>
 					</EmptyState.Root>
@@ -404,15 +392,12 @@ export function useMenuItemsEditor( navigationId ) {
 				<Modal
 					className="routes-navigation-edit__customize-auto-menu-modal"
 					onRequestClose={ () => setIsConfirmingCustomize( false ) }
-					title={ __(
-						'Customize this menu?',
-						'create-not-learn-editor'
-					) }
+					title={ __( 'Customize this menu?', 'easel' ) }
 				>
 					<p>
 						{ __(
 							'Your menu won’t be kept in sync with your pages anymore, but you will be able to change it however you like.',
-							'create-not-learn-editor'
+							'easel'
 						) }
 					</p>
 					<div className="routes-navigation-edit__modal-actions">
@@ -421,17 +406,14 @@ export function useMenuItemsEditor( navigationId ) {
 							onClick={ () => setIsConfirmingCustomize( false ) }
 							variant="tertiary"
 						>
-							{ __( 'Cancel', 'create-not-learn-editor' ) }
+							{ __( 'Cancel', 'easel' ) }
 						</Button>
 						<Button
 							__next40pxDefaultSize
 							onClick={ customizeMenu }
 							variant="primary"
 						>
-							{ __(
-								'Customize menu',
-								'create-not-learn-editor'
-							) }
+							{ __( 'Customize menu', 'easel' ) }
 						</Button>
 					</div>
 				</Modal>
@@ -445,14 +427,8 @@ export function useMenuItemsEditor( navigationId ) {
 					pages={ pages }
 					title={
 						addMode === 'submenu-page'
-							? __(
-									'Add submenu from page',
-									'create-not-learn-editor'
-								)
-							: __(
-									'Add existing page',
-									'create-not-learn-editor'
-								)
+							? __( 'Add submenu from page', 'easel' )
+							: __( 'Add existing page', 'easel' )
 					}
 				/>
 			) }
@@ -461,7 +437,7 @@ export function useMenuItemsEditor( navigationId ) {
 					isSaving={ isSaving }
 					onAddLink={ addCustomLinkToMenu }
 					onClose={ closeAddMenuItemModal }
-					title={ __( 'Custom link', 'create-not-learn-editor' ) }
+					title={ __( 'Custom link', 'easel' ) }
 				/>
 			) }
 			{ addMode === 'submenu-custom' && (
@@ -470,10 +446,7 @@ export function useMenuItemsEditor( navigationId ) {
 					isSubmenu
 					onAddLink={ addCustomLinkToMenu }
 					onClose={ closeAddMenuItemModal }
-					title={ __(
-						'Custom link submenu',
-						'create-not-learn-editor'
-					) }
+					title={ __( 'Custom link submenu', 'easel' ) }
 				/>
 			) }
 			{ addMode === 'submenu-label' && (

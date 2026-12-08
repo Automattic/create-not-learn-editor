@@ -47,7 +47,7 @@ import {
 import { openRoute } from '../open-route';
 import { settings } from '../settings';
 
-const NOTICE_ID = 'cnl-upload-media';
+const NOTICE_ID = 'easel-upload-media';
 
 let nextKey = 0;
 
@@ -64,7 +64,7 @@ function isOnMediaScreen() {
 function formatMegabytes( bytes ) {
 	return sprintf(
 		/* translators: %s: a number of megabytes. */
-		__( '%s MB', 'create-not-learn-editor' ),
+		__( '%s MB', 'easel' ),
 		Math.floor( bytes / ( 1024 * 1024 ) ).toLocaleString()
 	);
 }
@@ -114,7 +114,7 @@ function announceAdded( count ) {
 				'%d file added to your media.',
 				'%d files added to your media.',
 				count,
-				'create-not-learn-editor'
+				'easel'
 			),
 			count
 		),
@@ -123,10 +123,7 @@ function announceAdded( count ) {
 				? []
 				: [
 						{
-							label: __(
-								'View media',
-								'create-not-learn-editor'
-							),
+							label: __( 'View media', 'easel' ),
 							onClick: () => openRoute( '/media' ),
 						},
 					],
@@ -146,21 +143,22 @@ function FileRow( { file } ) {
 	return (
 		<Stack direction="column" gap="xs" render={ <li /> }>
 			<Stack align="center" gap="md" justify="space-between">
-				<Text className="cnl-upload-media__file-name" variant="body-md">
+				<Text
+					className="easel-upload-media__file-name"
+					variant="body-md"
+				>
 					{ file.name }
 				</Text>
 				{ file.status === 'done' && (
-					<Badge intent="stable">
-						{ __( 'Added', 'create-not-learn-editor' ) }
-					</Badge>
+					<Badge intent="stable">{ __( 'Added', 'easel' ) }</Badge>
 				) }
 			</Stack>
 			{ file.status === 'uploading' && (
 				<Progress.Root
-					className="cnl-upload-media__progress"
+					className="easel-upload-media__progress"
 					aria-label={ sprintf(
 						/* translators: %s: file name. */
-						__( 'Uploading %s', 'create-not-learn-editor' ),
+						__( 'Uploading %s', 'easel' ),
 						file.name
 					) }
 					value={ null }
@@ -264,7 +262,7 @@ export function UploadMediaModal( { initialFiles, onClose } ) {
 								'%d file added to your media.',
 								'%d files added to your media.',
 								tally.added,
-								'create-not-learn-editor'
+								'easel'
 							),
 							tally.added
 						),
@@ -315,14 +313,11 @@ export function UploadMediaModal( { initialFiles, onClose } ) {
 						error?.message ||
 						__(
 							'Something went wrong. Please try again.',
-							'create-not-learn-editor'
+							'easel'
 						);
 					const failure = sprintf(
 						/* translators: 1: file name, 2: the reason it wasn't added. */
-						__(
-							'%1$s wasn’t added. %2$s',
-							'create-not-learn-editor'
-						),
+						__( '%1$s wasn’t added. %2$s', 'easel' ),
 						file.name,
 						message
 					);
@@ -356,11 +351,11 @@ export function UploadMediaModal( { initialFiles, onClose } ) {
 
 	return (
 		<Modal
-			className="cnl-upload-media"
+			className="easel-upload-media"
 			focusOnMount="firstContentElement"
 			onRequestClose={ onClose }
 			size="medium"
-			title={ __( 'Upload media', 'create-not-learn-editor' ) }
+			title={ __( 'Upload media', 'easel' ) }
 		>
 			<Stack direction="column" gap="lg">
 				<FormFileUpload
@@ -378,7 +373,7 @@ export function UploadMediaModal( { initialFiles, onClose } ) {
 						 */
 						// eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
 						<div
-							className="cnl-upload-media__area"
+							className="easel-upload-media__area"
 							onClick={ ( event ) => {
 								if ( ! event.target.closest( 'button' ) ) {
 									openFileDialog();
@@ -390,7 +385,7 @@ export function UploadMediaModal( { initialFiles, onClose } ) {
 								<EmptyState.Title>
 									{ __(
 										'Drag and drop files here',
-										'create-not-learn-editor'
+										'easel'
 									) }
 								</EmptyState.Title>
 								<EmptyState.Description>
@@ -399,29 +394,23 @@ export function UploadMediaModal( { initialFiles, onClose } ) {
 												/* translators: %s: largest file size, like "64 MB". */
 												__(
 													'Or choose them from your device. Photos, videos, audio, and documents, up to %s each.',
-													'create-not-learn-editor'
+													'easel'
 												),
 												formatMegabytes( maxSize )
 											)
 										: __(
 												'Or choose them from your device. Photos, videos, audio, and documents.',
-												'create-not-learn-editor'
+												'easel'
 											) }
 								</EmptyState.Description>
 								<EmptyState.Actions>
 									<Button onClick={ openFileDialog }>
-										{ __(
-											'Choose files',
-											'create-not-learn-editor'
-										) }
+										{ __( 'Choose files', 'easel' ) }
 									</Button>
 								</EmptyState.Actions>
 							</EmptyState.Root>
 							<DropZone
-								label={ __(
-									'Drop to upload',
-									'create-not-learn-editor'
-								) }
+								label={ __( 'Drop to upload', 'easel' ) }
 								onFilesDrop={ addFiles }
 							/>
 						</div>
@@ -434,10 +423,7 @@ export function UploadMediaModal( { initialFiles, onClose } ) {
 								<Notice.Title>
 									{ sprintf(
 										/* translators: %s: file name. */
-										__(
-											'%s wasn’t added',
-											'create-not-learn-editor'
-										),
+										__( '%s wasn’t added', 'easel' ),
 										file.name
 									) }
 								</Notice.Title>
@@ -453,8 +439,8 @@ export function UploadMediaModal( { initialFiles, onClose } ) {
 				) }
 				{ !! rows.length && (
 					<Stack
-						aria-label={ __( 'Files', 'create-not-learn-editor' ) }
-						className="cnl-upload-media__files"
+						aria-label={ __( 'Files', 'easel' ) }
+						className="easel-upload-media__files"
 						direction="column"
 						gap="md"
 						render={ <ul /> }

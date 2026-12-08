@@ -87,14 +87,14 @@ export function PageLayoutCard( {
 
 	return (
 		<div
-			className={ `cnl-design-picker__card cnl-add-page-layout-card${
+			className={ `easel-design-picker__card easel-add-page-layout-card${
 				isSelected ? ' is-selected' : ''
 			}` }
 			title={ description || undefined }
 		>
-			<div className="cnl-design-picker__preview cnl-add-page-layout-card__preview">
+			<div className="easel-design-picker__preview easel-add-page-layout-card__preview">
 				<div
-					className="cnl-add-page-layout-preview-page"
+					className="easel-add-page-layout-preview-page"
 					ref={ scrollerRef }
 				>
 					{ previewContent && Preview && (
@@ -108,11 +108,11 @@ export function PageLayoutCard( {
 				<button
 					aria-label={ sprintf(
 						/* translators: %s: page design name. */
-						__( 'Use the “%s” design', 'create-not-learn-editor' ),
+						__( 'Use the “%s” design', 'easel' ),
 						title
 					) }
 					aria-pressed={ isSelected || undefined }
-					className="cnl-add-page-layout-card__pick"
+					className="easel-add-page-layout-card__pick"
 					onClick={ () => onSelect( pattern ) }
 					onWheel={ ( event ) => {
 						scrollerRef.current?.scrollBy( {
@@ -124,17 +124,17 @@ export function PageLayoutCard( {
 					type="button"
 				/>
 			</div>
-			<div className="cnl-design-picker__card-footer">
-				<span className="cnl-design-picker__name">{ title }</span>
+			<div className="easel-design-picker__card-footer">
+				<span className="easel-design-picker__name">{ title }</span>
 				<button
 					aria-pressed={ isSelected || undefined }
-					className="cnl-design-picker__action"
+					className="easel-design-picker__action"
 					onClick={ () => onSelect( pattern ) }
 					type="button"
 				>
 					{ isSelected
-						? __( 'Chosen', 'create-not-learn-editor' )
-						: __( 'Use design', 'create-not-learn-editor' ) }
+						? __( 'Chosen', 'easel' )
+						: __( 'Use design', 'easel' ) }
 					<Icon
 						icon={
 							// eslint-disable-next-line no-nested-ternary

@@ -2,7 +2,7 @@
 /**
  * Preview context helpers.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * @param string $url URL.
  * @return string Normalized path.
  */
-function cnl_editor_normalize_url_path( $url ) {
+function easel_editor_normalize_url_path( $url ) {
 	$parts = wp_parse_url( $url );
 	$path  = isset( $parts['path'] ) ? $parts['path'] : '/';
 	$path  = '/' . ltrim( $path, '/' );
@@ -28,7 +28,7 @@ function cnl_editor_normalize_url_path( $url ) {
  * @param array $parts Parsed URL parts.
  * @return int|null URL port.
  */
-function cnl_editor_get_url_port( $parts ) {
+function easel_editor_get_url_port( $parts ) {
 	if ( isset( $parts['port'] ) ) {
 		return (int) $parts['port'];
 	}
@@ -50,7 +50,7 @@ function cnl_editor_get_url_port( $parts ) {
  * @param string $url URL.
  * @return bool Whether the URL is local.
  */
-function cnl_editor_is_local_url( $url ) {
+function easel_editor_is_local_url( $url ) {
 	$url_parts = wp_parse_url( $url );
 
 	if ( empty( $url_parts['host'] ) ) {
@@ -63,7 +63,7 @@ function cnl_editor_is_local_url( $url ) {
 	}
 
 	return strtolower( $url_parts['host'] ) === strtolower( $home_parts['host'] )
-		&& cnl_editor_get_url_port( $url_parts ) === cnl_editor_get_url_port( $home_parts );
+		&& easel_editor_get_url_port( $url_parts ) === easel_editor_get_url_port( $home_parts );
 }
 
 /**
@@ -72,8 +72,8 @@ function cnl_editor_is_local_url( $url ) {
  * @param string $url URL.
  * @return string Absolute local URL or empty string.
  */
-function cnl_editor_get_local_preview_url( $url ) {
-	if ( '' === $url || ! cnl_editor_is_local_url( $url ) ) {
+function easel_editor_get_local_preview_url( $url ) {
+	if ( '' === $url || ! easel_editor_is_local_url( $url ) ) {
 		return '';
 	}
 
@@ -85,12 +85,12 @@ function cnl_editor_get_local_preview_url( $url ) {
 }
 
 /**
- * Get a Create Not Learn edit route for a post.
+ * Get an Easel edit route for a post.
  *
  * @param int $post_id Post ID.
  * @return string Edit route or empty string.
  */
-function cnl_editor_get_post_edit_route( $post_id ) {
+function easel_editor_get_post_edit_route( $post_id ) {
 	$post = get_post( $post_id );
 	if ( ! $post ) {
 		return '';
@@ -114,13 +114,13 @@ function cnl_editor_get_post_edit_route( $post_id ) {
  * @param WP_Post $post Post object.
  * @return string Post status label.
  */
-function cnl_editor_get_preview_post_status_label( $post ) {
+function easel_editor_get_preview_post_status_label( $post ) {
 	$status = get_post_status_object( $post->post_status );
 	if ( $status && ! empty( $status->label ) ) {
 		return $status->label;
 	}
 
-	return __( 'Preview', 'create-not-learn-editor' );
+	return __( 'Preview', 'easel' );
 }
 
 /**
@@ -129,26 +129,26 @@ function cnl_editor_get_preview_post_status_label( $post ) {
  * @param string $status Preview status slug.
  * @return string Preview status label.
  */
-function cnl_editor_get_preview_status_label( $status ) {
+function easel_editor_get_preview_status_label( $status ) {
 	switch ( $status ) {
 		case 'homepage':
 		case 'publish':
-			return __( 'Published', 'create-not-learn-editor' );
+			return __( 'Published', 'easel' );
 		case 'future':
-			return __( 'Scheduled', 'create-not-learn-editor' );
+			return __( 'Scheduled', 'easel' );
 		case 'draft':
 		case 'auto-draft':
-			return __( 'Draft', 'create-not-learn-editor' );
+			return __( 'Draft', 'easel' );
 		case 'pending':
-			return __( 'Pending review', 'create-not-learn-editor' );
+			return __( 'Pending review', 'easel' );
 		case 'private':
-			return __( 'Private', 'create-not-learn-editor' );
+			return __( 'Private', 'easel' );
 		case 'trash':
-			return __( 'Trash', 'create-not-learn-editor' );
+			return __( 'Trash', 'easel' );
 		case 'archive':
-			return __( 'Archive', 'create-not-learn-editor' );
+			return __( 'Archive', 'easel' );
 		default:
-			return __( 'Preview', 'create-not-learn-editor' );
+			return __( 'Preview', 'easel' );
 	}
 }
 
@@ -160,7 +160,7 @@ function cnl_editor_get_preview_status_label( $status ) {
  * @param int|WP_Post $post Post or post ID.
  * @return string Title, or an empty string for an untitled post.
  */
-function cnl_editor_get_preview_title( $post ) {
+function easel_editor_get_preview_title( $post ) {
 	return html_entity_decode(
 		trim( wp_strip_all_tags( get_the_title( $post ) ) ),
 		ENT_QUOTES,
@@ -174,7 +174,7 @@ function cnl_editor_get_preview_title( $post ) {
  * @param string $title Page title.
  * @return bool Whether the title is a home-equivalent title.
  */
-function cnl_editor_is_home_equivalent_title( $title ) {
+function easel_editor_is_home_equivalent_title( $title ) {
 	$normalized_title = strtolower(
 		html_entity_decode(
 			wp_strip_all_tags( (string) $title ),
@@ -200,19 +200,19 @@ function cnl_editor_is_home_equivalent_title( $title ) {
  * @param string $status Optional status slug override.
  * @return array Preview context.
  */
-function cnl_editor_get_post_preview_context( $post_id, $preview_type = '', $status_label = '', $status = '' ) {
+function easel_editor_get_post_preview_context( $post_id, $preview_type = '', $status_label = '', $status = '' ) {
 	$post = get_post( $post_id );
 	if ( ! $post || ! current_user_can( 'read_post', $post->ID ) ) {
 		return array();
 	}
 
 	$post_type = get_post_type_object( $post->post_type );
-	$title     = cnl_editor_get_preview_title( $post );
+	$title     = easel_editor_get_preview_title( $post );
 	if ( '' === $title ) {
-		$title = $post_type ? $post_type->labels->singular_name : __( 'Untitled', 'create-not-learn-editor' );
+		$title = $post_type ? $post_type->labels->singular_name : __( 'Untitled', 'easel' );
 	}
 
-	$edit_route = cnl_editor_get_post_edit_route( $post_id );
+	$edit_route = easel_editor_get_post_edit_route( $post_id );
 
 	return array(
 		'editLink'           => $edit_route,
@@ -220,9 +220,9 @@ function cnl_editor_get_post_preview_context( $post_id, $preview_type = '', $sta
 		'editPostType'       => $edit_route ? $post->post_type : '',
 		'previewLabel'       => $title,
 		'previewStatus'      => $status ? $status : $post->post_status,
-		'previewStatusLabel' => $status_label ? $status_label : cnl_editor_get_preview_post_status_label( $post ),
+		'previewStatusLabel' => $status_label ? $status_label : easel_editor_get_preview_post_status_label( $post ),
 		'previewType'        => $preview_type ? $preview_type : $post->post_type,
-		'previewTypeLabel'   => $post_type ? $post_type->labels->singular_name : __( 'Page', 'create-not-learn-editor' ),
+		'previewTypeLabel'   => $post_type ? $post_type->labels->singular_name : __( 'Page', 'easel' ),
 		'previewCanEdit'     => '' !== $edit_route,
 	);
 }
@@ -233,11 +233,11 @@ function cnl_editor_get_post_preview_context( $post_id, $preview_type = '', $sta
  * @param int $post_id Front page post ID.
  * @return array Preview context.
  */
-function cnl_editor_get_static_front_page_preview_context( $post_id ) {
-	$context = cnl_editor_get_post_preview_context(
+function easel_editor_get_static_front_page_preview_context( $post_id ) {
+	$context = easel_editor_get_post_preview_context(
 		$post_id,
 		'home',
-		cnl_editor_get_preview_status_label( 'homepage' ),
+		easel_editor_get_preview_status_label( 'homepage' ),
 		'homepage'
 	);
 
@@ -245,20 +245,20 @@ function cnl_editor_get_static_front_page_preview_context( $post_id ) {
 		return array();
 	}
 
-	$page_title = cnl_editor_get_preview_title( $post_id );
+	$page_title = easel_editor_get_preview_title( $post_id );
 	if ( '' === $page_title ) {
-		$page_title = __( 'Untitled', 'create-not-learn-editor' );
+		$page_title = __( 'Untitled', 'easel' );
 	}
 
-	$context['previewLabel'] = cnl_editor_is_home_equivalent_title( $page_title )
-		? __( 'Home', 'create-not-learn-editor' )
+	$context['previewLabel'] = easel_editor_is_home_equivalent_title( $page_title )
+		? __( 'Home', 'easel' )
 		: sprintf(
 			/* translators: %s: The title of the static page used as the homepage. */
-			__( 'Home (%s)', 'create-not-learn-editor' ),
+			__( 'Home (%s)', 'easel' ),
 			$page_title
 		);
 	$context['previewDocumentStatus']      = 'home-static';
-	$context['previewDocumentStatusLabel'] = __( 'Home (Static)', 'create-not-learn-editor' );
+	$context['previewDocumentStatusLabel'] = __( 'Home (Static)', 'easel' );
 
 	return $context;
 }
@@ -271,7 +271,7 @@ function cnl_editor_get_static_front_page_preview_context( $post_id ) {
  *
  * @return string Template ID (theme//slug) or empty string if none is editable.
  */
-function cnl_editor_get_front_page_template_id() {
+function easel_editor_get_front_page_template_id() {
 	if ( ! function_exists( 'get_block_template' ) ) {
 		return '';
 	}
@@ -301,29 +301,29 @@ function cnl_editor_get_front_page_template_id() {
  *
  * @return array Preview context.
  */
-function cnl_editor_get_front_page_preview_context() {
+function easel_editor_get_front_page_preview_context() {
 	if ( 'page' === get_option( 'show_on_front' ) ) {
 		$page_on_front = (int) get_option( 'page_on_front' );
 		if ( $page_on_front ) {
-			return cnl_editor_get_static_front_page_preview_context( $page_on_front );
+			return easel_editor_get_static_front_page_preview_context( $page_on_front );
 		}
 	}
 
-	$template_id = cnl_editor_get_front_page_template_id();
+	$template_id = easel_editor_get_front_page_template_id();
 
 	return array(
 		'editLink'           => $template_id ? '/wp_template?postId=' . rawurlencode( $template_id ) : '',
 		'editPostId'         => $template_id,
 		'editPostType'       => $template_id ? 'wp_template' : '',
-		'previewLabel'       => __( 'Home', 'create-not-learn-editor' ),
+		'previewLabel'       => __( 'Home', 'easel' ),
 		'previewStatus'      => 'homepage',
-		'previewStatusLabel' => cnl_editor_get_preview_status_label( 'homepage' ),
+		'previewStatusLabel' => easel_editor_get_preview_status_label( 'homepage' ),
 		'previewType'        => 'template',
-		'previewTypeLabel'   => __( 'Template', 'create-not-learn-editor' ),
+		'previewTypeLabel'   => __( 'Template', 'easel' ),
 		'previewCanEdit'     => '' !== $template_id,
 		'previewTone'        => 'global',
 		'previewDocumentStatus'      => 'home-latest-posts',
-		'previewDocumentStatusLabel' => __( 'Home (Latest Posts)', 'create-not-learn-editor' ),
+		'previewDocumentStatusLabel' => __( 'Home (Latest Posts)', 'easel' ),
 	);
 }
 
@@ -333,9 +333,9 @@ function cnl_editor_get_front_page_preview_context() {
  * @param string $url Preview URL.
  * @return array Preview context.
  */
-function cnl_editor_get_preview_context( $url ) {
-	$url = remove_query_arg( 'cnl-editor-preview', $url );
-	$url = cnl_editor_get_local_preview_url( $url );
+function easel_editor_get_preview_context( $url ) {
+	$url = remove_query_arg( 'easel-editor-preview', $url );
+	$url = easel_editor_get_local_preview_url( $url );
 	if ( '' === $url ) {
 		return array();
 	}
@@ -349,10 +349,10 @@ function cnl_editor_get_preview_context( $url ) {
 
 	if (
 		! $post_id &&
-		cnl_editor_normalize_url_path( $url ) ===
-		cnl_editor_normalize_url_path( home_url( '/' ) )
+		easel_editor_normalize_url_path( $url ) ===
+		easel_editor_normalize_url_path( home_url( '/' ) )
 	) {
-		return cnl_editor_get_front_page_preview_context();
+		return easel_editor_get_front_page_preview_context();
 	}
 
 	if ( $post_id ) {
@@ -363,33 +363,33 @@ function cnl_editor_get_preview_context( $url ) {
 			$page_on_front &&
 			$post_id === $page_on_front
 		) {
-			return cnl_editor_get_static_front_page_preview_context( $post_id );
+			return easel_editor_get_static_front_page_preview_context( $post_id );
 		}
 
 		if ( $page_for_posts && $post_id === $page_for_posts ) {
-			$context = cnl_editor_get_post_preview_context( $post_id, 'posts-page' );
+			$context = easel_editor_get_post_preview_context( $post_id, 'posts-page' );
 			if ( empty( $context ) ) {
 				return array();
 			}
 
 			$context['previewDocumentStatus']      = 'posts-page';
-			$context['previewDocumentStatusLabel'] = __( 'Posts Page', 'create-not-learn-editor' );
+			$context['previewDocumentStatusLabel'] = __( 'Posts Page', 'easel' );
 
 			return $context;
 		}
 
-		return cnl_editor_get_post_preview_context( $post_id );
+		return easel_editor_get_post_preview_context( $post_id );
 	}
 
 	return array(
 		'editLink'           => '',
 		'editPostId'         => '',
 		'editPostType'       => '',
-		'previewLabel'       => __( 'Site preview', 'create-not-learn-editor' ),
+		'previewLabel'       => __( 'Site preview', 'easel' ),
 		'previewStatus'      => 'preview',
-		'previewStatusLabel' => __( 'Preview', 'create-not-learn-editor' ),
+		'previewStatusLabel' => __( 'Preview', 'easel' ),
 		'previewType'        => 'preview',
-		'previewTypeLabel'   => __( 'Page', 'create-not-learn-editor' ),
+		'previewTypeLabel'   => __( 'Page', 'easel' ),
 		'previewCanEdit'     => false,
 	);
 }

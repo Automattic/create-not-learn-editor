@@ -2,10 +2,10 @@
 /**
  * Tests for unsaved changes in the canvas preview.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
-class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
+class Easel_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 	const SESSION = 'a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d';
 
 	private static $admin_id;
@@ -24,21 +24,21 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 
 	public function tear_down() {
 		wp_suspend_cache_addition( false );
-		delete_user_option( self::$admin_id, CNL_EDITOR_PREVIEW_CHANGES_OPTION );
+		delete_user_option( self::$admin_id, EASEL_EDITOR_PREVIEW_CHANGES_OPTION );
 		parent::tear_down();
 	}
 
 	private function send( $params ) {
-		$request = new WP_REST_Request( 'POST', '/' . CNL_EDITOR_REST_NAMESPACE . '/preview-changes' );
+		$request = new WP_REST_Request( 'POST', '/' . EASEL_EDITOR_REST_NAMESPACE . '/preview-changes' );
 		$request->set_body_params( array_merge( array( 'session' => self::SESSION ), $params ) );
 
 		return rest_get_server()->dispatch( $request );
 	}
 
 	private function as_preview_of( $session ) {
-		add_filter( CNL_EDITOR_SLUG . '_is_preview_frame_request', '__return_true' );
+		add_filter( EASEL_EDITOR_SLUG . '_is_preview_frame_request', '__return_true' );
 		add_filter(
-			CNL_EDITOR_SLUG . '_preview_changes_session',
+			EASEL_EDITOR_SLUG . '_preview_changes_session',
 			static function () use ( $session ) {
 				return $session;
 			}
@@ -62,7 +62,7 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 		$this->assertTrue( $again['kept'] );
 		$this->assertFalse( $again['changed'] );
 
-		$records = cnl_editor_get_kept_preview_changes( self::$admin_id );
+		$records = easel_editor_get_kept_preview_changes( self::$admin_id );
 		$this->assertSame( 'Unsaved name', $records[ self::SESSION ]['changes']['site']['title'] );
 	}
 
@@ -73,22 +73,22 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 
 		$this->assertFalse( $data['kept'] );
 		$this->assertTrue( $data['changed'] );
-		$this->assertFalse( get_user_option( CNL_EDITOR_PREVIEW_CHANGES_OPTION, self::$admin_id ) );
+		$this->assertFalse( get_user_option( EASEL_EDITOR_PREVIEW_CHANGES_OPTION, self::$admin_id ) );
 	}
 
 	public function test_expired_changes_are_dropped() {
 		update_user_option(
 			self::$admin_id,
-			CNL_EDITOR_PREVIEW_CHANGES_OPTION,
+			EASEL_EDITOR_PREVIEW_CHANGES_OPTION,
 			array(
 				'old' => array(
-					'time'    => time() - CNL_EDITOR_PREVIEW_CHANGES_LIFETIME - 1,
+					'time'    => time() - EASEL_EDITOR_PREVIEW_CHANGES_LIFETIME - 1,
 					'changes' => array(),
 				),
 			)
 		);
 
-		$this->assertSame( array(), cnl_editor_get_kept_preview_changes( self::$admin_id ) );
+		$this->assertSame( array(), easel_editor_get_kept_preview_changes( self::$admin_id ) );
 	}
 
 	public function test_posts_the_user_cannot_edit_are_left_out() {
@@ -97,7 +97,7 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 		// Cleaning checks each post, whoever is sending.
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'author' ) ) );
 
-		$changes = cnl_editor_clean_preview_changes(
+		$changes = easel_editor_clean_preview_changes(
 			array( 'posts' => array( $post_id => array( 'title' => 'Mine now' ) ) )
 		);
 
@@ -127,7 +127,7 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 		);
 
 		$this->as_preview_of( self::SESSION );
-		cnl_editor_apply_preview_changes( new WP() );
+		easel_editor_apply_preview_changes( new WP() );
 
 		$found = ( new WP_Query( array( 'page_id' => $page_id ) ) )->posts[0];
 
@@ -141,7 +141,7 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 		$this->send( array( 'site' => array( 'title' => 'Unsaved name' ) ) );
 
 		$this->as_preview_of( 'some-other-session' );
-		cnl_editor_apply_preview_changes( new WP() );
+		easel_editor_apply_preview_changes( new WP() );
 
 		$this->assertNotSame( 'Unsaved name', get_option( 'blogname' ) );
 	}
@@ -150,12 +150,12 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 		$this->send( array( 'site' => array( 'title' => 'Unsaved name' ) ) );
 
 		add_filter(
-			CNL_EDITOR_SLUG . '_preview_changes_session',
+			EASEL_EDITOR_SLUG . '_preview_changes_session',
 			static function () {
 				return self::SESSION;
 			}
 		);
-		cnl_editor_apply_preview_changes( new WP() );
+		easel_editor_apply_preview_changes( new WP() );
 
 		$this->assertNotSame( 'Unsaved name', get_option( 'blogname' ) );
 	}
@@ -165,7 +165,7 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 		get_userdata( $user_id )->add_cap( 'edit_theme_options' );
 		wp_set_current_user( $user_id );
 
-		$changes = cnl_editor_clean_preview_changes(
+		$changes = easel_editor_clean_preview_changes(
 			array(
 				'site' => array(
 					'title'         => 'Unsaved name',
@@ -178,15 +178,15 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 	}
 
 	public function test_posts_per_page_is_capped() {
-		$changes = cnl_editor_clean_preview_changes( array( 'site' => array( 'posts_per_page' => 100000 ) ) );
-		$this->assertSame( CNL_EDITOR_PREVIEW_MAX_POSTS_PER_PAGE, $changes['site']['posts_per_page'] );
+		$changes = easel_editor_clean_preview_changes( array( 'site' => array( 'posts_per_page' => 100000 ) ) );
+		$this->assertSame( EASEL_EDITOR_PREVIEW_MAX_POSTS_PER_PAGE, $changes['site']['posts_per_page'] );
 
-		$changes = cnl_editor_clean_preview_changes( array( 'site' => array( 'posts_per_page' => 0 ) ) );
+		$changes = easel_editor_clean_preview_changes( array( 'site' => array( 'posts_per_page' => 0 ) ) );
 		$this->assertArrayNotHasKey( 'posts_per_page', $changes['site'] );
 	}
 
 	public function test_only_the_latest_sessions_are_kept() {
-		for ( $index = 0; $index <= CNL_EDITOR_PREVIEW_CHANGES_MAX_SESSIONS; $index++ ) {
+		for ( $index = 0; $index <= EASEL_EDITOR_PREVIEW_CHANGES_MAX_SESSIONS; $index++ ) {
 			$this->send(
 				array(
 					'session' => 'session-' . $index,
@@ -195,11 +195,11 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 			);
 		}
 
-		$records = cnl_editor_get_kept_preview_changes( self::$admin_id );
+		$records = easel_editor_get_kept_preview_changes( self::$admin_id );
 
-		$this->assertCount( CNL_EDITOR_PREVIEW_CHANGES_MAX_SESSIONS, $records );
+		$this->assertCount( EASEL_EDITOR_PREVIEW_CHANGES_MAX_SESSIONS, $records );
 		$this->assertArrayNotHasKey( 'session-0', $records );
-		$this->assertArrayHasKey( 'session-' . CNL_EDITOR_PREVIEW_CHANGES_MAX_SESSIONS, $records );
+		$this->assertArrayHasKey( 'session-' . EASEL_EDITOR_PREVIEW_CHANGES_MAX_SESSIONS, $records );
 	}
 
 	public function test_changes_too_large_to_keep_are_refused() {
@@ -209,20 +209,20 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 		$response = $this->send(
 			array(
 				'posts' => array(
-					$post_id => array( 'content' => str_repeat( 'a', CNL_EDITOR_PREVIEW_CHANGES_MAX_BYTES ) ),
+					$post_id => array( 'content' => str_repeat( 'a', EASEL_EDITOR_PREVIEW_CHANGES_MAX_BYTES ) ),
 				),
 			)
 		);
 
 		$this->assertSame( 413, $response->get_status() );
 		// What was kept before still is.
-		$records = cnl_editor_get_kept_preview_changes( self::$admin_id );
+		$records = easel_editor_get_kept_preview_changes( self::$admin_id );
 		$this->assertSame( 'Unsaved name', $records[ self::SESSION ]['changes']['site']['title'] );
 	}
 
 	public function test_expired_changes_are_forgotten_when_the_editor_opens() {
 		$expired = array(
-			'time'    => time() - CNL_EDITOR_PREVIEW_CHANGES_LIFETIME - 1,
+			'time'    => time() - EASEL_EDITOR_PREVIEW_CHANGES_LIFETIME - 1,
 			'changes' => array(),
 		);
 		$current = array(
@@ -232,18 +232,18 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 
 		update_user_option(
 			self::$admin_id,
-			CNL_EDITOR_PREVIEW_CHANGES_OPTION,
+			EASEL_EDITOR_PREVIEW_CHANGES_OPTION,
 			array(
 				'old' => $expired,
 				'new' => $current,
 			)
 		);
-		cnl_editor_forget_expired_preview_changes();
-		$this->assertSame( array( 'new' => $current ), get_user_option( CNL_EDITOR_PREVIEW_CHANGES_OPTION, self::$admin_id ) );
+		easel_editor_forget_expired_preview_changes();
+		$this->assertSame( array( 'new' => $current ), get_user_option( EASEL_EDITOR_PREVIEW_CHANGES_OPTION, self::$admin_id ) );
 
-		update_user_option( self::$admin_id, CNL_EDITOR_PREVIEW_CHANGES_OPTION, array( 'old' => $expired ) );
-		cnl_editor_forget_expired_preview_changes();
-		$this->assertFalse( get_user_option( CNL_EDITOR_PREVIEW_CHANGES_OPTION, self::$admin_id ) );
+		update_user_option( self::$admin_id, EASEL_EDITOR_PREVIEW_CHANGES_OPTION, array( 'old' => $expired ) );
+		easel_editor_forget_expired_preview_changes();
+		$this->assertFalse( get_user_option( EASEL_EDITOR_PREVIEW_CHANGES_OPTION, self::$admin_id ) );
 	}
 
 	public function test_changes_are_forgotten_on_logout() {
@@ -251,6 +251,6 @@ class CNL_Editor_Preview_Changes_Test extends WP_UnitTestCase {
 
 		do_action( 'wp_logout', self::$admin_id );
 
-		$this->assertFalse( get_user_option( CNL_EDITOR_PREVIEW_CHANGES_OPTION, self::$admin_id ) );
+		$this->assertFalse( get_user_option( EASEL_EDITOR_PREVIEW_CHANGES_OPTION, self::$admin_id ) );
 	}
 }

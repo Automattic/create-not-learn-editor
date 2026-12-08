@@ -81,25 +81,25 @@ export function SaveControls() {
 				'%d unsaved change',
 				'%d unsaved changes',
 				changeCount,
-				'create-not-learn-editor'
+				'easel'
 			),
 			changeCount
 		);
 	} else if ( hasSaved ) {
-		status = __( 'All changes saved', 'create-not-learn-editor' );
+		status = __( 'All changes saved', 'easel' );
 	}
 
 	return (
 		<div
-			className={ `cnl-save-controls${ hasChanges ? ' has-changes' : '' }` }
+			className={ `easel-save-controls${ hasChanges ? ' has-changes' : '' }` }
 		>
-			<div className="cnl-save-controls__status" role="status">
+			<div className="easel-save-controls__status" role="status">
 				{ status }
 			</div>
 			<Button
 				__next40pxDefaultSize
 				variant="primary"
-				className={ `cnl-save-controls__button${ isPulsing ? ' is-pulsing' : '' }` }
+				className={ `easel-save-controls__button${ isPulsing ? ' is-pulsing' : '' }` }
 				onAnimationEnd={ () => setIsPulsing( false ) }
 				onClick={ () => setIsReviewOpen( true ) }
 				disabled={ isSaving || ! hasChanges }
@@ -111,9 +111,7 @@ export function SaveControls() {
 				shortcut={ displayShortcut.primary( 's' ) }
 				aria-keyshortcuts={ rawShortcut.primary( 's' ) }
 			>
-				{ isSaving
-					? __( 'Saving…', 'create-not-learn-editor' )
-					: __( 'Save', 'create-not-learn-editor' ) }
+				{ isSaving ? __( 'Saving…', 'easel' ) : __( 'Save', 'easel' ) }
 			</Button>
 			{ isReviewOpen && (
 				<ReviewChanges onClose={ closeReview } inEditSession />

@@ -50,7 +50,7 @@ export function isShopLayout( template, templates ) {
 }
 
 /**
- * The shop's settings from `cnl_editor_get_shop_settings()`.
+ * The shop's settings from `easel_editor_get_shop_settings()`.
  *
  * @return {Object} `{ adminUrls, can, currencySymbol, pageIds, pages,
  *                  price }`.

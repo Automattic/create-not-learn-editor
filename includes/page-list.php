@@ -12,7 +12,7 @@
  *
  * The editor's side is `src/editor-extensions/page-list-excluded-pages.jsx`.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -20,8 +20,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register Page List hooks.
  */
-function cnl_editor_register_page_list_hooks() {
-	add_filter( 'register_block_type_args', 'cnl_editor_page_list_block_args', 10, 2 );
+function easel_editor_register_page_list_hooks() {
+	add_filter( 'register_block_type_args', 'easel_editor_page_list_block_args', 10, 2 );
 }
 
 /**
@@ -32,7 +32,7 @@ function cnl_editor_register_page_list_hooks() {
  * @param string $block_type Block type name.
  * @return array Block type arguments.
  */
-function cnl_editor_page_list_block_args( $args, $block_type ) {
+function easel_editor_page_list_block_args( $args, $block_type ) {
 	if ( 'core/page-list' !== $block_type ) {
 		return $args;
 	}
@@ -48,7 +48,7 @@ function cnl_editor_page_list_block_args( $args, $block_type ) {
 	if ( isset( $args['render_callback'] ) && is_callable( $args['render_callback'] ) ) {
 		$render                  = $args['render_callback'];
 		$args['render_callback'] = static function ( $attributes, $content, $block ) use ( $render ) {
-			return cnl_editor_render_page_list( $render, $attributes, $content, $block );
+			return easel_editor_render_page_list( $render, $attributes, $content, $block );
 		};
 	}
 
@@ -61,7 +61,7 @@ function cnl_editor_page_list_block_args( $args, $block_type ) {
  * @param array $attributes Block attributes.
  * @return int[] Page IDs.
  */
-function cnl_editor_get_page_list_excluded_ids( $attributes ) {
+function easel_editor_get_page_list_excluded_ids( $attributes ) {
 	$ids = isset( $attributes['excludedPageIDs'] ) && is_array( $attributes['excludedPageIDs'] )
 		? $attributes['excludedPageIDs']
 		: array();
@@ -81,8 +81,8 @@ function cnl_editor_get_page_list_excluded_ids( $attributes ) {
  * @param WP_Block $block      Block instance.
  * @return string Rendered block.
  */
-function cnl_editor_render_page_list( $render, $attributes, $content, $block ) {
-	$excluded = cnl_editor_get_page_list_excluded_ids( $attributes );
+function easel_editor_render_page_list( $render, $attributes, $content, $block ) {
+	$excluded = easel_editor_get_page_list_excluded_ids( $attributes );
 
 	if ( ! $excluded ) {
 		return call_user_func( $render, $attributes, $content, $block );

@@ -75,15 +75,15 @@ const DEFAULT_PATTERN_VIEW = {
 };
 const PATTERN_TABS = [
 	{
-		label: __( 'All patterns', 'create-not-learn-editor' ),
+		label: __( 'All patterns', 'easel' ),
 		value: 'all',
 	},
 	{
-		label: __( 'Saved by you', 'create-not-learn-editor' ),
+		label: __( 'Saved by you', 'easel' ),
 		value: 'my-patterns',
 	},
 	{
-		label: __( 'From your theme', 'create-not-learn-editor' ),
+		label: __( 'From your theme', 'easel' ),
 		value: 'registered',
 	},
 ];
@@ -95,13 +95,13 @@ function PatternCategoryChips( { chips, onChange, value } ) {
 
 	return (
 		<div
-			aria-label={ __( 'Kinds of pattern', 'create-not-learn-editor' ) }
+			aria-label={ __( 'Kinds of pattern', 'easel' ) }
 			className="routes-pattern-list__categories"
 			role="group"
 		>
 			{ [
 				{
-					label: __( 'Everything', 'create-not-learn-editor' ),
+					label: __( 'Everything', 'easel' ),
 					value: 'all',
 				},
 				...chips,
@@ -123,7 +123,7 @@ function PatternCategoryChips( { chips, onChange, value } ) {
 
 function renderPatternPreview( { item } ) {
 	return (
-		<div className="cnl-editor-dataviews-preview">
+		<div className="easel-editor-dataviews-preview">
 			<LazyEditorPreview
 				content={ item.content }
 				description={ getPatternTitle( item ) }
@@ -140,9 +140,9 @@ function getPatternFields( categoryMap ) {
 			enableHiding: false,
 			getValue: ( { item } ) => getPatternTitle( item ),
 			id: 'title',
-			label: __( 'Title', 'create-not-learn-editor' ),
+			label: __( 'Title', 'easel' ),
 			render: ( { item } ) => (
-				<span className="cnl-editor-dataviews-title">
+				<span className="easel-editor-dataviews-title">
 					{ getPatternTitle( item ) }
 				</span>
 			),
@@ -153,10 +153,10 @@ function getPatternFields( categoryMap ) {
 			enableSorting: false,
 			getValue: ( { item } ) => getPatternDescription( item ),
 			id: 'description',
-			label: __( 'Description', 'create-not-learn-editor' ),
+			label: __( 'Description', 'easel' ),
 			render: ( { item } ) =>
 				getPatternDescription( item ) ||
-				__( 'Reusable block pattern.', 'create-not-learn-editor' ),
+				__( 'Reusable block pattern.', 'easel' ),
 			type: 'text',
 		},
 		{
@@ -165,20 +165,20 @@ function getPatternFields( categoryMap ) {
 			getValue: ( { item } ) =>
 				getPatternCategoryLabels( item, categoryMap ),
 			id: 'category',
-			label: __( 'Category', 'create-not-learn-editor' ),
+			label: __( 'Category', 'easel' ),
 			type: 'text',
 		},
 		{
 			getValue: ( { item } ) =>
 				getPatternSyncStatusLabel( item.syncStatus ),
 			id: 'sync-status',
-			label: __( 'Sync status', 'create-not-learn-editor' ),
+			label: __( 'Sync status', 'easel' ),
 			type: 'text',
 		},
 		{
 			getValue: ( { item } ) => getPatternTypeLabel( item.type ),
 			id: 'type',
-			label: __( 'Type', 'create-not-learn-editor' ),
+			label: __( 'Type', 'easel' ),
 			type: 'text',
 		},
 		{
@@ -186,7 +186,7 @@ function getPatternFields( categoryMap ) {
 			enableSorting: false,
 			filterBy: false,
 			id: 'preview',
-			label: __( 'Preview', 'create-not-learn-editor' ),
+			label: __( 'Preview', 'easel' ),
 			render: renderPatternPreview,
 			type: 'media',
 		},
@@ -213,7 +213,7 @@ function getPatternActions( navigate ) {
 			id: 'edit-pattern',
 			isEligible: canEditPattern,
 			isPrimary: true,
-			label: __( 'Edit', 'create-not-learn-editor' ),
+			label: __( 'Edit', 'easel' ),
 			supportsBulk: false,
 		},
 	];
@@ -228,9 +228,7 @@ function CreatePatternModal( { isSaving, onClose, onCreate, saveError } ) {
 		event.preventDefault();
 
 		if ( ! canCreate ) {
-			setValidationError(
-				__( 'Enter a pattern name.', 'create-not-learn-editor' )
-			);
+			setValidationError( __( 'Enter a pattern name.', 'easel' ) );
 			return;
 		}
 
@@ -249,7 +247,7 @@ function CreatePatternModal( { isSaving, onClose, onCreate, saveError } ) {
 					onClose();
 				}
 			} }
-			title={ __( 'Add a pattern', 'create-not-learn-editor' ) }
+			title={ __( 'Add a pattern', 'easel' ) }
 		>
 			<form
 				className="routes-pattern-list__create-form"
@@ -258,38 +256,32 @@ function CreatePatternModal( { isSaving, onClose, onCreate, saveError } ) {
 				<InputControl
 					autoComplete="off"
 					disabled={ isSaving }
-					label={ __( 'Name', 'create-not-learn-editor' ) }
+					label={ __( 'Name', 'easel' ) }
 					onValueChange={ ( value ) => {
 						setTitle( value );
 						setValidationError( '' );
 					} }
-					placeholder={ __(
-						'Customer reviews',
-						'create-not-learn-editor'
-					) }
+					placeholder={ __( 'Customer reviews', 'easel' ) }
 					value={ title }
 				/>
 				<SelectControl
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
 					disabled={ isSaving }
-					label={ __(
-						'When you edit it later',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'When you edit it later', 'easel' ) }
 					onChange={ setSyncStatus }
 					options={ [
 						{
 							label: __(
 								'Update it everywhere it is used',
-								'create-not-learn-editor'
+								'easel'
 							),
 							value: PATTERN_SYNC_STATUS.full,
 						},
 						{
 							label: __(
 								'Let each copy be changed on its own',
-								'create-not-learn-editor'
+								'easel'
 							),
 							value: PATTERN_SYNC_STATUS.unsynced,
 						},
@@ -308,7 +300,7 @@ function CreatePatternModal( { isSaving, onClose, onCreate, saveError } ) {
 						onClick={ onClose }
 						variant="tertiary"
 					>
-						{ __( 'Cancel', 'create-not-learn-editor' ) }
+						{ __( 'Cancel', 'easel' ) }
 					</Button>
 					<Button
 						__next40pxDefaultSize
@@ -317,7 +309,7 @@ function CreatePatternModal( { isSaving, onClose, onCreate, saveError } ) {
 						type="submit"
 						variant="primary"
 					>
-						{ __( 'Add', 'create-not-learn-editor' ) }
+						{ __( 'Add', 'easel' ) }
 					</Button>
 				</div>
 			</form>
@@ -570,21 +562,21 @@ export function PatternsStage() {
 				onClick={ openCreateModal }
 				variant="primary"
 			>
-				{ __( 'Add pattern', 'create-not-learn-editor' ) }
+				{ __( 'Add pattern', 'easel' ) }
 			</Button>
 		</div>
 	);
 	const empty = (
-		<div className="cnl-editor-empty-state">
+		<div className="easel-editor-empty-state">
 			<EmptyState.Root>
 				<EmptyState.Icon icon={ layoutIcon } />
 				<EmptyState.Title>
-					{ __( 'No patterns found', 'create-not-learn-editor' ) }
+					{ __( 'No patterns found', 'easel' ) }
 				</EmptyState.Title>
 				<EmptyState.Description>
 					{ __(
 						'Patterns will appear here when the active theme or site defines reusable designs.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</EmptyState.Description>
 			</EmptyState.Root>
@@ -596,7 +588,7 @@ export function PatternsStage() {
 	return (
 		<Page
 			actions={ pageActions }
-			className="cnl-editor-stage routes-pattern-list"
+			className="easel-editor-stage routes-pattern-list"
 			hasPadding={ false }
 			headingLevel={ 2 }
 			subTitle={ getStaticScreen().description }
@@ -618,7 +610,7 @@ export function PatternsStage() {
 				onChange={ selectCategory }
 				value={ activeCategory }
 			/>
-			{ error && <div className="cnl-editor-empty">{ error }</div> }
+			{ error && <div className="easel-editor-empty">{ error }</div> }
 			{ DataViews ? (
 				<DataViews
 					actions={ actions }
@@ -639,7 +631,7 @@ export function PatternsStage() {
 					<PatternsDataViewsLayout />
 				</DataViews>
 			) : (
-				<div className="cnl-editor-spinner">
+				<div className="easel-editor-spinner">
 					<Spinner />
 				</div>
 			) }
