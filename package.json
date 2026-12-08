@@ -7,6 +7,7 @@
 	"files": [
 		"assets",
 		"build",
+		"!build/**/*.map",
 		"easel.php",
 		"includes",
 		"patterns",
