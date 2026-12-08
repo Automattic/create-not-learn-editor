@@ -52,7 +52,7 @@ permissions:
   contents: read
 
 env:
-  ZIP_NAME: create-not-learn-editor.zip
+  ZIP_NAME: easel.zip
   # trunk, branch or release. Empty for any other tag, which isn't published.
   PLAYGROUND_KIND: ${{ startsWith(github.ref, 'refs/tags/v') && 'release' || github.ref == 'refs/heads/trunk' && 'trunk' || startsWith(github.ref, 'refs/heads/') && 'branch' || '' }}
   # The ref the Playground build is published to.
@@ -87,9 +87,9 @@ jobs:
         run: |
           unzip -l "$ZIP_NAME" > zip-contents.txt
           for path in \
-            create-not-learn-editor/create-not-learn-editor.php \
-            create-not-learn-editor/build/pages.php \
-            create-not-learn-editor/build/routes.php; do
+            easel/easel.php \
+            easel/build/pages.php \
+            easel/build/routes.php; do
             grep -q " $path$" zip-contents.txt || { echo "::error::Missing $path in $ZIP_NAME"; exit 1; }
           done
 
@@ -137,7 +137,7 @@ jobs:
         run: |
           test -f "$ZIP_NAME" || { echo "::error::$ZIP_NAME was not downloaded"; ls -la; exit 1; }
           unzip -l "$ZIP_NAME" > "$RUNNER_TEMP/zip-contents.txt"
-          grep -q " create-not-learn-editor/create-not-learn-editor.php$" "$RUNNER_TEMP/zip-contents.txt" || { echo "::error::$ZIP_NAME is not the plugin zip"; exit 1; }
+          grep -q " easel/easel.php$" "$RUNNER_TEMP/zip-contents.txt" || { echo "::error::$ZIP_NAME is not the plugin zip"; exit 1; }
 
       # Playground can't install from workflow artifacts or release assets,
       # which don't allow cross-origin downloads, but it can fetch from
@@ -192,7 +192,7 @@ jobs:
           echo "PLAYGROUND_AI_URL=https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint-ai.json" >> "$GITHUB_ENV"
           # Playground's `url` overrides where the blueprint lands, here the
           # editor with `workspace` added, which switches to that workspace.
-          in_workspace="&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Dcreate-not-learn-editor%26workspace%3D"
+          in_workspace="&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Deasel%26workspace%3D"
           workspaces="Or start in [Writing](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint.json${in_workspace}writing), [Builder](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint.json${in_workspace}builder) or [Selling](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint-shop.json${in_workspace}selling)."
           echo "PLAYGROUND_WORKSPACE_LINKS=${workspaces}" >> "$GITHUB_ENV"
           echo "[Try this build in WordPress Playground](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint.json), [with a WooCommerce shop](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint-shop.json), [for an AI agent to drive](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint-ai.json), or [on a blank site](https://playground.wordpress.net/?blueprint-url=${blueprints}/blueprint-blank.json). ${workspaces}" >> "$GITHUB_STEP_SUMMARY"

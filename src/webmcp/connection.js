@@ -5,14 +5,14 @@
  *
  * Changes are kept in batches, one for each request the agent works on, so
  * a long session reads as a few pieces of work rather than every step. The
- * agent names each one with `cnl-start-task`, and its changes go in it until
+ * agent names each one with `easel-start-task`, and its changes go in it until
  * it names the next. Changes it makes without naming one go in a batch of
  * their own, and a pause of a few minutes starts another.
  *
  * The page isn't told when an agent connects, or which agent it is. So an
  * agent counts as connected once it calls one of the tools, or from the
  * start in a browser an agent drives, which tells the page with
- * `navigator.webdriver`. Its name is what it gives `cnl-connect`.
+ * `navigator.webdriver`. Its name is what it gives `easel-connect`.
  *
  * Kept in a data store, registered once by name, as app init, which shows
  * it, and the app-init-deferred module, which runs the tools, are built
@@ -30,7 +30,7 @@ import {
 	useSelect,
 } from '@wordpress/data';
 
-export const STORE_NAME = 'create-not-learn-editor/agent-connection';
+export const STORE_NAME = 'easel/agent-connection';
 
 const MAX_NAME_LENGTH = 40;
 const MAX_TITLE_LENGTH = 60;

@@ -9,7 +9,7 @@
  * client asks for them here each time it opens a post. See
  * `docs/architecture.md`.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,15 +17,15 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register post safety hooks.
  */
-function cnl_editor_register_post_safety_hooks() {
-	add_action( 'rest_api_init', 'cnl_editor_register_post_safety_routes' );
-	add_action( 'load-post.php', 'cnl_editor_return_after_post_lock_takeover' );
+function easel_editor_register_post_safety_hooks() {
+	add_action( 'rest_api_init', 'easel_editor_register_post_safety_routes' );
+	add_action( 'load-post.php', 'easel_editor_return_after_post_lock_takeover' );
 }
 
 /**
  * Register the post safety REST routes.
  */
-function cnl_editor_register_post_safety_routes() {
+function easel_editor_register_post_safety_routes() {
 	$id_arg = array(
 		'id' => array(
 			'type'     => 'integer',
@@ -34,23 +34,23 @@ function cnl_editor_register_post_safety_routes() {
 	);
 
 	register_rest_route(
-		CNL_EDITOR_REST_NAMESPACE,
+		EASEL_EDITOR_REST_NAMESPACE,
 		'/post-lock/(?P<id>\d+)',
 		array(
 			'methods'             => WP_REST_Server::CREATABLE,
-			'callback'            => 'cnl_editor_rest_open_post',
-			'permission_callback' => 'cnl_editor_rest_can_edit_post',
+			'callback'            => 'easel_editor_rest_open_post',
+			'permission_callback' => 'easel_editor_rest_can_edit_post',
 			'args'                => $id_arg,
 		)
 	);
 
 	register_rest_route(
-		CNL_EDITOR_REST_NAMESPACE,
+		EASEL_EDITOR_REST_NAMESPACE,
 		'/autosave/(?P<id>\d+)',
 		array(
 			'methods'             => WP_REST_Server::DELETABLE,
-			'callback'            => 'cnl_editor_rest_delete_autosave',
-			'permission_callback' => 'cnl_editor_rest_can_edit_post',
+			'callback'            => 'easel_editor_rest_delete_autosave',
+			'permission_callback' => 'easel_editor_rest_can_edit_post',
 			'args'                => $id_arg,
 		)
 	);
@@ -62,7 +62,7 @@ function cnl_editor_register_post_safety_routes() {
  * @param WP_REST_Request $request The request.
  * @return bool Whether they can.
  */
-function cnl_editor_rest_can_edit_post( $request ) {
+function easel_editor_rest_can_edit_post( $request ) {
 	$post = get_post( (int) $request['id'] );
 
 	return $post && current_user_can( 'edit_post', $post->ID );
@@ -78,7 +78,7 @@ function cnl_editor_rest_can_edit_post( $request ) {
  * @param WP_Post $post The post.
  * @return bool Whether it is.
  */
-function cnl_editor_post_has_safety( $post ) {
+function easel_editor_post_has_safety( $post ) {
 	$post_type = get_post_type_object( $post->post_type );
 	$edit_link = $post_type ? (string) $post_type->_edit_link : '';
 
@@ -91,7 +91,7 @@ function cnl_editor_post_has_safety( $post ) {
 	 * @param WP_Post $post       The post.
 	 */
 	return (bool) apply_filters(
-		CNL_EDITOR_SLUG . '_has_post_safety',
+		EASEL_EDITOR_SLUG . '_has_post_safety',
 		0 === strpos( ltrim( $edit_link, '/' ), 'post.php' ),
 		$post
 	);
@@ -106,7 +106,7 @@ function cnl_editor_post_has_safety( $post ) {
  * @param WP_Post $post The post.
  * @return array The `postLock` editor setting.
  */
-function cnl_editor_lock_post( $post ) {
+function easel_editor_lock_post( $post ) {
 	require_once ABSPATH . 'wp-admin/includes/post.php';
 
 	$user_id = wp_check_post_lock( $post->ID );
@@ -149,7 +149,7 @@ function cnl_editor_lock_post( $post ) {
  * @param WP_Post $post The post.
  * @return array|null The autosave's ID and fields, or null.
  */
-function cnl_editor_get_newer_autosave( $post ) {
+function easel_editor_get_newer_autosave( $post ) {
 	$autosave = wp_get_post_autosave( $post->ID, get_current_user_id() );
 
 	if ( ! $autosave ) {
@@ -178,22 +178,22 @@ function cnl_editor_get_newer_autosave( $post ) {
  *                          nonce, any newer autosave, the autosave interval
  *                          and the current user's ID.
  */
-function cnl_editor_rest_open_post( $request ) {
+function easel_editor_rest_open_post( $request ) {
 	$post = get_post( (int) $request['id'] );
 
-	if ( ! cnl_editor_post_has_safety( $post ) ) {
+	if ( ! easel_editor_post_has_safety( $post ) ) {
 		return rest_ensure_response( array( 'supported' => false ) );
 	}
 
 	return rest_ensure_response(
 		array(
 			'supported'        => true,
-			'autosave'         => cnl_editor_get_newer_autosave( $post ),
+			'autosave'         => easel_editor_get_newer_autosave( $post ),
 			'autosaveInterval' => AUTOSAVE_INTERVAL,
 			// For the editor's own heartbeat, which keeps the lock without
 			// loading `heartbeat.js` (`src/editor-layer/post-heartbeat.js`).
 			'heartbeatNonce'   => wp_create_nonce( 'heartbeat-nonce' ),
-			'postLock'         => cnl_editor_lock_post( $post ),
+			'postLock'         => easel_editor_lock_post( $post ),
 			// Whose editor this is. The editor doesn't autosave their own
 			// drafts on the server, where WordPress would save the draft
 			// itself (`src/editor-layer/post-safety.jsx`).
@@ -214,7 +214,7 @@ function cnl_editor_rest_open_post( $request ) {
  * @param WP_REST_Request $request The request.
  * @return WP_REST_Response Whether there was one to delete.
  */
-function cnl_editor_rest_delete_autosave( $request ) {
+function easel_editor_rest_delete_autosave( $request ) {
 	$autosave = wp_get_post_autosave( (int) $request['id'], get_current_user_id() );
 
 	return rest_ensure_response(
@@ -229,7 +229,7 @@ function cnl_editor_rest_delete_autosave( $request ) {
  * redirects to the post's edit link, core's post editor. Taken over from
  * here, it comes back to where it was taken over instead.
  */
-function cnl_editor_return_after_post_lock_takeover() {
+function easel_editor_return_after_post_lock_takeover() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- post.php checks the nonce before redirecting.
 	if ( empty( $_GET['get-post-lock'] ) ) {
 		return;
@@ -239,7 +239,7 @@ function cnl_editor_return_after_post_lock_takeover() {
 	$query   = array();
 	wp_parse_str( (string) wp_parse_url( (string) $referer, PHP_URL_QUERY ), $query );
 
-	if ( ! $referer || CNL_EDITOR_SLUG !== ( $query['page'] ?? '' ) || false === strpos( $referer, admin_url( 'admin.php' ) ) ) {
+	if ( ! $referer || EASEL_EDITOR_SLUG !== ( $query['page'] ?? '' ) || false === strpos( $referer, admin_url( 'admin.php' ) ) ) {
 		return;
 	}
 

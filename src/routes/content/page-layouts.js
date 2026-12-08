@@ -10,9 +10,7 @@ export const DEFAULT_PAGE_LAYOUT_COLUMNS = 3;
 
 export function getPatternTitle( pattern ) {
 	return decodeEntities(
-		pattern?.title ||
-			pattern?.name ||
-			__( 'Untitled', 'create-not-learn-editor' )
+		pattern?.title || pattern?.name || __( 'Untitled', 'easel' )
 	);
 }
 
@@ -101,28 +99,28 @@ export function replacePreviewTitleInBlocks(
 export function getPageLayoutTypes() {
 	return [
 		{
-			label: __( 'Homepages', 'create-not-learn-editor' ),
+			label: __( 'Homepages', 'easel' ),
 			slug: 'homepage',
 		},
 		{
-			label: __( 'Landing pages', 'create-not-learn-editor' ),
+			label: __( 'Landing pages', 'easel' ),
 			slug: 'landing-page',
 		},
-		{ label: __( 'Events', 'create-not-learn-editor' ), slug: 'event' },
+		{ label: __( 'Events', 'easel' ), slug: 'event' },
 		{
-			label: __( 'Link in bio', 'create-not-learn-editor' ),
+			label: __( 'Link in bio', 'easel' ),
 			slug: 'link-in-bio',
 		},
 		{
-			label: __( 'Personal', 'create-not-learn-editor' ),
+			label: __( 'Personal', 'easel' ),
 			slug: 'personal',
 		},
 		{
-			label: __( 'Coming soon', 'create-not-learn-editor' ),
+			label: __( 'Coming soon', 'easel' ),
 			slug: 'coming-soon',
 		},
 		{
-			label: __( 'Other designs', 'create-not-learn-editor' ),
+			label: __( 'Other designs', 'easel' ),
 			slug: OTHER_PAGE_LAYOUT_TYPE,
 		},
 	];

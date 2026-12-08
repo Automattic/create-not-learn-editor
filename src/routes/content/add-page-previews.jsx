@@ -21,9 +21,9 @@ export function FormPreview( { blocks, description } ) {
 	const hasDrawn = useHasPreviewDrawn( ref );
 
 	return (
-		<div className="cnl-add-page-form__preview">
+		<div className="easel-add-page-form__preview">
 			<div
-				className="cnl-design-picker__preview cnl-add-page-form__preview-page"
+				className="easel-design-picker__preview easel-add-page-form__preview-page"
 				ref={ ref }
 			>
 				<LazyEditorPreview
@@ -40,7 +40,7 @@ export function PageLayoutSidebarPlaceholder() {
 	return (
 		<Stack
 			aria-hidden
-			className="cnl-add-page-layout-categories-placeholder"
+			className="easel-add-page-layout-categories-placeholder"
 			direction="column"
 			gap="lg"
 		>
@@ -58,15 +58,15 @@ export function PageLayoutResultsPlaceholder( { columns, rows } ) {
 	return (
 		<div
 			aria-hidden
-			className="cnl-add-page-layout-grid"
+			className="easel-add-page-layout-grid"
 			style={ {
-				'--cnl-add-page-layout-columns': columns,
-				'--cnl-add-page-layout-rows': rows,
+				'--easel-add-page-layout-columns': columns,
+				'--easel-add-page-layout-rows': rows,
 			} }
 		>
 			{ Array.from( { length: columns * rows } ).map( ( _, index ) => (
 				<Skeleton
-					className="cnl-add-page-layout-skeleton"
+					className="easel-add-page-layout-skeleton"
 					key={ index }
 				/>
 			) ) }

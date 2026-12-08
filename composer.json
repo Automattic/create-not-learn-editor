@@ -1,6 +1,6 @@
 {
-	"name": "automattic/create-not-learn-editor",
-	"description": "Development tooling for the Create Not Learn Editor plugin.",
+	"name": "automattic/easel",
+	"description": "Development tooling for the Easel plugin.",
 	"license": "GPL-2.0-or-later",
 	"type": "wordpress-plugin",
 	"require-dev": {

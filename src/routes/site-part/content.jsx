@@ -21,7 +21,7 @@ import { useSearch } from '@wordpress/route';
 /**
  * Internal dependencies
  */
-import { cnlEditorStore, getTitleText } from '../../records';
+import { easelEditorStore, getTitleText } from '../../records';
 import ScreenLinks from '../../screen-links';
 import { settings } from '../../settings';
 import {
@@ -98,93 +98,72 @@ const VIEWS = {
 		description: () =>
 			__(
 				'Change them here, and see them on the right. Save to keep them.',
-				'create-not-learn-editor'
+				'easel'
 			),
-		title: () => __( 'Name & logo', 'create-not-learn-editor' ),
+		title: () => __( 'Name & logo', 'easel' ),
 	},
 	[ LAYOUTS_VIEW ]: {
 		description: () =>
-			__(
-				'Pick one to try it on the right. Save to keep it.',
-				'create-not-learn-editor'
-			),
-		title: () => __( 'Layouts', 'create-not-learn-editor' ),
+			__( 'Pick one to try it on the right. Save to keep it.', 'easel' ),
+		title: () => __( 'Layouts', 'easel' ),
 	},
 	[ MENU_VIEW ]: {
 		description: () =>
 			__(
 				'The links in your menu. Change them here, and see them on the right. Save to keep them.',
-				'create-not-learn-editor'
+				'easel'
 			),
-		title: () => __( 'Menu', 'create-not-learn-editor' ),
+		title: () => __( 'Menu', 'easel' ),
 	},
 	[ SOCIAL_VIEW ]: {
 		description: () =>
 			__(
 				'Your social profiles. Change them here, and see them on the right. Save to keep them.',
-				'create-not-learn-editor'
+				'easel'
 			),
-		title: () => __( 'Social links', 'create-not-learn-editor' ),
+		title: () => __( 'Social links', 'easel' ),
 	},
 };
 
 const SITE_PARTS = {
 	footer: {
-		allDescription: __(
-			'Every footer your site has.',
-			'create-not-learn-editor'
-		),
-		allTitle: __( 'See all footers', 'create-not-learn-editor' ),
-		choice: __(
-			'Choose how the bottom of every page looks.',
-			'create-not-learn-editor'
-		),
+		allDescription: __( 'Every footer your site has.', 'easel' ),
+		allTitle: __( 'See all footers', 'easel' ),
+		choice: __( 'Choose how the bottom of every page looks.', 'easel' ),
 		description: __(
 			'Shown at the bottom of every page. Pick Edit design or Edit content on it, on the right, to change it.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		icon: footerIcon,
-		linksLabel: __( 'Footer options', 'create-not-learn-editor' ),
-		missing: __(
-			'Your homepage doesn’t have a footer.',
-			'create-not-learn-editor'
-		),
+		linksLabel: __( 'Footer options', 'easel' ),
+		missing: __( 'Your homepage doesn’t have a footer.', 'easel' ),
 		noOptions: __(
 			'Your footer has no name, logo, menu or social links, and your theme offers no other layouts for it.',
-			'create-not-learn-editor'
+			'easel'
 		),
-		title: __( 'Footer', 'create-not-learn-editor' ),
+		title: __( 'Footer', 'easel' ),
 	},
 	header: {
-		allDescription: __(
-			'Every header your site has.',
-			'create-not-learn-editor'
-		),
-		allTitle: __( 'See all headers', 'create-not-learn-editor' ),
-		choice: __(
-			'Choose how the top of every page looks.',
-			'create-not-learn-editor'
-		),
+		allDescription: __( 'Every header your site has.', 'easel' ),
+		allTitle: __( 'See all headers', 'easel' ),
+		choice: __( 'Choose how the top of every page looks.', 'easel' ),
 		description: __(
 			'Shown at the top of every page. Pick Edit design or Edit content on it, on the right, to change it.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		icon: headerIcon,
-		linksLabel: __( 'Header options', 'create-not-learn-editor' ),
-		missing: __(
-			'Your homepage doesn’t have a header.',
-			'create-not-learn-editor'
-		),
+		linksLabel: __( 'Header options', 'easel' ),
+		missing: __( 'Your homepage doesn’t have a header.', 'easel' ),
 		noOptions: __(
 			'Your header has no name, logo, menu or social links, and your theme offers no other layouts for it.',
-			'create-not-learn-editor'
+			'easel'
 		),
-		title: __( 'Header', 'create-not-learn-editor' ),
+		title: __( 'Header', 'easel' ),
 	},
 };
 
 // The screen listing the parts, and the first crumb back on each.
-const SITE_PARTS_TITLE = __( 'Site parts', 'create-not-learn-editor' );
+const SITE_PARTS_TITLE = __( 'Site parts', 'easel' );
 
 function getSitePartsCrumb() {
 	return { label: SITE_PARTS_TITLE, to: SITE_PARTS_PATH };
@@ -200,7 +179,7 @@ function Note( { children } ) {
 
 function Loading() {
 	return (
-		<div className="cnl-editor-spinner">
+		<div className="easel-editor-spinner">
 			<Spinner />
 		</div>
 	);
@@ -219,7 +198,7 @@ function usePartMenus( menus ) {
 	const json = useSelect(
 		( select ) => {
 			const firstId =
-				select( cnlEditorStore ).getNavigationMenus()?.[ 0 ]?.id;
+				select( easelEditorStore ).getNavigationMenus()?.[ 0 ]?.id;
 
 			const items = menus.map( ( { clientId, index, ref } ) => {
 				const id = ref || firstId;
@@ -258,7 +237,7 @@ function getLayoutsDescription( { currentName, layouts } ) {
 					'%d to pick from',
 					'%d to pick from',
 					layouts.length,
-					'create-not-learn-editor'
+					'easel'
 				),
 				layouts.length
 			);
@@ -269,38 +248,32 @@ function getIdentityLink( { hasLogo, hasSiteTitle }, site ) {
 	if ( ! hasSiteTitle ) {
 		return site.site_logo
 			? {
-					description: __(
-						'Swap in a different image.',
-						'create-not-learn-editor'
-					),
-					title: __( 'Change logo', 'create-not-learn-editor' ),
+					description: __( 'Swap in a different image.', 'easel' ),
+					title: __( 'Change logo', 'easel' ),
 				}
 			: {
 					description: __(
 						'Upload one, or pick an image you have.',
-						'create-not-learn-editor'
+						'easel'
 					),
-					title: __( 'Add a logo', 'create-not-learn-editor' ),
+					title: __( 'Add a logo', 'easel' ),
 				};
 	}
 
 	if ( ! site.title ) {
 		return {
-			description: __(
-				'Your site has no name yet.',
-				'create-not-learn-editor'
-			),
+			description: __( 'Your site has no name yet.', 'easel' ),
 			title: hasLogo
-				? __( 'Add a name & logo', 'create-not-learn-editor' )
-				: __( 'Name your site', 'create-not-learn-editor' ),
+				? __( 'Add a name & logo', 'easel' )
+				: __( 'Name your site', 'easel' ),
 		};
 	}
 
 	return {
 		description: site.title,
 		title: hasLogo
-			? __( 'Change name & logo', 'create-not-learn-editor' )
-			: __( 'Change site name', 'create-not-learn-editor' ),
+			? __( 'Change name & logo', 'easel' )
+			: __( 'Change site name', 'easel' ),
 	};
 }
 
@@ -337,10 +310,10 @@ function SitePartLinks( { area, clientId, id } ) {
 		links.push( {
 			description: layouts.hasResolved
 				? getLayoutsDescription( layouts )
-				: __( 'Finding layouts…', 'create-not-learn-editor' ),
+				: __( 'Finding layouts…', 'easel' ),
 			icon: layoutIcon,
 			search: { view: LAYOUTS_VIEW },
-			title: __( 'Change layout', 'create-not-learn-editor' ),
+			title: __( 'Change layout', 'easel' ),
 			to: SITE_PART_PATHS[ area ],
 		} );
 	}
@@ -357,18 +330,17 @@ function SitePartLinks( { area, clientId, id } ) {
 	// A row for each menu, as a footer often has several.
 	menus.forEach( ( menu, position ) => {
 		links.push( {
-			description:
-				menu.title || __( 'Your menu', 'create-not-learn-editor' ),
+			description: menu.title || __( 'Your menu', 'easel' ),
 			icon: compassIcon,
 			search: { view: MENU_VIEW, menu: menu.index },
 			title:
 				menus.length > 1
 					? sprintf(
 							/* translators: %d: The menu's place in the part, from 1. */
-							__( 'Edit menu %d', 'create-not-learn-editor' ),
+							__( 'Edit menu %d', 'easel' ),
 							position + 1
 						)
-					: __( 'Edit menu', 'create-not-learn-editor' ),
+					: __( 'Edit menu', 'easel' ),
 			to: SITE_PART_PATHS[ area ],
 		} );
 	} );
@@ -381,7 +353,7 @@ function SitePartLinks( { area, clientId, id } ) {
 			),
 			icon: shareIcon,
 			search: { view: SOCIAL_VIEW },
-			title: __( 'Social links', 'create-not-learn-editor' ),
+			title: __( 'Social links', 'easel' ),
 			to: SITE_PART_PATHS[ area ],
 		} );
 	}
@@ -428,7 +400,7 @@ function useMenuSharedWith( clientId, menuId ) {
 
 			const store = select( blockEditorStore );
 			const firstId =
-				select( cnlEditorStore ).getNavigationMenus()?.[ 0 ]?.id;
+				select( easelEditorStore ).getNavigationMenus()?.[ 0 ]?.id;
 
 			return getSiteParts( store, theme )
 				.filter( ( part ) =>
@@ -461,14 +433,14 @@ function getSharedWithText( areas, area ) {
 	if ( ! others.length ) {
 		return sprintf(
 			/* translators: %s: A part of the site, like "footer". */
-			__( 'Also shown elsewhere in your %s', 'create-not-learn-editor' ),
+			__( 'Also shown elsewhere in your %s', 'easel' ),
 			SITE_PARTS[ area ].title.toLowerCase()
 		);
 	}
 
 	return sprintf(
 		/* translators: %s: A part of the site, like "header". */
-		__( 'Also shown in your %s', 'create-not-learn-editor' ),
+		__( 'Also shown in your %s', 'easel' ),
 		SITE_PARTS[ others[ 0 ] ].title.toLowerCase()
 	);
 }
@@ -499,12 +471,8 @@ function SwitchMenuDialog( { area, clientId, menuId, menus, onClose } ) {
 		createSuccessNotice(
 			sprintf(
 				/* translators: 1: Menu title. 2: A part of the site, like "footer". */
-				__(
-					'Your %2$s now shows %1$s. Save to keep it.',
-					'create-not-learn-editor'
-				),
-				getTitleText( next.title ) ||
-					__( 'the menu', 'create-not-learn-editor' ),
+				__( 'Your %2$s now shows %1$s. Save to keep it.', 'easel' ),
+				getTitleText( next.title ) || __( 'the menu', 'easel' ),
 				partName
 			),
 			{ type: 'snackbar' }
@@ -514,12 +482,12 @@ function SwitchMenuDialog( { area, clientId, menuId, menus, onClose } ) {
 
 	return (
 		<Modal
-			className="cnl-site-part__switch-menu"
+			className="easel-site-part__switch-menu"
 			onRequestClose={ onClose }
 			size="medium"
 			title={ sprintf(
 				/* translators: %s: A part of the site, like "footer". */
-				__( 'Switch the menu in your %s', 'create-not-learn-editor' ),
+				__( 'Switch the menu in your %s', 'easel' ),
 				partName
 			) }
 		>
@@ -533,42 +501,39 @@ function SwitchMenuDialog( { area, clientId, menuId, menus, onClose } ) {
 						/* translators: %s: Menu title. */
 						__(
 							'Pick another menu to show here. %s stays as it is, and nothing changes on your site until you save.',
-							'create-not-learn-editor'
+							'easel'
 						),
 						getTitleText( current?.title ) ||
-							__( 'Your menu', 'create-not-learn-editor' )
+							__( 'Your menu', 'easel' )
 					) }
 				</Text>
 				<RadioControl
 					hideLabelFromVision
-					label={ __( 'Menus', 'create-not-learn-editor' ) }
+					label={ __( 'Menus', 'easel' ) }
 					onChange={ setSelected }
 					options={ menus.map( ( menu ) => ( {
 						description:
 							menu.id === menuId
 								? sprintf(
 										/* translators: %s: Number of links, like "2 links". */
-										__(
-											'%s · Shown here now',
-											'create-not-learn-editor'
-										),
+										__( '%s · Shown here now', 'easel' ),
 										getLinkCount( menu )
 									)
 								: getLinkCount( menu ),
 						label:
 							getTitleText( menu.title ) ||
-							__( '(no title)', 'create-not-learn-editor' ),
+							__( '(no title)', 'easel' ),
 						value: String( menu.id ),
 					} ) ) }
 					selected={ selected }
 				/>
-				<div className="cnl-site-part__switch-menu-actions">
+				<div className="easel-site-part__switch-menu-actions">
 					<Button
 						__next40pxDefaultSize
 						onClick={ onClose }
 						variant="tertiary"
 					>
-						{ __( 'Cancel', 'create-not-learn-editor' ) }
+						{ __( 'Cancel', 'easel' ) }
 					</Button>
 					<Button
 						__next40pxDefaultSize
@@ -577,7 +542,7 @@ function SwitchMenuDialog( { area, clientId, menuId, menus, onClose } ) {
 						onClick={ onConfirm }
 						variant="primary"
 					>
-						{ __( 'Show this menu', 'create-not-learn-editor' ) }
+						{ __( 'Show this menu', 'easel' ) }
 					</Button>
 				</div>
 			</Stack>
@@ -605,7 +570,7 @@ function MenuInUse( { area, clientId, menuId, title } ) {
 				'wp_navigation',
 				menuId
 			),
-			menus: select( cnlEditorStore ).getNavigationMenus() || [],
+			menus: select( easelEditorStore ).getNavigationMenus() || [],
 		} ),
 		[ menuId ]
 	);
@@ -615,17 +580,17 @@ function MenuInUse( { area, clientId, menuId, title } ) {
 	);
 
 	return (
-		<div className="cnl-site-part__menu-in-use">
-			<div className="cnl-site-part__menu-in-use-text">
+		<div className="easel-site-part__menu-in-use">
+			<div className="easel-site-part__menu-in-use-text">
 				<Text className="routes-styles__muted" variant="body-sm">
 					{ sprintf(
 						/* translators: %s: A part of the site, like "footer". */
-						__( 'Menu in your %s', 'create-not-learn-editor' ),
+						__( 'Menu in your %s', 'easel' ),
 						SITE_PARTS[ area ].title.toLowerCase()
 					) }
 				</Text>
 				<Text render={ <p /> } variant="heading-md">
-					{ title || __( 'Your menu', 'create-not-learn-editor' ) }
+					{ title || __( 'Your menu', 'easel' ) }
 				</Text>
 				<Text className="routes-styles__muted" variant="body-sm">
 					{ [ getLinkCount( menu ), sharedWith ]
@@ -635,12 +600,12 @@ function MenuInUse( { area, clientId, menuId, title } ) {
 			</div>
 			{ menus.length > 1 && (
 				<Button
-					className="cnl-site-part__menu-switch"
+					className="easel-site-part__menu-switch"
 					onClick={ () => setIsSwitching( true ) }
 					size="compact"
 					variant="link"
 				>
-					{ __( 'Switch menu', 'create-not-learn-editor' ) }
+					{ __( 'Switch menu', 'easel' ) }
 				</Button>
 			) }
 			{ isSwitching && (
@@ -676,12 +641,7 @@ function PartMenu( { area, clientId, index } ) {
 
 	if ( ! menu?.menuId ) {
 		return (
-			<Note>
-				{ __(
-					'Your site doesn’t have a menu yet.',
-					'create-not-learn-editor'
-				) }
-			</Note>
+			<Note>{ __( 'Your site doesn’t have a menu yet.', 'easel' ) }</Note>
 		);
 	}
 
@@ -689,7 +649,7 @@ function PartMenu( { area, clientId, index } ) {
 		<Stack direction="column" gap="lg">
 			<MenuInUse area={ area } { ...menu } />
 			{ isMenuReady ? (
-				<div className="cnl-site-part__menu">{ editor }</div>
+				<div className="easel-site-part__menu">{ editor }</div>
 			) : (
 				<Loading />
 			) }
@@ -790,12 +750,12 @@ function createStage( area ) {
 						}
 					/>
 				}
-				className="cnl-editor-stage cnl-editor-content-page"
+				className="easel-editor-stage easel-editor-content-page"
 				hasPadding={ false }
 				headingLevel={ 2 }
 				subTitle={ view ? view.description() : part.description }
 			>
-				<div className="cnl-editor-stage routes-styles cnl-site-part">
+				<div className="easel-editor-stage routes-styles easel-site-part">
 					{ ! isEditorReady && <Loading /> }
 					{ isEditorReady && ! id && <Note>{ part.missing }</Note> }
 					{ id && (
@@ -827,16 +787,16 @@ function SitePartsStage() {
 
 	return (
 		<Page
-			className="cnl-editor-stage cnl-editor-content-page"
+			className="easel-editor-stage easel-editor-content-page"
 			hasPadding={ false }
 			headingLevel={ 2 }
 			subTitle={ __(
 				'The parts every page shares. Pick one to change it everywhere.',
-				'create-not-learn-editor'
+				'easel'
 			) }
 			title={ SITE_PARTS_TITLE }
 		>
-			<div className="cnl-editor-stage routes-styles cnl-site-part">
+			<div className="easel-editor-stage routes-styles easel-site-part">
 				<ScreenLinks label={ SITE_PARTS_TITLE } links={ links } />
 			</div>
 		</Page>
@@ -847,15 +807,15 @@ function SitePartsStage() {
 // doesn't go to other pages, as the screen is about the part.
 function PartDocument( { title } ) {
 	return (
-		<div className="cnl-editor-homepage-document">
+		<div className="easel-editor-homepage-document">
 			<PageSwitcher
 				canSwitch={ false }
-				meta={ __( 'Every page', 'create-not-learn-editor' ) }
+				meta={ __( 'Every page', 'easel' ) }
 				shared={ sprintf(
 					/* translators: %s: Header or Footer. */
 					__(
 						'The %s is the same on every page. Changes show on all of them.',
-						'create-not-learn-editor'
+						'easel'
 					),
 					title
 				) }
@@ -895,7 +855,7 @@ function createCanvas( area ) {
 				// The screen is about one part, not the page's sections.
 				canCompose={ false }
 				canvas={ { ...canvas, editRoute } }
-				className={ `cnl-site-part-canvas is-${ area }` }
+				className={ `easel-site-part-canvas is-${ area }` }
 				document={ <PartDocument title={ SITE_PARTS[ area ].title } /> }
 				editorRef={ editorRef }
 				// The part is all Edit offers, the rest of the page dimmed.
@@ -925,7 +885,7 @@ function SitePartsCanvas() {
 		<SiteCanvas
 			canCompose={ false }
 			canvas={ canvas }
-			className="cnl-site-part-canvas"
+			className="easel-site-part-canvas"
 			document={ <PartDocument title={ SITE_PARTS_TITLE } /> }
 		/>
 	);

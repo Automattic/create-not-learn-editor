@@ -4,8 +4,8 @@
 
 export const CONTENT_REGION = '.interface-interface-skeleton__content';
 
-export const STYLE_ID = 'cnl-section-modes';
-export const GLOBAL_STYLE_ID = 'cnl-section-modes-global';
+export const STYLE_ID = 'easel-section-modes';
+export const GLOBAL_STYLE_ID = 'easel-section-modes-global';
 
 // Sizes on screen, in pixels.
 export const BAR_HEIGHT = 40;

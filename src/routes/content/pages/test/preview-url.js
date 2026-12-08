@@ -55,14 +55,14 @@ describe( 'getPagePreviewUrl', () => {
 				homeUrl: HOME_URL,
 				page: { ...about, template: 'page-no-title' },
 			} )
-		).toBe( `${ ORIGIN }/about/?cnl-editor-template=page-no-title` );
+		).toBe( `${ ORIGIN }/about/?easel-editor-template=page-no-title` );
 		expect(
 			getPagePreviewUrl( {
 				homeUrl: HOME_URL,
 				page: about,
 				savedTemplate: 'page-no-title',
 			} )
-		).toBe( `${ ORIGIN }/about/?cnl-editor-template=default` );
+		).toBe( `${ ORIGIN }/about/?easel-editor-template=default` );
 	} );
 
 	test( 'has nothing to show without a link', () => {
@@ -102,7 +102,7 @@ describe( 'getPagePreviewUrl', () => {
 				site: onPosts,
 			} )
 		).toBe(
-			`${ HOME_URL }?cnl-editor-show-on-front=posts&cnl-editor-page-on-front=7`
+			`${ HOME_URL }?easel-editor-show-on-front=posts&easel-editor-page-on-front=7`
 		);
 	} );
 
@@ -116,7 +116,7 @@ describe( 'getPagePreviewUrl', () => {
 				site: { page_on_front: 8, show_on_front: 'page' },
 			} )
 		).toBe(
-			`${ HOME_URL }?cnl-editor-show-on-front=page&cnl-editor-page-on-front=8&cnl-editor-template=page-no-title`
+			`${ HOME_URL }?easel-editor-show-on-front=page&easel-editor-page-on-front=8&easel-editor-template=page-no-title`
 		);
 	} );
 
@@ -128,7 +128,7 @@ describe( 'getPagePreviewUrl', () => {
 				savedSite: { ...onPosts, posts_per_page: 10 },
 				site: { ...onPosts, posts_per_page: 5 },
 			} )
-		).toBe( `${ HOME_URL }?cnl-editor-posts-per-page=5` );
+		).toBe( `${ HOME_URL }?easel-editor-posts-per-page=5` );
 	} );
 
 	test( 'leaves the number of posts to show alone when it is saved', () => {
@@ -151,7 +151,7 @@ describe( 'getPagePreviewUrl', () => {
 				site: onPosts,
 			} )
 		).toBe(
-			`${ HOME_URL }?page_id=7&cnl-editor-show-on-front=posts&cnl-editor-page-on-front=7`
+			`${ HOME_URL }?page_id=7&easel-editor-show-on-front=posts&easel-editor-page-on-front=7`
 		);
 	} );
 } );

@@ -121,7 +121,7 @@ function SectionMenuItems( { clientId } ) {
 							editSection();
 						} }
 					>
-						{ __( 'Edit section', 'create-not-learn-editor' ) }
+						{ __( 'Edit section', 'easel' ) }
 					</MenuItem>
 					<MenuItem
 						onClick={ () => {
@@ -129,7 +129,7 @@ function SectionMenuItems( { clientId } ) {
 							addSection();
 						} }
 					>
-						{ __( 'Add section', 'create-not-learn-editor' ) }
+						{ __( 'Add section', 'easel' ) }
 					</MenuItem>
 				</>
 			) }
@@ -156,9 +156,5 @@ function withSectionMenuItems( BlockEdit ) {
  * Register the section menu items with the editor.
  */
 export function registerSectionMenu() {
-	addFilter(
-		'editor.BlockEdit',
-		'create-not-learn-editor/section-menu',
-		withSectionMenuItems
-	);
+	addFilter( 'editor.BlockEdit', 'easel/section-menu', withSectionMenuItems );
 }

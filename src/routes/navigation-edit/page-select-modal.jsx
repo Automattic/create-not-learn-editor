@@ -47,7 +47,7 @@ export default function PageSelectModal( {
 				<p>
 					{ __(
 						'There are no published pages available to add.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</p>
 			) }
@@ -55,7 +55,7 @@ export default function PageSelectModal( {
 				<SelectControl
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
-					label={ __( 'Page', 'create-not-learn-editor' ) }
+					label={ __( 'Page', 'easel' ) }
 					onChange={ setSelectedPageId }
 					options={ pages.map( ( page ) => ( {
 						label: getPageTitle( page ),
@@ -70,7 +70,7 @@ export default function PageSelectModal( {
 					onClick={ onClose }
 					variant="tertiary"
 				>
-					{ __( 'Cancel', 'create-not-learn-editor' ) }
+					{ __( 'Cancel', 'easel' ) }
 				</Button>
 				<Button
 					disabled={ ! selectedPage || isSaving }
@@ -79,8 +79,8 @@ export default function PageSelectModal( {
 					variant="primary"
 				>
 					{ mode === 'submenu-page'
-						? __( 'Add submenu', 'create-not-learn-editor' )
-						: __( 'Add page', 'create-not-learn-editor' ) }
+						? __( 'Add submenu', 'easel' )
+						: __( 'Add page', 'easel' ) }
 				</Button>
 			</div>
 		</Modal>

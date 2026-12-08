@@ -19,7 +19,7 @@ const ORIGIN = window.location.origin;
 describe( 'site canvas URLs', () => {
 	test( 'previews only pages on this site', () => {
 		expect( getPreviewFrameUrl( '/about/' ) ).toBe(
-			`${ ORIGIN }/about/?cnl-editor-preview=1`
+			`${ ORIGIN }/about/?easel-editor-preview=1`
 		);
 		expect( getPreviewFrameUrl( 'https://wordpress.org/' ) ).toBe( '' );
 		expect( getPreviewFrameUrl( 'mailto:hi@example.com' ) ).toBe( '' );
@@ -27,7 +27,7 @@ describe( 'site canvas URLs', () => {
 	} );
 
 	test( 'tells a preview URL from a live one', () => {
-		expect( isPreviewFrameUrl( '/about/?cnl-editor-preview=1' ) ).toBe(
+		expect( isPreviewFrameUrl( '/about/?easel-editor-preview=1' ) ).toBe(
 			true
 		);
 		expect( isPreviewFrameUrl( '/about/' ) ).toBe( false );
@@ -36,7 +36,7 @@ describe( 'site canvas URLs', () => {
 	test( 'gives the live URL for a preview', () => {
 		expect(
 			getLiveUrl(
-				`${ ORIGIN }/about/?cnl-editor-preview=1&cnl-editor-preview-refresh=2`
+				`${ ORIGIN }/about/?easel-editor-preview=1&easel-editor-preview-refresh=2`
 			)
 		).toBe( `${ ORIGIN }/about/` );
 	} );
@@ -44,7 +44,7 @@ describe( 'site canvas URLs', () => {
 	test( 'leaves an unsaved layout out of the live URL', () => {
 		expect(
 			getLiveUrl(
-				`${ ORIGIN }/about/?cnl-editor-preview=1&cnl-editor-template=page-no-title`
+				`${ ORIGIN }/about/?easel-editor-preview=1&easel-editor-template=page-no-title`
 			)
 		).toBe( `${ ORIGIN }/about/` );
 	} );
@@ -52,7 +52,7 @@ describe( 'site canvas URLs', () => {
 	test( 'leaves a previewed layout out of the live URL', () => {
 		expect(
 			getLiveUrl(
-				`${ ORIGIN }/hello/?cnl-editor-preview=1&cnl-editor-layout=single`
+				`${ ORIGIN }/hello/?easel-editor-preview=1&easel-editor-layout=single`
 			)
 		).toBe( `${ ORIGIN }/hello/` );
 	} );
@@ -60,7 +60,7 @@ describe( 'site canvas URLs', () => {
 	test( 'leaves an unsaved homepage choice out of the live URL', () => {
 		expect(
 			getLiveUrl(
-				`${ ORIGIN }/?cnl-editor-preview=1&cnl-editor-show-on-front=posts`
+				`${ ORIGIN }/?easel-editor-preview=1&easel-editor-show-on-front=posts`
 			)
 		).toBe( `${ ORIGIN }/` );
 	} );
@@ -68,8 +68,8 @@ describe( 'site canvas URLs', () => {
 	test( 'treats an unsaved homepage choice as a different view to load', () => {
 		expect(
 			isSameLocation(
-				`${ ORIGIN }/?cnl-editor-preview=1`,
-				`${ ORIGIN }/?cnl-editor-show-on-front=posts`
+				`${ ORIGIN }/?easel-editor-preview=1`,
+				`${ ORIGIN }/?easel-editor-show-on-front=posts`
 			)
 		).toBe( false );
 	} );
@@ -77,8 +77,8 @@ describe( 'site canvas URLs', () => {
 	test( 'treats an unsaved layout as a different view to load', () => {
 		expect(
 			isSameLocation(
-				`${ ORIGIN }/about/?cnl-editor-preview=1`,
-				`${ ORIGIN }/about/?cnl-editor-template=page-no-title`
+				`${ ORIGIN }/about/?easel-editor-preview=1`,
+				`${ ORIGIN }/about/?easel-editor-template=page-no-title`
 			)
 		).toBe( false );
 	} );
@@ -87,13 +87,13 @@ describe( 'site canvas URLs', () => {
 		expect(
 			isSameLocation(
 				'/about',
-				`${ ORIGIN }/about/?cnl-editor-preview=1`
+				`${ ORIGIN }/about/?easel-editor-preview=1`
 			)
 		).toBe( true );
 		expect(
 			isSameLocation(
 				'/?page_id=3&preview=true',
-				'/?cnl-editor-preview=1&page_id=3'
+				'/?easel-editor-preview=1&page_id=3'
 			)
 		).toBe( true );
 		expect( isSameLocation( '/about/', '/contact/' ) ).toBe( false );

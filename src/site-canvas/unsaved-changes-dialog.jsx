@@ -25,28 +25,28 @@ export function UnsavedChangesDialog( {
 } ) {
 	return (
 		<Modal
-			className="cnl-site-canvas__unsaved-dialog"
+			className="easel-site-canvas__unsaved-dialog"
 			onRequestClose={ onCancel }
 			// Dismissing stays available while saving, so a save that hangs
 			// doesn't trap the user in the dialog.
 			shouldCloseOnClickOutside
 			size="small"
-			title={ __( 'Save your changes?', 'create-not-learn-editor' ) }
+			title={ __( 'Save your changes?', 'easel' ) }
 		>
-			<p className="cnl-site-canvas__unsaved-dialog-description">
+			<p className="easel-site-canvas__unsaved-dialog-description">
 				{ __(
 					'The preview shows your saved site, so unsaved changes won’t appear there.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</p>
-			<div className="cnl-site-canvas__unsaved-dialog-actions">
+			<div className="easel-site-canvas__unsaved-dialog-actions">
 				<Button
 					accessibleWhenDisabled
 					disabled={ isSaving }
 					onClick={ onDiscard }
 					variant="secondary"
 				>
-					{ __( 'Discard', 'create-not-learn-editor' ) }
+					{ __( 'Discard', 'easel' ) }
 				</Button>
 				<Button
 					accessibleWhenDisabled
@@ -55,7 +55,7 @@ export function UnsavedChangesDialog( {
 					onClick={ onSave }
 					variant="primary"
 				>
-					{ __( 'Save', 'create-not-learn-editor' ) }
+					{ __( 'Save', 'easel' ) }
 				</Button>
 			</div>
 		</Modal>

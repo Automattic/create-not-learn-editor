@@ -44,48 +44,42 @@ function getShopPages() {
 	return [
 		{
 			description: pages.product
-				? __(
-						'How every product’s page is laid out.',
-						'create-not-learn-editor'
-					)
-				: __(
-						'Add a product to see its page.',
-						'create-not-learn-editor'
-					),
+				? __( 'How every product’s page is laid out.', 'easel' )
+				: __( 'Add a product to see its page.', 'easel' ),
 			icon: tagIcon,
 			id: 'product',
 			templateSlug: 'single-product',
-			title: __( 'Single Product', 'create-not-learn-editor' ),
+			title: __( 'Single Product', 'easel' ),
 			url: pages.product,
 		},
 		{
 			description: __(
 				'How the shop, and every list of products, is laid out.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			icon: storeIcon,
 			id: 'shop',
 			templateSlug: 'archive-product',
-			title: __( 'Product Listing', 'create-not-learn-editor' ),
+			title: __( 'Product Listing', 'easel' ),
 			url: pages.shop,
 		},
 		{
 			description: __(
 				'What visitors have picked, before they pay.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			icon: pageIcon,
 			id: 'cart',
 			pageId: pageIds.cart,
-			title: __( 'Cart', 'create-not-learn-editor' ),
+			title: __( 'Cart', 'easel' ),
 			url: pages.cart,
 		},
 		{
-			description: __( 'Where visitors pay.', 'create-not-learn-editor' ),
+			description: __( 'Where visitors pay.', 'easel' ),
 			icon: paymentIcon,
 			id: 'checkout',
 			pageId: pageIds.checkout,
-			title: __( 'Checkout', 'create-not-learn-editor' ),
+			title: __( 'Checkout', 'easel' ),
 			url: pages.checkout,
 		},
 	];
@@ -110,20 +104,15 @@ export function ShopPagesStage() {
 
 	return (
 		<ShopPage
-			crumbs={ [
-				{ label: __( 'Shop pages', 'create-not-learn-editor' ) },
-			] }
-			description={ __(
-				'Pick a page to change how it looks.',
-				'create-not-learn-editor'
-			) }
+			crumbs={ [ { label: __( 'Shop pages', 'easel' ) } ] }
+			description={ __( 'Pick a page to change how it looks.', 'easel' ) }
 		>
-			<ul className="cnl-shop-products">
+			<ul className="easel-shop-products">
 				{ pages.map( ( page ) => (
 					<li key={ page.id }>
 						<Button
 							aria-pressed={ page.id === selected.id }
-							className="cnl-shop-products__item"
+							className="easel-shop-products__item"
 							disabled={ ! page.url }
 							onClick={ () =>
 								navigate( {
@@ -133,14 +122,14 @@ export function ShopPagesStage() {
 							}
 						>
 							<Icon
-								className="cnl-shop-products__icon"
+								className="easel-shop-products__icon"
 								icon={ page.icon }
 							/>
-							<span className="cnl-shop-products__text">
-								<span className="cnl-shop-products__name">
+							<span className="easel-shop-products__text">
+								<span className="easel-shop-products__name">
 									{ page.title }
 								</span>
-								<span className="cnl-shop-products__meta">
+								<span className="easel-shop-products__meta">
 									{ page.description }
 								</span>
 							</span>
@@ -149,16 +138,16 @@ export function ShopPagesStage() {
 				) ) }
 			</ul>
 			<ScreenLinks
-				label={ __( 'More shop layouts', 'create-not-learn-editor' ) }
+				label={ __( 'More shop layouts', 'easel' ) }
 				links={ [
 					{
 						description: __(
 							'All of WooCommerce’s templates, like a product category’s or search results.',
-							'create-not-learn-editor'
+							'easel'
 						),
 						icon: layoutIcon,
 						search: { layouts: SHOP_LAYOUTS },
-						title: __( 'Advanced', 'create-not-learn-editor' ),
+						title: __( 'Advanced', 'easel' ),
 						to: '/templates',
 					},
 				] }

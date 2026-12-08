@@ -109,6 +109,7 @@ describe( 'hasLayoutMarker', () => {
 	it( 'finds the marker among other classes', () => {
 		expect( hasLayoutMarker( `is-style-x ${ MARKER } foo` ) ).toBe( true );
 		expect( hasLayoutMarker( MARKER ) ).toBe( true );
+		expect( hasLayoutMarker( 'cnl-layout' ) ).toBe( true );
 	} );
 	it( 'is false for missing classes and substrings', () => {
 		expect( hasLayoutMarker( undefined ) ).toBe( false );

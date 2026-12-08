@@ -56,7 +56,7 @@ describe( 'discardPostBackups', () => {
 		);
 		expect( apiFetch ).toHaveBeenCalledWith( {
 			method: 'DELETE',
-			path: '/create-not-learn-editor/v1/autosave/12',
+			path: '/easel/v1/autosave/12',
 		} );
 	} );
 
@@ -70,7 +70,7 @@ describe( 'discardPostBackups', () => {
 		).toBeNull();
 		expect( apiFetch ).toHaveBeenCalledWith( {
 			method: 'DELETE',
-			path: '/create-not-learn-editor/v1/autosave/12',
+			path: '/easel/v1/autosave/12',
 		} );
 	} );
 

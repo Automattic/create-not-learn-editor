@@ -79,7 +79,7 @@ function getIconRule( selector, path ) {
 	const icon = encodeURIComponent(
 		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${ path }"/></svg>`
 	);
-	const target = `.cnl-pages-list-view ${ selector } ${ SELECT_BUTTON } > .block-editor-block-icon`;
+	const target = `.easel-pages-list-view ${ selector } ${ SELECT_BUTTON } > .block-editor-block-icon`;
 
 	return `${ target } svg { visibility: hidden; } ${ target } { background-color: currentColor; mask: url("data:image/svg+xml,${ icon }") center / 24px 24px no-repeat; }`;
 }
@@ -142,11 +142,11 @@ function RowOptions( { groups, icon, title, toggleProps } ) {
 
 	return (
 		<DropdownMenu
-			className="cnl-pages-list-view__options"
+			className="easel-pages-list-view__options"
 			icon={ icon }
 			label={ sprintf(
 				/* translators: %s: page title. */
-				__( 'Options for %s', 'create-not-learn-editor' ),
+				__( 'Options for %s', 'easel' ),
 				title
 			) }
 			popoverProps={ { placement: 'bottom-end' } }
@@ -209,19 +209,17 @@ function PageRowEnd( { clientId, icon, toggleProps } ) {
 	const isHomepage = ! pageId || pageId === row.homePageId;
 	const target = isHomepage ? HOMEPAGE : pageId;
 	const page = row.pagesById.get( pageId );
-	const title = isHomepage
-		? __( 'Homepage', 'create-not-learn-editor' )
-		: getPageTitle( page );
+	const title = isHomepage ? __( 'Homepage', 'easel' ) : getPageTitle( page );
 	const badge = isHomepage
 		? getHomepageSummary( row.homepage ).badge
 		: getStatusBadge( page?.status );
 	const menuSwitch = row.menu?.getSwitch( target );
 
 	return (
-		<div className="cnl-pages-list-view__row-end">
+		<div className="easel-pages-list-view__row-end">
 			{ badge && (
 				<Badge
-					className="cnl-pages-list-view__status"
+					className="easel-pages-list-view__status"
 					intent={ badge.intent }
 				>
 					{ badge.label }
@@ -234,10 +232,7 @@ function PageRowEnd( { clientId, icon, toggleProps } ) {
 					pageId && row.onOpenDetails
 						? [
 								{
-									label: __(
-										'Page details',
-										'create-not-learn-editor'
-									),
+									label: __( 'Page details', 'easel' ),
 									onClick: () => row.onOpenDetails( target ),
 								},
 							]
@@ -248,14 +243,8 @@ function PageRowEnd( { clientId, icon, toggleProps } ) {
 								{
 									disabled: menuSwitch.disabled,
 									label: menuSwitch.checked
-										? __(
-												'Hide from menu',
-												'create-not-learn-editor'
-											)
-										: __(
-												'Show in menu',
-												'create-not-learn-editor'
-											),
+										? __( 'Hide from menu', 'easel' )
+										: __( 'Show in menu', 'easel' ),
 									onClick: () => row.menu.toggle( target ),
 									reason: menuSwitch.disabled
 										? menuSwitch.note
@@ -270,27 +259,21 @@ function PageRowEnd( { clientId, icon, toggleProps } ) {
 							? {
 									disabled: true,
 									isDestructive: true,
-									label: __(
-										'Move to Trash',
-										'create-not-learn-editor'
-									),
+									label: __( 'Move to Trash', 'easel' ),
 									onClick: () => {},
 									reason: pageId
 										? __(
 												'This page is your homepage. Choose another homepage before moving it to the Trash.',
-												'create-not-learn-editor'
+												'easel'
 											)
 										: __(
 												'Your homepage shows your latest posts, so there’s no page to move to the Trash.',
-												'create-not-learn-editor'
+												'easel'
 											),
 								}
 							: {
 									isDestructive: true,
-									label: __(
-										'Move to Trash',
-										'create-not-learn-editor'
-									),
+									label: __( 'Move to Trash', 'easel' ),
 									onClick: () => row.onDelete( pageId ),
 								},
 					],
@@ -302,7 +285,7 @@ function PageRowEnd( { clientId, icon, toggleProps } ) {
 			{ menuSwitch && (
 				<Tooltip.Root>
 					<Tooltip.Trigger
-						className="cnl-pages-list-view__switch"
+						className="easel-pages-list-view__switch"
 						render={ <span /> }
 					>
 						<SwitchControl
@@ -311,10 +294,7 @@ function PageRowEnd( { clientId, icon, toggleProps } ) {
 							hideLabelFromVision
 							label={ sprintf(
 								/* translators: %s: page title. */
-								__(
-									'Show %s in your menu',
-									'create-not-learn-editor'
-								),
+								__( 'Show %s in your menu', 'easel' ),
 								title
 							) }
 							onCheckedChange={ () => row.menu.toggle( target ) }
@@ -323,10 +303,7 @@ function PageRowEnd( { clientId, icon, toggleProps } ) {
 					{ /* Says why a switch can't be used, or what it means. */ }
 					<Tooltip.Popup>
 						{ menuSwitch.note ||
-							__(
-								'Show in your menu',
-								'create-not-learn-editor'
-							) }
+							__( 'Show in your menu', 'easel' ) }
 					</Tooltip.Popup>
 				</Tooltip.Root>
 			) }
@@ -361,7 +338,7 @@ function PagesAppender( {
 	return (
 		<DropdownMenu
 			icon={ plusIcon }
-			label={ __( 'Add', 'create-not-learn-editor' ) }
+			label={ __( 'Add', 'easel' ) }
 			popoverProps={ { placement: 'bottom-start' } }
 			toggleProps={ {
 				...props,
@@ -443,11 +420,11 @@ export default function PagesListView( {
 			hasHomeLink:
 				! homePageId &&
 				( ! isSearching ||
-					__( 'Homepage', 'create-not-learn-editor' )
+					__( 'Homepage', 'easel' )
 						.toLowerCase()
 						.includes( needle ) ),
 			homeId: homePageId,
-			homeName: __( 'Homepage', 'create-not-learn-editor' ),
+			homeName: __( 'Homepage', 'easel' ),
 			// Pages can't be moved while only some are listed.
 			isLocked: isSearching,
 		} );
@@ -511,7 +488,7 @@ export default function PagesListView( {
 		return [
 			{
 				disabled: ! up,
-				label: __( 'Move up', 'create-not-learn-editor' ),
+				label: __( 'Move up', 'easel' ),
 				onClick: () =>
 					movePages(
 						getPageMoveChanges( tree, pageId, up, { frontPageId } )
@@ -519,7 +496,7 @@ export default function PagesListView( {
 			},
 			{
 				disabled: ! down,
-				label: __( 'Move down', 'create-not-learn-editor' ),
+				label: __( 'Move down', 'easel' ),
 				onClick: () =>
 					movePages(
 						getPageMoveChanges( tree, pageId, down, {
@@ -692,7 +669,7 @@ function PagesListViewContent( {
 		// removing pages.
 
 		<div
-			className="routes-navigation-edit-list-view cnl-pages-list-view"
+			className="routes-navigation-edit-list-view easel-pages-list-view"
 			onClickCapture={ markActivated }
 			onCutCapture={ keepPages }
 			onKeyDownCapture={ ( event ) => {
@@ -703,10 +680,7 @@ function PagesListViewContent( {
 			{ iconStyles && <style>{ iconStyles }</style> }
 			<PrivateListView
 				blockSettingsMenu={ PageRowEnd }
-				description={ __(
-					'Every page on your site.',
-					'create-not-learn-editor'
-				) }
+				description={ __( 'Every page on your site.', 'easel' ) }
 				isExpanded
 				onSelect={ showPage }
 				renderAppender={ hasAppender ? renderPagesAppender : undefined }

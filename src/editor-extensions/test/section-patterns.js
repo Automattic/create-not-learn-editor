@@ -114,9 +114,9 @@ describe( 'stampPattern', () => {
 
 	it( 'leaves a kind of post alone, as it is a way to start a post', () => {
 		const pattern = {
-			categories: [ 'cnl-post-kinds' ],
+			categories: [ 'easel-post-kinds' ],
 			content,
-			name: 'create-not-learn-editor/post-kind-photo',
+			name: 'easel/post-kind-photo',
 		};
 
 		expect( stampPattern( pattern ) ).toBe( pattern );

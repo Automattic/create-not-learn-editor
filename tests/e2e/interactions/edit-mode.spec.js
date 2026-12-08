@@ -33,7 +33,7 @@ async function openPage( page, rest, options = {} ) {
 		`/types/page/list/all?previewId=${ testPage.id }`
 	);
 	await expect(
-		page.locator( '.cnl-editor-homepage-document__title' )
+		page.locator( '.easel-editor-homepage-document__title' )
 	).toHaveText( testPage.title, { timeout: 15000 } );
 
 	return testPage;
@@ -69,7 +69,7 @@ function getBlockToolbar( page ) {
  * @param {import('@playwright/test').Locator} target Something in it.
  */
 async function pickSection( page, target ) {
-	const layer = page.locator( '.cnl-section-modes' );
+	const layer = page.locator( '.easel-section-modes' );
 
 	await expect( async () => {
 		await target.click( START );
@@ -96,8 +96,8 @@ test.describe( 'Edit mode', () => {
 
 		const canvas = getCanvasEditor( page ).contentFrame();
 		const inside = canvas.getByText( 'Inside a section' );
-		const layer = page.locator( '.cnl-section-modes' );
-		const bar = page.locator( '.cnl-section-modes__bar' );
+		const layer = page.locator( '.easel-section-modes' );
+		const bar = page.locator( '.easel-section-modes__bar' );
 
 		// The first click picks the section, its own block selected, so it
 		// has core's toolbar, with no bar of the layer's over it.
@@ -164,9 +164,9 @@ test.describe( 'Edit mode', () => {
 		await expect( layer ).toHaveAttribute( 'data-level', 'section' );
 		await page.mouse.move( 0, 0 );
 		await expect( bar ).toBeVisible();
-		await expect( page.locator( '.cnl-section-modes__tint' ) ).toHaveClass(
-			/is-picked/
-		);
+		await expect(
+			page.locator( '.easel-section-modes__tint' )
+		).toHaveClass( /is-picked/ );
 		await page.keyboard.press( 'Escape' );
 		await expect( bar ).toHaveCount( 0 );
 	} );
@@ -193,7 +193,7 @@ test.describe( 'Edit mode', () => {
 
 		const canvas = getCanvasEditor( page ).contentFrame();
 		const words = canvas.getByText( 'Card two', { exact: true } );
-		const layer = page.locator( '.cnl-section-modes' );
+		const layer = page.locator( '.easel-section-modes' );
 		// The page's own section, not the theme's header and footer.
 		const getSection = () =>
 			page.evaluate( () => {
@@ -217,12 +217,12 @@ test.describe( 'Edit mode', () => {
 			} );
 		} ).toPass( { timeout: 15000 } );
 		await expect(
-			page.locator( '.cnl-section-modes__per-row' )
+			page.locator( '.easel-section-modes__per-row' )
 		).toHaveCount( 0 );
 		await words.click();
 		await expect( layer ).toHaveAttribute( 'data-level', 'cards' );
 		await expect(
-			page.locator( '.cnl-section-modes__per-row' )
+			page.locator( '.easel-section-modes__per-row' )
 		).toBeVisible();
 
 		// The row is full, so the + on the right of the last card adds a copy
@@ -247,7 +247,7 @@ test.describe( 'Edit mode', () => {
 			.poll( () => getSelection( page ) )
 			.toBe( 'core/heading default' );
 		await expect(
-			page.locator( '.cnl-section-modes__per-row' )
+			page.locator( '.easel-section-modes__per-row' )
 		).toBeVisible();
 
 		// Escape steps back a level at a time.
@@ -300,7 +300,7 @@ test.describe( 'Edit mode', () => {
 			await page.mouse.move( 0, 0 );
 			await page.mouse.move( box.x + 10, box.y + box.height / 2 );
 			await expect(
-				page.locator( '.cnl-section-modes__tint' )
+				page.locator( '.easel-section-modes__tint' )
 			).toBeVisible( { timeout: 1000 } );
 		} ).toPass( { timeout: 15000 } );
 
@@ -311,7 +311,7 @@ test.describe( 'Edit mode', () => {
 			settled.x + 10,
 			settled.y + settled.height / 2
 		);
-		await expect( page.locator( '.cnl-section-modes' ) ).toHaveAttribute(
+		await expect( page.locator( '.easel-section-modes' ) ).toHaveAttribute(
 			'data-level',
 			'blocks'
 		);
@@ -355,7 +355,7 @@ test.describe( 'Edit mode', () => {
 			.click();
 
 		// Straight into the section's blocks, the caret in the new heading.
-		await expect( page.locator( '.cnl-section-modes' ) ).toHaveAttribute(
+		await expect( page.locator( '.easel-section-modes' ) ).toHaveAttribute(
 			'data-level',
 			'blocks'
 		);
@@ -390,7 +390,7 @@ test.describe( 'Edit mode', () => {
 		const words = getCanvasEditor( page )
 			.contentFrame()
 			.getByText( 'Existing section' );
-		const addSection = page.locator( '.cnl-section-modes__add-section' );
+		const addSection = page.locator( '.easel-section-modes__add-section' );
 
 		await expect( words ).toBeVisible( { timeout: 15000 } );
 		await expect( async () => {
@@ -405,11 +405,11 @@ test.describe( 'Edit mode', () => {
 		// Picked: outlined, with core's toolbar, which names it in place of
 		// the layer's tab, the pointer elsewhere.
 		await page.mouse.move( 0, 0 );
-		await expect( page.locator( '.cnl-section-modes__tint' ) ).toHaveClass(
-			/is-picked/
-		);
+		await expect(
+			page.locator( '.easel-section-modes__tint' )
+		).toHaveClass( /is-picked/ );
 		await expect( getBlockToolbar( page ) ).toBeVisible();
-		await expect( page.locator( '.cnl-section-modes__tab' ) ).toHaveCount(
+		await expect( page.locator( '.easel-section-modes__tab' ) ).toHaveCount(
 			0
 		);
 	} );
@@ -423,7 +423,7 @@ test.describe( 'Edit mode', () => {
 
 		// Add a layout from the empty page's placeholder.
 		await page
-			.locator( '.cnl-section-modes__empty' )
+			.locator( '.easel-section-modes__empty' )
 			.getByRole( 'button', { name: 'Add a section' } )
 			.click( { timeout: 15000 } );
 
@@ -445,8 +445,8 @@ test.describe( 'Edit mode', () => {
 			.contentFrame()
 			.locator( '.is-root-container .wp-block-post-content > *' )
 			.first();
-		const popover = page.locator( '.cnl-section-tool-popover' );
-		const options = popover.locator( '.cnl-section-modes__option' );
+		const popover = page.locator( '.easel-section-tool-popover' );
+		const options = popover.locator( '.easel-section-modes__option' );
 
 		await pickSection( page, section );
 
@@ -458,7 +458,7 @@ test.describe( 'Edit mode', () => {
 		await expect( options.nth( 1 ) ).toBeVisible();
 
 		const other = popover.locator(
-			'.cnl-section-modes__option[aria-pressed="false"]'
+			'.easel-section-modes__option[aria-pressed="false"]'
 		);
 		const otherName = await other.first().getAttribute( 'title' );
 		const getNames = () =>
@@ -529,7 +529,7 @@ test.describe( 'Edit mode', () => {
 		await openPage( page, rest, { content: EMPTY_PAGE } );
 		await setCanvasMode( page, 'Edit' );
 		await page
-			.locator( '.cnl-section-modes__empty' )
+			.locator( '.easel-section-modes__empty' )
 			.getByRole( 'button', { name: 'Add a section' } )
 			.click( { timeout: 15000 } );
 		await pickSectionTemplate( page, 'Image left, text right' );
@@ -545,7 +545,7 @@ test.describe( 'Edit mode', () => {
 			name: 'Colour',
 			exact: true,
 		} );
-		const popover = page.locator( '.cnl-section-tool-popover' );
+		const popover = page.locator( '.easel-section-tool-popover' );
 		const menu = popover.getByRole( 'menu', { name: 'Colour' } );
 		const choices = menu.getByRole( 'menuitemradio' );
 		const custom = menu.getByRole( 'menuitemradio', {
@@ -609,7 +609,7 @@ test.describe( 'Edit mode', () => {
 		await custom.click();
 		await wells.getByRole( 'button', { name: 'Background' } ).click();
 		await page
-			.locator( '.cnl-color-well__popover' )
+			.locator( '.easel-color-well__popover' )
 			.getByRole( 'option' )
 			.nth( 2 )
 			.click();
@@ -635,9 +635,9 @@ test.describe( 'Edit mode', () => {
 			.contentFrame()
 			.locator( 'header.wp-block-template-part' )
 			.first();
-		const bar = page.locator( '.cnl-section-modes__bar' );
-		const designBar = page.locator( '.cnl-section-modes__design' );
-		const tint = page.locator( '.cnl-section-modes__tint' );
+		const bar = page.locator( '.easel-section-modes__bar' );
+		const designBar = page.locator( '.easel-section-modes__design' );
+		const tint = page.locator( '.easel-section-modes__tint' );
 
 		// Locked until it is opened, but darkened only while pointed at, as
 		// any section is: its bar has Edit header alone.
@@ -764,7 +764,7 @@ test.describe( 'Edit mode', () => {
 		await openPage( page, rest, { content: EMPTY_PAGE } );
 		await setCanvasMode( page, 'Edit' );
 
-		const placeholder = page.locator( '.cnl-section-modes__empty' );
+		const placeholder = page.locator( '.easel-section-modes__empty' );
 
 		await expect( placeholder ).toBeVisible( { timeout: 15000 } );
 
@@ -784,7 +784,7 @@ test.describe( 'Edit mode', () => {
 			.getByRole( 'button', { name: 'Start blank' } )
 			.click();
 		await expect( placeholder ).toHaveCount( 0 );
-		await expect( page.locator( '.cnl-section-modes' ) ).toHaveAttribute(
+		await expect( page.locator( '.easel-section-modes' ) ).toHaveAttribute(
 			'data-level',
 			'blocks'
 		);

@@ -1,7 +1,7 @@
 // The shop's screens.
 
 // Under the page header, padded as Pages' list is.
-.cnl-shop-page__body {
+.easel-shop-page__body {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-lg);
@@ -9,7 +9,7 @@
 }
 
 // A list of products, or of the shop's pages, each a row to pick.
-.cnl-shop-products {
+.easel-shop-products {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-xs);
@@ -18,7 +18,7 @@
 	list-style: none;
 }
 
-.components-button.cnl-shop-products__item {
+.components-button.easel-shop-products__item {
 	display: flex;
 	gap: var(--wpds-dimension-gap-md);
 	align-items: center;
@@ -39,7 +39,7 @@
 	}
 }
 
-.cnl-shop-products__photo {
+.easel-shop-products__photo {
 	flex: 0 0 auto;
 	width: 48px;
 	height: 48px;
@@ -51,13 +51,13 @@
 	}
 }
 
-.cnl-shop-products__icon {
+.easel-shop-products__icon {
 	flex: 0 0 auto;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	fill: currentcolor;
 }
 
-.cnl-shop-products__text {
+.easel-shop-products__text {
 	display: flex;
 	flex: 1 1 auto;
 	flex-direction: column;
@@ -65,24 +65,24 @@
 	min-width: 0;
 }
 
-.cnl-shop-products__name {
+.easel-shop-products__name {
 	font-size: var(--wpds-typography-font-size-md);
 	font-weight: var(--wpds-typography-font-weight-emphasis);
 }
 
-.cnl-shop-products__meta {
+.easel-shop-products__meta {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: var(--wpds-typography-font-size-sm);
 	font-weight: var(--wpds-typography-font-weight-default);
 }
 
-.cnl-shop-product__photo-field {
+.easel-shop-product__photo-field {
 	display: flex;
 	gap: var(--wpds-dimension-gap-md);
 	align-items: center;
 }
 
-.cnl-shop-product__photo {
+.easel-shop-product__photo {
 	width: 96px;
 	height: 96px;
 	border-radius: var(--wpds-border-radius-md);
@@ -94,7 +94,7 @@
 }
 
 // The table of every product.
-.cnl-shop-table__photo {
+.easel-shop-table__photo {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -108,7 +108,7 @@
 
 // The list of products in the panel: DataViews' list, with only a search
 // above it and paging below, at the panel's width.
-.cnl-shop-list {
+.easel-shop-list {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-sm);

@@ -330,7 +330,7 @@ function show( tip, target ) {
 
 	if ( ! root ) {
 		const container = document.createElement( 'div' );
-		container.className = 'cnl-onboarding-host';
+		container.className = 'easel-onboarding-host';
 		document.body.append( container );
 		root = createRoot( container );
 	}
@@ -358,7 +358,7 @@ function show( tip, target ) {
 export function mountOnboarding() {
 	registerOnboardingPreferences();
 
-	const FILTER_NAMESPACE = 'create-not-learn-editor/onboarding';
+	const FILTER_NAMESPACE = 'easel/onboarding';
 	addFilter(
 		REQUEST_TIP_FILTER,
 		FILTER_NAMESPACE,

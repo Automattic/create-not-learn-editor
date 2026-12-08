@@ -38,8 +38,8 @@ const VIEW_ICONS = { layout, color };
 
 function getViewLabels() {
 	return {
-		layout: __( 'Layout', 'create-not-learn-editor' ),
-		color: __( 'Colour', 'create-not-learn-editor' ),
+		layout: __( 'Layout', 'easel' ),
+		color: __( 'Colour', 'easel' ),
 	};
 }
 
@@ -60,7 +60,7 @@ export function SectionControls( { clientId, title, views, isContainer } ) {
 			{ isContainer && (
 				<AddBlockButton
 					clientId={ clientId }
-					text={ __( 'Add', 'create-not-learn-editor' ) }
+					text={ __( 'Add', 'easel' ) }
 					title={ title }
 				/>
 			) }
@@ -74,9 +74,9 @@ export function SectionControls( { clientId, title, views, isContainer } ) {
 						<ToolbarButton
 							aria-expanded={ isOpen }
 							aria-haspopup="true"
-							className="cnl-section-tools__button"
+							className="easel-section-tools__button"
 							// Where the canvas hangs the tool's popover.
-							data-cnl-section-tool={ view }
+							data-easel-section-tool={ view }
 							icon={ VIEW_ICONS[ view ] }
 							isPressed={ isOpen }
 							key={ view }
@@ -91,11 +91,11 @@ export function SectionControls( { clientId, title, views, isContainer } ) {
 			{ /* Sections are moved zoomed out, where the whole page shows.
 			     The same icon as the canvas's own Zoom out. */ }
 			<ToolbarButton
-				className="cnl-section-tools__button"
+				className="easel-section-tools__button"
 				icon={ square }
 				onClick={ () => requestCanvasMode( MODE_COMPOSE ) }
 			>
-				{ __( 'Rearrange', 'create-not-learn-editor' ) }
+				{ __( 'Rearrange', 'easel' ) }
 			</ToolbarButton>
 		</>
 	);

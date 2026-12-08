@@ -39,118 +39,100 @@ import sitePartsIcon from './site-parts-icon';
 function getAllPlaces() {
 	return [
 		{
-			description: __(
-				'Start something new.',
-				'create-not-learn-editor'
-			),
+			description: __( 'Start something new.', 'easel' ),
 			icon: pencilIcon,
 			id: 'write',
-			title: __( 'Write a post', 'create-not-learn-editor' ),
+			title: __( 'Write a post', 'easel' ),
 		},
 		{
 			description: __(
 				'Pick up a draft, or change something you’ve published.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			icon: postListIcon,
 			id: 'posts',
-			title: __( 'Posts', 'create-not-learn-editor' ),
+			title: __( 'Posts', 'easel' ),
 		},
 		{
 			description: __(
 				'Make the first page visitors see your own.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			icon: homeIcon,
 			id: 'home',
-			title: __( 'Your homepage', 'create-not-learn-editor' ),
+			title: __( 'Your homepage', 'easel' ),
 		},
 		{
 			description: __(
 				'Add pages like About and Contact, and pick your menu.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			icon: pagesIcon,
 			id: 'pages',
-			title: __( 'Pages', 'create-not-learn-editor' ),
+			title: __( 'Pages', 'easel' ),
 		},
 		{
-			description: __(
-				'Name your site and add a logo.',
-				'create-not-learn-editor'
-			),
+			description: __( 'Name your site and add a logo.', 'easel' ),
 			icon: siteLogoIcon,
 			id: 'identity',
-			title: __( 'Name & logo', 'create-not-learn-editor' ),
+			title: __( 'Name & logo', 'easel' ),
 		},
 		{
 			// Design leads with whole-site looks and links on to Colors and
 			// Fonts, so one place covers both without adding to the choices.
 			description: __(
 				'Pick the colors and fonts of your whole site.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			icon: brushIcon,
 			id: 'style',
-			title: __( 'Design', 'create-not-learn-editor' ),
+			title: __( 'Design', 'easel' ),
 		},
 		{
 			// One place for both, as they work the same way, and a screen
 			// beyond it to pick which.
 			description: __(
 				'Choose the top and bottom of every page.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			icon: sitePartsIcon,
 			id: 'siteParts',
-			title: __( 'Header & footer', 'create-not-learn-editor' ),
+			title: __( 'Header & footer', 'easel' ),
 		},
 		// For people who know WordPress, so in WordPress's own words.
 		{
 			description: __(
 				'Global styles, block styles and custom CSS.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			icon: stylesIcon,
 			id: 'globalStyles',
-			title: __( 'Styles', 'create-not-learn-editor' ),
+			title: __( 'Styles', 'easel' ),
 		},
 		{
-			description: __(
-				'Lay out each kind of page.',
-				'create-not-learn-editor'
-			),
+			description: __( 'Lay out each kind of page.', 'easel' ),
 			icon: layoutIcon,
 			id: 'templates',
-			title: __( 'Templates', 'create-not-learn-editor' ),
+			title: __( 'Templates', 'easel' ),
 		},
 		{
-			description: __(
-				'Edit the areas templates share.',
-				'create-not-learn-editor'
-			),
+			description: __( 'Edit the areas templates share.', 'easel' ),
 			icon: symbolFilledIcon,
 			id: 'templateParts',
-			title: __( 'All site parts', 'create-not-learn-editor' ),
+			title: __( 'All site parts', 'easel' ),
 		},
 		{
-			description: __(
-				'Synced and unsynced patterns.',
-				'create-not-learn-editor'
-			),
+			description: __( 'Synced and unsynced patterns.', 'easel' ),
 			icon: symbolIcon,
 			id: 'patterns',
-			title: __( 'Patterns', 'create-not-learn-editor' ),
+			title: __( 'Patterns', 'easel' ),
 		},
 		// Only a site with a shop has one to run.
 		settings.shop && {
-			description: __(
-				'Add what you sell and run your shop.',
-				'create-not-learn-editor'
-			),
+			description: __( 'Add what you sell and run your shop.', 'easel' ),
 			icon: storeIcon,
 			id: 'shop',
-			title: __( 'Your shop', 'create-not-learn-editor' ),
+			title: __( 'Your shop', 'easel' ),
 		},
 	].filter( Boolean );
 }

@@ -165,48 +165,48 @@ export function getSectionKind(
 ) {
 	switch ( block?.name ) {
 		case 'core/cover':
-			return __( 'Banner', 'create-not-learn-editor' );
+			return __( 'Banner', 'easel' );
 		case 'core/media-text':
-			return __( 'Image and text', 'create-not-learn-editor' );
+			return __( 'Image and text', 'easel' );
 		case 'core/gallery':
-			return __( 'Gallery', 'create-not-learn-editor' );
+			return __( 'Gallery', 'easel' );
 		case 'core/query':
-			return __( 'Latest posts', 'create-not-learn-editor' );
+			return __( 'Latest posts', 'easel' );
 		case 'core/image':
-			return __( 'Image', 'create-not-learn-editor' );
+			return __( 'Image', 'easel' );
 		case 'core/heading':
-			return __( 'Heading', 'create-not-learn-editor' );
+			return __( 'Heading', 'easel' );
 		case 'core/paragraph':
 		case 'core/list':
-			return __( 'Text', 'create-not-learn-editor' );
+			return __( 'Text', 'easel' );
 		case 'core/buttons':
-			return __( 'Buttons', 'create-not-learn-editor' );
+			return __( 'Buttons', 'easel' );
 		case 'core/separator':
-			return __( 'Divider', 'create-not-learn-editor' );
+			return __( 'Divider', 'easel' );
 		case 'core/spacer':
-			return __( 'Space', 'create-not-learn-editor' );
+			return __( 'Space', 'easel' );
 		case 'core/quote':
 		case 'core/pullquote':
-			return __( 'Quote', 'create-not-learn-editor' );
+			return __( 'Quote', 'easel' );
 	}
 
 	if ( contents.columns > 1 ) {
 		return sprintf(
 			/* translators: %d: number of columns. */
-			__( '%d columns', 'create-not-learn-editor' ),
+			__( '%d columns', 'easel' ),
 			contents.columns
 		);
 	}
 
 	if ( contents.images >= 3 ) {
-		return __( 'Gallery', 'create-not-learn-editor' );
+		return __( 'Gallery', 'easel' );
 	}
 
 	if ( contents.buttons && contents.headings ) {
-		return __( 'Call to action', 'create-not-learn-editor' );
+		return __( 'Call to action', 'easel' );
 	}
 
-	return __( 'Section', 'create-not-learn-editor' );
+	return __( 'Section', 'easel' );
 }
 
 /**
@@ -253,12 +253,7 @@ export function getSectionSummary( block ) {
 		facts.push(
 			sprintf(
 				/* translators: %d: number of images. */
-				_n(
-					'%d image',
-					'%d images',
-					contents.images,
-					'create-not-learn-editor'
-				),
+				_n( '%d image', '%d images', contents.images, 'easel' ),
 				contents.images
 			)
 		);
@@ -268,12 +263,7 @@ export function getSectionSummary( block ) {
 		facts.push(
 			sprintf(
 				/* translators: %d: number of buttons. */
-				_n(
-					'%d button',
-					'%d buttons',
-					contents.buttons,
-					'create-not-learn-editor'
-				),
+				_n( '%d button', '%d buttons', contents.buttons, 'easel' ),
 				contents.buttons
 			)
 		);

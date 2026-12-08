@@ -16,9 +16,8 @@ import { __, coreDataStore, useSelect } from '../../wordpress-packages';
 const EDITOR_STORE = 'core/editor';
 
 const ITEM_TITLES = {
-	'core/post-featured-image': () =>
-		__( 'Featured image', 'create-not-learn-editor' ),
-	'core/post-title': () => __( 'Title', 'create-not-learn-editor' ),
+	'core/post-featured-image': () => __( 'Featured image', 'easel' ),
+	'core/post-title': () => __( 'Title', 'easel' ),
 };
 
 /**
@@ -32,7 +31,7 @@ export function getLayoutItemTitle( name, getBlockType ) {
 	return (
 		ITEM_TITLES[ name ]?.() ||
 		getBlockType( name )?.title ||
-		__( 'Block', 'create-not-learn-editor' )
+		__( 'Block', 'easel' )
 	);
 }
 
@@ -65,12 +64,11 @@ export function useLayoutName( isOn ) {
 				! editor?.getEditedPostAttribute( 'template' ) &&
 				template?.slug !== 'front-page'
 			) {
-				return __( 'Standard', 'create-not-learn-editor' );
+				return __( 'Standard', 'easel' );
 			}
 
 			return (
-				getTemplateDisplayTitle( template ) ||
-				__( 'Standard', 'create-not-learn-editor' )
+				getTemplateDisplayTitle( template ) || __( 'Standard', 'easel' )
 			);
 		},
 		[ isOn ]

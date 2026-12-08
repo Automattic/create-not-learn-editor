@@ -6,7 +6,7 @@ Some behaviour the prototype needs has no supported extension point in the relea
 
 Template parts are edited through this plugin's own "Edit Header" button instead, so core's is redundant. Core renders it whenever the `onNavigateToEntityRecord` editor setting is present, and offers no way to suppress it for one block type. Dropping that setting would work but would also take the button away from synced patterns, which still need it.
 
-Instead `src/editor-extensions/template-part-editing.js` adds a `cnl-editor-template-part-selected` class to the admin document body while a template part is the selected block, and `src/style.scss` hides the button's toolbar group in that state.
+Instead `src/editor-extensions/template-part-editing.js` adds an `easel-editor-template-part-selected` class to the admin document body while a template part is the selected block, and `src/style.scss` hides the button's toolbar group in that state.
 
 The whole group is hidden rather than the slot inside it, because a group emptied of its contents still draws its own borders and reads as a broken gap in the toolbar.
 
@@ -52,7 +52,7 @@ The lazy editor doesn't register the editor half of core's block bindings source
 
 ## The active theme, before the editor mounts
 
-The editor sidebar's Design panel for a layout or template part (`PostTransformPanel`), and the pattern picker for an empty layout (`StartTemplateOptions`), read `getCurrentTheme().stylesheet` on their first render with no check for a theme still loading. Boot's own canvas waits for the theme before it mounts the editor on the homepage. The CnL site canvas mounted it straight away, and with Gutenberg's trunk of December 2026 the editor started rendering before the theme arrived: the canvas on Home, which edits the home layout, crashed into "This view stopped working". So the lazy editor's compat wrapper (`packages/lazy-editor-compat`) renders nothing until `getCurrentTheme` has resolved. Remove the wait once both components handle a missing theme.
+The editor sidebar's Design panel for a layout or template part (`PostTransformPanel`), and the pattern picker for an empty layout (`StartTemplateOptions`), read `getCurrentTheme().stylesheet` on their first render with no check for a theme still loading. Boot's own canvas waits for the theme before it mounts the editor on the homepage. The Easel site canvas mounted it straight away, and with Gutenberg's trunk of December 2026 the editor started rendering before the theme arrived: the canvas on Home, which edits the home layout, crashed into "This view stopped working". So the lazy editor's compat wrapper (`packages/lazy-editor-compat`) renders nothing until `getCurrentTheme` has resolved. Remove the wait once both components handle a missing theme.
 
 ## Dragging a block from anywhere on it
 
@@ -119,12 +119,12 @@ Pointing at one of a section's layouts puts it in the section's place on the can
 
 ## Autosaves and post locks outside edit-post
 
-Boot and the lazy editor mount none of core's `AutosaveMonitor`, `LocalAutosaveMonitor` or `PostLockedModal`, and the CnL page has no heartbeat, so `PostSafety` (`src/editor-layer/post-safety.jsx`, mounted from `packages/lazy-editor-compat`) mounts them, and `includes/post-safety.php` mirrors `wp-admin/edit-form-blocks.php`. See "Autosaves and post locks" in `docs/architecture.md`. It leans on these:
+Boot and the lazy editor mount none of core's `AutosaveMonitor`, `LocalAutosaveMonitor` or `PostLockedModal`, and the Easel page has no heartbeat, so `PostSafety` (`src/editor-layer/post-safety.jsx`, mounted from `packages/lazy-editor-compat`) mounts them, and `includes/post-safety.php` mirrors `wp-admin/edit-form-blocks.php`. See "Autosaves and post locks" in `docs/architecture.md`. It leans on these:
 
 - **The `postLock` editor setting.** The editor provider dispatches `updatePostLock( settings.postLock )` on mount, and the lock selectors throw on the `undefined` the block editor settings endpoint leaves. The compat wrapper gives every editor `{ isLocked: false }`, and `PostSafety` dispatches the real lock once the server answers.
 - **The heartbeat's request and hooks.** Rather than load `heartbeat.js`, which needs jQuery and polls on every page, `src/editor-layer/post-heartbeat.js` sends what it sends: a POST to `admin-ajax.php` with `action=heartbeat`, `_nonce` (a `heartbeat-nonce`), `screen_id` and `data` in PHP's bracket notation, and fires `heartbeat.send` before and `heartbeat.tick` after, as `PostLockedModal` expects. The request has been the same since WordPress 3.6. If it changes, locks stop being kept or taken over, and nothing else breaks.
 - **Core's local backup key.** Discarding removes `wp-autosave-block-editor-post-<id>` (and `-auto-draft` for an auto-draft) from session storage, the key `@wordpress/editor`'s `store/local-autosave.js` uses, which isn't exported. If it changes, a discarded post's backup is offered back once, and core's own check clears it when it matches the post.
-- **The lock dialog's links.** Its Exit editor is an `edit.php` link, caught with a click listener on `.editor-post-locked-modal` while the dialog is open, so it leaves editing instead. Its Take over is a `post.php?get-post-lock=1` link, and `post.php` redirects to `get_edit_post_link()`, which `cnl_editor_return_after_post_lock_takeover()` filters for that one request when the referrer is this editor.
+- **The lock dialog's links.** Its Exit editor is an `edit.php` link, caught with a click listener on `.editor-post-locked-modal` while the dialog is open, so it leaves editing instead. Its Take over is a `post.php?get-post-lock=1` link, and `post.php` redirects to `get_edit_post_link()`, which `easel_editor_return_after_post_lock_takeover()` filters for that one request when the referrer is this editor.
 - **The autosave notice.** Core shows "There is an autosave of this post that is more recent" from the provider's `settings.autosave`, read only on mount, so an editor boot has already mounted never sees it. `PostSafety` shows the notice itself, with the same ID and words. It also sets `settings.autosave`, which `LocalAutosaveMonitor` reads to defer to it.
 
 Remove these once boot or the lazy editor mounts core's monitors and lock dialog for post types, and its settings include the lock. The Gutenberg issue drafted in the pull request that added this asks for that.

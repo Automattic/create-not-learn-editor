@@ -29,10 +29,7 @@ import { MODE_EDIT, setCanvasMode } from '../../site-canvas/mode';
  */
 export function getDoneMessage( { plan, homepage, postsPage } ) {
 	if ( plan.to === 'posts' ) {
-		return __(
-			'Your homepage now lists your latest posts.',
-			'create-not-learn-editor'
-		);
+		return __( 'Your homepage now lists your latest posts.', 'easel' );
 	}
 
 	const homeTitle = homepage?.title?.raw || plan.homepage.newTitle;
@@ -42,7 +39,7 @@ export function getDoneMessage( { plan, homepage, postsPage } ) {
 			/* translators: 1: homepage title. 2: posts page title. */
 			__(
 				'Your homepage is now “%1$s”. Your posts are on “%2$s”.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			homeTitle,
 			postsPage.title?.raw || plan.posts.newTitle
@@ -51,7 +48,7 @@ export function getDoneMessage( { plan, homepage, postsPage } ) {
 
 	return sprintf(
 		/* translators: %s: homepage title. */
-		__( 'Your homepage is now “%s”.', 'create-not-learn-editor' ),
+		__( 'Your homepage is now “%s”.', 'easel' ),
 		homeTitle
 	);
 }

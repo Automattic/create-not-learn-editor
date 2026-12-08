@@ -64,7 +64,7 @@ function HomepageProblem( { homepage } ) {
 		actions.push( {
 			label: sprintf(
 				/* translators: %s: page title. */
-				__( 'Publish “%s”', 'create-not-learn-editor' ),
+				__( 'Publish “%s”', 'easel' ),
 				getPageTitle( homepage.page )
 			),
 			onClick: () => useAsHomepage.request( homepage.page ),
@@ -74,7 +74,7 @@ function HomepageProblem( { homepage } ) {
 
 	if ( homepage.canSwitch ) {
 		actions.push( {
-			label: __( 'Show your latest posts', 'create-not-learn-editor' ),
+			label: __( 'Show your latest posts', 'easel' ),
 			onClick: () => showLatestPosts( menuId ),
 			variant: 'link',
 		} );
@@ -84,18 +84,18 @@ function HomepageProblem( { homepage } ) {
 		<>
 			<Notice
 				actions={ actions }
-				className="cnl-homepage-problem"
+				className="easel-homepage-problem"
 				isDismissible={ false }
 				status="warning"
 			>
 				{ homepage.problem === 'missing'
 					? __(
 							'Visitors can’t see your homepage. The page it showed has gone. Pick another page, or show your latest posts.',
-							'create-not-learn-editor'
+							'easel'
 						)
 					: __(
 							'Visitors can’t see your homepage, as its page isn’t published. Publish it, pick another page, or show your latest posts.',
-							'create-not-learn-editor'
+							'easel'
 						) }
 			</Notice>
 			{ useAsHomepage.modal }
@@ -107,7 +107,7 @@ function getSentence( homepage ) {
 	if ( homepage.shows === 'theme' ) {
 		return __(
 			'Your theme designs your homepage, so it always looks like this.',
-			'create-not-learn-editor'
+			'easel'
 		);
 	}
 
@@ -116,13 +116,10 @@ function getSentence( homepage ) {
 	}
 
 	return homepage.shows === 'posts'
-		? __(
-				'Your homepage shows your latest posts.',
-				'create-not-learn-editor'
-			)
+		? __( 'Your homepage shows your latest posts.', 'easel' )
 		: sprintf(
 				/* translators: %s: page title. */
-				__( 'Your homepage shows “%s”.', 'create-not-learn-editor' ),
+				__( 'Your homepage shows “%s”.', 'easel' ),
 				getPageTitle( homepage.page )
 			);
 }
@@ -143,7 +140,7 @@ function HomepageIntro( { homepage } ) {
 		<>
 			<HomepageProblem homepage={ homepage } />
 			{ sentence && (
-				<Text className="cnl-homepage-intro" variant="body-md">
+				<Text className="easel-homepage-intro" variant="body-md">
 					{ sentence }
 				</Text>
 			) }
@@ -195,53 +192,41 @@ function LatestPostsBody( { canConfigure, homepage, onConfigure } ) {
 	return (
 		<>
 			{ homepage.shows === 'posts' && (
-				<Text className="cnl-homepage-intro" variant="body-md">
-					{ __(
-						'Shows your newest posts, newest first.',
-						'create-not-learn-editor'
-					) }
+				<Text className="easel-homepage-intro" variant="body-md">
+					{ __( 'Shows your newest posts, newest first.', 'easel' ) }
 				</Text>
 			) }
 			{ homepage.shows === 'posts' && canConfigure && <PostsPerPage /> }
 			<ScreenLinks
-				label={ __(
-					'More for your homepage',
-					'create-not-learn-editor'
-				) }
+				label={ __( 'More for your homepage', 'easel' ) }
 				links={ [
 					layout && {
 						description: __(
 							'Change how your posts are displayed',
-							'create-not-learn-editor'
+							'easel'
 						),
 						icon: layoutIcon,
 						search: layout.search,
-						title: __( 'Change layout', 'create-not-learn-editor' ),
+						title: __( 'Change layout', 'easel' ),
 						to: layout.to,
 					},
 					{
 						description: __(
 							'Write, edit and publish blog posts',
-							'create-not-learn-editor'
+							'easel'
 						),
 						icon: postIcon,
-						title: __(
-							'Edit your posts',
-							'create-not-learn-editor'
-						),
+						title: __( 'Edit your posts', 'easel' ),
 						to: '/types/post/list/all',
 					},
 					onConfigure && {
 						description: __(
 							'Choose what visitors see first',
-							'create-not-learn-editor'
+							'easel'
 						),
 						icon: settingsIcon,
 						onOpen: onConfigure,
-						title: __(
-							'Configure homepage',
-							'create-not-learn-editor'
-						),
+						title: __( 'Configure homepage', 'easel' ),
 					},
 				].filter( Boolean ) }
 			/>
@@ -292,23 +277,23 @@ export default function HomepageStage() {
 
 	return (
 		<Page
-			ariaLabel={ __( 'Homepage', 'create-not-learn-editor' ) }
+			ariaLabel={ __( 'Homepage', 'easel' ) }
 			breadcrumbs={
 				<Breadcrumbs
 					items={ [
 						{
-							label: __( 'Pages', 'create-not-learn-editor' ),
+							label: __( 'Pages', 'easel' ),
 							to: LIST_PATH,
 						},
-						{ label: __( 'Homepage', 'create-not-learn-editor' ) },
+						{ label: __( 'Homepage', 'easel' ) },
 					] }
 				/>
 			}
-			className="cnl-editor-stage cnl-pages-detail"
+			className="easel-editor-stage easel-pages-detail"
 			hasPadding={ false }
 			headingLevel={ 2 }
 		>
-			<div className="cnl-pages-detail__body">
+			<div className="easel-pages-detail__body">
 				{ ! homepage.isLoading && intro }
 				{ ! homepage.isLoading && (
 					<LatestPostsBody

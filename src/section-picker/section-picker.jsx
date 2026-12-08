@@ -58,7 +58,7 @@ import { searchSectionDesigns } from './groups';
 import { useSectionDesigns } from './patterns';
 
 // Where the designs-per-row choice is remembered between visits.
-const PREFERENCES_SCOPE = 'create-not-learn-editor';
+const PREFERENCES_SCOPE = 'easel';
 const PER_ROW_PREFERENCE = 'sectionPickerPerRow';
 const DEFAULT_PER_ROW = 3;
 const MODE_PREFERENCE = 'sectionPickerMode';
@@ -206,20 +206,20 @@ export function SectionDesignCard( { onPick, pattern, Preview, scrollRef } ) {
 	const description = getPatternDescription( pattern );
 
 	return (
-		<li className="cnl-section-picker__item" ref={ ref }>
+		<li className="easel-section-picker__item" ref={ ref }>
 			<button
 				aria-label={ sprintf(
 					/* translators: %s: section design name. */
-					__( 'Add %s', 'create-not-learn-editor' ),
+					__( 'Add %s', 'easel' ),
 					title
 				) }
-				className="cnl-design-picker__card cnl-section-picker__card"
+				className="easel-design-picker__card easel-section-picker__card"
 				onClick={ () => onPick( pattern ) }
 				title={ description || undefined }
 				type="button"
 			>
 				<span
-					className="cnl-design-picker__preview cnl-section-picker__preview"
+					className="easel-design-picker__preview easel-section-picker__preview"
 					ref={ previewRef }
 				>
 					{ isNearView && (
@@ -231,22 +231,22 @@ export function SectionDesignCard( { onPick, pattern, Preview, scrollRef } ) {
 					{ ! hasDrawn && (
 						<span
 							aria-hidden
-							className="cnl-section-picker__preview-loading"
+							className="easel-section-picker__preview-loading"
 						>
-							<Skeleton className="cnl-section-picker__preview-line is-heading" />
-							<Skeleton className="cnl-section-picker__preview-line" />
-							<Skeleton className="cnl-section-picker__preview-line is-short" />
+							<Skeleton className="easel-section-picker__preview-line is-heading" />
+							<Skeleton className="easel-section-picker__preview-line" />
+							<Skeleton className="easel-section-picker__preview-line is-short" />
 						</span>
 					) }
 				</span>
-				<span className="cnl-design-picker__card-footer">
-					<span className="cnl-design-picker__name">{ title }</span>
+				<span className="easel-design-picker__card-footer">
+					<span className="easel-design-picker__name">{ title }</span>
 					<span
 						aria-hidden
-						className="cnl-design-picker__action cnl-section-picker__add"
+						className="easel-design-picker__action easel-section-picker__add"
 					>
 						<Icon icon={ plusIcon } size={ 16 } />
-						{ __( 'Add', 'create-not-learn-editor' ) }
+						{ __( 'Add', 'easel' ) }
 					</span>
 				</span>
 			</button>
@@ -256,7 +256,7 @@ export function SectionDesignCard( { onPick, pattern, Preview, scrollRef } ) {
 
 function DesignGrid( { onPick, patterns, Preview, scrollRef } ) {
 	return (
-		<ul className="cnl-section-picker__grid" role="list">
+		<ul className="easel-section-picker__grid" role="list">
 			{ patterns.map( ( pattern ) => (
 				<SectionDesignCard
 					key={ pattern.name }
@@ -288,18 +288,18 @@ function StartOption( { description, icon, isPressed, label, onClick } ) {
 		<li>
 			<button
 				aria-pressed={ isPressed }
-				className={ `cnl-section-picker__start${ isPressed ? ' is-pressed' : '' }` }
+				className={ `easel-section-picker__start${ isPressed ? ' is-pressed' : '' }` }
 				onClick={ onClick }
 				type="button"
 			>
-				<span aria-hidden className="cnl-section-picker__start-icon">
+				<span aria-hidden className="easel-section-picker__start-icon">
 					<Icon icon={ icon } />
 				</span>
-				<span className="cnl-section-picker__start-text">
-					<span className="cnl-section-picker__start-label">
+				<span className="easel-section-picker__start-text">
+					<span className="easel-section-picker__start-label">
 						{ label }
 					</span>
-					<span className="cnl-section-picker__start-description">
+					<span className="easel-section-picker__start-description">
 						{ description }
 					</span>
 				</span>
@@ -322,39 +322,39 @@ function StartOption( { description, icon, isPressed, label, onClick } ) {
 function StartOptions( { hasTemplates, mode, onModeChange, onStartBlank } ) {
 	return (
 		<ul
-			aria-label={ __( 'How to start', 'create-not-learn-editor' ) }
-			className="cnl-section-picker__starts"
+			aria-label={ __( 'How to start', 'easel' ) }
+			className="easel-section-picker__starts"
 			role="list"
 		>
 			<StartOption
 				description={ __(
 					'Predesigned sections you can customize',
-					'create-not-learn-editor'
+					'easel'
 				) }
 				icon={ brushIcon }
 				isPressed={ mode === DESIGNS_MODE }
-				label={ __( 'Designs', 'create-not-learn-editor' ) }
+				label={ __( 'Designs', 'easel' ) }
 				onClick={ () => onModeChange( DESIGNS_MODE ) }
 			/>
 			{ hasTemplates && (
 				<StartOption
 					description={ __(
 						'Starting points to fill with your content',
-						'create-not-learn-editor'
+						'easel'
 					) }
 					icon={ layoutIcon }
 					isPressed={ mode === LAYOUTS_MODE }
-					label={ __( 'Templates', 'create-not-learn-editor' ) }
+					label={ __( 'Templates', 'easel' ) }
 					onClick={ () => onModeChange( LAYOUTS_MODE ) }
 				/>
 			) }
 			<StartOption
 				description={ __(
 					'An empty section to build however you like',
-					'create-not-learn-editor'
+					'easel'
 				) }
 				icon={ plusIcon }
-				label={ __( 'Start blank', 'create-not-learn-editor' ) }
+				label={ __( 'Start blank', 'easel' ) }
 				onClick={ onStartBlank }
 			/>
 		</ul>
@@ -374,22 +374,12 @@ function getResultsLabel( count, search, isLayoutsMode ) {
 		return isLayoutsMode
 			? sprintf(
 					/* translators: %d: number of section templates. */
-					_n(
-						'%d template',
-						'%d templates',
-						count,
-						'create-not-learn-editor'
-					),
+					_n( '%d template', '%d templates', count, 'easel' ),
 					count
 				)
 			: sprintf(
 					/* translators: %d: number of section designs. */
-					_n(
-						'%d design',
-						'%d designs',
-						count,
-						'create-not-learn-editor'
-					),
+					_n( '%d design', '%d designs', count, 'easel' ),
 					count
 				);
 	}
@@ -397,12 +387,12 @@ function getResultsLabel( count, search, isLayoutsMode ) {
 	return isLayoutsMode
 		? sprintf(
 				/* translators: %s: what was searched for. */
-				__( 'No templates match “%s”', 'create-not-learn-editor' ),
+				__( 'No templates match “%s”', 'easel' ),
 				search.trim()
 			)
 		: sprintf(
 				/* translators: %s: what was searched for. */
-				__( 'No designs match “%s”', 'create-not-learn-editor' ),
+				__( 'No designs match “%s”', 'easel' ),
 				search.trim()
 			);
 }
@@ -571,7 +561,7 @@ export function SectionPicker( {
 	const [ perRow, setPerRow ] = usePerRow();
 	const [ preferredMode, setMode ] = useMode();
 	const scrollRef = useRef();
-	const idPrefix = `cnl-section-picker-${ useId().replace( /:/g, '' ) }`;
+	const idPrefix = `easel-section-picker-${ useId().replace( /:/g, '' ) }`;
 	const hasLayouts = layouts.length > 0;
 	const isLayoutsMode = hasLayouts && preferredMode === LAYOUTS_MODE;
 	const shownPatterns = isLayoutsMode ? layouts : patterns;
@@ -601,10 +591,10 @@ export function SectionPicker( {
 
 	if ( isLoading && ! patterns.length && ! layouts.length ) {
 		body = (
-			<div aria-hidden className="cnl-section-picker__grid">
+			<div aria-hidden className="easel-section-picker__grid">
 				{ [ 0, 1, 2 ].map( ( key ) => (
 					<Skeleton
-						className="cnl-section-picker__skeleton"
+						className="easel-section-picker__skeleton"
 						key={ key }
 					/>
 				) ) }
@@ -614,7 +604,7 @@ export function SectionPicker( {
 		body = (
 			<section
 				aria-labelledby={ `${ idPrefix }-results` }
-				className="cnl-section-picker__group"
+				className="easel-section-picker__group"
 			>
 				<GroupHeading
 					id={ `${ idPrefix }-results` }
@@ -626,7 +616,7 @@ export function SectionPicker( {
 				/>
 				{ ! results.length && hasLayouts && (
 					<Button
-						className="cnl-section-picker__other-mode"
+						className="easel-section-picker__other-mode"
 						onClick={ () =>
 							switchMode(
 								isLayoutsMode ? DESIGNS_MODE : LAYOUTS_MODE
@@ -635,14 +625,8 @@ export function SectionPicker( {
 						variant="link"
 					>
 						{ isLayoutsMode
-							? __(
-									'Search designs instead',
-									'create-not-learn-editor'
-								)
-							: __(
-									'Search templates instead',
-									'create-not-learn-editor'
-								) }
+							? __( 'Search designs instead', 'easel' )
+							: __( 'Search templates instead', 'easel' ) }
 					</Button>
 				) }
 				{ results.length > 0 && (
@@ -657,10 +641,10 @@ export function SectionPicker( {
 		);
 	} else if ( ! modeGroups.length ) {
 		body = (
-			<Text className="cnl-design-picker__empty" variant="body-md">
+			<Text className="easel-design-picker__empty" variant="body-md">
 				{ __(
 					'Your theme has no section designs to offer, so start blank.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</Text>
 		);
@@ -668,7 +652,7 @@ export function SectionPicker( {
 		body = modeGroups.map( ( group ) => (
 			<section
 				aria-labelledby={ `${ idPrefix }-${ group.name }` }
-				className="cnl-section-picker__group"
+				className="easel-section-picker__group"
 				key={ group.name }
 			>
 				<GroupHeading
@@ -694,51 +678,39 @@ export function SectionPicker( {
 					hideLabelFromVision
 					isBlock={ false }
 					key="per-row"
-					label={ __( 'Designs per row', 'create-not-learn-editor' ) }
+					label={ __( 'Designs per row', 'easel' ) }
 					onChange={ ( value ) => setPerRow( Number( value ) ) }
 					value={ String( perRow ) }
 				>
 					<ToggleGroupControlOptionIcon
 						icon={ <GridShapeIcon columns={ 3 } rows={ 2 } /> }
-						label={ __(
-							'Three per row',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'Three per row', 'easel' ) }
 						value="3"
 					/>
 					<ToggleGroupControlOptionIcon
 						icon={ <GridShapeIcon columns={ 2 } rows={ 2 } /> }
-						label={ __( 'Two per row', 'create-not-learn-editor' ) }
+						label={ __( 'Two per row', 'easel' ) }
 						value="2"
 					/>
 				</ToggleGroupControl>,
 				<SearchControl
-					className="cnl-section-picker__search"
+					className="easel-section-picker__search"
 					key="search"
 					label={
 						isLayoutsMode
-							? __(
-									'Search section templates',
-									'create-not-learn-editor'
-								)
-							: __(
-									'Search section designs',
-									'create-not-learn-editor'
-								)
+							? __( 'Search section templates', 'easel' )
+							: __( 'Search section designs', 'easel' )
 					}
 					onChange={ setSearch }
 					placeholder={
 						isLayoutsMode
-							? __(
-									'Search templates…',
-									'create-not-learn-editor'
-								)
-							: __( 'Search designs…', 'create-not-learn-editor' )
+							? __( 'Search templates…', 'easel' )
+							: __( 'Search designs…', 'easel' )
 					}
 					value={ search }
 				/>,
 			] }
-			className="cnl-section-picker"
+			className="easel-section-picker"
 			mainClassName={ `is-${ perRow }-per-row` }
 			mainRef={ scrollRef }
 			nav={
@@ -749,21 +721,15 @@ export function SectionPicker( {
 						label: group.label,
 						value: group.name,
 					} ) ) }
-					label={ __(
-						'Kinds of section',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Kinds of section', 'easel' ) }
 					onSelect={ jumpTo }
 				/>
 			}
 			onClose={ onClose }
-			subtitle={ [
-				__( 'Choose how to start.', 'create-not-learn-editor' ),
-				placement,
-			]
+			subtitle={ [ __( 'Choose how to start.', 'easel' ), placement ]
 				.filter( Boolean )
 				.join( ' ' ) }
-			title={ __( 'Add a section', 'create-not-learn-editor' ) }
+			title={ __( 'Add a section', 'easel' ) }
 		>
 			<StartOptions
 				hasTemplates={ hasLayouts }

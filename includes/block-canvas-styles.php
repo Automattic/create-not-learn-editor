@@ -2,7 +2,7 @@
 /**
  * Styling injected into the block editor canvas iframe.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,9 +10,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register hooks that style the block editor canvas.
  */
-function cnl_editor_register_block_canvas_style_hooks() {
-	add_filter( 'block_editor_settings_all', 'cnl_editor_add_block_hover_label_style' );
-	add_filter( 'block_editor_settings_all', 'cnl_editor_add_change_flash_style' );
+function easel_editor_register_block_canvas_style_hooks() {
+	add_filter( 'block_editor_settings_all', 'easel_editor_add_block_hover_label_style' );
+	add_filter( 'block_editor_settings_all', 'easel_editor_add_change_flash_style' );
 }
 
 /**
@@ -21,13 +21,13 @@ function cnl_editor_register_block_canvas_style_hooks() {
  * @param array $settings Editor settings.
  * @return array Filtered editor settings.
  */
-function cnl_editor_add_change_flash_style( $settings ) {
+function easel_editor_add_change_flash_style( $settings ) {
 	if ( ! isset( $settings['styles'] ) || ! is_array( $settings['styles'] ) ) {
 		$settings['styles'] = array();
 	}
 
 	$settings['styles'][] = array(
-		'css' => cnl_editor_get_change_flash_css(),
+		'css' => easel_editor_get_change_flash_css(),
 	);
 
 	return $settings;
@@ -37,12 +37,12 @@ function cnl_editor_add_change_flash_style( $settings ) {
  * Get the CSS that shows a change an agent made: a tint that fades away, in
  * the agent's own orange, with a badge saying who changed it.
  *
- * A block flashed to show a change is marked with `data-cnl-change`, holding
+ * A block flashed to show a change is marked with `data-easel-change`, holding
  * the badge's words (see `src/webmcp/flash.js`). This draws the outline core
  * draws around a highlighted block, in orange, tints the block, and shows
  * the words in the badge the hover label draws
- * (`cnl_editor_get_block_hover_label_css()`), at the block's right, then
- * fades them out over `--cnl-change-duration`. It is drawn here rather than
+ * (`easel_editor_get_block_hover_label_css()`), at the block's right, then
+ * fades them out over `--easel-change-duration`. It is drawn here rather than
  * with core's `flashBlock`, which highlights one block at a time, so a batch
  * of changes can show all at once.
  *
@@ -51,13 +51,13 @@ function cnl_editor_add_change_flash_style( $settings ) {
  *
  * @return string CSS.
  */
-function cnl_editor_get_change_flash_css() {
+function easel_editor_get_change_flash_css() {
 	return '
 		:root {
-			--cnl-agent-color: #c2410c;
+			--easel-agent-color: #c2410c;
 		}
 
-		@keyframes cnl-change-flash {
+		@keyframes easel-change-flash {
 			0%, 35% {
 				opacity: 1;
 			}
@@ -67,16 +67,16 @@ function cnl_editor_get_change_flash_css() {
 			}
 		}
 
-		.block-editor-block-list__block[data-cnl-change]::after {
+		.block-editor-block-list__block[data-easel-change]::after {
 			content: "";
 			position: absolute;
 			inset: 0;
 			z-index: 1;
 			pointer-events: none;
-			outline: calc(var(--wp-admin-border-width-focus, 2px) / var(--wp-block-editor-iframe-zoom-out-scale, 1)) solid var(--cnl-agent-color);
+			outline: calc(var(--wp-admin-border-width-focus, 2px) / var(--wp-block-editor-iframe-zoom-out-scale, 1)) solid var(--easel-agent-color);
 			outline-offset: calc(-1 * var(--wp-admin-border-width-focus, 2px) / var(--wp-block-editor-iframe-zoom-out-scale, 1));
-			background-color: color-mix(in srgb, var(--cnl-agent-color) 14%, transparent);
-			animation: cnl-change-flash var(--cnl-change-duration, 3s) ease-out forwards;
+			background-color: color-mix(in srgb, var(--easel-agent-color) 14%, transparent);
+			animation: easel-change-flash var(--easel-change-duration, 3s) ease-out forwards;
 		}
 
 		/*
@@ -86,21 +86,21 @@ function cnl_editor_get_change_flash_css() {
 		 * label and of the tab the section layer puts at the left of a
 		 * picked section.
 		 */
-		.block-editor-block-list__block[data-cnl-change]::before {
-			content: attr(data-cnl-change) !important;
+		.block-editor-block-list__block[data-easel-change]::before {
+			content: attr(data-easel-change) !important;
 			left: auto !important;
 			right: 0 !important;
-			background: var(--cnl-agent-color) !important;
-			animation: cnl-change-flash var(--cnl-change-duration, 3s) ease-out forwards;
+			background: var(--easel-agent-color) !important;
+			animation: easel-change-flash var(--easel-change-duration, 3s) ease-out forwards;
 		}
 
-		.is-root-container > .block-editor-block-list__block[data-cnl-change]:first-child::before {
+		.is-root-container > .block-editor-block-list__block[data-easel-change]:first-child::before {
 			transform: none;
 		}
 
 		@media (prefers-reduced-motion: reduce) {
-			.block-editor-block-list__block[data-cnl-change]::after,
-			.block-editor-block-list__block[data-cnl-change]::before {
+			.block-editor-block-list__block[data-easel-change]::after,
+			.block-editor-block-list__block[data-easel-change]::before {
 				animation: none;
 			}
 		}
@@ -118,13 +118,13 @@ function cnl_editor_get_change_flash_css() {
  * @param array $settings Editor settings.
  * @return array Filtered editor settings.
  */
-function cnl_editor_add_block_hover_label_style( $settings ) {
+function easel_editor_add_block_hover_label_style( $settings ) {
 	if ( ! isset( $settings['styles'] ) || ! is_array( $settings['styles'] ) ) {
 		$settings['styles'] = array();
 	}
 
 	$settings['styles'][] = array(
-		'css' => cnl_editor_get_block_hover_label_css(),
+		'css' => easel_editor_get_block_hover_label_css(),
 	);
 
 	return $settings;
@@ -140,7 +140,7 @@ function cnl_editor_add_block_hover_label_style( $settings ) {
  *
  * @return string CSS.
  */
-function cnl_editor_get_block_hover_label_css() {
+function easel_editor_get_block_hover_label_css() {
 	return '
 		.block-editor-block-list__block {
 			position: relative;
@@ -155,11 +155,11 @@ function cnl_editor_get_block_hover_label_css() {
 		 *
 		 * A change an agent made shows its badge in the same place, in this
 		 * look, whether or not a block is selected. See
-		 * `cnl_editor_get_change_flash_css()`.
+		 * `easel_editor_get_change_flash_css()`.
 		 */
 		.is-root-container:not(:has(.block-editor-block-list__block:is(.is-selected, .is-multi-selected)))
 			.block-editor-block-list__block:hover:not(:has(.block-editor-block-list__block:hover))::before,
-		.block-editor-block-list__block[data-cnl-change]::before {
+		.block-editor-block-list__block[data-easel-change]::before {
 			content: attr(data-title);
 			position: absolute;
 			top: 0;

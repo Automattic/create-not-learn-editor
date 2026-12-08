@@ -87,10 +87,10 @@ export function addPatternSection(
 	registry.dispatch( noticesStore ).createSuccessNotice(
 		sprintf(
 			/* translators: %s: section design name. */
-			__( 'Added “%s”.', 'create-not-learn-editor' ),
+			__( 'Added “%s”.', 'easel' ),
 			getPatternTitle( pattern )
 		),
-		{ id: 'cnl-editor-section-added', type: 'snackbar' }
+		{ id: 'easel-editor-section-added', type: 'snackbar' }
 	);
 }
 

@@ -9,15 +9,15 @@
  * Publish at the foot of each screen (`publish.jsx`), and to the Save of a
  * page being edited.
  */
-#create-not-learn-editor-app [class*="__layout"]:not([class*="__has-full-canvas"]) [class*="__sidebar"] [class*="__scrollable"] > [class*="__footer"] {
+#easel-app [class*="__layout"]:not([class*="__has-full-canvas"]) [class*="__sidebar"] [class*="__scrollable"] > [class*="__footer"] {
 	display: none;
 }
 
-.cnl-canvas-save-host {
+.easel-canvas-save-host {
 	display: contents;
 }
 
-.cnl-canvas-save {
+.easel-canvas-save {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-md);
@@ -25,14 +25,14 @@
 	font-size: var(--wpds-typography-font-size-md);
 }
 
-.cnl-agent-status {
+.easel-agent-status {
 	display: block;
 	min-width: 0;
 	pointer-events: auto;
 }
 
 // Quiet, as the toolbar's other buttons are.
-.components-button.cnl-agent-status__toggle {
+.components-button.easel-agent-status__toggle {
 	gap: var(--wpds-dimension-gap-sm);
 	max-width: 100%;
 	color: var(--wpds-color-foreground-interactive-neutral);
@@ -52,7 +52,7 @@
 // amber. It pulses while the agent is at work.
 $agent-green: var(--wpds-color-stroke-surface-success-strong);
 
-@keyframes cnl-agent-pulse {
+@keyframes easel-agent-pulse {
 
 	from {
 		box-shadow: 0 0 0 0 color-mix(in srgb, #{$agent-green} 60%, transparent);
@@ -63,7 +63,7 @@ $agent-green: var(--wpds-color-stroke-surface-success-strong);
 	}
 }
 
-.cnl-agent-status__indicator {
+.easel-agent-status__indicator {
 	flex: none;
 	width: 8px;
 	height: 8px;
@@ -72,7 +72,7 @@ $agent-green: var(--wpds-color-stroke-surface-success-strong);
 	box-shadow: 0 0 0 3px color-mix(in srgb, #{$agent-green} 25%, transparent);
 
 	&.is-active {
-		animation: cnl-agent-pulse 1.4s ease-out infinite;
+		animation: easel-agent-pulse 1.4s ease-out infinite;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -83,12 +83,12 @@ $agent-green: var(--wpds-color-stroke-surface-success-strong);
 	}
 }
 
-.cnl-agent-status__menu .components-popover__content {
+.easel-agent-status__menu .components-popover__content {
 	width: 320px;
 }
 
 // Each change, with how long ago under it, both from the start.
-.cnl-agent-status__menu .components-menu-item__button {
+.easel-agent-status__menu .components-menu-item__button {
 	height: auto;
 	padding-block: var(--wpds-dimension-padding-sm);
 	text-align: start;
@@ -98,26 +98,26 @@ $agent-green: var(--wpds-color-stroke-surface-success-strong);
 	}
 }
 
-.cnl-agent-status__empty,
-.cnl-agent-status__note {
+.easel-agent-status__empty,
+.easel-agent-status__note {
 	margin: 0;
 	padding: var(--wpds-dimension-padding-sm) var(--wpds-dimension-padding-md);
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: var(--wpds-typography-font-size-sm);
 }
 
-.cnl-agent-status__note {
+.easel-agent-status__note {
 	border-top: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neutral-weak);
 }
 
-.cnl-save-controls {
+.easel-save-controls {
 	position: relative;
 	display: flex;
 	align-items: center;
 }
 
 // Read out as it changes; Save's tooltip shows it.
-.cnl-save-controls__status {
+.easel-save-controls__status {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -131,7 +131,7 @@ $agent-green: var(--wpds-color-stroke-surface-success-strong);
  * only dims its words, which reads as ready, so it takes a faint fill
  * instead.
  */
-.components-button.is-primary.cnl-save-controls__button[aria-disabled="true"] {
+.components-button.is-primary.easel-save-controls__button[aria-disabled="true"] {
 
 	&,
 	&:hover,
@@ -143,14 +143,14 @@ $agent-green: var(--wpds-color-stroke-surface-success-strong);
 }
 
 // Pulses when a new change is added; see `save-controls.jsx`.
-.cnl-save-controls__button.is-pulsing {
-	animation: cnl-save-controls-pulse 0.7s ease-out 2;
+.easel-save-controls__button.is-pulsing {
+	animation: easel-save-controls-pulse 0.7s ease-out 2;
 }
 
 // Lightened, so the ring reads as a glow round the button.
 $save-pulse-color: color-mix(in srgb, var(--wp-admin-theme-color), #fff 40%);
 
-@keyframes cnl-save-controls-pulse {
+@keyframes easel-save-controls-pulse {
 
 	from {
 		box-shadow: 0 0 0 0 $save-pulse-color;
@@ -166,12 +166,12 @@ $save-pulse-color: color-mix(in srgb, var(--wp-admin-theme-color), #fff 40%);
 // No movement, so the ring shows once and fades instead.
 @media (prefers-reduced-motion: reduce) {
 
-	.cnl-save-controls__button.is-pulsing {
-		animation: cnl-save-controls-glow 1.4s ease-out;
+	.easel-save-controls__button.is-pulsing {
+		animation: easel-save-controls-glow 1.4s ease-out;
 	}
 }
 
-@keyframes cnl-save-controls-glow {
+@keyframes easel-save-controls-glow {
 
 	from {
 		box-shadow: 0 0 0 3px $save-pulse-color;
@@ -185,13 +185,13 @@ $save-pulse-color: color-mix(in srgb, var(--wp-admin-theme-color), #fff 40%);
 /*
  * Review changes dialog.
  */
-.cnl-review-changes__groups {
+.easel-review-changes__groups {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-xl);
 }
 
-.cnl-review-changes__group {
+.easel-review-changes__group {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-md);
@@ -203,27 +203,27 @@ $save-pulse-color: color-mix(in srgb, var(--wp-admin-theme-color), #fff 40%);
 	background: var(--wpds-color-background-surface-neutral-weak);
 }
 
-.cnl-review-changes__group-header {
+.easel-review-changes__group-header {
 	display: flex;
 	align-items: flex-start;
 	gap: var(--wpds-dimension-gap-sm);
 }
 
-.cnl-review-changes__group-icon {
+.easel-review-changes__group-icon {
 	flex: none;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	fill: currentcolor;
 }
 
-.cnl-review-changes__group-title {
+.easel-review-changes__group-title {
 	margin: 0;
 }
 
-.cnl-review-changes__group-description {
+.easel-review-changes__group-description {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-review-changes__list {
+.easel-review-changes__list {
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -232,14 +232,14 @@ $save-pulse-color: color-mix(in srgb, var(--wp-admin-theme-color), #fff 40%);
 	border-radius: var(--wpds-border-radius-lg);
 }
 
-.cnl-review-changes__item {
+.easel-review-changes__item {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-md);
 	margin: 0;
 	padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-lg);
 
-	+ .cnl-review-changes__item {
+	+ .easel-review-changes__item {
 		border-block-start: 1px solid var(--wpds-color-stroke-surface-neutral-weak);
 	}
 }
@@ -247,25 +247,25 @@ $save-pulse-color: color-mix(in srgb, var(--wp-admin-theme-color), #fff 40%);
 // Shows on every page, so the heading, its filled symbol and the list's edge
 // are in the purple of what every page shares; `GlobalScope` turns the brand
 // tokens purple. The rows stay white. See `src/global-scope`.
-.cnl-review-changes__group.is-site-wide {
+.easel-review-changes__group.is-site-wide {
 	border-color: var(--wpds-color-stroke-surface-brand);
 	background: var(--wpds-color-background-surface-brand);
 
-	.cnl-review-changes__group-icon,
-	.cnl-review-changes__group-title {
+	.easel-review-changes__group-icon,
+	.easel-review-changes__group-title {
 		color: var(--wpds-color-foreground-interactive-brand);
 	}
 
-	.cnl-review-changes__list {
+	.easel-review-changes__list {
 		border-color: var(--wpds-color-stroke-surface-brand);
 	}
 
-	.cnl-review-changes__item + .cnl-review-changes__item {
+	.easel-review-changes__item + .easel-review-changes__item {
 		border-block-start-color: var(--wpds-color-stroke-surface-brand);
 	}
 }
 
-.cnl-review-changes__text {
+.easel-review-changes__text {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -274,7 +274,7 @@ $save-pulse-color: color-mix(in srgb, var(--wp-admin-theme-color), #fff 40%);
 
 // Each change is a checkbox, its name the label and what it is the help
 // beneath, lined up under the name rather than under the box.
-.cnl-review-changes__text {
+.easel-review-changes__text {
 
 	.components-checkbox-control__label {
 		font-weight: var(--wpds-typography-font-weight-emphasis);
@@ -291,20 +291,20 @@ $save-pulse-color: color-mix(in srgb, var(--wp-admin-theme-color), #fff 40%);
 	}
 }
 
-.cnl-review-changes__group-count {
+.easel-review-changes__group-count {
 	margin-inline-start: var(--wpds-dimension-gap-sm);
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-weight: var(--wpds-typography-font-weight-default);
 }
 
-.cnl-review-changes__show-more {
+.easel-review-changes__show-more {
 	align-self: flex-start;
 }
 
 // Save and Discard all stay in view however long the list scrolls. The
 // negative inset and matching padding cover the modal content's own bottom
 // padding, so rows don't show beneath the footer.
-.cnl-review-changes .cnl-review-changes__footer {
+.easel-review-changes .easel-review-changes__footer {
 	position: sticky;
 	inset-block-end: -24px;
 	z-index: 1;
@@ -314,14 +314,14 @@ $save-pulse-color: color-mix(in srgb, var(--wp-admin-theme-color), #fff 40%);
 	background: var(--wpds-color-background-surface-neutral-strong);
 }
 
-.cnl-review-changes__footer {
+.easel-review-changes__footer {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--wpds-dimension-gap-md);
 }
 
-.cnl-review-changes__footer-end {
+.easel-review-changes__footer-end {
 	display: flex;
 	gap: var(--wpds-dimension-gap-sm);
 	margin-inline-start: auto;

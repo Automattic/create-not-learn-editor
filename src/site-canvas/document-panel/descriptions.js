@@ -23,43 +23,40 @@ const DESCRIPTIONS = {
 	page: {
 		[ DETAILS_TAB ]: __(
 			'See and change this page’s title, status, address and layout.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		[ LAYERS_TAB ]: __(
 			'See everything on this page in order, and pick any part to change it.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		[ OUTLINE_TAB ]: __(
 			'See this page’s headings, to check it reads in a clear order.',
-			'create-not-learn-editor'
+			'easel'
 		),
 	},
 	post: {
-		[ DETAILS_TAB ]: __(
-			'See this post’s name and length.',
-			'create-not-learn-editor'
-		),
+		[ DETAILS_TAB ]: __( 'See this post’s name and length.', 'easel' ),
 		[ LAYERS_TAB ]: __(
 			'See everything in this post in order, and pick any part to change it.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		[ OUTLINE_TAB ]: __(
 			'See this post’s headings, to check it reads in a clear order.',
-			'create-not-learn-editor'
+			'easel'
 		),
 	},
 	default: {
 		[ DETAILS_TAB ]: __(
 			'See what you are editing: its name and length.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		[ LAYERS_TAB ]: __(
 			'See everything here in order, and pick any part to change it.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		[ OUTLINE_TAB ]: __(
 			'See the headings here, to check they read in a clear order.',
-			'create-not-learn-editor'
+			'easel'
 		),
 	},
 };

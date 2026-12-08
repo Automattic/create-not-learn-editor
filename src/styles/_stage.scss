@@ -1,7 +1,7 @@
 // The stage beside the canvas, where every screen's panel sits, and what the
 // admin page around the editor needs.
 
-.cnl-editor-page {
+.easel-editor-page {
 
 	#wpcontent,
 	#wpbody-content {
@@ -14,7 +14,7 @@
 	}
 }
 
-.cnl-editor-loading {
+.easel-editor-loading {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -22,14 +22,14 @@
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-editor-stage {
+.easel-editor-stage {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
 	padding: 24px;
 }
 
-.cnl-editor-content-page {
+.easel-editor-content-page {
 	gap: 0;
 	padding: 0;
 	background: #fff;
@@ -37,11 +37,11 @@
 
 // As tall as a header with a button in it, so titles and breadcrumbs sit at
 // the same height on every screen.
-.cnl-editor-stage > [class*="__header"] > [class*="__header-content"] {
+.easel-editor-stage > [class*="__header"] > [class*="__header-content"] {
 	min-height: var(--wpds-dimension-size-lg);
 }
 
-.cnl-editor-stage__header {
+.easel-editor-stage__header {
 	display: flex;
 	gap: 12px;
 	align-items: flex-start;
@@ -58,13 +58,13 @@
 	}
 }
 
-.cnl-editor-stage__description {
+.easel-editor-stage__description {
 	margin: 16px 24px 0;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	line-height: 1.5;
 }
 
-.cnl-editor-stage .cnl-editor-empty-state {
+.easel-editor-stage .easel-editor-empty-state {
 	display: flex;
 	align-items: flex-start;
 	justify-content: center;
@@ -73,8 +73,8 @@
 	padding: 48px 24px 24px;
 }
 
-.cnl-editor-spinner,
-.cnl-editor-empty {
+.easel-editor-spinner,
+.easel-editor-empty {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -93,7 +93,7 @@
  * the stage already). It only adds weight, so this outranks other layout
  * rules for the stage.
  */
-body[data-cnl-workspace="agent"] #create-not-learn-editor-app [class*="__layout"]:not([class*="__has-full-canvas"])[class*="has-canvas"] [class*="__stage"] {
+body[data-easel-workspace="agent"] #easel-app [class*="__layout"]:not([class*="__has-full-canvas"])[class*="has-canvas"] [class*="__stage"] {
 	display: none;
 }
 
@@ -101,13 +101,13 @@ body[data-cnl-workspace="agent"] #create-not-learn-editor-app [class*="__layout"
 // core's Styles panel. Admin UI only takes it in with the breadcrumbs, so it
 // is moved to the front of the row, after the sidebar toggle small screens
 // show there.
-[class*="__header-lockup"]:has(> .cnl-stage-back) {
+[class*="__header-lockup"]:has(> .easel-stage-back) {
 
 	> [class*="__sidebar-toggle-slot"] {
 		order: -2;
 	}
 
-	> .cnl-stage-back {
+	> .easel-stage-back {
 		order: -1;
 		flex-shrink: 0;
 	}
@@ -122,8 +122,8 @@ body[data-cnl-workspace="agent"] #create-not-learn-editor-app [class*="__layout"
  * has a canvas on show, so a screen without one never goes blank. The stage
  * rule is shaped as the Agent workspace's above, for the same weight.
  */
-body.cnl-canvas-is-expanded #create-not-learn-editor-app [class*="__layout"][class*="has-canvas"] > [class*="__sidebar"],
-body.cnl-canvas-is-expanded #create-not-learn-editor-app [class*="__layout"]:not([class*="__has-full-canvas"])[class*="has-canvas"] [class*="__stage"] {
+body.easel-canvas-is-expanded #easel-app [class*="__layout"][class*="has-canvas"] > [class*="__sidebar"],
+body.easel-canvas-is-expanded #easel-app [class*="__layout"]:not([class*="__has-full-canvas"])[class*="has-canvas"] [class*="__stage"] {
 	display: none;
 }
 
@@ -134,7 +134,7 @@ body.cnl-canvas-is-expanded #create-not-learn-editor-app [class*="__layout"]:not
  * sidebar's own transition holds them, so its content doesn't stretch.
  * `html` outranks boot's rules for the same pictures.
  */
-html:root.cnl-canvas-is-transitioning {
+html:root.easel-canvas-is-transitioning {
 
 	&::view-transition-group(*) {
 		animation-duration: var(--wpds-motion-duration-xl);
@@ -161,7 +161,7 @@ html:root.cnl-canvas-is-transitioning {
  * of the panel however short the screen, and above its contents however
  * long, the screen scrolling behind it.
  */
-.cnl-stage-publish {
+.easel-stage-publish {
 	position: sticky;
 	inset-block-end: 0;
 	z-index: 2;
@@ -171,12 +171,12 @@ html:root.cnl-canvas-is-transitioning {
 	border-block-start: 1px solid var(--wpds-color-stroke-surface-neutral);
 	background: var(--wpds-color-background-surface-neutral);
 
-	.components-button.cnl-publish {
+	.components-button.easel-publish {
 		justify-content: center;
 		width: 100%;
 	}
 
-	.cnl-publish__count {
+	.easel-publish__count {
 		display: grid;
 		place-items: center;
 		min-width: 18px;

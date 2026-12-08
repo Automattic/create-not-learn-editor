@@ -87,16 +87,13 @@ function offerAutosave( registry, autosave ) {
 	createWarningNotice(
 		__(
 			'There is an autosave of this post that is more recent than the version below.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		{
 			id: AUTOSAVE_NOTICE_ID,
 			actions: [
 				{
-					label: __(
-						'Restore the autosave',
-						'create-not-learn-editor'
-					),
+					label: __( 'Restore the autosave', 'easel' ),
 					onClick() {
 						const { editPost, resetEditorBlocks } =
 							registry.dispatch( editorStore );

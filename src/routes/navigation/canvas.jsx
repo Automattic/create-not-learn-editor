@@ -50,8 +50,8 @@ export function Canvas() {
 
 	if ( isLoading ) {
 		return (
-			<section className="cnl-editor-canvas">
-				<div className="cnl-editor-spinner">
+			<section className="easel-editor-canvas">
+				<div className="easel-editor-spinner">
 					<Spinner />
 				</div>
 			</section>
@@ -100,10 +100,7 @@ export function Canvas() {
 					throw new Error(
 						sprintf(
 							/* translators: %s: location label. */
-							__(
-								'Could not update %s.',
-								'create-not-learn-editor'
-							),
+							__( 'Could not update %s.', 'easel' ),
 							candidate.label
 						)
 					);
@@ -130,10 +127,7 @@ export function Canvas() {
 						throw new Error(
 							sprintf(
 								/* translators: %s: location label. */
-								__(
-									'Could not update %s.',
-									'create-not-learn-editor'
-								),
+								__( 'Could not update %s.', 'easel' ),
 								candidate.label
 							)
 						);
@@ -147,7 +141,7 @@ export function Canvas() {
 			createSuccessNotice(
 				__(
 					'Menu locations updated. Review and save changes when you are ready.',
-					'create-not-learn-editor'
+					'easel'
 				),
 				{ type: 'snackbar' }
 			);
@@ -155,10 +149,7 @@ export function Canvas() {
 			createErrorNotice(
 				sprintf(
 					/* translators: %s: error message. */
-					__(
-						'Unable to update menu locations (%s).',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to update menu locations (%s).', 'easel' ),
 					getErrorMessage( saveError )
 				),
 				{ type: 'snackbar' }
@@ -171,7 +162,7 @@ export function Canvas() {
 	const selectedMenuActions = selectedMenu && (
 		<DropdownMenu
 			icon={ moreVerticalIcon }
-			label={ __( 'Menu location options', 'create-not-learn-editor' ) }
+			label={ __( 'Menu location options', 'easel' ) }
 			popoverProps={ { placement: 'bottom-end' } }
 			toggleProps={ {
 				__next40pxDefaultSize: true,
@@ -188,18 +179,18 @@ export function Canvas() {
 					} }
 				>
 					{ selectedLocations.length > 0
-						? __( 'Update locations', 'create-not-learn-editor' )
-						: __( 'Choose location', 'create-not-learn-editor' ) }
+						? __( 'Update locations', 'easel' )
+						: __( 'Choose location', 'easel' ) }
 				</MenuItem>
 			) }
 		</DropdownMenu>
 	);
 
 	return (
-		<section className="cnl-editor-canvas routes-navigation-canvas">
+		<section className="easel-editor-canvas routes-navigation-canvas">
 			{ ( error || locationsError ) && (
 				<Notice
-					className="cnl-editor-preview-canvas__notice"
+					className="easel-editor-preview-canvas__notice"
 					isDismissible={ false }
 					status="error"
 				>
@@ -207,7 +198,7 @@ export function Canvas() {
 				</Notice>
 			) }
 			{ selectedMenu && (
-				<header className="cnl-editor-canvas__toolbar routes-navigation-canvas-toolbar">
+				<header className="easel-editor-canvas__toolbar routes-navigation-canvas-toolbar">
 					<div className="routes-navigation-canvas-toolbar__document">
 						<h2 className="routes-navigation-canvas-toolbar__title">
 							{ selectedMenuTitle }

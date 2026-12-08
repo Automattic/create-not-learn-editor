@@ -19,9 +19,9 @@ import { addFilter, removeFilter } from '@wordpress/hooks';
  */
 import { __, useEffect } from '../wordpress-packages';
 
-const NAMESPACE = 'create-not-learn-editor/edit-section-controls';
+const NAMESPACE = 'easel/edit-section-controls';
 
-const STYLE_ID = 'cnl-edit-section-controls';
+const STYLE_ID = 'easel-edit-section-controls';
 
 /**
  * Core's words for unlocking a section, and what Edit says instead.
@@ -30,8 +30,8 @@ const STYLE_ID = 'cnl-edit-section-controls';
  */
 function getWording() {
 	return {
-		'Edit pattern': __( 'Edit', 'create-not-learn-editor' ),
-		'Exit pattern': __( 'Done', 'create-not-learn-editor' ),
+		'Edit pattern': __( 'Edit', 'easel' ),
+		'Exit pattern': __( 'Done', 'easel' ),
 	};
 }
 
@@ -79,7 +79,7 @@ function useHiddenShuffle( isActive ) {
 		const style = document.createElement( 'style' );
 
 		style.id = STYLE_ID;
-		style.textContent = `.cnl-inline-editor .block-editor-block-toolbar .components-toolbar-group:has(> .components-button[aria-label="${ label }"]) { display: none; }`;
+		style.textContent = `.easel-inline-editor .block-editor-block-toolbar .components-toolbar-group:has(> .components-button[aria-label="${ label }"]) { display: none; }`;
 		document.head.appendChild( style );
 
 		return () => style.remove();

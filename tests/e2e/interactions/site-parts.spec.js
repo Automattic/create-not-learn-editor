@@ -21,7 +21,7 @@ const {
 function isPartInView( frame ) {
 	return frame.evaluate( ( iframe ) => {
 		const view = iframe.contentWindow;
-		const part = view.document.querySelector( '[data-cnl-spotlight]' );
+		const part = view.document.querySelector( '[data-easel-spotlight]' );
 
 		return (
 			Boolean( part ) &&
@@ -43,7 +43,7 @@ async function growPageAbovePart( frame ) {
 		const spacer = document.createElement( 'div' );
 
 		spacer.style.height = '3000px';
-		document.querySelector( '[data-cnl-spotlight]' ).before( spacer );
+		document.querySelector( '[data-easel-spotlight]' ).before( spacer );
 	} );
 }
 

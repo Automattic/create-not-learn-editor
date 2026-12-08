@@ -22,7 +22,7 @@ import { __ } from '../../wordpress-packages';
  */
 function PreviewDocument( { canvas } ) {
 	return (
-		<div className="cnl-editor-homepage-document">
+		<div className="easel-editor-homepage-document">
 			<PageSwitcher { ...getPreviewSwitcherProps( canvas ) } />
 		</div>
 	);
@@ -30,18 +30,18 @@ function PreviewDocument( { canvas } ) {
 
 function EmptyPreview() {
 	return (
-		<div className="cnl-editor-canvas-placeholder">
+		<div className="easel-editor-canvas-placeholder">
 			<span
 				aria-hidden
-				className="cnl-editor-canvas-placeholder__icon dashicons dashicons-admin-home"
+				className="easel-editor-canvas-placeholder__icon dashicons dashicons-admin-home"
 			/>
-			<div className="cnl-editor-canvas-placeholder__title">
-				{ __( 'Preview unavailable', 'create-not-learn-editor' ) }
+			<div className="easel-editor-canvas-placeholder__title">
+				{ __( 'Preview unavailable', 'easel' ) }
 			</div>
-			<p className="cnl-editor-canvas-placeholder__description">
+			<p className="easel-editor-canvas-placeholder__description">
 				{ __(
 					'Configure the site URL before previewing your site.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</p>
 		</div>

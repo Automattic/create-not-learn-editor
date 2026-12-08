@@ -18,8 +18,8 @@ import { addFilter } from '@wordpress/hooks';
 
 export const EXCLUDED_PAGES_ATTRIBUTE = 'excludedPageIDs';
 
-const CONTEXT_KEY = 'create-not-learn-editor/excludedPageIDs';
-const NAMESPACE = 'create-not-learn-editor/page-list-excluded-pages';
+const CONTEXT_KEY = 'easel/excludedPageIDs';
+const NAMESPACE = 'easel/page-list-excluded-pages';
 
 function addExcludedPagesSupport( settings, name ) {
 	if ( name === 'core/page-list' ) {

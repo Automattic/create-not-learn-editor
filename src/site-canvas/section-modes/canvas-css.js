@@ -52,7 +52,7 @@ export function getCanvasCss(
 		`.is-root-container .block-editor-block-list__block${ outside }.is-hovered::after { display: none !important; }`,
 		// The block names shown on hover, from `block-canvas-styles.php`,
 		// but not the badge on a change an agent made.
-		`.is-root-container .block-editor-block-list__block${ outside }:not([data-cnl-change]):hover::before { content: none !important; }`,
+		`.is-root-container .block-editor-block-list__block${ outside }:not([data-easel-change]):hover::before { content: none !important; }`,
 		rootClientId &&
 			`#block-${ rootClientId }.is-hovered::after { display: none !important; }`,
 		/*
@@ -64,11 +64,11 @@ export function getCanvasCss(
 			`.is-root-container :is(${ lockedIds
 				.map( ( id ) => `#block-${ id }` )
 				.join( ', ' ) }) [data-rich-text-placeholder=${ JSON.stringify(
-				__( 'Type / to choose a block', 'create-not-learn-editor' )
+				__( 'Type / to choose a block', 'easel' )
 			) }]::after { content: ${ JSON.stringify(
 				__(
 					'Type here, or use Add for a heading, button or image',
-					'create-not-learn-editor'
+					'easel'
 				)
 			) }; }`,
 		// An empty page keeps room for its placeholder, in place of core's

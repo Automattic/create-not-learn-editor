@@ -1,7 +1,7 @@
 /**
  * Internal dependencies
  */
-import { cnlEditorStore } from '../../records';
+import { easelEditorStore } from '../../records';
 import {
 	buildNavigationLocationsMap,
 	getMainMenu,
@@ -68,7 +68,7 @@ export async function getEditedMenuContent( menuId ) {
 export default function useMainMenu() {
 	const { isLoading, menus, templateParts } = useSelect(
 		( selectFromStore ) => {
-			const menuStore = selectFromStore( cnlEditorStore );
+			const menuStore = selectFromStore( easelEditorStore );
 			const store = selectFromStore( coreDataStore );
 			const templatePartArgs = [
 				'postType',

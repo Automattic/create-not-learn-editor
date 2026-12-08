@@ -8,7 +8,7 @@
  * blog, the shop) and a single page that shows one item of it (a post, a
  * product). Each is drawn once, edited through the layout that renders it.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  *     @type array[] $edges  Links from a page to the pages under it.
  * }
  */
-function cnl_editor_get_site_overview() {
+function easel_editor_get_site_overview() {
 	$is_static_front = 'page' === get_option( 'show_on_front' );
 	$page_on_front   = $is_static_front ? (int) get_option( 'page_on_front' ) : 0;
 	$page_for_posts  = $is_static_front ? (int) get_option( 'page_for_posts' ) : 0;
@@ -34,25 +34,25 @@ function cnl_editor_get_site_overview() {
 	$groups = array(
 		array(
 			'name'  => 'home',
-			'label' => __( 'Homepage', 'create-not-learn-editor' ),
+			'label' => __( 'Homepage', 'easel' ),
 		),
 		array(
 			'name'  => 'page',
-			'label' => __( 'Pages', 'create-not-learn-editor' ),
+			'label' => __( 'Pages', 'easel' ),
 		),
 	);
-	$nodes  = array( cnl_editor_get_site_overview_home_node( $page_on_front ) );
+	$nodes  = array( easel_editor_get_site_overview_home_node( $page_on_front ) );
 	$edges  = array();
 
 	// Pages that render a collection belong with that content type.
 	$archive_page_ids = array();
 
-	foreach ( cnl_editor_get_content_post_types() as $post_type ) {
+	foreach ( easel_editor_get_content_post_types() as $post_type ) {
 		if ( 'page' === $post_type->name || empty( $post_type->publicly_queryable ) ) {
 			continue;
 		}
 
-		$group = cnl_editor_get_site_overview_group( $post_type, $page_on_front, $page_for_posts );
+		$group = easel_editor_get_site_overview_group( $post_type, $page_on_front, $page_for_posts );
 
 		$groups[]         = $group['group'];
 		$nodes            = array_merge( $nodes, $group['nodes'] );
@@ -60,7 +60,7 @@ function cnl_editor_get_site_overview() {
 		$archive_page_ids = array_merge( $archive_page_ids, $group['archivePageIds'] );
 	}
 
-	$pages = cnl_editor_get_site_overview_pages( $page_on_front, $archive_page_ids );
+	$pages = easel_editor_get_site_overview_pages( $page_on_front, $archive_page_ids );
 
 	return array(
 		'groups' => $groups,
@@ -75,15 +75,15 @@ function cnl_editor_get_site_overview() {
  * @param int $page_on_front Page shown on the front, or 0 for latest posts.
  * @return array Node.
  */
-function cnl_editor_get_site_overview_home_node( $page_on_front ) {
+function easel_editor_get_site_overview_home_node( $page_on_front ) {
 	$node = array(
 		'id'          => 'home',
 		'kind'        => 'home',
 		'group'       => 'home',
-		'title'       => __( 'Homepage', 'create-not-learn-editor' ),
-		'description' => __( 'The first page visitors see', 'create-not-learn-editor' ),
+		'title'       => __( 'Homepage', 'easel' ),
+		'description' => __( 'The first page visitors see', 'easel' ),
 		'url'         => home_url( '/' ),
-		'previewUrl'  => cnl_editor_get_site_overview_preview_url( home_url( '/' ) ),
+		'previewUrl'  => easel_editor_get_site_overview_preview_url( home_url( '/' ) ),
 		'canEdit'     => false,
 	);
 
@@ -94,22 +94,22 @@ function cnl_editor_get_site_overview_home_node( $page_on_front ) {
 			$node,
 			array(
 				'postId'      => $page_on_front,
-				'title'       => cnl_editor_get_site_overview_post_title( $post ),
+				'title'       => easel_editor_get_site_overview_post_title( $post ),
 				'status'      => $post->post_status,
-				'statusLabel' => cnl_editor_get_preview_post_status_label( $post ),
+				'statusLabel' => easel_editor_get_preview_post_status_label( $post ),
 				'canEdit'     => current_user_can( 'edit_post', $page_on_front ),
 			)
 		);
 	}
 
-	$template = cnl_editor_get_site_overview_template( array( 'front-page', 'home', 'index' ) );
+	$template = easel_editor_get_site_overview_template( array( 'front-page', 'home', 'index' ) );
 
 	return array_merge(
 		$node,
 		array(
-			'description' => __( 'Lists your latest posts', 'create-not-learn-editor' ),
+			'description' => __( 'Lists your latest posts', 'easel' ),
 			'canEdit'     => null !== $template,
-			'template'    => cnl_editor_get_site_overview_template_summary( $template ),
+			'template'    => easel_editor_get_site_overview_template_summary( $template ),
 			'layout'      => $template ? $template->title : '',
 		)
 	);
@@ -128,7 +128,7 @@ function cnl_editor_get_site_overview_home_node( $page_on_front ) {
  *     @type int[]   $archivePageIds Pages that render this type's collection.
  * }
  */
-function cnl_editor_get_site_overview_group( $post_type, $page_on_front, $page_for_posts ) {
+function easel_editor_get_site_overview_group( $post_type, $page_on_front, $page_for_posts ) {
 	$name   = $post_type->name;
 	$labels = $post_type->labels;
 	$counts = wp_count_posts( $name );
@@ -155,7 +155,7 @@ function cnl_editor_get_site_overview_group( $post_type, $page_on_front, $page_f
 		if ( ! $page_on_front ) {
 			$collection_id = 'home';
 		} else {
-			$nodes[]       = cnl_editor_get_site_overview_collection_node(
+			$nodes[]       = easel_editor_get_site_overview_collection_node(
 				$post_type,
 				$page_for_posts ? get_permalink( $page_for_posts ) : '',
 				$page_for_posts,
@@ -169,9 +169,9 @@ function cnl_editor_get_site_overview_group( $post_type, $page_on_front, $page_f
 		}
 	} elseif ( $post_type->has_archive ) {
 		$archive_url     = get_post_type_archive_link( $name );
-		$archive_page_id = cnl_editor_get_site_overview_archive_page_id( $post_type, $archive_url );
+		$archive_page_id = easel_editor_get_site_overview_archive_page_id( $post_type, $archive_url );
 
-		$nodes[]       = cnl_editor_get_site_overview_collection_node(
+		$nodes[]       = easel_editor_get_site_overview_collection_node(
 			$post_type,
 			$archive_url,
 			$archive_page_id,
@@ -193,7 +193,7 @@ function cnl_editor_get_site_overview_group( $post_type, $page_on_front, $page_f
 	}
 
 	$single_id = 'single-' . $name;
-	$nodes[]   = cnl_editor_get_site_overview_single_node( $post_type, $count );
+	$nodes[]   = easel_editor_get_site_overview_single_node( $post_type, $count );
 	$edges[]   = array(
 		'from'  => $collection_id ? $collection_id : 'home',
 		'to'    => $single_id,
@@ -216,7 +216,7 @@ function cnl_editor_get_site_overview_group( $post_type, $page_on_front, $page_f
  * @param string|false $archive_url Archive URL.
  * @return int Page ID, or 0.
  */
-function cnl_editor_get_site_overview_archive_page_id( $post_type, $archive_url ) {
+function easel_editor_get_site_overview_archive_page_id( $post_type, $archive_url ) {
 	$page_id = 0;
 
 	if ( 'product' === $post_type->name && function_exists( 'wc_get_page_id' ) ) {
@@ -235,7 +235,7 @@ function cnl_editor_get_site_overview_archive_page_id( $post_type, $archive_url 
 	 * @param int          $page_id   Page ID, or 0 when no page stands in.
 	 * @param WP_Post_Type $post_type Post type object.
 	 */
-	return (int) apply_filters( CNL_EDITOR_SLUG . '_site_overview_archive_page_id', $page_id, $post_type );
+	return (int) apply_filters( EASEL_EDITOR_SLUG . '_site_overview_archive_page_id', $page_id, $post_type );
 }
 
 /**
@@ -247,8 +247,8 @@ function cnl_editor_get_site_overview_archive_page_id( $post_type, $archive_url 
  * @param string[]     $template_slugs Template hierarchy that renders it.
  * @return array Node.
  */
-function cnl_editor_get_site_overview_collection_node( $post_type, $url, $page_id, $template_slugs ) {
-	$template = cnl_editor_get_site_overview_template( $template_slugs );
+function easel_editor_get_site_overview_collection_node( $post_type, $url, $page_id, $template_slugs ) {
+	$template = easel_editor_get_site_overview_template( $template_slugs );
 	$page     = $page_id ? get_post( $page_id ) : null;
 
 	return array(
@@ -256,18 +256,18 @@ function cnl_editor_get_site_overview_collection_node( $post_type, $url, $page_i
 		'kind'        => 'collection',
 		'group'       => $post_type->name,
 		'postId'      => $page ? $page->ID : 0,
-		'title'       => $page ? cnl_editor_get_site_overview_post_title( $page ) : $post_type->labels->all_items,
+		'title'       => $page ? easel_editor_get_site_overview_post_title( $page ) : $post_type->labels->all_items,
 		'description' => $url
 			? sprintf(
 				/* translators: %s: Plural content type label, e.g. "Posts". */
-				__( 'Lists all your %s', 'create-not-learn-editor' ),
+				__( 'Lists all your %s', 'easel' ),
 				strtolower( $post_type->label )
 			)
-			: __( 'Not on your site yet. Choose a page to list them in Settings.', 'create-not-learn-editor' ),
+			: __( 'Not on your site yet. Choose a page to list them in Settings.', 'easel' ),
 		'url'         => $url ? $url : '',
-		'previewUrl'  => $url ? cnl_editor_get_site_overview_preview_url( $url ) : '',
+		'previewUrl'  => $url ? easel_editor_get_site_overview_preview_url( $url ) : '',
 		'canEdit'     => $page ? current_user_can( 'edit_post', $page->ID ) : false,
-		'template'    => cnl_editor_get_site_overview_template_summary( $template ),
+		'template'    => easel_editor_get_site_overview_template_summary( $template ),
 		'layout'      => $template ? $template->title : '',
 	);
 }
@@ -282,9 +282,9 @@ function cnl_editor_get_site_overview_collection_node( $post_type, $url, $page_i
  * @param int          $count     Published items.
  * @return array Node.
  */
-function cnl_editor_get_site_overview_single_node( $post_type, $count ) {
+function easel_editor_get_site_overview_single_node( $post_type, $count ) {
 	$name     = $post_type->name;
-	$template = cnl_editor_get_site_overview_template( array( 'single-' . $name, 'single', 'singular', 'index' ) );
+	$template = easel_editor_get_site_overview_template( array( 'single-' . $name, 'single', 'singular', 'index' ) );
 	$latest   = get_posts(
 		array(
 			'fields'           => 'ids',
@@ -302,19 +302,19 @@ function cnl_editor_get_site_overview_single_node( $post_type, $count ) {
 		'group'       => $name,
 		'title'       => sprintf(
 			/* translators: %s: Singular content type label, e.g. "Post". */
-			__( 'Single %s', 'create-not-learn-editor' ),
+			__( 'Single %s', 'easel' ),
 			strtolower( $post_type->labels->singular_name )
 		),
 		'description' => sprintf(
 			/* translators: %s: Singular content type label, e.g. "post". */
-			__( 'How each %s looks', 'create-not-learn-editor' ),
+			__( 'How each %s looks', 'easel' ),
 			strtolower( $post_type->labels->singular_name )
 		),
 		'count'       => $count,
 		'url'         => $url ? $url : '',
-		'previewUrl'  => $url ? cnl_editor_get_site_overview_preview_url( $url ) : '',
-		'previewOf'   => $latest ? cnl_editor_get_site_overview_post_title( get_post( $latest[0] ) ) : '',
-		'template'    => cnl_editor_get_site_overview_template_summary( $template ),
+		'previewUrl'  => $url ? easel_editor_get_site_overview_preview_url( $url ) : '',
+		'previewOf'   => $latest ? easel_editor_get_site_overview_post_title( get_post( $latest[0] ) ) : '',
+		'template'    => easel_editor_get_site_overview_template_summary( $template ),
 		'layout'      => $template ? $template->title : '',
 	);
 }
@@ -329,7 +329,7 @@ function cnl_editor_get_site_overview_single_node( $post_type, $count ) {
  * @param int[] $archive_page_ids Pages that render a collection.
  * @return array { @type array[] $nodes, @type array[] $edges }
  */
-function cnl_editor_get_site_overview_pages( $page_on_front, $archive_page_ids ) {
+function easel_editor_get_site_overview_pages( $page_on_front, $archive_page_ids ) {
 	$pages = get_posts(
 		array(
 			// More than a site overview can usefully show; kept bounded for speed.
@@ -367,11 +367,11 @@ function cnl_editor_get_site_overview_pages( $page_on_front, $archive_page_ids )
 			'kind'        => 'page',
 			'group'       => 'page',
 			'postId'      => $page->ID,
-			'title'       => cnl_editor_get_site_overview_post_title( $page ),
+			'title'       => easel_editor_get_site_overview_post_title( $page ),
 			'status'      => $page->post_status,
-			'statusLabel' => cnl_editor_get_preview_post_status_label( $page ),
+			'statusLabel' => easel_editor_get_preview_post_status_label( $page ),
 			'url'         => $is_published ? $url : '',
-			'previewUrl'  => $url ? cnl_editor_get_site_overview_preview_url( $url ) : '',
+			'previewUrl'  => $url ? easel_editor_get_site_overview_preview_url( $url ) : '',
 			'canEdit'     => current_user_can( 'edit_post', $page->ID ),
 		);
 
@@ -398,7 +398,7 @@ function cnl_editor_get_site_overview_pages( $page_on_front, $archive_page_ids )
  * @param string[] $slugs Template slugs, most specific first.
  * @return WP_Block_Template|null Template, or null if none is editable.
  */
-function cnl_editor_get_site_overview_template( $slugs ) {
+function easel_editor_get_site_overview_template( $slugs ) {
 	if ( ! function_exists( 'get_block_templates' ) ) {
 		return null;
 	}
@@ -430,7 +430,7 @@ function cnl_editor_get_site_overview_template( $slugs ) {
  * @param WP_Block_Template|null $template Template.
  * @return array|null Template, or null when there is none.
  */
-function cnl_editor_get_site_overview_template_summary( $template ) {
+function easel_editor_get_site_overview_template_summary( $template ) {
 	if ( ! $template ) {
 		return null;
 	}
@@ -449,10 +449,10 @@ function cnl_editor_get_site_overview_template_summary( $template ) {
  * @param WP_Post $post Post.
  * @return string Title, or a placeholder for an untitled post.
  */
-function cnl_editor_get_site_overview_post_title( $post ) {
-	$title = cnl_editor_get_preview_title( $post );
+function easel_editor_get_site_overview_post_title( $post ) {
+	$title = easel_editor_get_preview_title( $post );
 
-	return '' !== $title ? $title : __( '(no title)', 'create-not-learn-editor' );
+	return '' !== $title ? $title : __( '(no title)', 'easel' );
 }
 
 /**
@@ -461,6 +461,6 @@ function cnl_editor_get_site_overview_post_title( $post ) {
  * @param string $url Page URL.
  * @return string Preview URL.
  */
-function cnl_editor_get_site_overview_preview_url( $url ) {
-	return add_query_arg( 'cnl-editor-preview', '1', $url );
+function easel_editor_get_site_overview_preview_url( $url ) {
+	return add_query_arg( 'easel-editor-preview', '1', $url );
 }

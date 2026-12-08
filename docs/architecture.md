@@ -19,13 +19,13 @@ That matters because a standalone plugin is easier to install, evaluate, ship, a
 The first slice provides a full-page editor shell under:
 
 ```text
-/wp-admin/admin.php?page=create-not-learn-editor
+/wp-admin/admin.php?page=easel
 ```
 
 The editor appears in the WordPress admin menu at:
 
 ```text
-Appearance > Create Not Learn
+Appearance > Easel
 ```
 
 The shell mirrors Gutenberg's `site-editor-v2` experiment setup:
@@ -58,20 +58,20 @@ Each post answers once whether it is built from sections, and everything in the 
 
 The answer comes from `includes/sections.php`.
 
-- A post type is built from sections when it supports `create-not-learn-editor-sections`. Pages do. Give the support to a post type built like pages.
-- The `create-not-learn-editor_has_sections` filter changes the answer for one post that differs from the rest of its type.
+- A post type is built from sections when it supports `easel-sections`. Pages do. Give the support to a post type built like pages.
+- The `easel_has_sections` filter changes the answer for one post that differs from the rest of its type.
 - Layouts (templates) and template parts answer the same way, as the `wp_template` and `wp_template_part` post types. They don't support sections by default, so they are edited block by block. Either the support or the filter turns sections on for them.
 
 ```php
 // A post type built like pages.
-add_post_type_support( 'landing_page', 'create-not-learn-editor-sections' );
+add_post_type_support( 'landing_page', 'easel-sections' );
 
 // Every layout, built from sections too.
-add_post_type_support( 'wp_template', 'create-not-learn-editor-sections' );
+add_post_type_support( 'wp_template', 'easel-sections' );
 
 // One post that isn't.
 add_filter(
-	'create-not-learn-editor_has_sections',
+	'easel_has_sections',
 	function ( $has_sections, $post ) {
 		return $post instanceof WP_Post && 42 === $post->ID ? false : $has_sections;
 	},
@@ -88,7 +88,7 @@ The shop integration uses the filter itself. WooCommerce's cart, checkout and ac
 
 ### Reading
 
-The answer is on each post's REST record as `cnl_has_sections`. In JavaScript, ask `hasSections( select, postType, postId )` from `src/sections.js`. It is false until the record has loaded. Don't check for pages anywhere else.
+The answer is on each post's REST record as `easel_has_sections`. In JavaScript, ask `hasSections( select, postType, postId )` from `src/sections.js`. It is false until the record has loaded. Don't check for pages anywhere else.
 
 ### Template parts
 
@@ -106,14 +106,14 @@ The editor uses the WordPress Design System as it ships. Its own surfaces take t
 
 An optional "modern" layer sits on top. It softens corners with WPDS's moderate corner preset and floats the site preview on a quiet backdrop.
 
-It is off by default. Switch it with the `CNL_EDITOR_UI_THEME` constant, either `'default'` (stock WPDS) or `'modern'`:
+It is off by default. Switch it with the `EASEL_EDITOR_UI_THEME` constant, either `'default'` (stock WPDS) or `'modern'`:
 
 ```sh
-npm run wp-env run cli wp config set CNL_EDITOR_UI_THEME modern
-npm run wp-env run cli wp config delete CNL_EDITOR_UI_THEME
+npm run wp-env run cli wp config set EASEL_EDITOR_UI_THEME modern
+npm run wp-env run cli wp config delete EASEL_EDITOR_UI_THEME
 ```
 
-The `create-not-learn-editor_ui_theme` filter can override it too. The theme's settings live in `src/theme/`.
+The `easel_ui_theme` filter can override it too. The theme's settings live in `src/theme/`.
 
 ## Site changes are explicit
 
@@ -122,14 +122,14 @@ The editor does not automatically create pages, navigation, or homepage settings
 The setup behavior is behind an explicit action:
 
 ```text
-POST /wp-json/create-not-learn-editor/v1/setup-defaults
+POST /wp-json/easel/v1/setup-defaults
 ```
 
 That action reuses a published Home page or creates one, never publishing a draft or private page, sets it as the static homepage, and ensures a basic Navigation menu exists. It is intended to be idempotent.
 
 ## Unsaved changes in the preview
 
-Browse shows the real front end in an iframe. To show it as it would be once saved, the canvas sends the editor's unsaved changes to `POST /wp-json/create-not-learn-editor/v1/preview-changes` before the preview loads (`src/site-canvas/preview-changes.js`). Each editor page load is its own session (`previewSession` in `window.createNotLearnEditor`), and the preview's addresses carry it as `cnl-editor-changes`.
+Browse shows the real front end in an iframe. To show it as it would be once saved, the canvas sends the editor's unsaved changes to `POST /wp-json/easel/v1/preview-changes` before the preview loads (`src/site-canvas/preview-changes.js`). Each editor page load is its own session (`previewSession` in `window.easel`), and the preview's addresses carry it as `easel-editor-changes`.
 
 On a preview request that names a session of the current user, `includes/preview-changes.php` puts the changes in place of what is saved. It covers posts' titles, content and page layout, layouts and site parts, synced sections and menus, the site's look, and the site settings the editor changes. The changes are kept in a user option for an hour after they were last sent, for the user's five latest sessions and up to 2 MB each, and are forgotten when the user logs out. Site settings are only shown unsaved to those who could save them, and a preview lists at most 100 posts at once. Pages drawn with them are never cached. Visitors, other users and other sessions see the saved site.
 
@@ -153,11 +153,11 @@ Every lazy editor goes through `packages/lazy-editor-compat`, which mounts `Post
 
 Only the post open in an editor is watched over. Unsaved changes left on another post, by moving to a screen that shows a different one, aren't autosaved or locked until that post is open again, as core's editor only watches over its current post.
 
-The server says which posts get it: those core's post editor opens, the post types whose edit link is `post.php`. Templates, template parts and menus don't, as core's site editor doesn't autosave or lock them either. The `create-not-learn-editor_has_post_safety` filter changes the answer per post.
+The server says which posts get it: those core's post editor opens, the post types whose edit link is `post.php`. Templates, template parts and menus don't, as core's site editor doesn't autosave or lock them either. The `easel_has_post_safety` filter changes the answer per post.
 
 ### Opening a post
 
-When the editor has set a post up, `PostSafety` asks `POST /wp-json/create-not-learn-editor/v1/post-lock/<id>` (`includes/post-safety.php`). That does what `edit-form-blocks.php` does on opening a post: it locks the post for the current user, or says who has it, and answers with the lock, the lock's nonces (`postLockUtils`), the autosave interval (`AUTOSAVE_INTERVAL`, which the block editor settings endpoint doesn't have) and the current user's autosave, if it is newer than the post. `PostSafety` puts them in the editor's settings and store, then mounts core's three components.
+When the editor has set a post up, `PostSafety` asks `POST /wp-json/easel/v1/post-lock/<id>` (`includes/post-safety.php`). That does what `edit-form-blocks.php` does on opening a post: it locks the post for the current user, or says who has it, and answers with the lock, the lock's nonces (`postLockUtils`), the autosave interval (`AUTOSAVE_INTERVAL`, which the block editor settings endpoint doesn't have) and the current user's autosave, if it is newer than the post. `PostSafety` puts them in the editor's settings and store, then mounts core's three components.
 
 Moving to another post, in the site canvas or by route, without loading the page, lets go of the last post's lock as core does when its page unloads (`wp-remove-post-lock`), and locks the next one.
 
@@ -210,7 +210,7 @@ Any new help that points at a control should be a tip, not a popover of its own.
 A link can open the editor in a workspace by adding `workspace` to its address:
 
 ```text
-/wp-admin/admin.php?page=create-not-learn-editor&workspace=writing
+/wp-admin/admin.php?page=easel&workspace=writing
 ```
 
 The ids are `simple` (Default), `writing`, `selling` and `builder`, from `src/workspaces/presets.js`. The link switches the person to that workspace as if they had picked it from the switcher, so it stays their workspace afterwards. The editor then takes `workspace` out of the address, so a reload doesn't undo a switch made since. A workspace the site can't use, like Selling on a site without WooCommerce, is ignored.

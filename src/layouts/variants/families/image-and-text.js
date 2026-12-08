@@ -390,23 +390,23 @@ export const IMAGE_AND_TEXT = {
 		return [
 			{
 				side: 'left',
-				label: __( 'Image on the left', 'create-not-learn-editor' ),
+				label: __( 'Image on the left', 'easel' ),
 			},
 			{
 				side: 'right',
-				label: __( 'Image on the right', 'create-not-learn-editor' ),
+				label: __( 'Image on the right', 'easel' ),
 			},
 			canStack && {
 				side: 'above',
-				label: __( 'Image above', 'create-not-learn-editor' ),
+				label: __( 'Image above', 'easel' ),
 			},
 			canStack && {
 				side: 'below',
-				label: __( 'Image below', 'create-not-learn-editor' ),
+				label: __( 'Image below', 'easel' ),
 			},
 			canCover && {
 				side: 'cover',
-				label: __( 'Text over image', 'create-not-learn-editor' ),
+				label: __( 'Text over image', 'easel' ),
 			},
 		]
 			.filter( Boolean )

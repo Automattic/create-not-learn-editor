@@ -7,14 +7,14 @@
 @use "./edit-hint";
 @use "./document-panel/style" as document-panel;
 
-.cnl-site-canvas {
+.easel-site-canvas {
 	height: 100%;
 	overflow: hidden;
 	background: #fff;
 }
 
 // Back and forward sit together as one pair, leaving the toolbar more room.
-.cnl-site-canvas .cnl-editor-homepage-toolbar__history {
+.easel-site-canvas .easel-editor-homepage-toolbar__history {
 	gap: 0;
 }
 
@@ -23,7 +23,7 @@
  * 40px button already carries its own padding around a smaller icon, so no
  * extra gap is needed between them.
  */
-.cnl-site-canvas .cnl-editor-homepage-toolbar__right {
+.easel-site-canvas .easel-editor-homepage-toolbar__right {
 	gap: 0;
 }
 
@@ -32,7 +32,7 @@
  * and the picked mode in the admin colour. Core draws the picked option's
  * backdrop as the control's `::before`.
  */
-.cnl-site-canvas__mode-toggle.components-toggle-group-control {
+.easel-site-canvas__mode-toggle.components-toggle-group-control {
 	flex-shrink: 0;
 	align-self: center;
 	width: auto;
@@ -62,20 +62,20 @@
  * the first text button keeps a gap from that cluster, whose buttons sit
  * flush and would otherwise touch it.
  */
-.cnl-site-canvas__edit.components-button,
-.cnl-site-canvas__exit.components-button {
+.easel-site-canvas__edit.components-button,
+.easel-site-canvas__exit.components-button {
 	flex-shrink: 0;
 	margin-inline-start: var(--wpds-dimension-gap-sm);
 }
 
-.cnl-site-canvas__exit.components-button {
+.easel-site-canvas__exit.components-button {
 	margin-inline-end: var(--wpds-dimension-gap-sm);
 }
 
 // Save is the page's, so it shows only while editing it. Changes made
 // elsewhere wait for Publish, at the foot of each screen
 // (`src/edit-session.js`).
-body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
+body:not(.easel-canvas-is-expanded) .easel-site-canvas .easel-save-controls {
 	display: none;
 }
 
@@ -83,7 +83,7 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
  * Zoom out and back in from the canvas's corner, as on a map: drawn as
  * core's popovers are, over the editor and its section layer.
  */
-.cnl-site-canvas__zoom-controls {
+.easel-site-canvas__zoom-controls {
 	position: absolute;
 	z-index: 2;
 	right: var(--wpds-dimension-padding-2xl);
@@ -93,10 +93,10 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
 	gap: var(--wpds-dimension-gap-xs);
 	padding: var(--wpds-dimension-padding-xs);
 
-	@include cnl-overlay-surface;
+	@include easel-overlay-surface;
 }
 
-.cnl-site-canvas__awaiting {
+.easel-site-canvas__awaiting {
 	display: inline-flex;
 	align-items: center;
 
@@ -105,8 +105,8 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
 	}
 }
 
-.cnl-site-canvas__view-menu-toggle.components-button.has-icon,
-.cnl-site-canvas__zoom-out-toggle.components-button.has-icon {
+.easel-site-canvas__view-menu-toggle.components-button.has-icon,
+.easel-site-canvas__zoom-out-toggle.components-button.has-icon {
 	width: 40px;
 	height: 40px;
 	min-width: 40px;
@@ -114,16 +114,16 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
 }
 
 // Pressed while zoomed out, in core's own pressed colours.
-.cnl-site-canvas__zoom-out-toggle.components-button.has-icon.is-pressed {
+.easel-site-canvas__zoom-out-toggle.components-button.has-icon.is-pressed {
 	color: #fff;
 }
 
-.cnl-site-canvas__body {
+.easel-site-canvas__body {
 	position: relative;
 	min-height: 0;
 }
 
-.cnl-site-canvas__editor {
+.easel-site-canvas__editor {
 	position: absolute;
 	inset: 0;
 }
@@ -133,7 +133,7 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
  * the editor's header, and the full-screen editor is a click away for
  * everything the hidden panels offer, so only the page itself shows.
  */
-.cnl-inline-editor {
+.easel-inline-editor {
 
 	.interface-interface-skeleton {
 		position: relative;
@@ -167,7 +167,7 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
  * block editor settings, so core shows the button here too once it has been
  * open. Hidden for template parts, as it is in the full-screen editor.
  */
-.cnl-inline-editor[data-selected-block="core/template-part"] {
+.easel-inline-editor[data-selected-block="core/template-part"] {
 
 	@include edit-original.hide-edit-original;
 }
@@ -176,7 +176,7 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
  * The preview, laid over the editor while it is on. Fades out when turned off,
  * and only becomes unclickable and invisible once the fade has finished.
  */
-.cnl-site-canvas__preview {
+.easel-site-canvas__preview {
 	position: absolute;
 	z-index: 50;
 	inset: 0;
@@ -201,21 +201,21 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
 		padding: 24px;
 		background: var(--wpds-color-background-surface-neutral-weak);
 
-		.cnl-site-canvas__frame {
+		.easel-site-canvas__frame {
 			border: 1px solid var(--wpds-color-stroke-surface-neutral);
 			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 		}
 	}
 
-	&.is-tablet .cnl-site-canvas__frame {
+	&.is-tablet .easel-site-canvas__frame {
 		max-width: 780px;
 	}
 
-	&.is-mobile .cnl-site-canvas__frame {
+	&.is-mobile .easel-site-canvas__frame {
 		max-width: 390px;
 	}
 
-	.cnl-editor-preview-canvas__notice {
+	.easel-editor-preview-canvas__notice {
 		position: absolute;
 		z-index: 1;
 		top: 0;
@@ -226,13 +226,13 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
 
 @media (prefers-reduced-motion: reduce) {
 
-	.cnl-site-canvas__preview,
-	.cnl-site-canvas__preview[aria-hidden="true"] {
+	.easel-site-canvas__preview,
+	.easel-site-canvas__preview[aria-hidden="true"] {
 		transition: none;
 	}
 }
 
-.cnl-site-canvas__frame {
+.easel-site-canvas__frame {
 	box-sizing: border-box;
 	width: 100%;
 	height: 100%;
@@ -241,11 +241,11 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
 	transition: max-width 0.16s ease;
 }
 
-.cnl-site-canvas__unsaved-dialog-description {
+.easel-site-canvas__unsaved-dialog-description {
 	margin-top: 0;
 }
 
-.cnl-site-canvas__unsaved-dialog-actions {
+.easel-site-canvas__unsaved-dialog-actions {
 	display: flex;
 	gap: 12px;
 	justify-content: flex-end;
@@ -257,7 +257,7 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
  * still draws outside the canvas, its toolbars and inserters, is hidden
  * in case it ever comes up.
  */
-.cnl-site-canvas.is-compose .cnl-inline-editor {
+.easel-site-canvas.is-compose .easel-inline-editor {
 
 	.block-editor-block-popover,
 	.block-editor-block-list__insertion-point,
@@ -275,7 +275,7 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
  * inserter, and still shows. A canvas without sections, like a layout's,
  * is edited with core's own tools, so it keeps the inserter.
  */
-.cnl-site-canvas.is-edit.has-sections .cnl-inline-editor {
+.easel-site-canvas.is-edit.has-sections .easel-inline-editor {
 
 	.block-editor-block-list__insertion-point.is-with-inserter {
 		display: none;
@@ -286,7 +286,7 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
  * Adding a section in place, in the gap the section layer opens. Core's
  * inserter between blocks would offer a second way to add there.
  */
-.cnl-inline-editor.is-adding-section-inline {
+.easel-inline-editor.is-adding-section-inline {
 
 	.block-editor-block-list__insertion-point,
 	.block-editor-block-list__insertion-point-inserter {
@@ -299,7 +299,7 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
  * an empty line can only add another line there, so it is hidden: the
  * section's own Add puts in a heading, button or image.
  */
-.cnl-inline-editor.is-editing-locked-section {
+.easel-inline-editor.is-editing-locked-section {
 
 	.block-editor-block-list__empty-block-inserter {
 		display: none;
@@ -312,13 +312,13 @@ body:not(.cnl-canvas-is-expanded) .cnl-site-canvas .cnl-save-controls {
  * `use-compose-zoom.js`. Hidden meanwhile, so the page laid out
  * wider than the canvas never shows.
  */
-.cnl-site-canvas__editor.is-compose-widening {
+.easel-site-canvas__editor.is-compose-widening {
 	right: auto;
-	width: calc(1280px + var(--cnl-compose-sidebar-width, 0px));
+	width: calc(1280px + var(--easel-compose-sidebar-width, 0px));
 	visibility: hidden;
 }
 
 // A pixel narrower for a frame or two, so core measures the canvas again.
-.cnl-site-canvas__editor.is-compose-remeasuring {
+.easel-site-canvas__editor.is-compose-remeasuring {
 	right: 1px;
 }

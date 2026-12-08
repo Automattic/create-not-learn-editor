@@ -67,27 +67,27 @@ const DEFAULT_TEMPLATE_PART_VIEW = {
 };
 const TEMPLATE_PART_AREAS = [
 	{
-		label: __( 'All', 'create-not-learn-editor' ),
+		label: __( 'All', 'easel' ),
 		value: 'all',
 	},
 	{
-		label: __( 'Headers', 'create-not-learn-editor' ),
+		label: __( 'Headers', 'easel' ),
 		value: 'header',
 	},
 	{
-		label: __( 'Footers', 'create-not-learn-editor' ),
+		label: __( 'Footers', 'easel' ),
 		value: 'footer',
 	},
 	{
-		label: __( 'Sidebars', 'create-not-learn-editor' ),
+		label: __( 'Sidebars', 'easel' ),
 		value: 'sidebar',
 	},
 	{
-		label: __( 'Overlays', 'create-not-learn-editor' ),
+		label: __( 'Overlays', 'easel' ),
 		value: 'navigation-overlay',
 	},
 	{
-		label: __( 'General', 'create-not-learn-editor' ),
+		label: __( 'General', 'easel' ),
 		value: 'uncategorized',
 	},
 ];
@@ -100,22 +100,22 @@ function getTemplatePartAreaLabel( area ) {
 		TEMPLATE_PART_AREAS.find( ( option ) => option.value === area )
 			?.label ||
 		area ||
-		__( 'General', 'create-not-learn-editor' )
+		__( 'General', 'easel' )
 	);
 }
 
 function getTemplatePartCreateAreaLabel( area ) {
 	switch ( area ) {
 		case 'header':
-			return __( 'Header', 'create-not-learn-editor' );
+			return __( 'Header', 'easel' );
 		case 'footer':
-			return __( 'Footer', 'create-not-learn-editor' );
+			return __( 'Footer', 'easel' );
 		case 'sidebar':
-			return __( 'Sidebar', 'create-not-learn-editor' );
+			return __( 'Sidebar', 'easel' );
 		case 'navigation-overlay':
-			return __( 'Overlay', 'create-not-learn-editor' );
+			return __( 'Overlay', 'easel' );
 		case 'uncategorized':
-			return __( 'General', 'create-not-learn-editor' );
+			return __( 'General', 'easel' );
 		default:
 			return getTemplatePartAreaLabel( area );
 	}
@@ -163,7 +163,7 @@ function getTemplatePartDescription( templatePart ) {
 
 function renderTemplatePartPreview( { item } ) {
 	return (
-		<div className="cnl-editor-dataviews-preview">
+		<div className="easel-editor-dataviews-preview">
 			<LazyEditorPreview
 				content={ item?.content?.raw }
 				description={ getTitleText( item?.title ) }
@@ -179,9 +179,9 @@ function getTemplatePartFields( activeArea ) {
 			enableHiding: false,
 			getValue: ( { item } ) => getTitleText( item.title ),
 			id: 'title',
-			label: __( 'Title', 'create-not-learn-editor' ),
+			label: __( 'Title', 'easel' ),
 			render: ( { item } ) => (
-				<span className="cnl-editor-dataviews-title">
+				<span className="easel-editor-dataviews-title">
 					{ getTitleText( item.title ) }
 				</span>
 			),
@@ -192,7 +192,7 @@ function getTemplatePartFields( activeArea ) {
 			enableSorting: false,
 			getValue: ( { item } ) => getTemplatePartDescription( item ),
 			id: 'description',
-			label: __( 'Description', 'create-not-learn-editor' ),
+			label: __( 'Description', 'easel' ),
 			render: ( { item } ) => getTemplatePartDescription( item ),
 			type: 'text',
 		},
@@ -200,21 +200,21 @@ function getTemplatePartFields( activeArea ) {
 			getValue: ( { item } ) =>
 				getTemplatePartCreateAreaLabel( item.area ),
 			id: 'area',
-			label: __( 'Where it goes', 'create-not-learn-editor' ),
+			label: __( 'Where it goes', 'easel' ),
 			type: 'text',
 		},
 		{
 			enableGlobalSearch: true,
 			getValue: ( { item } ) => getTemplateAuthorText( item ),
 			id: 'author',
-			label: __( 'Author', 'create-not-learn-editor' ),
+			label: __( 'Author', 'easel' ),
 			type: 'text',
 		},
 		{
 			enableGlobalSearch: true,
 			getValue: ( { item } ) => item?.slug || String( item?.id || '' ),
 			id: 'slug',
-			label: __( 'Slug', 'create-not-learn-editor' ),
+			label: __( 'Slug', 'easel' ),
 			type: 'text',
 		},
 		{
@@ -222,7 +222,7 @@ function getTemplatePartFields( activeArea ) {
 			enableSorting: false,
 			filterBy: false,
 			id: 'preview',
-			label: __( 'Preview', 'create-not-learn-editor' ),
+			label: __( 'Preview', 'easel' ),
 			render: renderTemplatePartPreview,
 			type: 'media',
 		},
@@ -252,7 +252,7 @@ function getTemplatePartActions( navigate ) {
 			callback: ( items ) => openTemplatePart( navigate, items[ 0 ] ),
 			id: 'edit-template-part',
 			isPrimary: true,
-			label: __( 'Edit', 'create-not-learn-editor' ),
+			label: __( 'Edit', 'easel' ),
 			supportsBulk: false,
 		},
 	];
@@ -273,9 +273,7 @@ function CreateTemplatePartModal( {
 		event.preventDefault();
 
 		if ( ! canCreate ) {
-			setValidationError(
-				__( 'Enter a template part name.', 'create-not-learn-editor' )
-			);
+			setValidationError( __( 'Enter a template part name.', 'easel' ) );
 			return;
 		}
 
@@ -294,7 +292,7 @@ function CreateTemplatePartModal( {
 					onClose();
 				}
 			} }
-			title={ __( 'Add a site part', 'create-not-learn-editor' ) }
+			title={ __( 'Add a site part', 'easel' ) }
 		>
 			<form
 				className="routes-template-part-list__create-form"
@@ -303,7 +301,7 @@ function CreateTemplatePartModal( {
 				<InputControl
 					autoComplete="off"
 					disabled={ isSaving }
-					label={ __( 'Name', 'create-not-learn-editor' ) }
+					label={ __( 'Name', 'easel' ) }
 					onValueChange={ ( value ) => {
 						setTitle( value );
 						setValidationError( '' );
@@ -314,7 +312,7 @@ function CreateTemplatePartModal( {
 					__next40pxDefaultSize
 					__nextHasNoMarginBottom
 					disabled={ isSaving }
-					label={ __( 'Area', 'create-not-learn-editor' ) }
+					label={ __( 'Area', 'easel' ) }
 					onChange={ setArea }
 					options={ TEMPLATE_PART_CREATE_AREAS.map( ( option ) => ( {
 						label: getTemplatePartCreateAreaLabel( option.value ),
@@ -334,7 +332,7 @@ function CreateTemplatePartModal( {
 						onClick={ onClose }
 						variant="tertiary"
 					>
-						{ __( 'Cancel', 'create-not-learn-editor' ) }
+						{ __( 'Cancel', 'easel' ) }
 					</Button>
 					<Button
 						__next40pxDefaultSize
@@ -343,7 +341,7 @@ function CreateTemplatePartModal( {
 						type="submit"
 						variant="primary"
 					>
-						{ __( 'Add', 'create-not-learn-editor' ) }
+						{ __( 'Add', 'easel' ) }
 					</Button>
 				</div>
 			</form>
@@ -550,28 +548,28 @@ export function TemplatePartsStage() {
 				onClick={ openCreateModal }
 				variant="primary"
 			>
-				{ __( 'Add site part', 'create-not-learn-editor' ) }
+				{ __( 'Add site part', 'easel' ) }
 			</Button>
 		</div>
 	);
 	const empty = (
-		<div className="cnl-editor-empty-state">
+		<div className="easel-editor-empty-state">
 			<EmptyState.Root>
 				<EmptyState.Icon icon={ layoutIcon } />
 				<EmptyState.Title>
-					{ __( 'No site parts found', 'create-not-learn-editor' ) }
+					{ __( 'No site parts found', 'easel' ) }
 				</EmptyState.Title>
 				<EmptyState.Description>
 					{ activeArea === 'all'
 						? __(
 								'Template parts will appear here when the active theme or site defines reusable structural areas.',
-								'create-not-learn-editor'
+								'easel'
 							)
 						: sprintf(
 								/* translators: %s: template part area label. */
 								__(
 									'No template parts are available for %s.',
-									'create-not-learn-editor'
+									'easel'
 								),
 								getTemplatePartAreaLabel(
 									activeArea
@@ -587,7 +585,7 @@ export function TemplatePartsStage() {
 	return (
 		<Page
 			actions={ pageActions }
-			className="cnl-editor-stage routes-template-part-list"
+			className="easel-editor-stage routes-template-part-list"
 			hasPadding={ false }
 			headingLevel={ 2 }
 			subTitle={ getStaticScreen().description }
@@ -604,7 +602,7 @@ export function TemplatePartsStage() {
 					</Tabs.List>
 				</Tabs.Root>
 			</div>
-			{ error && <div className="cnl-editor-empty">{ error }</div> }
+			{ error && <div className="easel-editor-empty">{ error }</div> }
 			{ DataViews ? (
 				<DataViews
 					actions={ actions }
@@ -626,7 +624,7 @@ export function TemplatePartsStage() {
 					<TemplatePartsDataViewsLayout />
 				</DataViews>
 			) : (
-				<div className="cnl-editor-spinner">
+				<div className="easel-editor-spinner">
 					<Spinner />
 				</div>
 			) }

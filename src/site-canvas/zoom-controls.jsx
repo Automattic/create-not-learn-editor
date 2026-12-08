@@ -37,15 +37,15 @@ const GESTURE_END_MS = 250;
 export function ZoomControls( { isComposing, onZoomIn, onZoomOut } ) {
 	return (
 		<div
-			aria-label={ __( 'Zoom', 'create-not-learn-editor' ) }
-			className="cnl-site-canvas__zoom-controls"
+			aria-label={ __( 'Zoom', 'easel' ) }
+			className="easel-site-canvas__zoom-controls"
 			role="group"
 		>
 			<Button
 				accessibleWhenDisabled
 				disabled={ ! isComposing }
 				icon={ plusIcon }
-				label={ __( 'Zoom in', 'create-not-learn-editor' ) }
+				label={ __( 'Zoom in', 'easel' ) }
 				onClick={ onZoomIn }
 				showTooltip
 				tooltipPosition="middle left"
@@ -54,10 +54,7 @@ export function ZoomControls( { isComposing, onZoomIn, onZoomOut } ) {
 				accessibleWhenDisabled
 				disabled={ isComposing }
 				icon={ minusIcon }
-				label={ __(
-					'Zoom out to arrange sections',
-					'create-not-learn-editor'
-				) }
+				label={ __( 'Zoom out to arrange sections', 'easel' ) }
 				onClick={ onZoomOut }
 				showTooltip
 				tooltipPosition="middle left"

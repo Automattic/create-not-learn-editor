@@ -22,10 +22,7 @@ function decodeText( value, fallback = '' ) {
 }
 
 export function getPatternTitle( pattern ) {
-	return decodeText(
-		pattern?.title,
-		__( 'Untitled pattern', 'create-not-learn-editor' )
-	);
+	return decodeText( pattern?.title, __( 'Untitled pattern', 'easel' ) );
 }
 
 export function getPatternDescription( pattern ) {
@@ -34,18 +31,18 @@ export function getPatternDescription( pattern ) {
 
 export function getPatternSyncStatusLabel( syncStatus ) {
 	if ( syncStatus === PATTERN_SYNC_STATUS.unsynced ) {
-		return __( 'Not synced', 'create-not-learn-editor' );
+		return __( 'Not synced', 'easel' );
 	}
 
-	return __( 'Synced', 'create-not-learn-editor' );
+	return __( 'Synced', 'easel' );
 }
 
 export function getPatternTypeLabel( type ) {
 	if ( type === PATTERN_TYPES.user ) {
-		return __( 'Saved by you', 'create-not-learn-editor' );
+		return __( 'Saved by you', 'easel' );
 	}
 
-	return __( 'From your theme', 'create-not-learn-editor' );
+	return __( 'From your theme', 'easel' );
 }
 
 function getUserPatternCategorySlugs( pattern, userCategories ) {
@@ -79,7 +76,7 @@ export function getPatternCategoryLabels( pattern, categoryMap ) {
 	const categories = getNamedCategories( pattern, categoryMap );
 
 	if ( ! categories.length ) {
-		return __( 'Other', 'create-not-learn-editor' );
+		return __( 'Other', 'easel' );
 	}
 
 	return categories
@@ -99,7 +96,7 @@ export function normalizeThemePattern( pattern ) {
 		title:
 			pattern?.title ||
 			pattern?.name ||
-			__( 'Untitled pattern', 'create-not-learn-editor' ),
+			__( 'Untitled pattern', 'easel' ),
 		type: PATTERN_TYPES.theme,
 		viewportWidth: pattern?.viewportWidth,
 	};
@@ -126,7 +123,7 @@ export function normalizeUserPattern( pattern, userCategories ) {
 				? pattern.title
 				: pattern?.title?.raw ||
 					pattern?.title?.rendered ||
-					__( 'Untitled pattern', 'create-not-learn-editor' ),
+					__( 'Untitled pattern', 'easel' ),
 		type: PATTERN_TYPES.user,
 	};
 }

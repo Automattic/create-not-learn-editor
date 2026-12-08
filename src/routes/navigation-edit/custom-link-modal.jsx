@@ -39,12 +39,12 @@ export default function CustomLinkModal( {
 				onSubmit={ submit }
 			>
 				<InputControl
-					label={ __( 'Label', 'create-not-learn-editor' ) }
+					label={ __( 'Label', 'easel' ) }
 					onValueChange={ setLabel }
 					value={ label }
 				/>
 				<InputControl
-					label={ __( 'URL', 'create-not-learn-editor' ) }
+					label={ __( 'URL', 'easel' ) }
 					onValueChange={ setUrl }
 					type="url"
 					value={ url }
@@ -56,7 +56,7 @@ export default function CustomLinkModal( {
 						type="button"
 						variant="tertiary"
 					>
-						{ __( 'Cancel', 'create-not-learn-editor' ) }
+						{ __( 'Cancel', 'easel' ) }
 					</Button>
 					<Button
 						disabled={ ! canSave || isSaving }
@@ -65,8 +65,8 @@ export default function CustomLinkModal( {
 						variant="primary"
 					>
 						{ isSubmenu
-							? __( 'Add submenu', 'create-not-learn-editor' )
-							: __( 'Add link', 'create-not-learn-editor' ) }
+							? __( 'Add submenu', 'easel' )
+							: __( 'Add link', 'easel' ) }
 					</Button>
 				</div>
 			</form>

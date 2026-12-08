@@ -35,11 +35,11 @@ export function DragChrome( { drag, draggedBlock, frame, rects, sectionIds } ) {
 
 	return (
 		<>
-			<div className="cnl-section-modes__dragged" style={ box } />
+			<div className="easel-section-modes__dragged" style={ box } />
 			{ draggedBlock && (
 				<div
 					aria-hidden
-					className="cnl-section-modes__ghost"
+					className="easel-section-modes__ghost"
 					style={ {
 						left: drag.ghost.left,
 						top: drag.ghost.top,
@@ -54,7 +54,7 @@ export function DragChrome( { drag, draggedBlock, frame, rects, sectionIds } ) {
 			) }
 			{ lineTop !== null && (
 				<div
-					className="cnl-section-modes__drop-line"
+					className="easel-section-modes__drop-line"
 					style={ {
 						left: box.left,
 						top: lineTop,

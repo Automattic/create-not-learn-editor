@@ -29,7 +29,7 @@ const HIDDEN_CATEGORIES = [ 'header', 'footer', 'navigation', 'query' ];
 /**
  * The pattern category of layouts, registered in `includes/layouts.php`.
  */
-export const LAYOUT_CATEGORY = 'cnl-layouts';
+export const LAYOUT_CATEGORY = 'easel-layouts';
 
 function isHiddenCategory( category ) {
 	return (

@@ -3,8 +3,8 @@
 
 // The toolbar wraps by the canvas's own width, which the stage beside it
 // narrows, rather than the window's.
-.cnl-editor-canvas {
-	container: cnl-editor-canvas / inline-size;
+.easel-editor-canvas {
+	container: easel-editor-canvas / inline-size;
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr);
 	height: 100%;
@@ -12,7 +12,7 @@
 	background: #e9eef2;
 }
 
-.cnl-editor-canvas__toolbar {
+.easel-editor-canvas__toolbar {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -23,17 +23,17 @@
 	background: #fff;
 }
 
-.cnl-editor-canvas__label {
+.easel-editor-canvas__label {
 	font-weight: 600;
 }
 
-.cnl-editor-canvas__status {
+.easel-editor-canvas__status {
 	margin-top: 2px;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: 12px;
 }
 
-.cnl-editor-canvas__actions {
+.easel-editor-canvas__actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
@@ -41,12 +41,12 @@
 	justify-content: flex-end;
 }
 
-.cnl-editor-canvas__frame-wrap {
+.easel-editor-canvas__frame-wrap {
 	min-height: 0;
 	padding: 20px;
 }
 
-.cnl-editor-canvas__frame {
+.easel-editor-canvas__frame {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -56,17 +56,17 @@
 	background: #fff;
 }
 
-.cnl-editor-preview-canvas {
+.easel-editor-preview-canvas {
 	grid-template-rows: auto minmax(0, 1fr);
 }
 
-.cnl-editor-preview-canvas__notice {
+.easel-editor-preview-canvas__notice {
 	margin: 0;
 	border-right: 0;
 	border-left: 0;
 }
 
-.cnl-editor-preview-canvas__spinner {
+.easel-editor-preview-canvas__spinner {
 	position: absolute;
 	z-index: 1;
 	top: 12px;
@@ -82,13 +82,13 @@
 	background: #fff;
 }
 
-.cnl-editor-homepage-preview {
+.easel-editor-homepage-preview {
 	height: 100%;
 	overflow: hidden;
 	background: #fff;
 }
 
-.cnl-editor-homepage-toolbar {
+.easel-editor-homepage-toolbar {
 	display: grid;
 	// The ends never narrower than their controls, so as room runs out the
 	// middle gives way, and the ends don't spill over it.
@@ -100,34 +100,34 @@
 	padding: 8px 10px;
 }
 
-.cnl-editor-homepage-toolbar__left,
-.cnl-editor-homepage-toolbar__center,
-.cnl-editor-homepage-toolbar__right,
-.cnl-editor-homepage-toolbar__history {
+.easel-editor-homepage-toolbar__left,
+.easel-editor-homepage-toolbar__center,
+.easel-editor-homepage-toolbar__right,
+.easel-editor-homepage-toolbar__history {
 	display: flex;
 	align-items: center;
 	min-width: 0;
 }
 
-.cnl-editor-homepage-toolbar__left {
+.easel-editor-homepage-toolbar__left {
 	gap: 14px;
 	justify-content: flex-start;
 }
 
-.cnl-editor-homepage-toolbar__center {
+.easel-editor-homepage-toolbar__center {
 	justify-content: center;
 }
 
-.cnl-editor-homepage-toolbar__right {
+.easel-editor-homepage-toolbar__right {
 	gap: 16px;
 	justify-content: flex-end;
 }
 
-.cnl-editor-homepage-toolbar__history {
+.easel-editor-homepage-toolbar__history {
 	gap: 12px;
 }
 
-.cnl-editor-homepage-toolbar__history-button.components-button.has-icon {
+.easel-editor-homepage-toolbar__history-button.components-button.has-icon {
 	width: 34px;
 	height: 34px;
 	min-width: 34px;
@@ -144,7 +144,7 @@
 	}
 }
 
-.cnl-editor-homepage-document {
+.easel-editor-homepage-document {
 	display: flex;
 	gap: 8px;
 	align-items: center;
@@ -155,7 +155,7 @@
 }
 
 // The title and meta clip their own text, so the title's focus ring isn't.
-.cnl-editor-homepage-document__text {
+.easel-editor-homepage-document__text {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -163,7 +163,7 @@
 	text-align: center;
 }
 
-.cnl-editor-homepage-document__heading {
+.easel-editor-homepage-document__heading {
 	display: flex;
 	gap: 4px;
 	align-items: center;
@@ -172,13 +172,13 @@
 	max-width: 100%;
 }
 
-.cnl-editor-homepage-document__icon {
+.easel-editor-homepage-document__icon {
 	flex: 0 0 auto;
 	width: 16px;
 	height: 16px;
 }
 
-.cnl-editor-homepage-document__title {
+.easel-editor-homepage-document__title {
 	overflow: hidden;
 	margin: 0;
 	font-size: 13px;
@@ -195,7 +195,7 @@
 	}
 }
 
-.cnl-editor-homepage-document__meta {
+.easel-editor-homepage-document__meta {
 	overflow: hidden;
 	margin: 0;
 	max-width: 100%;
@@ -206,52 +206,52 @@
 	white-space: nowrap;
 }
 
-.cnl-editor-homepage-options {
+.easel-editor-homepage-options {
 	flex: 0 0 auto;
 }
 
-.cnl-editor-homepage-options__content {
+.easel-editor-homepage-options__content {
 	min-width: 240px;
 	padding: var(--wpds-dimension-padding-sm);
 }
 
-.cnl-editor-homepage-options__menu {
+.easel-editor-homepage-options__menu {
 	margin: 0;
 }
 
-.cnl-editor-homepage-options__menu .components-menu-item__button {
+.easel-editor-homepage-options__menu .components-menu-item__button {
 	min-height: 40px;
 }
 
-@container cnl-editor-canvas (max-width: 760px) {
+@container easel-editor-canvas (max-width: 760px) {
 
-	.cnl-editor-homepage-toolbar {
+	.easel-editor-homepage-toolbar {
 		grid-template-columns: minmax(0, 1fr) auto;
 		min-height: 96px;
 	}
 
-	.cnl-editor-homepage-toolbar__center {
+	.easel-editor-homepage-toolbar__center {
 		order: 3;
 		grid-column: 1 / -1;
 	}
 }
 
-@container cnl-editor-canvas (max-width: 500px) {
+@container easel-editor-canvas (max-width: 500px) {
 
-	.cnl-editor-homepage-toolbar {
+	.easel-editor-homepage-toolbar {
 		grid-template-columns: 1fr;
 		min-height: 0;
 	}
 
-	.cnl-editor-homepage-toolbar__left,
-	.cnl-editor-homepage-toolbar__center,
-	.cnl-editor-homepage-toolbar__right {
+	.easel-editor-homepage-toolbar__left,
+	.easel-editor-homepage-toolbar__center,
+	.easel-editor-homepage-toolbar__right {
 		justify-content: center;
 	}
 }
 
 // In place of a canvas that stopped working. See `canvas-recovery.jsx`.
-.cnl-canvas-recovery {
+.easel-canvas-recovery {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -261,7 +261,7 @@
 	background: #fff;
 }
 
-.cnl-editor-canvas-placeholder {
+.easel-editor-canvas-placeholder {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -278,30 +278,30 @@
 	text-align: center;
 }
 
-.cnl-editor-canvas-placeholder__icon {
+.easel-editor-canvas-placeholder__icon {
 	width: 40px;
 	height: 40px;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: 40px;
 }
 
-.cnl-editor-canvas-placeholder__title {
+.easel-editor-canvas-placeholder__title {
 	margin: 16px 0 0;
 	font-size: 20px;
 	line-height: 1.25;
 }
 
-.cnl-editor-canvas-placeholder__description {
+.easel-editor-canvas-placeholder__description {
 	max-width: 360px;
 	margin: 8px 0 0;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-editor-canvas-placeholder > .components-button {
+.easel-editor-canvas-placeholder > .components-button {
 	margin-top: 24px;
 }
 
-.cnl-editor-canvas-placeholder__meta {
+.easel-editor-canvas-placeholder__meta {
 	margin-top: 14px;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: 12px;

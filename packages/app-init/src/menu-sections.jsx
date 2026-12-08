@@ -2,7 +2,7 @@
  * Titled sections in the sidebar's main menu.
  *
  * Boot lists its top-level menu items one after another. Each item the
- * plugin registers can name a `section` (see `cnl_editor_get_menu_items()`),
+ * plugin registers can name a `section` (see `easel_editor_get_menu_items()`),
  * and a small, all-caps title goes above the first item of each, like
  * CONTENT or DESIGN. Clicking a title folds its section away, or opens it again;
  * what is folded is kept as a preference. Advanced is tucked away at the
@@ -84,26 +84,26 @@ import { PREFERENCES_SCOPE, getActiveWorkspace } from '../../../src/workspaces';
  */
 const SECTIONS = {
 	content: {
-		label: __( 'Content', 'create-not-learn-editor' ),
+		label: __( 'Content', 'easel' ),
 		defaults: [ 'pages', 'content-post' ],
-		moreLabel: __( 'Show all content types', 'create-not-learn-editor' ),
+		moreLabel: __( 'Show all content types', 'easel' ),
 	},
 	// Media waits behind the "…" until it is used.
 	site: {
-		label: __( 'Site', 'create-not-learn-editor' ),
+		label: __( 'Site', 'easel' ),
 		defaults: [ 'site-overview', 'navigation', 'identity' ],
 	},
-	design: { label: __( 'Design', 'create-not-learn-editor' ) },
+	design: { label: __( 'Design', 'easel' ) },
 	plugins: {
-		label: __( 'Plugins', 'create-not-learn-editor' ),
+		label: __( 'Plugins', 'easel' ),
 		help: __(
 			'Plugins extend what WordPress can do. Each one here leads to its own screens.',
-			'create-not-learn-editor'
+			'easel'
 		),
 	},
 	// Folded on load anyway, and four short items, so none goes behind a "…".
 	advanced: {
-		label: __( 'Advanced', 'create-not-learn-editor' ),
+		label: __( 'Advanced', 'easel' ),
 		shownItems: 4,
 		tucked: true,
 		foldsOnLoad: true,
@@ -151,9 +151,9 @@ const DEFAULT_FOLDED = { advanced: true };
 const ROOT_LIST_SELECTOR =
 	'[class*="__sidebar"] .components-h-stack:has(> h1.components-heading:empty) + [role="list"]';
 
-const TITLE_CLASS = 'cnl-menu-section';
+const TITLE_CLASS = 'easel-menu-section';
 
-const MORE_CLASS = 'cnl-menu-section-more';
+const MORE_CLASS = 'easel-menu-section-more';
 
 /*
  * The "?" and "…" are pointed at to find out what they are, so what they
@@ -161,7 +161,7 @@ const MORE_CLASS = 'cnl-menu-section-more';
  */
 const TOOLTIP_DELAY_MS = 100;
 
-const STAND_IN_CLASS = 'cnl-menu-section-stand-in';
+const STAND_IN_CLASS = 'easel-menu-section-stand-in';
 
 function getFolded( selectFn = select ) {
 	return (
@@ -318,7 +318,7 @@ function useTextEnd( textRef, isNeeded ) {
 function createTitle( id ) {
 	const title = document.createElement( 'h2' );
 	title.className = TITLE_CLASS;
-	title.dataset.cnlMenuSection = id;
+	title.dataset.easelMenuSection = id;
 	createRoot( title ).render( <SectionTitle id={ id } /> );
 
 	return title;
@@ -342,12 +342,7 @@ function MoreItems( { count, label, onExpand } ) {
 		label ||
 		sprintf(
 			/* translators: %d: How many more items there are. */
-			_n(
-				'Show %d more item',
-				'Show %d more items',
-				count,
-				'create-not-learn-editor'
-			),
+			_n( 'Show %d more item', 'Show %d more items', count, 'easel' ),
 			count
 		);
 
@@ -411,7 +406,7 @@ function SectionStandIn( { id } ) {
 					window.requestAnimationFrame( () =>
 						document
 							.querySelector(
-								`[data-cnl-menu-section-item="${ id }"] a`
+								`[data-easel-menu-section-item="${ id }"] a`
 							)
 							?.focus()
 					)
@@ -473,7 +468,7 @@ function markOutranked( list ) {
 	[ ...list.children ].forEach( ( child ) =>
 		setData(
 			child,
-			'cnlOutranked',
+			'easelOutranked',
 			current.some(
 				( entry ) => entry.child === child && entry.length < closest
 			)
@@ -647,21 +642,21 @@ export function mountMenuSections() {
 		const overflows = {};
 		let previous;
 		entries.forEach( ( { child, item, section } ) => {
-			setData( child, 'cnlMenuSectionItem', section );
+			setData( child, 'easelMenuSectionItem', section );
 			setData(
 				child,
-				'cnlStandsIn',
+				'easelStandsIn',
 				section && getSection( section ).stripIcon ? '' : undefined
 			);
 			setData(
 				child,
-				'cnlFolded',
+				'easelFolded',
 				section && folded[ section ] ? '' : undefined
 			);
 
 			const shown = shownBySection[ section ];
 			const isOverflow = !! shown && !! item && ! shown.has( item.id );
-			setData( child, 'cnlOverflow', isOverflow ? '' : undefined );
+			setData( child, 'easelOverflow', isOverflow ? '' : undefined );
 
 			if ( shown ) {
 				overflows[ section ] = overflows[ section ] || { count: 0 };
@@ -718,7 +713,7 @@ export function mountMenuSections() {
 			// Only the last section can sit at the bottom, below the rest.
 			setData(
 				titles[ id ],
-				'cnlPinned',
+				'easelPinned',
 				index === placements.length - 1 && getSection( id ).isPinned
 					? ''
 					: undefined
@@ -746,8 +741,8 @@ export function mountMenuSections() {
 				after.after( more );
 			}
 
-			setData( more, 'cnlMenuSectionItem', id );
-			setData( more, 'cnlFolded', folded[ id ] ? '' : undefined );
+			setData( more, 'easelMenuSectionItem', id );
+			setData( more, 'easelFolded', folded[ id ] ? '' : undefined );
 
 			if ( more.count !== count ) {
 				more.count = count;
@@ -757,7 +752,7 @@ export function mountMenuSections() {
 						label={ SECTIONS[ id ].moreLabel }
 						onExpand={ () => {
 							const first = list.querySelector(
-								`[data-cnl-overflow][data-cnl-menu-section-item="${ id }"]`
+								`[data-easel-overflow][data-easel-menu-section-item="${ id }"]`
 							);
 							expanded.add( id );
 							place();

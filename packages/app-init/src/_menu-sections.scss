@@ -12,7 +12,7 @@
  * Drilldown screens render a title, the root screen leaves it empty, so only
  * the root screen gets the bottom pin.
  */
-#create-not-learn-editor-app {
+#easel-app {
 
 	// Navigation screen.
 	div:has(> div > .components-h-stack + [role="list"]) {
@@ -31,7 +31,7 @@
 		flex-direction: column;
 	}
 
-	.components-h-stack:has(> h1.components-heading:empty) + [role="list"] > .cnl-menu-section[data-cnl-pinned] {
+	.components-h-stack:has(> h1.components-heading:empty) + [role="list"] > .easel-menu-section[data-easel-pinned] {
 		margin-block-start: auto;
 	}
 }
@@ -54,7 +54,7 @@ $menu-section-inset: 8px;
  * text to the same distance in from the far side, so it parts the sections
  * without running edge to edge like the panel's own dividers.
  */
-.cnl-menu-section {
+.easel-menu-section {
 	position: relative;
 	margin: var(--wpds-dimension-gap-xl) $menu-section-margin var(--wpds-dimension-gap-xs);
 	padding: 0;
@@ -70,7 +70,7 @@ $menu-section-inset: 8px;
 	}
 }
 
-.cnl-menu-section__toggle {
+.easel-menu-section__toggle {
 	display: flex;
 	box-sizing: border-box;
 	align-items: center;
@@ -113,7 +113,7 @@ $menu-section-inset: 8px;
 	}
 }
 
-.cnl-menu-section__label {
+.easel-menu-section__label {
 	flex: 1;
 }
 
@@ -121,7 +121,7 @@ $menu-section-inset: 8px;
  * A section's "?", just after its title's words. It sits over the title's
  * button rather than in it (see `useTextEnd()`), level with the words.
  */
-.cnl-menu-section__help {
+.easel-menu-section__help {
 	position: absolute;
 	inset-block-start: 0;
 	display: flex;
@@ -153,7 +153,7 @@ $menu-section-inset: 8px;
 }
 
 // Wrapped to a readable measure, as it is a sentence or two.
-.cnl-menu-section__help-popup {
+.easel-menu-section__help-popup {
 	max-width: 240px;
 }
 
@@ -161,20 +161,20 @@ $menu-section-inset: 8px;
  * Drawn at 24px, as boot draws its own, so the small chevron reads. It sits
  * over the title's end padding, level with the items' ends.
  */
-.cnl-menu-section__chevron {
+.easel-menu-section__chevron {
 	flex: none;
 	margin-block: -4px;
 	margin-inline-end: calc(-1 * #{$menu-section-inset});
 	fill: currentcolor;
 	opacity: 0;
 
-	.cnl-menu-section__toggle:hover &,
-	.cnl-menu-section__toggle:focus-visible &,
-	.cnl-menu-section__toggle[aria-expanded="false"] & {
+	.easel-menu-section__toggle:hover &,
+	.easel-menu-section__toggle:focus-visible &,
+	.easel-menu-section__toggle[aria-expanded="false"] & {
 		opacity: 1;
 	}
 
-	.cnl-menu-section__toggle[aria-expanded="false"] & {
+	.easel-menu-section__toggle[aria-expanded="false"] & {
 		transform: rotate(-90deg);
 
 		body.rtl & {
@@ -193,10 +193,10 @@ $menu-section-inset: 8px;
  * A folded section's items, all but the screen on show. Only while the
  * sidebar can show its titles: expanded, or as a drawer on narrow screens.
  */
-@mixin cnl-folded-menu-items {
+@mixin easel-folded-menu-items {
 
-	[data-cnl-folded]:not(:has([aria-current="page"])),
-	[data-cnl-overflow]:not(:has([aria-current="page"])) {
+	[data-easel-folded]:not(:has([aria-current="page"])),
+	[data-easel-overflow]:not(:has([aria-current="page"])) {
 		display: none;
 	}
 }
@@ -206,7 +206,7 @@ $menu-section-inset: 8px;
  * are reads at a glance, in the strip of icons too. Pointing at an item only
  * brightens its text, so the two never look alike.
  */
-#create-not-learn-editor-app [class*="__sidebar"] [class*="__item-wrapper"] > [aria-current="page"] {
+#easel-app [class*="__sidebar"] [class*="__item-wrapper"] > [aria-current="page"] {
 	border-radius: var(--wpds-border-radius-md);
 	background: var(--wpds-color-background-interactive-neutral-weak-active);
 }
@@ -216,7 +216,7 @@ $menu-section-inset: 8px;
  * its own, when another item leads closer to it (`markOutranked()`), looks
  * like any other.
  */
-#create-not-learn-editor-app [class*="__sidebar"] [data-cnl-outranked][class*="__item-wrapper"] > [aria-current="page"] {
+#easel-app [class*="__sidebar"] [data-easel-outranked][class*="__item-wrapper"] > [aria-current="page"] {
 	background: transparent;
 	color: var(--wpds-color-foreground-interactive-neutral);
 	font-weight: inherit;
@@ -231,7 +231,7 @@ $menu-section-inset: 8px;
  * Advanced's one icon in the strip of icons (`menu-sections.jsx`). Only the
  * strip shows it; see there.
  */
-.cnl-menu-section-stand-in {
+.easel-menu-section-stand-in {
 	display: none;
 }
 
@@ -240,7 +240,7 @@ $menu-section-inset: 8px;
  * like the items, with its dots in their icons' column, and knocked back
  * like the titles.
  */
-.cnl-menu-section-more {
+.easel-menu-section-more {
 	margin-inline: $menu-section-margin;
 }
 
@@ -248,7 +248,7 @@ $menu-section-inset: 8px;
  * A little shorter than the items, as the dots are only a line of text
  * high, so the "…" reads as part of the items above rather than one more.
  */
-.components-button.cnl-menu-section-more__button {
+.components-button.easel-menu-section-more__button {
 	justify-content: flex-start;
 	width: 100%;
 	height: 28px;
@@ -262,15 +262,15 @@ $menu-section-inset: 8px;
 	}
 }
 
-body.cnl-sidebar-is-expanded #create-not-learn-editor-app {
+body.easel-sidebar-is-expanded #easel-app {
 
-	@include cnl-folded-menu-items;
+	@include easel-folded-menu-items;
 }
 
 @media (max-width: 781px) {
 
-	#create-not-learn-editor-app {
+	#easel-app {
 
-		@include cnl-folded-menu-items;
+		@include easel-folded-menu-items;
 	}
 }

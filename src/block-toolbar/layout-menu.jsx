@@ -45,33 +45,33 @@ import { ToolbarMenu } from './toolbar-menu';
 
 const LEFT = {
 	value: 'left',
-	label: __( 'Left', 'create-not-learn-editor' ),
+	label: __( 'Left', 'easel' ),
 	icon: justifyLeft,
 };
 const CENTER = {
 	value: 'center',
-	label: __( 'Center', 'create-not-learn-editor' ),
+	label: __( 'Center', 'easel' ),
 	icon: justifyCenter,
 };
 const RIGHT = {
 	value: 'right',
-	label: __( 'Right', 'create-not-learn-editor' ),
+	label: __( 'Right', 'easel' ),
 	icon: justifyRight,
 };
 
 const TOP = {
 	value: 'top',
-	label: __( 'Top', 'create-not-learn-editor' ),
+	label: __( 'Top', 'easel' ),
 	icon: justifyTop,
 };
 const MIDDLE = {
 	value: 'center',
-	label: __( 'Middle', 'create-not-learn-editor' ),
+	label: __( 'Middle', 'easel' ),
 	icon: justifyCenterVertical,
 };
 const BOTTOM = {
 	value: 'bottom',
-	label: __( 'Bottom', 'create-not-learn-editor' ),
+	label: __( 'Bottom', 'easel' ),
 	icon: justifyBottom,
 };
 
@@ -120,7 +120,7 @@ function getContentGroups( layout ) {
 		return [
 			{
 				key: 'justifyContent',
-				label: __( 'Content', 'create-not-learn-editor' ),
+				label: __( 'Content', 'easel' ),
 				options: [ LEFT, CENTER, RIGHT ],
 				fallback: 'center',
 			},
@@ -135,14 +135,14 @@ function getContentGroups( layout ) {
 		return [
 			{
 				key: 'justifyContent',
-				label: __( 'Content', 'create-not-learn-editor' ),
+				label: __( 'Content', 'easel' ),
 				options: [
 					LEFT,
 					CENTER,
 					RIGHT,
 					{
 						value: 'stretch',
-						label: __( 'Stretch', 'create-not-learn-editor' ),
+						label: __( 'Stretch', 'easel' ),
 						icon: justifyStretch,
 					},
 				],
@@ -150,14 +150,14 @@ function getContentGroups( layout ) {
 			},
 			{
 				key: 'verticalAlignment',
-				label: __( 'Vertical', 'create-not-learn-editor' ),
+				label: __( 'Vertical', 'easel' ),
 				options: [
 					TOP,
 					MIDDLE,
 					BOTTOM,
 					{
 						value: 'space-between',
-						label: __( 'Space between', 'create-not-learn-editor' ),
+						label: __( 'Space between', 'easel' ),
 						icon: justifySpaceBetweenVertical,
 					},
 				],
@@ -169,14 +169,14 @@ function getContentGroups( layout ) {
 	return [
 		{
 			key: 'justifyContent',
-			label: __( 'Content', 'create-not-learn-editor' ),
+			label: __( 'Content', 'easel' ),
 			options: [
 				LEFT,
 				CENTER,
 				RIGHT,
 				{
 					value: 'space-between',
-					label: __( 'Space between', 'create-not-learn-editor' ),
+					label: __( 'Space between', 'easel' ),
 					icon: justifySpaceBetween,
 				},
 			],
@@ -184,14 +184,14 @@ function getContentGroups( layout ) {
 		},
 		{
 			key: 'verticalAlignment',
-			label: __( 'Vertical', 'create-not-learn-editor' ),
+			label: __( 'Vertical', 'easel' ),
 			options: [
 				TOP,
 				MIDDLE,
 				BOTTOM,
 				{
 					value: 'stretch',
-					label: __( 'Stretch', 'create-not-learn-editor' ),
+					label: __( 'Stretch', 'easel' ),
 					icon: justifyStretchVertical,
 				},
 			],
@@ -247,11 +247,11 @@ export function AddBlockButton( { clientId, title, text = null } ) {
 			position="bottom center"
 			renderToggle={ ( { onToggle, disabled, isOpen } ) => (
 				<ToolbarButton
-					className="cnl-block-toolbar__keep"
+					className="easel-block-toolbar__keep"
 					icon={ plus }
 					label={ sprintf(
 						/* translators: %s: the container block's name, like Group. */
-						__( 'Add block to %s', 'create-not-learn-editor' ),
+						__( 'Add block to %s', 'easel' ),
 						title
 					) }
 					onClick={ onToggle }
@@ -309,17 +309,14 @@ export function ContainerControls( {
 			{ ( showWidths || contentGroups.length > 0 ) && (
 				<ToolbarMenu
 					buttonProps={ {
-						className: 'cnl-block-layout__toggle',
-						children: __( 'Layout', 'create-not-learn-editor' ),
+						className: 'easel-block-layout__toggle',
+						children: __( 'Layout', 'easel' ),
 					} }
-					popupClassName="cnl-block-layout"
+					popupClassName="easel-block-layout"
 				>
 					{ showWidths && (
 						<ChoiceGroup
-							label={ __(
-								'Block width',
-								'create-not-learn-editor'
-							) }
+							label={ __( 'Block width', 'easel' ) }
 							options={ widths }
 							value={ attributes.align ?? NONE }
 							onChange={ ( value ) =>

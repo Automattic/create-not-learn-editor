@@ -1,44 +1,46 @@
 <img src=".wordpress-org/icon.svg" alt="" width="72" height="72">
 
-# Create Not Learn Editor
+# Easel
 
-[![CI](https://github.com/Automattic/create-not-learn-editor/actions/workflows/ci.yml/badge.svg?branch=trunk)](https://github.com/Automattic/create-not-learn-editor/actions/workflows/ci.yml)
+**Create, not learn.**
 
-Create Not Learn is an experimental WordPress plugin that reimagines the Site Editor around what people want to do, not how WordPress works. The goal is simple. Someone who has never used WordPress should be able to set up their site without needing any help.
+[![CI](https://github.com/Automattic/easel/actions/workflows/ci.yml/badge.svg?branch=trunk)](https://github.com/Automattic/easel/actions/workflows/ci.yml)
+
+Easel is an experimental WordPress plugin that reimagines the Site Editor around what people want to do, not how WordPress works. The goal is simple. Someone who has never used WordPress should be able to set up their site without needing any help.
 
 It looks like WordPress and behaves like WordPress, because it's built from the same packages and APIs as the editor in Core. It's a place to try bigger ideas than Core can take on today and test them with real people, so the ones that work can be proposed back to Core.
 
 > [!WARNING]
-> Create Not Learn Editor is experimental software. Don't install it on a production website. It changes often, may break without notice and hasn't been through the reviews a released plugin would get. Try it in the Playground demos below, or on a local or staging site you don't mind losing.
+> Easel is experimental software. Don't install it on a production website. It changes often, may break without notice and hasn't been through the reviews a released plugin would get. Try it in the Playground demos below, or on a local or staging site you don't mind losing.
 
 ## Try it yourself
 
-[![Try the demo in WordPress Playground](https://img.shields.io/badge/Try_the_demo-WordPress_Playground-3858e9?style=for-the-badge&logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/refs/tags/playground-latest/blueprint.json) [![Try it on a blank site in WordPress Playground](https://img.shields.io/badge/Try_a_blank_site-WordPress_Playground-3858e9?style=for-the-badge&logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/refs/tags/playground-latest/blueprint-blank.json)
+[![Try the demo in WordPress Playground](https://img.shields.io/badge/Try_the_demo-WordPress_Playground-3858e9?style=for-the-badge&logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/refs/tags/playground-latest/blueprint.json) [![Try it on a blank site in WordPress Playground](https://img.shields.io/badge/Try_a_blank_site-WordPress_Playground-3858e9?style=for-the-badge&logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/refs/tags/playground-latest/blueprint-blank.json)
 
-![The Create Not Learn editor, with the Create your site checklist beside a live preview of the Fernhouse demo site](.wordpress-org/screenshot-1.jpg)
+![The Easel editor, with the Create your site checklist beside a live preview of the Fernhouse demo site](.wordpress-org/screenshot-1.jpg)
 
 ### Other demos
 
 Each demo runs the latest release in your browser, with nothing to install.
 
-- [Blank website](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/refs/tags/playground-latest/blueprint-blank.json) - default theme, no content
-- [Out of the box with Ipsum](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/refs/tags/playground-latest/blueprint-ipsum.json) - a fresh site on [Ipsum](https://github.com/WordPress/ipsum), the proposed new default theme, with only its demo posts added, in the Writing workspace. It runs the WordPress beta, which Ipsum needs
-- [E-commerce site](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/refs/tags/playground-latest/blueprint-shop.json) - may take a minute or two longer to load
-- [Driven by an AI agent](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/refs/tags/playground-latest/blueprint-ai.json) - opens in the Agent workspace, for an agent to drive through WebMCP ([how to connect one](docs/webmcp.md#trying-it-in-playground))
+- [Blank website](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/refs/tags/playground-latest/blueprint-blank.json) - default theme, no content
+- [Out of the box with Ipsum](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/refs/tags/playground-latest/blueprint-ipsum.json) - a fresh site on [Ipsum](https://github.com/WordPress/ipsum), the proposed new default theme, with only its demo posts added, in the Writing workspace. It runs the WordPress beta, which Ipsum needs
+- [E-commerce site](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/refs/tags/playground-latest/blueprint-shop.json) - may take a minute or two longer to load
+- [Driven by an AI agent](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/refs/tags/playground-latest/blueprint-ai.json) - opens in the Agent workspace, for an agent to drive through WebMCP ([how to connect one](docs/webmcp.md#trying-it-in-playground))
 - Workspace demos
-  - [Writing](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/refs/tags/playground-latest/blueprint.json&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Dcreate-not-learn-editor%26workspace%3Dwriting)
-  - [Builder](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/refs/tags/playground-latest/blueprint.json&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Dcreate-not-learn-editor%26workspace%3Dbuilder)
-  - [Selling](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/refs/tags/playground-latest/blueprint-shop.json&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Dcreate-not-learn-editor%26workspace%3Dselling)
+  - [Writing](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/refs/tags/playground-latest/blueprint.json&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Deasel%26workspace%3Dwriting)
+  - [Builder](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/refs/tags/playground-latest/blueprint.json&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Deasel%26workspace%3Dbuilder)
+  - [Selling](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/refs/tags/playground-latest/blueprint-shop.json&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Deasel%26workspace%3Dselling)
 
 ### Bleeding edge
 
 These follow trunk and update with every merge, so expect the odd breakage.
 
-- [Demo site](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/trunk/demos/blueprint.json)
-- [Blank website](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/trunk/demos/blueprint-blank.json)
-- [E-commerce site](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/create-not-learn-editor/trunk/demos/blueprint-shop.json)
+- [Demo site](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/trunk/demos/blueprint.json)
+- [Blank website](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/trunk/demos/blueprint-blank.json)
+- [E-commerce site](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/trunk/demos/blueprint-shop.json)
 
-To install it on a test site, use the zip from the [latest release](https://github.com/Automattic/create-not-learn-editor/releases/latest). It needs WordPress 7.0, PHP 7.4 and Gutenberg 24.0.0 or newer.
+To install it on a test site, use the zip from the [latest release](https://github.com/Automattic/easel/releases/latest). It needs WordPress 7.0, PHP 7.4 and Gutenberg 24.0.0 or newer.
 
 ## What problems is it trying to solve?
 
@@ -155,10 +157,10 @@ The editor already has an Agent workspace and tools for an agent in the browser 
 
 ## Translations
 
-The editor's strings are in its own text domain, `create-not-learn-editor`, in PHP and JavaScript alike, so it can be translated like any other plugin. Translations come as a language pack, made from the built plugin with WP-CLI: `wp i18n make-pot` collects the strings and `wp i18n make-json` writes the files the editor's script modules load. Until a string has a translation of its own, the editor uses WordPress's translation of the same words, if it has one. [CONTRIBUTING.md](CONTRIBUTING.md#translations) has the details.
+The editor's strings are in its own text domain, `easel`, in PHP and JavaScript alike, so it can be translated like any other plugin. Translations come as a language pack, made from the built plugin with WP-CLI: `wp i18n make-pot` collects the strings and `wp i18n make-json` writes the files the editor's script modules load. Until a string has a translation of its own, the editor uses WordPress's translation of the same words, if it has one. [CONTRIBUTING.md](CONTRIBUTING.md#translations) has the details.
 
 ## Contributing
 
-Ideas, bug reports and pull requests are all welcome. If something worked for you, didn't work, or you think something's missing, [open an issue](https://github.com/Automattic/create-not-learn-editor/issues).
+Ideas, bug reports and pull requests are all welcome. If something worked for you, didn't work, or you think something's missing, [open an issue](https://github.com/Automattic/easel/issues).
 
 To work on the code, start with [CONTRIBUTING.md](CONTRIBUTING.md). It covers setting up a development copy, building and checking your changes, and links to the [docs](docs/) on how the editor works.

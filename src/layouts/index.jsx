@@ -80,7 +80,7 @@ function withLayoutWireframe( BlockEdit ) {
 export function registerLayoutWireframes() {
 	addFilter(
 		'editor.BlockEdit',
-		'create-not-learn-editor/layout-wireframes',
+		'easel/layout-wireframes',
 		withLayoutWireframe
 	);
 }

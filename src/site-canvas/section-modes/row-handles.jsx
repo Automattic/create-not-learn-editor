@@ -204,15 +204,15 @@ export function RowHandles( {
 			return (
 				pointed?.rowId === row.clientId && (
 					<div
-						className="cnl-section-modes__row-outline"
+						className="easel-section-modes__row-outline"
 						key={ row.clientId }
 						style={ rowBox }
 					>
 						<span
 							aria-hidden
-							className="cnl-section-modes__row-tag"
+							className="easel-section-modes__row-tag"
 						>
-							{ __( 'Cards', 'create-not-learn-editor' ) }
+							{ __( 'Cards', 'easel' ) }
 						</span>
 					</div>
 				)
@@ -235,34 +235,31 @@ export function RowHandles( {
 		return (
 			<div key={ row.clientId } { ...holdHover }>
 				<div
-					className="cnl-section-modes__row-outline is-open"
+					className="easel-section-modes__row-outline is-open"
 					style={ rowBox }
 				>
-					<span aria-hidden className="cnl-section-modes__row-tag">
-						{ __( 'Cards', 'create-not-learn-editor' ) }
+					<span aria-hidden className="easel-section-modes__row-tag">
+						{ __( 'Cards', 'easel' ) }
 					</span>
 				</div>
 				{ row.canAdd && gap && (
 					<button
-						className="cnl-section-modes__row-cell"
+						className="easel-section-modes__row-cell"
 						onClick={ () => onAdd( row.clientId ) }
 						onPointerEnter={ () => setPointed( null ) }
 						style={ gap }
 						type="button"
 					>
-						<span className="cnl-section-modes__row-cell-label">
-							{ __( 'Add card', 'create-not-learn-editor' ) }
+						<span className="easel-section-modes__row-cell-label">
+							{ __( 'Add card', 'easel' ) }
 						</span>
 					</button>
 				) }
 				{ canAddBeside && ! gap && (
 					<Button
-						className="cnl-section-modes__row-add"
+						className="easel-section-modes__row-add"
 						icon={ plusIcon }
-						label={ __(
-							'Add another card',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'Add another card', 'easel' ) }
 						onClick={ () =>
 							onAdd( row.clientId, undefined, {
 								grow: isOneLine,
@@ -276,12 +273,9 @@ export function RowHandles( {
 				) }
 				{ row.canRemove && pointedBox && (
 					<Button
-						className="cnl-section-modes__row-remove"
+						className="easel-section-modes__row-remove"
 						icon={ removeIcon }
-						label={ __(
-							'Remove this item',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'Remove this item', 'easel' ) }
 						onClick={ () => {
 							setPointed( null );
 							onRemove( row.clientId, pointedIndex );
@@ -306,16 +300,13 @@ export function RowHandles( {
 				) }
 				{ pointedBox && (
 					<div
-						className="cnl-section-modes__row-item"
+						className="easel-section-modes__row-item"
 						style={ pointedBox }
 					/>
 				) }
 				<div
-					aria-label={ __(
-						'Items per row',
-						'create-not-learn-editor'
-					) }
-					className="cnl-section-modes__per-row"
+					aria-label={ __( 'Items per row', 'easel' ) }
+					className="easel-section-modes__per-row"
 					onPointerEnter={ () => setPointed( null ) }
 					role="group"
 					style={ {
@@ -325,18 +316,18 @@ export function RowHandles( {
 				>
 					<span
 						aria-hidden
-						className="cnl-section-modes__per-row-label"
+						className="easel-section-modes__per-row-label"
 					>
-						{ __( 'Per row', 'create-not-learn-editor' ) }
+						{ __( 'Per row', 'easel' ) }
 					</span>
 					{ row.perRowOptions.map( ( count ) => (
 						<Button
 							aria-pressed={ count === row.perRow }
-							className="cnl-section-modes__per-row-option"
+							className="easel-section-modes__per-row-option"
 							key={ count }
 							label={ sprintf(
 								/* translators: %d: how many items sit side by side. */
-								__( '%d per row', 'create-not-learn-editor' ),
+								__( '%d per row', 'easel' ),
 								count
 							) }
 							onClick={ () =>

@@ -1,1 +1,1 @@
-{ "route": { "path": "/navigation/edit/$id", "page": "create-not-learn-editor" } }
+{ "route": { "path": "/navigation/edit/$id", "page": "easel" } }

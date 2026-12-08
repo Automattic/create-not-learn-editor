@@ -37,7 +37,10 @@ test.describe( 'Unsaved changes in the preview', () => {
 
 		const preview = page.locator( 'iframe[title="Site preview"]' );
 
-		await expect( preview ).toHaveAttribute( 'src', /cnl-editor-changes=/ );
+		await expect( preview ).toHaveAttribute(
+			'src',
+			/easel-editor-changes=/
+		);
 		await expect(
 			preview.contentFrame().getByText( title ).first()
 		).toBeVisible( { timeout: 15000 } );
@@ -52,7 +55,7 @@ test.describe( 'Unsaved changes in the preview', () => {
 		expect( saved.title ).toBe( original.title );
 
 		// Without the editor's session, the page is the saved one.
-		const response = await page.request.get( '/?cnl-editor-preview=1' );
+		const response = await page.request.get( '/?easel-editor-preview=1' );
 		expect( await response.text() ).not.toContain( title );
 	} );
 } );

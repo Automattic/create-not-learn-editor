@@ -109,7 +109,7 @@ function DesignCarousel( {
 	prevLabel,
 	Preview,
 } ) {
-	const id = `cnl-inline-section-picker-${ useId().replace( /:/g, '' ) }`;
+	const id = `easel-inline-section-picker-${ useId().replace( /:/g, '' ) }`;
 	const trackRef = useRef();
 	const [ edges, setEdges ] = useState( { isAtEnd: false, isAtStart: true } );
 	const rtl = isRTL();
@@ -229,11 +229,11 @@ function DesignCarousel( {
 	return (
 		<section
 			aria-labelledby={ id }
-			className="cnl-inline-section-picker__row"
+			className="easel-inline-section-picker__row"
 		>
 			<GroupHeading description={ description } id={ id } label={ label }>
 				{ ! ( edges.isAtStart && edges.isAtEnd ) && (
-					<div className="cnl-inline-section-picker__arrows">
+					<div className="easel-inline-section-picker__arrows">
 						<Button
 							accessibleWhenDisabled
 							disabled={ edges.isAtStart }
@@ -254,7 +254,7 @@ function DesignCarousel( {
 				) }
 			</GroupHeading>
 			<ul
-				className="cnl-inline-section-picker__track"
+				className="easel-inline-section-picker__track"
 				onScroll={ measure }
 				ref={ trackRef }
 				role="list"
@@ -303,17 +303,17 @@ export function InlineSectionPicker( {
 
 	return (
 		<div
-			aria-label={ __( 'Add a section', 'create-not-learn-editor' ) }
-			className="cnl-inline-section-picker"
+			aria-label={ __( 'Add a section', 'easel' ) }
+			className="easel-inline-section-picker"
 			ref={ ref }
 			role="region"
 			tabIndex={ -1 }
 		>
-			<div className="cnl-inline-section-picker__header">
-				<span className="cnl-inline-section-picker__title">
-					{ __( 'Add a section', 'create-not-learn-editor' ) }
+			<div className="easel-inline-section-picker__header">
+				<span className="easel-inline-section-picker__title">
+					{ __( 'Add a section', 'easel' ) }
 				</span>
-				<div className="cnl-inline-section-picker__actions">
+				<div className="easel-inline-section-picker__actions">
 					<Button
 						__next40pxDefaultSize
 						icon={ arrowRightIcon }
@@ -321,12 +321,12 @@ export function InlineSectionPicker( {
 						onClick={ onViewAll }
 						variant="primary"
 					>
-						{ __( 'View all sections', 'create-not-learn-editor' ) }
+						{ __( 'View all sections', 'easel' ) }
 					</Button>
 					<Button
 						__next40pxDefaultSize
 						icon={ closeIcon }
-						label={ __( 'Close', 'create-not-learn-editor' ) }
+						label={ __( 'Close', 'easel' ) }
 						onClick={ onClose }
 					/>
 				</div>
@@ -335,12 +335,12 @@ export function InlineSectionPicker( {
 				[ 0, 1 ].map( ( row ) => (
 					<div
 						aria-hidden
-						className="cnl-inline-section-picker__track"
+						className="easel-inline-section-picker__track"
 						key={ row }
 					>
 						{ [ 0, 1, 2, 3 ].map( ( key ) => (
 							<Skeleton
-								className="cnl-section-picker__skeleton"
+								className="easel-section-picker__skeleton"
 								key={ key }
 							/>
 						) ) }
@@ -350,19 +350,13 @@ export function InlineSectionPicker( {
 				<DesignCarousel
 					description={ __(
 						'Predesigned sections you can customize',
-						'create-not-learn-editor'
+						'easel'
 					) }
-					label={ __( 'Designs', 'create-not-learn-editor' ) }
-					nextLabel={ __(
-						'More designs',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Designs', 'easel' ) }
+					nextLabel={ __( 'More designs', 'easel' ) }
 					onPick={ onPick }
 					patterns={ designs }
-					prevLabel={ __(
-						'Previous designs',
-						'create-not-learn-editor'
-					) }
+					prevLabel={ __( 'Previous designs', 'easel' ) }
 					Preview={ Preview }
 				/>
 			) }
@@ -370,35 +364,29 @@ export function InlineSectionPicker( {
 				<DesignCarousel
 					description={ __(
 						'Starting points to fill with your content',
-						'create-not-learn-editor'
+						'easel'
 					) }
-					label={ __( 'Templates', 'create-not-learn-editor' ) }
-					nextLabel={ __(
-						'More templates',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Templates', 'easel' ) }
+					nextLabel={ __( 'More templates', 'easel' ) }
 					onPick={ onPick }
 					patterns={ templates }
-					prevLabel={ __(
-						'Previous templates',
-						'create-not-learn-editor'
-					) }
+					prevLabel={ __( 'Previous templates', 'easel' ) }
 					Preview={ Preview }
 				/>
 			) }
 			<button
-				className="cnl-inline-section-picker__blank"
+				className="easel-inline-section-picker__blank"
 				onClick={ onStartBlank }
 				type="button"
 			>
 				<Icon icon={ plusIcon } size={ 20 } />
-				<span className="cnl-inline-section-picker__blank-label">
-					{ __( 'Start blank', 'create-not-learn-editor' ) }
+				<span className="easel-inline-section-picker__blank-label">
+					{ __( 'Start blank', 'easel' ) }
 				</span>
-				<span className="cnl-inline-section-picker__blank-description">
+				<span className="easel-inline-section-picker__blank-description">
 					{ __(
 						'An empty section to build however you like',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</span>
 			</button>

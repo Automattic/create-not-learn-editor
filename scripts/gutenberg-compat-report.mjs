@@ -91,7 +91,7 @@ const STEP_NAMES = {
  */
 export function formatReport( { name, version, runUrl, steps, failures } ) {
 	const lines = [
-		`${ name } fails Create Not Learn's compatibility checks.`,
+		`${ name } fails Easel's compatibility checks.`,
 		'',
 		`- Run: ${ runUrl }`,
 		`- Gutenberg: \`${ version }\``,

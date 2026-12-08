@@ -9,7 +9,7 @@
  * clear of the section's tab.
  *
  * Each block is marked as a change with the words for its badge, which the
- * canvas's styles (`cnl_editor_get_change_flash_css()`) turn into an orange
+ * canvas's styles (`easel_editor_get_change_flash_css()`) turn into an orange
  * outline, tint and badge that fade away. Core's `flashBlock` isn't used, as
  * it keeps one block highlighted at a time, and a batch of changes shows all
  * of its blocks at once.
@@ -29,9 +29,9 @@ import { dispatch, select } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
 const FLASH_MS = 3000;
-const CHANGE_ATTRIBUTE = 'data-cnl-change';
-// How long the fade in `cnl_editor_get_change_flash_css()` takes.
-const DURATION_PROPERTY = '--cnl-change-duration';
+const CHANGE_ATTRIBUTE = 'data-easel-change';
+// How long the fade in `easel_editor_get_change_flash_css()` takes.
+const DURATION_PROPERTY = '--easel-change-duration';
 // Room left above the changes when they are too tall to show whole.
 const SCROLL_MARGIN = 48;
 
@@ -98,10 +98,7 @@ function mark( element, clientId, duration ) {
 	// Marked again before the last flash ended: start its fade over.
 	element.removeAttribute( CHANGE_ATTRIBUTE );
 	void element.offsetWidth;
-	element.setAttribute(
-		CHANGE_ATTRIBUTE,
-		__( 'Updated by agent', 'create-not-learn-editor' )
-	);
+	element.setAttribute( CHANGE_ATTRIBUTE, __( 'Updated by agent', 'easel' ) );
 	element.style.setProperty( DURATION_PROPERTY, `${ duration }ms` );
 
 	window.clearTimeout( timers.get( clientId ) );

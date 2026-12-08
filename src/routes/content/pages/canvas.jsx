@@ -180,7 +180,7 @@ function EditLayoutItem( { isHomepage, onClose, pageId } ) {
 				setCanvasMode( MODE_EDIT );
 			} }
 		>
-			{ __( 'Edit layout', 'create-not-learn-editor' ) }
+			{ __( 'Edit layout', 'easel' ) }
 		</MenuItem>
 	);
 }
@@ -208,11 +208,11 @@ function PageOptions( { isHomepage, link, pageId } ) {
 	return (
 		<>
 			<Dropdown
-				className="cnl-editor-homepage-options"
-				contentClassName="cnl-editor-homepage-options__content"
+				className="easel-editor-homepage-options"
+				contentClassName="easel-editor-homepage-options__content"
 				popoverProps={ { placement: 'bottom' } }
 				renderContent={ ( { onClose } ) => (
-					<MenuGroup className="cnl-editor-homepage-options__menu">
+					<MenuGroup className="easel-editor-homepage-options__menu">
 						{ canRename && (
 							<MenuItem
 								icon={ pencilIcon }
@@ -221,7 +221,7 @@ function PageOptions( { isHomepage, link, pageId } ) {
 									setIsRenaming( true );
 								} }
 							>
-								{ __( 'Rename', 'create-not-learn-editor' ) }
+								{ __( 'Rename', 'easel' ) }
 							</MenuItem>
 						) }
 						{ pageId > 0 && (
@@ -243,10 +243,7 @@ function PageOptions( { isHomepage, link, pageId } ) {
 									);
 								} }
 							>
-								{ __(
-									'View on your site',
-									'create-not-learn-editor'
-								) }
+								{ __( 'View on your site', 'easel' ) }
 							</MenuItem>
 						) }
 						{ link && (
@@ -258,17 +255,14 @@ function PageOptions( { isHomepage, link, pageId } ) {
 										link
 									);
 									createSuccessNotice(
-										__(
-											'Link copied.',
-											'create-not-learn-editor'
-										),
+										__( 'Link copied.', 'easel' ),
 										{
 											type: 'snackbar',
 										}
 									);
 								} }
 							>
-								{ __( 'Copy link', 'create-not-learn-editor' ) }
+								{ __( 'Copy link', 'easel' ) }
 							</MenuItem>
 						) }
 					</MenuGroup>
@@ -276,12 +270,9 @@ function PageOptions( { isHomepage, link, pageId } ) {
 				renderToggle={ ( { isOpen, onToggle } ) => (
 					<Button
 						aria-expanded={ isOpen }
-						className="cnl-editor-homepage-options__toggle"
+						className="easel-editor-homepage-options__toggle"
 						icon={ moreHorizontalIcon }
-						label={ __(
-							'Page options',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'Page options', 'easel' ) }
 						onClick={ onToggle }
 						showTooltip
 						size="compact"
@@ -300,19 +291,16 @@ function PageOptions( { isHomepage, link, pageId } ) {
 
 function CanvasEmptyState() {
 	return (
-		<section className="cnl-pages-canvas cnl-pages-canvas--empty">
+		<section className="easel-pages-canvas easel-pages-canvas--empty">
 			<EmptyState.Root>
 				<EmptyState.Icon icon={ pageIcon } />
 				<EmptyState.Title>
-					{ __(
-						'Your page will show here',
-						'create-not-learn-editor'
-					) }
+					{ __( 'Your page will show here', 'easel' ) }
 				</EmptyState.Title>
 				<EmptyState.Description>
 					{ __(
 						'Add a page and you will see it take shape as you work.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</EmptyState.Description>
 			</EmptyState.Root>
@@ -363,7 +351,7 @@ function PageDocument( { homepage, page } ) {
 
 	if ( homepage ) {
 		link = settings.homeUrl;
-		heading = __( 'Homepage', 'create-not-learn-editor' );
+		heading = __( 'Homepage', 'easel' );
 		const { badge, summary } = getHomepageSummary( homepage );
 
 		// What it shows. It is live unless it shows a page that isn't.
@@ -375,7 +363,7 @@ function PageDocument( { homepage, page } ) {
 	}
 
 	return (
-		<div className="cnl-editor-homepage-document">
+		<div className="easel-editor-homepage-document">
 			<PageSwitcher
 				meta={ meta }
 				pageId={ homepage ? homepage.page?.id : page?.id }
@@ -441,7 +429,7 @@ function useLatestPostsLayout( { templateId, isEditing } ) {
 				content: indexContent,
 				slug: 'home',
 				status: 'publish',
-				title: __( 'Blog Home', 'create-not-learn-editor' ),
+				title: __( 'Blog Home', 'easel' ),
 			},
 			{ throwOnError: true }
 		)
@@ -619,7 +607,7 @@ function PagesCanvas() {
 	return (
 		<SiteCanvas
 			canvas={ canvas }
-			className={ `cnl-pages-canvas${ drilled ? ' is-drilled' : '' }` }
+			className={ `easel-pages-canvas${ drilled ? ' is-drilled' : '' }` }
 			document={
 				<PageDocument
 					homepage={ isHomepage ? homepage : null }

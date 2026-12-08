@@ -153,7 +153,7 @@ export default function PostKindSketch( { name, isTall } ) {
 	return (
 		<svg
 			aria-hidden
-			className="cnl-post-kinds__sketch"
+			className="easel-post-kinds__sketch"
 			focusable="false"
 			preserveAspectRatio="xMidYMid meet"
 			viewBox={ isTall ? '0 0 120 136' : '0 0 120 76' }

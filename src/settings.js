@@ -1,6 +1,6 @@
-export const settings = window.createNotLearnEditor || {};
+export const settings = window.easel || {};
 
-export const namespace = settings.restNamespace || 'create-not-learn-editor/v1';
+export const namespace = settings.restNamespace || 'easel/v1';
 
 export function getPostTypes() {
 	return settings.postTypes || [];

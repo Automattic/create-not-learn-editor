@@ -208,17 +208,17 @@ export function getLayoutOutline( content, { resolvePattern } = {} ) {
 function getItemLabel( item ) {
 	switch ( item.kind ) {
 		case 'header':
-			return __( 'Header', 'create-not-learn-editor' );
+			return __( 'Header', 'easel' );
 		case 'footer':
-			return __( 'Footer', 'create-not-learn-editor' );
+			return __( 'Footer', 'easel' );
 		case 'title':
-			return __( 'Title', 'create-not-learn-editor' );
+			return __( 'Title', 'easel' );
 		case 'image':
-			return __( 'Featured image', 'create-not-learn-editor' );
+			return __( 'Featured image', 'easel' );
 		case 'comments':
-			return __( 'Comments', 'create-not-learn-editor' );
+			return __( 'Comments', 'easel' );
 		case 'posts':
-			return __( 'Posts', 'create-not-learn-editor' );
+			return __( 'Posts', 'easel' );
 	}
 
 	return null;
@@ -234,11 +234,8 @@ function getItemLabel( item ) {
 export function getLayoutDescription( outline ) {
 	const labels = [
 		...outline.before.map( getItemLabel ),
-		outline.hasContent &&
-			__( 'The page’s sections', 'create-not-learn-editor' ),
-		outline.hasContent &&
-			outline.sidebar &&
-			__( 'Sidebar', 'create-not-learn-editor' ),
+		outline.hasContent && __( 'The page’s sections', 'easel' ),
+		outline.hasContent && outline.sidebar && __( 'Sidebar', 'easel' ),
 		...outline.after.map( getItemLabel ),
 	].filter( Boolean );
 	const description = labels.join( ', ' );
@@ -247,10 +244,7 @@ export function getLayoutDescription( outline ) {
 		return description;
 	}
 
-	const missing = __(
-		'Doesn’t show the page’s sections',
-		'create-not-learn-editor'
-	);
+	const missing = __( 'Doesn’t show the page’s sections', 'easel' );
 
 	return description ? `${ description }. ${ missing }` : missing;
 }

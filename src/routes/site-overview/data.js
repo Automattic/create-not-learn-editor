@@ -11,7 +11,7 @@ import { useNavigate, useSearch } from '@wordpress/route';
  * Internal dependencies
  */
 import { getPostType, namespace } from '../../settings';
-import { cnlEditorStore } from '../../records';
+import { easelEditorStore } from '../../records';
 import { templateMatchesPostType } from '../content/helpers';
 import {
 	__,
@@ -36,7 +36,7 @@ const PAGES_PATH = '/types/page/list/all';
  */
 export function useSiteOverview() {
 	return useSelect( ( select ) => {
-		const store = select( cnlEditorStore );
+		const store = select( easelEditorStore );
 
 		return {
 			error: store.getSiteOverviewError(),
@@ -85,13 +85,13 @@ export function useSelectedNode() {
 export function getNodeKindLabel( node ) {
 	switch ( node?.kind ) {
 		case 'home':
-			return __( 'Homepage', 'create-not-learn-editor' );
+			return __( 'Homepage', 'easel' );
 		case 'collection':
-			return __( 'Collection', 'create-not-learn-editor' );
+			return __( 'Collection', 'easel' );
 		case 'single':
-			return __( 'Single', 'create-not-learn-editor' );
+			return __( 'Single', 'easel' );
 		default:
-			return __( 'Page', 'create-not-learn-editor' );
+			return __( 'Page', 'easel' );
 	}
 }
 
@@ -140,7 +140,7 @@ export function getItemCountLabel( count, group ) {
 
 	return sprintf(
 		/* translators: 1: Number of items. 2: Content type label, e.g. "posts". */
-		__( '%1$d %2$s', 'create-not-learn-editor' ),
+		__( '%1$d %2$s', 'easel' ),
 		count,
 		( count === 1 ? group.singular : group.label ).toLowerCase()
 	);

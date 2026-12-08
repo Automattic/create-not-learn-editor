@@ -2,7 +2,7 @@ const fs = require( 'node:fs/promises' );
 const path = require( 'node:path' );
 const { expect } = require( '@playwright/test' );
 
-const EDITOR_PATH = '/wp-admin/admin.php?page=create-not-learn-editor';
+const EDITOR_PATH = '/wp-admin/admin.php?page=easel';
 const PARITY_SCREENSHOTS_DIR = path.join( process.cwd(), '.context' );
 
 /**
@@ -84,7 +84,7 @@ async function openSidebarLink( page, name ) {
  * @return {import('@playwright/test').Locator} The panel.
  */
 function getStage( page ) {
-	return page.locator( '.cnl-editor-stage' );
+	return page.locator( '.easel-editor-stage' );
 }
 
 /**
@@ -107,7 +107,7 @@ async function openPageLayouts( page ) {
  * @return {import('@playwright/test').Locator} The page's item.
  */
 function getPageItem( page, title ) {
-	const list = getStage( page ).locator( '.cnl-pages-list-view' );
+	const list = getStage( page ).locator( '.easel-pages-list-view' );
 
 	return list
 		.getByRole( 'link', { name: title, exact: true } )
@@ -148,7 +148,7 @@ const CANVAS_MODES = [ 'Browse', 'Edit', 'Compose' ];
  * @return {import('@playwright/test').Locator} The button.
  */
 function getEditButton( page ) {
-	return page.locator( '.cnl-site-canvas__edit' );
+	return page.locator( '.easel-site-canvas__edit' );
 }
 
 /**
@@ -159,7 +159,7 @@ function getEditButton( page ) {
  * @return {import('@playwright/test').Locator} The button.
  */
 function getExitButton( page ) {
-	return page.locator( '.cnl-site-canvas__exit' );
+	return page.locator( '.easel-site-canvas__exit' );
 }
 
 /**
@@ -171,7 +171,7 @@ function getExitButton( page ) {
  * @return {Promise<import('@playwright/test').Locator>} The open menu.
  */
 async function openViewMenu( page ) {
-	const toggle = page.locator( '.cnl-site-canvas__view-menu-toggle' );
+	const toggle = page.locator( '.easel-site-canvas__view-menu-toggle' );
 
 	if ( ( await toggle.getAttribute( 'aria-expanded' ) ) !== 'true' ) {
 		await toggle.click();
@@ -191,7 +191,7 @@ async function openViewMenu( page ) {
  * @param {import('@playwright/test').Page} page
  */
 async function closeViewMenu( page ) {
-	const toggle = page.locator( '.cnl-site-canvas__view-menu-toggle' );
+	const toggle = page.locator( '.easel-site-canvas__view-menu-toggle' );
 
 	if ( ( await toggle.getAttribute( 'aria-expanded' ) ) === 'true' ) {
 		await toggle.click();
@@ -207,7 +207,7 @@ async function closeViewMenu( page ) {
  * @return {import('@playwright/test').Locator} The button.
  */
 function getZoomOutToggle( page ) {
-	return page.locator( '.cnl-site-canvas__zoom-out-toggle' );
+	return page.locator( '.easel-site-canvas__zoom-out-toggle' );
 }
 
 /**
@@ -220,7 +220,7 @@ function getZoomOutToggle( page ) {
 async function getCanvasMode( page ) {
 	const className =
 		( await page
-			.locator( '.cnl-site-canvas' )
+			.locator( '.easel-site-canvas' )
 			.first()
 			.getAttribute( 'class' ) ) || '';
 	const mode = className.match( /\bis-(browse|edit|compose)\b/ )?.[ 1 ];
@@ -274,7 +274,7 @@ async function pickCanvasMode( page, mode ) {
  * @return {import('@playwright/test').Locator} The editor's frame element.
  */
 function getCanvasEditor( page ) {
-	return page.locator( '.cnl-site-canvas iframe[name="editor-canvas"]' );
+	return page.locator( '.easel-site-canvas iframe[name="editor-canvas"]' );
 }
 
 /**
@@ -293,7 +293,7 @@ async function expectCanvasMode( page, mode ) {
 		await expect( getSitePreview( page ) ).toBeVisible();
 		// The canvas only follows pages it has seen finish loading.
 		await expect(
-			page.locator( '.cnl-editor-preview-canvas__spinner' )
+			page.locator( '.easel-editor-preview-canvas__spinner' )
 		).toHaveCount( 0, { timeout: 15000 } );
 		return;
 	}
@@ -341,24 +341,24 @@ async function pickSectionMode( page, target, mode ) {
 	 * is still settling, the browser can move a neighbour under the pointer.
 	 */
 	await expect( async () => {
-		const done = page.locator( '.cnl-section-modes__done' );
+		const done = page.locator( '.easel-section-modes__done' );
 
 		if ( await done.count() ) {
 			await done.first().click();
 		}
 
 		// Edit design has no Done: Escape steps out, a level at a time.
-		while ( await page.locator( '.cnl-section-modes__design' ).count() ) {
+		while ( await page.locator( '.easel-section-modes__design' ).count() ) {
 			await page.keyboard.press( 'Escape' );
 		}
 
 		await pointAtSection( page, target, { timeout: 1000 } );
 		await page
-			.locator( '.cnl-section-modes__bar' )
+			.locator( '.easel-section-modes__bar' )
 			.getByRole( 'button', { name: mode, exact: true } )
 			.click( { timeout: 2000 } );
 		expect(
-			await isWithin( page, target, '.cnl-section-modes__outline' )
+			await isWithin( page, target, '.easel-section-modes__outline' )
 		).toBe( true );
 	} ).toPass( { timeout: 20000 } );
 }
@@ -373,7 +373,7 @@ async function pickSectionMode( page, target, mode ) {
  *                                                    in the canvas.
  */
 async function clickIntoSection( page, target ) {
-	const layer = page.locator( '.cnl-section-modes' );
+	const layer = page.locator( '.easel-section-modes' );
 
 	await pointAtSection( page, target );
 	await expect( async () => {
@@ -433,11 +433,11 @@ async function pointAtSection( page, target, { timeout = 15000 } = {} ) {
 	await expect( async () => {
 		await page.mouse.move( 0, 0 );
 		await target.hover( { force: true } );
-		await expect( page.locator( '.cnl-section-modes__tint' ) ).toBeVisible(
-			{ timeout: 1000 }
-		);
+		await expect(
+			page.locator( '.easel-section-modes__tint' )
+		).toBeVisible( { timeout: 1000 } );
 		expect(
-			await isWithin( page, target, '.cnl-section-modes__tint' )
+			await isWithin( page, target, '.easel-section-modes__tint' )
 		).toBe( true );
 	} ).toPass( { timeout } );
 }
@@ -503,7 +503,7 @@ async function expectSnackbar( page, message ) {
  * @return {import('@playwright/test').Locator} The controls.
  */
 function getSaveControls( page ) {
-	return page.locator( '.cnl-save-controls' );
+	return page.locator( '.easel-save-controls' );
 }
 
 /**
@@ -514,7 +514,7 @@ function getSaveControls( page ) {
  * @return {import('@playwright/test').Locator} The button.
  */
 function getPublishButton( page ) {
-	return page.locator( '.cnl-stage-publish' ).getByRole( 'button', {
+	return page.locator( '.easel-stage-publish' ).getByRole( 'button', {
 		name: 'Publish',
 	} );
 }

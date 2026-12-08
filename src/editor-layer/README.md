@@ -40,14 +40,14 @@ Add a rule inside the `body:has(#{$edit-canvas})` block in `style.scss`. Hide ra
 
 ### Hide something only in a particular editor state
 
-Publish the state as a data attribute on `.cnl-editor-layer` from `EditorLayer`, then key the rule off it with `:has()`. `data-selected-block` is the existing example: it holds the selected block's name, and hides core's "Edit original" while a template part is selected.
+Publish the state as a data attribute on `.easel-editor-layer` from `EditorLayer`, then key the rule off it with `:has()`. `data-selected-block` is the existing example: it holds the selected block's name, and hides core's "Edit original" while a template part is selected.
 
 ### Put our own UI into the editor
 
 Portal into one of the editor's regions:
 
 ```js
-const host = usePortalHost( EDITOR_REGIONS.headerToolbar, 'cnl-editor-layer__header-tool' );
+const host = usePortalHost( EDITOR_REGIONS.headerToolbar, 'easel-editor-layer__header-tool' );
 
 return host && createPortal( el( OurButton ), host );
 ```
@@ -70,7 +70,7 @@ The value is re-applied whenever the editor pushes its own settings over it, is 
 
 ### Change core's wording
 
-Add the string to `SECTION_WORDING` in `section-wording.js`, or follow its pattern for a new vocabulary. Core's strings are swapped through `@wordpress/i18n`'s gettext filters, whole strings at a time, and only while the layer turns the filter on. A string with a context is keyed as context, `\u0004`, then text. The replacements are the editor's own strings, in its `create-not-learn-editor` text domain, so they are translated with the rest of the editor and aren't filtered again.
+Add the string to `SECTION_WORDING` in `section-wording.js`, or follow its pattern for a new vocabulary. Core's strings are swapped through `@wordpress/i18n`'s gettext filters, whole strings at a time, and only while the layer turns the filter on. A string with a context is keyed as context, `\u0004`, then text. The replacements are the editor's own strings, in its `easel` text domain, so they are translated with the rest of the editor and aren't filtered again.
 
 Core's strings aren't APIs either. If core rewords one, the swap stops silently and core's wording shows through.
 

@@ -57,7 +57,7 @@ export function DesignPicker( {
 		<Modal
 			__experimentalHideHeader
 			aria={ { labelledby: titleId } }
-			className={ [ 'cnl-design-picker', className ]
+			className={ [ 'easel-design-picker', className ]
 				.filter( Boolean )
 				.join( ' ' ) }
 			focusOnMount="firstContentElement"
@@ -65,12 +65,12 @@ export function DesignPicker( {
 			size="fill"
 		>
 			<div
-				className={ `cnl-design-picker__layout${ nav ? '' : ' has-no-nav' }` }
+				className={ `easel-design-picker__layout${ nav ? '' : ' has-no-nav' }` }
 			>
-				<header className="cnl-design-picker__header">
-					<div className="cnl-design-picker__heading">
+				<header className="easel-design-picker__header">
+					<div className="easel-design-picker__heading">
 						<Text
-							className="cnl-design-picker__title"
+							className="easel-design-picker__title"
 							id={ titleId }
 							render={ <h2 /> }
 							variant="heading-xl"
@@ -79,7 +79,7 @@ export function DesignPicker( {
 						</Text>
 						{ subtitle && (
 							<Text
-								className="cnl-design-picker__subtitle"
+								className="easel-design-picker__subtitle"
 								render={ <p /> }
 								variant="body-md"
 							>
@@ -88,18 +88,18 @@ export function DesignPicker( {
 						) }
 						{ belowHeading }
 					</div>
-					<div className="cnl-design-picker__header-actions">
+					<div className="easel-design-picker__header-actions">
 						{ actions }
 						<Button
 							icon={ closeSmallIcon }
-							label={ __( 'Close', 'create-not-learn-editor' ) }
+							label={ __( 'Close', 'easel' ) }
 							onClick={ onClose }
 						/>
 					</div>
 				</header>
 				{ nav }
 				<div
-					className={ [ 'cnl-design-picker__main', mainClassName ]
+					className={ [ 'easel-design-picker__main', mainClassName ]
 						.filter( Boolean )
 						.join( ' ' ) }
 					ref={ mainRef }
@@ -107,7 +107,7 @@ export function DesignPicker( {
 					{ children }
 				</div>
 				{ footer && (
-					<footer className="cnl-design-picker__footer">
+					<footer className="easel-design-picker__footer">
 						{ footer }
 					</footer>
 				) }
@@ -145,7 +145,7 @@ export function DesignPickerNav( {
 		<nav
 			aria-label={ label }
 			className={ [
-				'cnl-design-picker__nav',
+				'easel-design-picker__nav',
 				isDisabled && 'is-disabled',
 				action && 'has-action',
 			]
@@ -153,11 +153,13 @@ export function DesignPickerNav( {
 				.join( ' ' ) }
 		>
 			{ action && (
-				<div className="cnl-design-picker__nav-action">{ action }</div>
+				<div className="easel-design-picker__nav-action">
+					{ action }
+				</div>
 			) }
 			{ children ||
 				( items.length > 0 && (
-					<ul className="cnl-design-picker__nav-list" role="list">
+					<ul className="easel-design-picker__nav-list" role="list">
 						{ items.map( ( item ) => (
 							<li key={ item.value }>
 								<button
@@ -166,7 +168,7 @@ export function DesignPickerNav( {
 											? 'true'
 											: undefined
 									}
-									className="cnl-design-picker__nav-item"
+									className="easel-design-picker__nav-item"
 									disabled={ isDisabled }
 									onClick={ () => onSelect( item.value ) }
 									type="button"
@@ -205,26 +207,25 @@ export function StartFromScratch( {
 	return (
 		<button
 			aria-pressed={ isSelected || undefined }
-			className={ `cnl-design-picker__scratch${
+			className={ `easel-design-picker__scratch${
 				isSelected ? ' is-selected' : ''
 			}` }
 			onClick={ onClick }
 			type="button"
 		>
-			<span aria-hidden className="cnl-design-picker__scratch-icon">
+			<span aria-hidden className="easel-design-picker__scratch-icon">
 				<Icon icon={ icon } />
 			</span>
-			<span className="cnl-design-picker__scratch-text">
-				<span className="cnl-design-picker__scratch-title">
-					{ title ||
-						__( 'Start from scratch', 'create-not-learn-editor' ) }
+			<span className="easel-design-picker__scratch-text">
+				<span className="easel-design-picker__scratch-title">
+					{ title || __( 'Start from scratch', 'easel' ) }
 				</span>
-				<span className="cnl-design-picker__scratch-description">
+				<span className="easel-design-picker__scratch-description">
 					{ description }
 				</span>
 			</span>
 			<Icon
-				className="cnl-design-picker__scratch-chevron"
+				className="easel-design-picker__scratch-chevron"
 				icon={
 					document.documentElement.dir === 'rtl'
 						? chevronLeftIcon
@@ -248,10 +249,10 @@ export function StartFromScratch( {
  */
 export function GroupHeading( { id, label, description, children } ) {
 	const heading = (
-		<h3 className="cnl-design-picker__group-heading" id={ id }>
-			<span className="cnl-design-picker__group-label">{ label }</span>
+		<h3 className="easel-design-picker__group-heading" id={ id }>
+			<span className="easel-design-picker__group-label">{ label }</span>
 			{ description && (
-				<span className="cnl-design-picker__group-description">
+				<span className="easel-design-picker__group-description">
 					{ description }
 				</span>
 			) }
@@ -263,7 +264,7 @@ export function GroupHeading( { id, label, description, children } ) {
 	}
 
 	return (
-		<div className="cnl-design-picker__group-header">
+		<div className="easel-design-picker__group-header">
 			{ heading }
 			{ children }
 		</div>

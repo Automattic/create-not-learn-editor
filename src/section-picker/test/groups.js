@@ -153,9 +153,9 @@ describe( 'isSectionPattern', () => {
 describe( 'groupLayouts', () => {
 	it( 'groups layouts by shape, in the order of the groups', () => {
 		const groups = groupLayouts( [
-			pattern( 'intro', [ 'cnl-layouts', 'cnl-layouts-text' ] ),
-			pattern( 'hero', [ 'cnl-layouts', 'cnl-layouts-banners' ] ),
-			pattern( 'quote', [ 'cnl-layouts', 'cnl-layouts-text' ] ),
+			pattern( 'intro', [ 'easel-layouts', 'easel-layouts-text' ] ),
+			pattern( 'hero', [ 'easel-layouts', 'easel-layouts-banners' ] ),
+			pattern( 'quote', [ 'easel-layouts', 'easel-layouts-text' ] ),
 		] );
 
 		expect( summarise( groups ) ).toEqual( [
@@ -166,8 +166,8 @@ describe( 'groupLayouts', () => {
 
 	it( 'puts layouts without a known group last', () => {
 		const groups = groupLayouts( [
-			pattern( 'odd', [ 'cnl-layouts' ] ),
-			pattern( 'hero', [ 'cnl-layouts', 'cnl-layouts-banners' ] ),
+			pattern( 'odd', [ 'easel-layouts' ] ),
+			pattern( 'hero', [ 'easel-layouts', 'easel-layouts-banners' ] ),
 		] );
 
 		expect( summarise( groups ) ).toEqual( [
@@ -179,7 +179,7 @@ describe( 'groupLayouts', () => {
 
 describe( 'isLayoutPattern', () => {
 	it( 'tells layouts apart from designs', () => {
-		expect( isLayoutPattern( pattern( 'a', [ 'cnl-layouts' ] ) ) ).toBe(
+		expect( isLayoutPattern( pattern( 'a', [ 'easel-layouts' ] ) ) ).toBe(
 			true
 		);
 		expect( isLayoutPattern( pattern( 'b', [ 'banner' ] ) ) ).toBe( false );
@@ -187,7 +187,7 @@ describe( 'isLayoutPattern', () => {
 	} );
 
 	it( 'counts layouts as sections', () => {
-		expect( isSectionPattern( pattern( 'a', [ 'cnl-layouts' ] ) ) ).toBe(
+		expect( isSectionPattern( pattern( 'a', [ 'easel-layouts' ] ) ) ).toBe(
 			true
 		);
 	} );

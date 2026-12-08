@@ -4,12 +4,12 @@
  * "Edit Header" on a template part's toolbar (`template-part-editing.jsx`),
  * in the purple of what every page shares, as core draws the part itself.
  */
-.cnl-template-part-edit-button.components-button {
-	color: $cnl-global;
+.easel-template-part-edit-button.components-button {
+	color: $easel-global;
 }
 
 // "Change price", from a product's price block. See `product-blocks.jsx`.
-.cnl-product-price-popover__fields {
+.easel-product-price-popover__fields {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-md);

@@ -22,14 +22,11 @@ export function registerOnboardingTips() {
 	// the change behind unpublished, whichever comes first.
 	registerOnboardingTip( {
 		id: 'publish-site-wide',
-		target: '.cnl-publish',
-		title: __(
-			'Publish your site-wide changes',
-			'create-not-learn-editor'
-		),
+		target: '.easel-publish',
+		title: __( 'Publish your site-wide changes', 'easel' ),
 		description: __(
 			'You have changes that apply across your entire site, and this is where you publish them.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		placement: 'top',
 		showOn: [ 'idle', 'leave' ],
@@ -41,11 +38,11 @@ export function registerOnboardingTips() {
 	// click straight away. Once seen, the click pulses Edit instead.
 	registerOnboardingTip( {
 		id: EDIT_TIP,
-		target: '.cnl-site-canvas__edit',
-		title: __( 'Want to change something?', 'create-not-learn-editor' ),
+		target: '.easel-site-canvas__edit',
+		title: __( 'Want to change something?', 'easel' ),
 		description: __(
 			'You’re looking around your site. Click Edit to change its words and pictures.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		placement: 'bottom-end',
 		showOn: [ 'now' ],

@@ -2,7 +2,7 @@
 /**
  * Content post type helpers.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,24 +10,24 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register content type hooks.
  */
-function cnl_editor_register_content_type_hooks() {
-	add_action( 'init', 'cnl_editor_set_page_default_rendering_mode', 20 );
+function easel_editor_register_content_type_hooks() {
+	add_action( 'init', 'easel_editor_set_page_default_rendering_mode', 20 );
 }
 
 /**
  * Default Pages to the full template rendering mode, so the editor always
  * shows the surrounding template context when editing a Page.
  */
-function cnl_editor_set_page_default_rendering_mode() {
+function easel_editor_set_page_default_rendering_mode() {
 	add_post_type_support( 'page', 'editor', array( 'default-mode' => 'template-locked' ) );
 }
 
 /**
- * Get post types that should appear in the Create Not Learn content menu.
+ * Get post types that should appear in the Easel content menu.
  *
  * @return WP_Post_Type[] Post type objects keyed by post type name.
  */
-function cnl_editor_get_content_post_types() {
+function easel_editor_get_content_post_types() {
 	$excluded_post_types = array(
 		'attachment',
 		'nav_menu_item',
@@ -56,7 +56,7 @@ function cnl_editor_get_content_post_types() {
 		}
 	);
 
-	return cnl_editor_sort_content_post_types( $post_types );
+	return easel_editor_sort_content_post_types( $post_types );
 }
 
 /**
@@ -65,7 +65,7 @@ function cnl_editor_get_content_post_types() {
  * @param WP_Post_Type[] $post_types Post types keyed by name.
  * @return WP_Post_Type[] Sorted post types.
  */
-function cnl_editor_sort_content_post_types( $post_types ) {
+function easel_editor_sort_content_post_types( $post_types ) {
 	$preferred_order = array(
 		'page' => 0,
 		'post' => 1,
@@ -93,12 +93,12 @@ function cnl_editor_sort_content_post_types( $post_types ) {
  *
  * @return array[] Content post types.
  */
-function cnl_editor_get_content_post_type_data() {
-	$post_types = cnl_editor_get_content_post_types();
+function easel_editor_get_content_post_type_data() {
+	$post_types = easel_editor_get_content_post_types();
 	$data       = array();
 
 	foreach ( $post_types as $post_type ) {
-		$data[] = cnl_editor_get_post_type_data( $post_type );
+		$data[] = easel_editor_get_post_type_data( $post_type );
 	}
 
 	return $data;
@@ -110,7 +110,7 @@ function cnl_editor_get_content_post_type_data() {
  * @param WP_Post_Type $post_type Post type object.
  * @return array Post type data.
  */
-function cnl_editor_get_post_type_data( $post_type ) {
+function easel_editor_get_post_type_data( $post_type ) {
 	$rest_base = $post_type->rest_base ? $post_type->rest_base : $post_type->name;
 
 	return array(
@@ -123,7 +123,7 @@ function cnl_editor_get_post_type_data( $post_type ) {
 		'canEdit'     => current_user_can( $post_type->cap->edit_posts ),
 		'blockEditor' => function_exists( 'use_block_editor_for_post_type' ) &&
 			use_block_editor_for_post_type( $post_type->name ),
-		'menuIcon'    => cnl_editor_get_content_post_type_icon( $post_type ),
+		'menuIcon'    => easel_editor_get_content_post_type_icon( $post_type ),
 		'archiveUrl'  => $post_type->has_archive ? get_post_type_archive_link( $post_type->name ) : null,
 		'newUrl'      => add_query_arg( 'post_type', $post_type->name, admin_url( 'post-new.php' ) ),
 	);
@@ -134,8 +134,8 @@ function cnl_editor_get_post_type_data( $post_type ) {
  *
  * @return array[] Editable post type data.
  */
-function cnl_editor_get_editable_post_type_data() {
-	$post_types = cnl_editor_get_content_post_types();
+function easel_editor_get_editable_post_type_data() {
+	$post_types = easel_editor_get_content_post_types();
 
 	$navigation_post_type = get_post_type_object( 'wp_navigation' );
 	if (
@@ -175,7 +175,7 @@ function cnl_editor_get_editable_post_type_data() {
 
 	$data = array();
 	foreach ( $post_types as $post_type ) {
-		$data[] = cnl_editor_get_post_type_data( $post_type );
+		$data[] = easel_editor_get_post_type_data( $post_type );
 	}
 
 	return $data;
@@ -187,7 +187,7 @@ function cnl_editor_get_editable_post_type_data() {
  * @param WP_Post_Type $post_type Post type object.
  * @return string Dashicon class.
  */
-function cnl_editor_get_content_post_type_icon( $post_type ) {
+function easel_editor_get_content_post_type_icon( $post_type ) {
 	if ( 'page' === $post_type->name ) {
 		return 'dashicons-admin-page';
 	}
