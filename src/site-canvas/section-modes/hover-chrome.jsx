@@ -127,12 +127,12 @@ export function HoverChrome( {
 
 	// Remade for each section pointed at, so it fades in afresh.
 	return (
-		<div className="cnl-section-modes__hover" key={ shownHoverId }>
+		<div className="easel-section-modes__hover" key={ shownHoverId }>
 			<Scope>
 				{ /* Tinted while pointed at, as a click picks it; only
 				outlined once picked, as a click goes into it. */ }
 				<div
-					className={ `cnl-section-modes__tint${
+					className={ `easel-section-modes__tint${
 						shownHoverId === pickedId && menuOpenFor !== pickedId
 							? ' is-picked'
 							: ''
@@ -161,7 +161,7 @@ export function HoverChrome( {
 							[ box.top + box.height, index + 1 ],
 						].map( ( [ top, at ] ) => (
 							<Button
-								className="cnl-section-modes__add-section"
+								className="easel-section-modes__add-section"
 								icon={ plusIcon }
 								key={ at }
 								onClick={ () => openInlineAdd( at ) }
@@ -172,10 +172,7 @@ export function HoverChrome( {
 								} }
 								variant="primary"
 							>
-								{ __(
-									'Add section',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Add section', 'easel' ) }
 							</Button>
 						) ) }
 					{ showsBar && (

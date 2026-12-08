@@ -70,7 +70,7 @@ function getActionLabel( action, items ) {
 
 function getRowClassName( row, ...classNames ) {
 	return [
-		'cnl-post-timeline__row',
+		'easel-post-timeline__row',
 		...classNames,
 		row.isFuture && 'is-future',
 		row.isBeforeStart && 'is-before-start',
@@ -115,9 +115,9 @@ function TimelineActions( { actions, post } ) {
 				<Menu.Trigger
 					render={
 						<Button
-							className="cnl-post-timeline__actions"
+							className="easel-post-timeline__actions"
 							icon={ moreVerticalIcon }
-							label={ __( 'Actions', 'create-not-learn-editor' ) }
+							label={ __( 'Actions', 'easel' ) }
 							size="compact"
 						/>
 					}
@@ -182,9 +182,7 @@ function TimelinePost( {
 } ) {
 	const { date, isSameDay, post } = row;
 	const fields = view.fields || [];
-	const title =
-		getTitleText( post.title ) ||
-		__( '(no title)', 'create-not-learn-editor' );
+	const title = getTitleText( post.title ) || __( '(no title)', 'easel' );
 	const excerpt =
 		view.showDescription !== false ? getExcerptText( post ) : '';
 	const image =
@@ -198,7 +196,7 @@ function TimelinePost( {
 		authorName &&
 			sprintf(
 				/* translators: %s: Name of the person who wrote a post. */
-				__( 'By %s', 'create-not-learn-editor' ),
+				__( 'By %s', 'easel' ),
 				authorName
 			),
 		fields.includes( 'categories' ) && getCategoryText( post, categories ),
@@ -211,7 +209,7 @@ function TimelinePost( {
 		<li
 			className={ getRowClassName(
 				row,
-				'cnl-post-timeline__post',
+				'easel-post-timeline__post',
 				`is-${ getTimelineTone( post.status ) }`,
 				// The dot takes its colour from the post's badge.
 				`has-${ getStatusIntent( post.status ) }-intent`
@@ -220,19 +218,19 @@ function TimelinePost( {
 			<Stack
 				align="flex-end"
 				aria-hidden="true"
-				className="cnl-post-timeline__when"
+				className="easel-post-timeline__when"
 				direction="column"
 			>
 				{ date && ! isSameDay && (
 					<>
 						<Text
-							className="cnl-post-timeline__day"
+							className="easel-post-timeline__day"
 							variant="heading-xl"
 						>
 							{ date.getDate() }
 						</Text>
 						<Text
-							className="cnl-post-timeline__weekday"
+							className="easel-post-timeline__weekday"
 							variant="heading-sm"
 						>
 							{ date.toLocaleDateString( undefined, {
@@ -242,28 +240,28 @@ function TimelinePost( {
 					</>
 				) }
 			</Stack>
-			<div className="cnl-post-timeline__rail" aria-hidden="true">
-				<span className="cnl-post-timeline__dot" />
+			<div className="easel-post-timeline__rail" aria-hidden="true">
+				<span className="easel-post-timeline__dot" />
 			</div>
 			<Stack
 				align="flex-start"
-				className="cnl-post-timeline__card"
+				className="easel-post-timeline__card"
 				direction="row"
 				gap="md"
 			>
 				<Stack
-					className="cnl-post-timeline__text"
+					className="easel-post-timeline__text"
 					direction="column"
 					gap="xs"
 				>
 					<Text
-						className="cnl-post-timeline__title"
+						className="easel-post-timeline__title"
 						render={ <h4 /> }
 						variant="heading-lg"
 					>
 						{ isClickable ? (
 							<button
-								className="cnl-post-timeline__title-button"
+								className="easel-post-timeline__title-button"
 								onClick={ () => onClickItem( post ) }
 								type="button"
 							>
@@ -275,7 +273,7 @@ function TimelinePost( {
 					</Text>
 					{ excerpt && (
 						<Text
-							className="cnl-post-timeline__excerpt"
+							className="easel-post-timeline__excerpt"
 							render={ <p /> }
 							variant="body-md"
 						>
@@ -284,7 +282,7 @@ function TimelinePost( {
 					) }
 					<Stack
 						align="center"
-						className="cnl-post-timeline__meta"
+						className="easel-post-timeline__meta"
 						direction="row"
 						gap="sm"
 						wrap="wrap"
@@ -296,7 +294,7 @@ function TimelinePost( {
 						) }
 						{ fields.includes( 'date' ) && (
 							<Text
-								className="cnl-post-timeline__meta-item"
+								className="easel-post-timeline__meta-item"
 								variant="body-sm"
 							>
 								{ date && (
@@ -317,7 +315,7 @@ function TimelinePost( {
 						) }
 						{ metaItems.map( ( item ) => (
 							<Text
-								className="cnl-post-timeline__meta-item"
+								className="easel-post-timeline__meta-item"
 								key={ item }
 								variant="body-sm"
 							>
@@ -329,7 +327,7 @@ function TimelinePost( {
 				{ image && (
 					<img
 						alt=""
-						className="cnl-post-timeline__image"
+						className="easel-post-timeline__image"
 						src={ image.url }
 					/>
 				) }
@@ -370,14 +368,14 @@ function TimelineSkeleton( { isNested = false } ) {
 		<ol
 			aria-busy="true"
 			className={
-				isNested ? 'cnl-post-timeline__nested' : 'cnl-post-timeline'
+				isNested ? 'easel-post-timeline__nested' : 'easel-post-timeline'
 			}
 		>
 			{ [ 0, 1, 2 ].map( ( index ) => (
 				<li
 					className={ [
-						'cnl-post-timeline__row',
-						'cnl-post-timeline__post',
+						'easel-post-timeline__row',
+						'easel-post-timeline__post',
 						'is-skeleton',
 						index === 0 && 'is-start',
 						index === 2 && 'is-end',
@@ -388,21 +386,21 @@ function TimelineSkeleton( { isNested = false } ) {
 				>
 					<Stack
 						align="flex-end"
-						className="cnl-post-timeline__when"
+						className="easel-post-timeline__when"
 						direction="column"
 					>
-						<Skeleton className="cnl-post-timeline__skeleton-day" />
+						<Skeleton className="easel-post-timeline__skeleton-day" />
 					</Stack>
-					<div className="cnl-post-timeline__rail">
-						<span className="cnl-post-timeline__dot" />
+					<div className="easel-post-timeline__rail">
+						<span className="easel-post-timeline__dot" />
 					</div>
 					<Stack
-						className="cnl-post-timeline__card"
+						className="easel-post-timeline__card"
 						direction="column"
 						gap="sm"
 					>
-						<Skeleton className="cnl-post-timeline__skeleton-title" />
-						<Skeleton className="cnl-post-timeline__skeleton-line" />
+						<Skeleton className="easel-post-timeline__skeleton-title" />
+						<Skeleton className="easel-post-timeline__skeleton-line" />
 					</Stack>
 				</li>
 			) ) }
@@ -427,16 +425,16 @@ function TimelineRows( { rows, details, shared } ) {
 				<li
 					className={ getRowClassName(
 						row,
-						'cnl-post-timeline__month'
+						'easel-post-timeline__month'
 					) }
 					key={ row.key }
 				>
 					<div
-						className="cnl-post-timeline__rail"
+						className="easel-post-timeline__rail"
 						aria-hidden="true"
 					/>
 					<Text
-						className="cnl-post-timeline__month-label"
+						className="easel-post-timeline__month-label"
 						render={ <h3 /> }
 						variant="heading-sm"
 					>
@@ -451,25 +449,28 @@ function TimelineRows( { rows, details, shared } ) {
 				<li
 					className={ getRowClassName(
 						row,
-						'cnl-post-timeline__today'
+						'easel-post-timeline__today'
 					) }
 					key={ row.key }
 				>
 					<Stack
 						align="flex-end"
-						className="cnl-post-timeline__when"
+						className="easel-post-timeline__when"
 						direction="column"
 					>
 						<Text variant="heading-sm">
-							{ __( 'Today', 'create-not-learn-editor' ) }
+							{ __( 'Today', 'easel' ) }
 						</Text>
 					</Stack>
-					<div className="cnl-post-timeline__rail" aria-hidden="true">
-						<span className="cnl-post-timeline__dot" />
+					<div
+						className="easel-post-timeline__rail"
+						aria-hidden="true"
+					>
+						<span className="easel-post-timeline__dot" />
 					</div>
 					<Stack
 						align="center"
-						className="cnl-post-timeline__today-date"
+						className="easel-post-timeline__today-date"
 						direction="row"
 						gap="md"
 					>
@@ -523,34 +524,29 @@ function TimelineYear( { year, count, source, shared } ) {
 	}
 
 	return (
-		<li className="cnl-post-timeline__year">
+		<li className="easel-post-timeline__year">
 			<Collapsible.Root onOpenChange={ setIsOpen } open={ isOpen }>
-				<Collapsible.Trigger className="cnl-post-timeline__row cnl-post-timeline__year-trigger">
+				<Collapsible.Trigger className="easel-post-timeline__row easel-post-timeline__year-trigger">
 					<Stack
 						align="flex-end"
-						className="cnl-post-timeline__when"
+						className="easel-post-timeline__when"
 						direction="column"
 					>
 						<Text variant="heading-lg">{ year }</Text>
 					</Stack>
-					<span className="cnl-post-timeline__rail">
+					<span className="easel-post-timeline__rail">
 						<Icon
-							className="cnl-post-timeline__year-icon"
+							className="easel-post-timeline__year-icon"
 							icon={ isOpen ? chevronDownSmallIcon : closedIcon }
 						/>
 					</span>
 					<Text
-						className="cnl-post-timeline__year-count"
+						className="easel-post-timeline__year-count"
 						variant="body-sm"
 					>
 						{ sprintf(
 							/* translators: %d: Number of posts in a year. */
-							_n(
-								'%d post',
-								'%d posts',
-								count,
-								'create-not-learn-editor'
-							),
+							_n( '%d post', '%d posts', count, 'easel' ),
 							count
 						) }
 					</Text>
@@ -559,7 +555,7 @@ function TimelineYear( { year, count, source, shared } ) {
 					{ isLoading && ! posts.length ? (
 						<TimelineSkeleton isNested />
 					) : (
-						<ol className="cnl-post-timeline__nested">
+						<ol className="easel-post-timeline__nested">
 							<TimelineRows
 								details={ details }
 								rows={ rows }
@@ -630,7 +626,7 @@ export default function PostTimeline( {
 	return (
 		<ol
 			className={ [
-				'cnl-post-timeline',
+				'easel-post-timeline',
 				`is-${ view.layout?.density || 'balanced' }`,
 			].join( ' ' ) }
 		>

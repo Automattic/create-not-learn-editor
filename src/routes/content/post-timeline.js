@@ -115,7 +115,7 @@ function getDayKey( date ) {
  */
 export function getMonthLabel( date, year = new Date().getFullYear() ) {
 	if ( ! date ) {
-		return __( 'No date', 'create-not-learn-editor' );
+		return __( 'No date', 'easel' );
 	}
 
 	return date.toLocaleDateString( undefined, {
@@ -262,7 +262,7 @@ export function getTimelineTone( status ) {
  */
 export function getTimelineTime( post, date ) {
 	if ( ! date ) {
-		return __( 'No date', 'create-not-learn-editor' );
+		return __( 'No date', 'easel' );
 	}
 
 	const time = date.toLocaleTimeString( undefined, {
@@ -274,20 +274,20 @@ export function getTimelineTime( post, date ) {
 		case 'scheduled':
 			return sprintf(
 				/* translators: %s: Time of day a scheduled post goes live. */
-				__( 'Goes live at %s', 'create-not-learn-editor' ),
+				__( 'Goes live at %s', 'easel' ),
 				time
 			);
 		case 'draft':
 		case 'trash':
 			return sprintf(
 				/* translators: %s: Time of day a post was last edited. */
-				__( 'Last edited at %s', 'create-not-learn-editor' ),
+				__( 'Last edited at %s', 'easel' ),
 				time
 			);
 		default:
 			return sprintf(
 				/* translators: %s: Time of day a post was published. */
-				__( 'Published at %s', 'create-not-learn-editor' ),
+				__( 'Published at %s', 'easel' ),
 				time
 			);
 	}
@@ -309,7 +309,7 @@ export function getTimelineComments( post ) {
 
 	return sprintf(
 		/* translators: %d: Number of comments. */
-		_n( '%d comment', '%d comments', count, 'create-not-learn-editor' ),
+		_n( '%d comment', '%d comments', count, 'easel' ),
 		count
 	);
 }

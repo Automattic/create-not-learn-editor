@@ -45,7 +45,7 @@ export function LocationsNotice( {
 				/* translators: %s: Where the menu appears, like "Header". */
 				__(
 					'This menu appears in one place on your site, your %s.',
-					'create-not-learn-editor'
+					'easel'
 				),
 				locations[ 0 ].label
 			)
@@ -53,21 +53,15 @@ export function LocationsNotice( {
 				/* translators: %d: How many places the menu appears. */
 				__(
 					'This menu appears in %d places on your site, shown below. Changes to the menu show in all of them.',
-					'create-not-learn-editor'
+					'easel'
 				),
 				locations.length
 			);
-	let action = __(
-		'<a>Change where it appears</a>.',
-		'create-not-learn-editor'
-	);
+	let action = __( '<a>Change where it appears</a>.', 'easel' );
 
 	if ( isOnePlace ) {
 		action = canAddLocation
-			? __(
-					'<a>Show it in another place too</a>.',
-					'create-not-learn-editor'
-				)
+			? __( '<a>Show it in another place too</a>.', 'easel' )
 			: '';
 	}
 
@@ -107,7 +101,7 @@ export function OverlayDesignNotice( { onEditDesign } ) {
 				{ createInterpolateElement(
 					__(
 						'This is how your mobile menu opens. Its links change here, but its design is changed on its own. <a>Edit the mobile menu’s design</a>.',
-						'create-not-learn-editor'
+						'easel'
 					),
 					{ a: <LinkButton onClick={ onEditDesign } /> }
 				) }

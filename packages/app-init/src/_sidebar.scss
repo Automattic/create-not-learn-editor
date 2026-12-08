@@ -39,8 +39,8 @@ $sidebar-menu-inset: var(--wpds-dimension-gap-lg);
  * the interface font, whatever the visual theme: one deliberate exception to
  * stock WPDS. Every other heading follows the design system's defaults.
  */
-@mixin cnl-sidebar-heading {
-	font-family: $cnl-heading-font-family;
+@mixin easel-sidebar-heading {
+	font-family: $easel-heading-font-family;
 	font-size: 28px;
 	font-weight: 400;
 	letter-spacing: normal;
@@ -50,7 +50,7 @@ $sidebar-menu-inset: var(--wpds-dimension-gap-lg);
 
 [class*="__sidebar"] [class*="__title-icon"] h1 {
 
-	@include cnl-sidebar-heading;
+	@include easel-sidebar-heading;
 	text-wrap: balance;
 }
 
@@ -68,12 +68,12 @@ $sidebar-menu-inset: var(--wpds-dimension-gap-lg);
  * drawer instead. Once the sidebar is a strip it sits above the switcher's
  * icon.
  */
-.cnl-sidebar-toggle {
+.easel-sidebar-toggle {
 	display: none;
 	flex-shrink: 0;
 }
 
-.components-button.cnl-sidebar-toggle__button {
+.components-button.easel-sidebar-toggle__button {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 
 	&:hover:not(:disabled),
@@ -97,7 +97,7 @@ $workspace-toggle-inset: var(--wpds-dimension-gap-xs);
  * content while there are unsaved changes, so its padding is dropped while it
  * is empty to keep the space above and below the toggle even.
  */
-.cnl-sidebar-workspace {
+.easel-sidebar-workspace {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-sm);
@@ -116,12 +116,12 @@ $workspace-toggle-inset: var(--wpds-dimension-gap-xs);
  * workspace name a step brighter than its icons.
  */
 // The switcher takes the row, leaving the sidebar toggle at its end.
-.cnl-sidebar-workspace > .components-dropdown {
+.easel-sidebar-workspace > .components-dropdown {
 	flex: 1;
 	min-width: 0;
 }
 
-.components-button.cnl-sidebar-workspace__toggle {
+.components-button.easel-sidebar-workspace__toggle {
 	display: flex;
 	width: 100%;
 	gap: var(--wpds-dimension-gap-xs);
@@ -146,7 +146,7 @@ $workspace-toggle-inset: var(--wpds-dimension-gap-xs);
 	}
 }
 
-.cnl-sidebar-workspace__value {
+.easel-sidebar-workspace__value {
 	flex: 1;
 	margin-inline-start: var(--wpds-dimension-gap-xs);
 	color: var(--wpds-color-foreground-content-neutral);
@@ -156,7 +156,7 @@ $workspace-toggle-inset: var(--wpds-dimension-gap-xs);
 /*
  * Each workspace's icon in the switcher menu, knocked back so the names lead.
  */
-.cnl-sidebar-workspace__option .components-menu-items__item-icon {
+.easel-sidebar-workspace__option .components-menu-items__item-icon {
 	fill: var(--wpds-color-foreground-content-neutral-weak);
 }
 
@@ -169,7 +169,7 @@ $workspace-toggle-inset: var(--wpds-dimension-gap-xs);
  */
 $sidebar-strip-width: 64px;
 
-@mixin cnl-visually-hidden {
+@mixin easel-visually-hidden {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -183,18 +183,18 @@ $sidebar-strip-width: 64px;
 
 @media (min-width: 782px) {
 
-	#create-not-learn-editor-app [class*="__layout"] .cnl-sidebar-toggle {
+	#easel-app [class*="__layout"] .easel-sidebar-toggle {
 		display: flex;
 	}
 
-	body:not(.cnl-sidebar-is-expanded) #create-not-learn-editor-app [class*="__layout"] > [class*="__sidebar"] {
+	body:not(.easel-sidebar-is-expanded) #easel-app [class*="__layout"] > [class*="__sidebar"] {
 		width: $sidebar-strip-width;
 
 		/*
 		 * No Back button or section title, so the icons start at the top.
 		 */
 		[class*="__title-icon"],
-		.cnl-sidebar-workspace__toggle > :not(:first-child) {
+		.easel-sidebar-workspace__toggle > :not(:first-child) {
 			display: none;
 		}
 
@@ -204,21 +204,21 @@ $sidebar-strip-width: 64px;
 
 		[class*="__item-wrapper"] > * > * > :not(:first-child) {
 
-			@include cnl-visually-hidden;
+			@include easel-visually-hidden;
 		}
 
-		.cnl-sidebar-workspace {
+		.easel-sidebar-workspace {
 			flex-direction: column-reverse;
 			justify-content: center;
 			margin-inline: 0;
 			padding-inline: 0;
 		}
 
-		.cnl-sidebar-workspace > .components-dropdown {
+		.easel-sidebar-workspace > .components-dropdown {
 			flex: none;
 		}
 
-		.components-button.cnl-sidebar-workspace__toggle {
+		.components-button.easel-sidebar-workspace__toggle {
 			justify-content: center;
 			width: 40px;
 			margin-inline: 0;
@@ -244,7 +244,7 @@ $sidebar-strip-width: 64px;
 		}
 
 		// Each section title is a short rule between groups of icons.
-		.cnl-menu-section {
+		.easel-menu-section {
 			box-sizing: border-box;
 			height: 1px;
 			margin-block: var(--wpds-dimension-gap-sm);
@@ -252,10 +252,10 @@ $sidebar-strip-width: 64px;
 			background: var(--wpds-color-stroke-surface-neutral);
 		}
 
-		.cnl-menu-section::before,
-		.cnl-menu-section__toggle,
-		.cnl-menu-section__help,
-		.cnl-menu-section-more {
+		.easel-menu-section::before,
+		.easel-menu-section__toggle,
+		.easel-menu-section__help,
+		.easel-menu-section-more {
 			display: none;
 		}
 
@@ -264,19 +264,19 @@ $sidebar-strip-width: 64px;
 		 * place of its items, unless one of them is the screen on show,
 		 * which stands in for them itself.
 		 */
-		[data-cnl-stands-in]:not(:has([aria-current="page"])),
-		[role="list"]:has(> [data-cnl-stands-in] [aria-current="page"]) > .cnl-menu-section-stand-in {
+		[data-easel-stands-in]:not(:has([aria-current="page"])),
+		[role="list"]:has(> [data-easel-stands-in] [aria-current="page"]) > .easel-menu-section-stand-in {
 			display: none;
 		}
 
 		// Shaped like the items around it, in rows of the same height.
-		.cnl-menu-section-stand-in {
+		.easel-menu-section-stand-in {
 			display: block;
 			box-sizing: border-box;
 			padding: 2px var(--wpds-dimension-gap-sm);
 		}
 
-		.cnl-menu-section-stand-in__button {
+		.easel-menu-section-stand-in__button {
 			display: flex;
 			align-items: center;
 			justify-content: center;
@@ -314,15 +314,15 @@ $sidebar-strip-width: 64px;
  * `html` makes these a step more specific than boot's own rules for those
  * pictures, which load after this stylesheet.
  */
-html:root.cnl-sidebar-is-transitioning {
+html:root.easel-sidebar-is-transitioning {
 
 	&::view-transition-group(*) {
 		animation-duration: var(--wpds-motion-duration-lg);
 		animation-timing-function: var(--wpds-motion-easing-expressive);
 	}
 
-	&::view-transition-old(cnl-sidebar),
-	&::view-transition-new(cnl-sidebar) {
+	&::view-transition-old(easel-sidebar),
+	&::view-transition-new(easel-sidebar) {
 		width: 100%;
 		height: 100%;
 		object-fit: none;
@@ -335,7 +335,7 @@ html:root.cnl-sidebar-is-transitioning {
 	}
 
 	// What goes fades out quickly, so the two never read as one.
-	&::view-transition-old(cnl-sidebar) {
+	&::view-transition-old(easel-sidebar) {
 		animation-duration: var(--wpds-motion-duration-md);
 	}
 

@@ -72,7 +72,7 @@
 	padding: 12px 24px 0;
 }
 
-.cnl-editor-dataviews-title {
+.easel-editor-dataviews-title {
 	font-weight: 500;
 }
 
@@ -80,7 +80,7 @@
  * A post's opening lines under its title, in a writer's list of posts. Two
  * lines are enough to recognise it by.
  */
-.cnl-editor-dataviews-excerpt {
+.easel-editor-dataviews-excerpt {
 	display: -webkit-box;
 	overflow: hidden;
 	-webkit-box-orient: vertical;
@@ -88,7 +88,7 @@
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-editor-dataviews-preview {
+.easel-editor-dataviews-preview {
 	display: flex;
 	align-items: center;
 	justify-content: center;

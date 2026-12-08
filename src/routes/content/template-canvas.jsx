@@ -32,7 +32,7 @@ import { getSystemPage } from './pages/system-pages';
 import { getTemplatePreviewUrl } from './template-preview-url';
 import { __, useMemo, useRef } from '../../wordpress-packages';
 
-const GLOBAL_STYLE_ID = 'cnl-template-canvas-global';
+const GLOBAL_STYLE_ID = 'easel-template-canvas-global';
 
 const EDITOR_SETTINGS = { disableContentOnlyForUnsyncedPatterns: true };
 
@@ -48,22 +48,22 @@ function TemplateDocument( { isSystemPage, template } ) {
 	const systemPage = isSystemPage ? getSystemPage( template ) : null;
 
 	return (
-		<div className="cnl-editor-homepage-document">
+		<div className="easel-editor-homepage-document">
 			<PageSwitcher
 				meta={
 					systemPage
-						? __( 'System page', 'create-not-learn-editor' )
-						: __( 'Layout', 'create-not-learn-editor' )
+						? __( 'System page', 'easel' )
+						: __( 'Layout', 'easel' )
 				}
 				shared={
 					systemPage
 						? __(
 								'Your site makes this page. Changes show wherever it does.',
-								'create-not-learn-editor'
+								'easel'
 							)
 						: __(
 								'Changes show on every page that uses this layout.',
-								'create-not-learn-editor'
+								'easel'
 							)
 				}
 				title={ systemPage?.title || getTemplateTitle( template ) }
@@ -103,7 +103,7 @@ export default function TemplateCanvas( { isSystemPage, records, template } ) {
 		<GlobalScope>
 			<SiteCanvas
 				canvas={ canvas }
-				className="cnl-template-canvas"
+				className="easel-template-canvas"
 				document={
 					<TemplateDocument
 						isSystemPage={ isSystemPage }

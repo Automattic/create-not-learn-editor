@@ -20,7 +20,7 @@ import {
 } from '..';
 import { settings } from '../../settings';
 
-const EDITOR_URL = '/wp-admin/admin.php?page=create-not-learn-editor';
+const EDITOR_URL = '/wp-admin/admin.php?page=easel';
 
 function openEditorAt( search ) {
 	window.history.replaceState( null, '', `${ EDITOR_URL }${ search }` );
@@ -55,9 +55,7 @@ describe( 'mountWorkspaces', () => {
 
 		const url = new URL( window.location.href );
 		expect( url.searchParams.has( 'workspace' ) ).toBe( false );
-		expect( url.searchParams.get( 'page' ) ).toBe(
-			'create-not-learn-editor'
-		);
+		expect( url.searchParams.get( 'page' ) ).toBe( 'easel' );
 		expect( url.searchParams.get( 'p' ) ).toBe( '/pages' );
 	} );
 

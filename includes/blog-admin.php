@@ -8,7 +8,7 @@
  * payments. A workspace picks which to show
  * (`home.adminLinks` in `src/workspaces/presets.js`).
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return array{adminUrls: array<string, string>, pendingComments: int}
  */
-function cnl_editor_get_blog_admin_settings() {
+function easel_editor_get_blog_admin_settings() {
 	$can_moderate = current_user_can( 'moderate_comments' );
 
 	$admin_urls = array(

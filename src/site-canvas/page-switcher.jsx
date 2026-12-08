@@ -92,12 +92,12 @@ export function PageSwitcher( {
 		shared || ( statusIcon ? getStatusLabel( status ) : '' );
 	const openFinder = canSwitch ? () => setIsFinding( true ) : undefined;
 	const label = (
-		<span className="cnl-page-switcher__label">
-			<span className="cnl-page-switcher__title cnl-editor-homepage-document__title">
+		<span className="easel-page-switcher__label">
+			<span className="easel-page-switcher__title easel-editor-homepage-document__title">
 				{ title }
 			</span>
 			{ meta && (
-				<span className="cnl-page-switcher__meta cnl-editor-homepage-document__meta">
+				<span className="easel-page-switcher__meta easel-editor-homepage-document__meta">
 					{ meta }
 				</span>
 			) }
@@ -115,7 +115,7 @@ export function PageSwitcher( {
 	return (
 		<div
 			className={ [
-				'cnl-page-switcher',
+				'easel-page-switcher',
 				isFinding && 'is-finding',
 				shared && 'is-shared',
 				! canSwitch && 'is-static',
@@ -126,40 +126,34 @@ export function PageSwitcher( {
 			{ isFinding ? (
 				<PageFinder
 					startsOpen
-					className="cnl-page-switcher__finder"
+					className="easel-page-switcher__finder"
 					onDone={ ( { isEscape } ) => {
 						shouldRefocus.current = isEscape;
 						setIsFinding( false );
 					} }
-					placeholder={ __(
-						'Go to page…',
-						'create-not-learn-editor'
-					) }
+					placeholder={ __( 'Go to page…', 'easel' ) }
 				/>
 			) : (
 				// Still the screen's heading, as the page's name was before it
 				// became a button.
-				<h1 className="cnl-page-switcher__heading">
+				<h1 className="easel-page-switcher__heading">
 					{ canSwitch ? (
 						<Tooltip.Root disabled={ ! url }>
 							<Tooltip.Trigger
 								aria-label={ sprintf(
 									/* translators: %s: The name of the page on show, and its status. */
-									__(
-										'%s. Go to another page',
-										'create-not-learn-editor'
-									),
+									__( '%s. Go to another page', 'easel' ),
 									[ title, statusLabel ]
 										.filter( Boolean )
 										.join( ', ' )
 								) }
-								className="cnl-page-switcher__toggle"
+								className="easel-page-switcher__toggle"
 								onClick={ openFinder }
 								ref={ toggleRef }
 								render={ <button type="button" /> }
 							>
 								<Icon
-									className="cnl-page-switcher__search"
+									className="easel-page-switcher__search"
 									icon={ searchIcon }
 									size={ 20 }
 								/>
@@ -175,7 +169,7 @@ export function PageSwitcher( {
 							</Tooltip.Popup>
 						</Tooltip.Root>
 					) : (
-						<div className="cnl-page-switcher__toggle">
+						<div className="easel-page-switcher__toggle">
 							{ label }
 							{ shared && (
 								<VisuallyHidden>{ shared }</VisuallyHidden>
@@ -203,7 +197,7 @@ export function PageSwitcher( {
 						<Tooltip.Root>
 							<Tooltip.Trigger
 								aria-hidden
-								className={ `cnl-page-switcher__status is-${
+								className={ `easel-page-switcher__status is-${
 									shared ? 'shared' : status
 								}` }
 								onClick={ openFinder }
@@ -242,15 +236,14 @@ export function getPreviewSwitcherProps( {
 	previewContext,
 	liveUrl,
 } ) {
-	const title =
-		previewContext?.previewLabel || __( 'Home', 'create-not-learn-editor' );
+	const title = previewContext?.previewLabel || __( 'Home', 'easel' );
 	const url = liveUrl || '';
 
 	if ( isLoadingContext ) {
 		return {
 			title,
 			url,
-			meta: __( 'Loading preview details', 'create-not-learn-editor' ),
+			meta: __( 'Loading preview details', 'easel' ),
 		};
 	}
 
@@ -274,8 +267,7 @@ export function getPreviewSwitcherProps( {
 		url,
 		meta: [
 			previewContext?.previewTypeLabel,
-			previewContext?.previewStatusLabel ||
-				__( 'Preview', 'create-not-learn-editor' ),
+			previewContext?.previewStatusLabel || __( 'Preview', 'easel' ),
 		]
 			.filter( Boolean )
 			.join( ' · ' ),

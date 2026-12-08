@@ -15,17 +15,11 @@ export const ADD_MENU_ITEMS_SEARCH = 'add';
 export const EMPTY_ARRAY = [];
 
 export function getMenuTitle( menu ) {
-	return (
-		getTitleText( menu?.title ) ||
-		__( 'Navigation', 'create-not-learn-editor' )
-	);
+	return getTitleText( menu?.title ) || __( 'Navigation', 'easel' );
 }
 
 export function getPageTitle( page ) {
-	return (
-		getNavigationPageTitle( page ) ||
-		__( '(no title)', 'create-not-learn-editor' )
-	);
+	return getNavigationPageTitle( page ) || __( '(no title)', 'easel' );
 }
 
 /**
@@ -38,7 +32,7 @@ export function normalizeMenuItemUrl( rawUrl ) {
 	const trimmed = rawUrl.trim();
 
 	if ( ! trimmed ) {
-		return { error: __( 'Enter a URL', 'create-not-learn-editor' ) };
+		return { error: __( 'Enter a URL', 'easel' ) };
 	}
 
 	try {
@@ -65,6 +59,6 @@ export function normalizeMenuItemUrl( rawUrl ) {
 		new URL( href );
 		return { href };
 	} catch {
-		return { error: __( 'Enter a valid URL', 'create-not-learn-editor' ) };
+		return { error: __( 'Enter a valid URL', 'easel' ) };
 	}
 }

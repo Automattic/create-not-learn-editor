@@ -4,7 +4,7 @@
  * "Your site" hub: places to start working on the site, beside the homepage
  * preview.
  */
-.cnl-site-hub {
+.easel-site-hub {
 	gap: var(--wpds-dimension-gap-xl);
 	padding: var(--wpds-dimension-padding-xl);
 	color: var(--wpds-color-foreground-content-neutral);
@@ -15,13 +15,13 @@
 	}
 
 	// The links are the screen here, not a footer to it.
-	.cnl-screen-links {
+	.easel-screen-links {
 		border-top: 0;
 		padding-top: 0;
 	}
 }
 
-.cnl-site-hub__hint {
+.easel-site-hub__hint {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
@@ -33,13 +33,13 @@
  * for the whole site. At 32px it is as tall as the title row already is, so
  * the header is no taller. The header has no class of its own for the slot.
  */
-[class*="__header-visual"]:has(> .cnl-site-card__mark) {
+[class*="__header-visual"]:has(> .easel-site-card__mark) {
 	width: var(--wpds-dimension-size-md);
 	height: var(--wpds-dimension-size-md);
 }
 
 // Opens Name & logo. A faint ring and a pencil on hover say it can be clicked.
-.cnl-site-card__mark {
+.easel-site-card__mark {
 	position: relative;
 	display: grid;
 	width: 100%;
@@ -61,7 +61,7 @@
 }
 
 // A pencil over a dimmed logo, shown on hover.
-.cnl-site-card__edit {
+.easel-site-card__edit {
 	position: absolute;
 	inset: 0;
 	display: grid;
@@ -76,7 +76,7 @@
 		fill: currentcolor;
 	}
 
-	.cnl-site-card__mark:hover & {
+	.easel-site-card__mark:hover & {
 		opacity: 1;
 	}
 
@@ -85,14 +85,14 @@
 	}
 }
 
-.cnl-site-card__logo {
+.easel-site-card__logo {
 	width: 100%;
 	height: 100%;
 	object-fit: contain;
 	border-radius: var(--wpds-border-radius-sm);
 }
 
-.cnl-site-card__initial {
+.easel-site-card__initial {
 	display: grid;
 	place-items: center;
 	border-radius: var(--wpds-border-radius-sm);
@@ -104,13 +104,13 @@
 }
 
 // A long name is cut short before the badge is.
-.cnl-site-card__status {
+.easel-site-card__status {
 	flex-shrink: 0;
 	white-space: nowrap;
 }
 
 // While changes are waiting, the badge is a button that opens the review.
-button.cnl-site-card__status {
+button.easel-site-card__status {
 	border: 0;
 	font-family: inherit;
 	cursor: pointer;
@@ -123,6 +123,6 @@ button.cnl-site-card__status {
 
 // The word on Home when the homepage isn't what the workspace expects.
 // See `src/routes/home/homepage-notice.jsx`.
-.cnl-homepage-notice {
+.easel-homepage-notice {
 	flex-shrink: 0;
 }

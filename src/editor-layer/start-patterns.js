@@ -13,7 +13,7 @@
  * modal is closed instead, with its own close button, which keeps the
  * preference as it was. It is closed as it is added, before it is painted, and
  * the layer's stylesheet hides core's fade as it closes, unless
- * `data-start-patterns` on `.cnl-editor-layer` allows it.
+ * `data-start-patterns` on `.easel-editor-layer` allows it.
  *
  * DRIFT CANARY. The modal is found by core's class for it and closed through
  * the only button in its header. The stylesheet repeats the class.

@@ -83,7 +83,7 @@ export function SiteMark( { name, imageUrl } ) {
 
 	return (
 		<button
-			className="cnl-site-card__mark"
+			className="easel-site-card__mark"
 			onClick={ () => {
 				// Back on Name & logo leads straight back to Home.
 				startHomeTrip();
@@ -93,13 +93,17 @@ export function SiteMark( { name, imageUrl } ) {
 			type="button"
 		>
 			{ imageUrl ? (
-				<img className="cnl-site-card__logo" src={ imageUrl } alt="" />
+				<img
+					className="easel-site-card__logo"
+					src={ imageUrl }
+					alt=""
+				/>
 			) : (
-				<span className="cnl-site-card__initial">
+				<span className="easel-site-card__initial">
 					{ Array.from( name.trim() )[ 0 ]?.toUpperCase() || 'W' }
 				</span>
 			) }
-			<span className="cnl-site-card__edit">
+			<span className="easel-site-card__edit">
 				<Icon icon={ pencilIcon } size={ 20 } />
 			</span>
 		</button>
@@ -142,8 +146,8 @@ export function SiteStatus() {
 
 	if ( isSaving ) {
 		badge = (
-			<Badge className="cnl-site-card__status" intent="draft">
-				{ __( 'Saving…', 'create-not-learn-editor' ) }
+			<Badge className="easel-site-card__status" intent="draft">
+				{ __( 'Saving…', 'easel' ) }
 			</Badge>
 		);
 	} else if ( count ) {
@@ -152,7 +156,7 @@ export function SiteStatus() {
 				<Tooltip.Trigger
 					render={
 						<Badge
-							className="cnl-site-card__status"
+							className="easel-site-card__status"
 							intent="medium"
 							render={ <button type="button" /> }
 							onClick={ () => setIsReviewOpen( true ) }
@@ -163,7 +167,7 @@ export function SiteStatus() {
 									'%d unsaved change',
 									'%d unsaved changes',
 									count,
-									'create-not-learn-editor'
+									'easel'
 								),
 								count
 							) }
@@ -171,7 +175,7 @@ export function SiteStatus() {
 					}
 				/>
 				<Tooltip.Popup>
-					{ __( 'Review changes', 'create-not-learn-editor' ) }
+					{ __( 'Review changes', 'easel' ) }
 				</Tooltip.Popup>
 			</Tooltip.Root>
 		);

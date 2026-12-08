@@ -121,7 +121,7 @@ test.describe( 'Pages view', () => {
 		await expect( details.getByText( /^Last edited/ ) ).toBeVisible();
 
 		await expect(
-			getEditorCanvas( page, '.cnl-site-canvas' ).getByText(
+			getEditorCanvas( page, '.easel-site-canvas' ).getByText(
 				testPage.body
 			)
 		).toBeAttached( { timeout: 15000 } );
@@ -189,7 +189,7 @@ test.describe( 'Pages view', () => {
 			stage.getByRole( 'button', { name: /^Configure homepage/ } )
 		).toBeVisible();
 		await expect(
-			page.locator( '.cnl-editor-homepage-document__title' )
+			page.locator( '.easel-editor-homepage-document__title' )
 		).toHaveText( 'Homepage', { timeout: 15000 } );
 	} );
 

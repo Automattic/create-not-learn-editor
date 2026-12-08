@@ -20,7 +20,7 @@ export function DesignPage( { children, description, isTopLevel, title } ) {
 		<Breadcrumbs
 			items={ [
 				{
-					label: __( 'Design', 'create-not-learn-editor' ),
+					label: __( 'Design', 'easel' ),
 					to: '/design',
 				},
 				{ label: title },
@@ -31,13 +31,13 @@ export function DesignPage( { children, description, isTopLevel, title } ) {
 	return (
 		<Page
 			breadcrumbs={ breadcrumbs }
-			className="cnl-editor-stage cnl-editor-content-page"
+			className="easel-editor-stage easel-editor-content-page"
 			hasPadding={ false }
 			headingLevel={ 1 }
 			subTitle={ description }
 			title={ breadcrumbs ? undefined : title }
 		>
-			<div className="cnl-editor-stage routes-styles">{ children }</div>
+			<div className="easel-editor-stage routes-styles">{ children }</div>
 		</Page>
 	);
 }

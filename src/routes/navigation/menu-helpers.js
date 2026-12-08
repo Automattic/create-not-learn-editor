@@ -6,15 +6,12 @@ import { __, _n, sprintf } from '../../wordpress-packages';
 import { getLocationsSummary } from './navigation-locations';
 
 export const NAVIGATION_MENUS_CHANGED_EVENT =
-	'cnl-editor-navigation-menus-changed';
+	'easel-editor-navigation-menus-changed';
 export const NAVIGATION_POST_TYPE = 'wp_navigation';
 export const EMPTY_ARRAY = [];
 
 export function getMenuTitle( menu ) {
-	return (
-		getTitleText( menu?.title ) ||
-		__( 'Untitled menu', 'create-not-learn-editor' )
-	);
+	return getTitleText( menu?.title ) || __( 'Untitled menu', 'easel' );
 }
 
 export function getMenuContent( menu ) {
@@ -61,13 +58,13 @@ export function getMenuLocationsDescription( count ) {
 					'This menu is shown in %d location on your site.',
 					'This menu is shown in %d locations on your site.',
 					count,
-					'create-not-learn-editor'
+					'easel'
 				),
 				count
 			)
 		: __(
 				'Choose where this menu should appear, such as your header or footer.',
-				'create-not-learn-editor'
+				'easel'
 			);
 }
 
@@ -98,16 +95,16 @@ export function getMenuRowDescription( menu, locations, isResolvingLocations ) {
 	const itemCount = getNavigationMenuItemCount( menu );
 	const itemsText = sprintf(
 		/* translators: %d: Number of navigation blocks in the menu. */
-		_n( '%d item', '%d items', itemCount, 'create-not-learn-editor' ),
+		_n( '%d item', '%d items', itemCount, 'easel' ),
 		itemCount
 	);
 	const usageText = isResolvingLocations
-		? __( 'Checking usage…', 'create-not-learn-editor' )
+		? __( 'Checking usage…', 'easel' )
 		: getLocationsSummary( locations );
 
 	return sprintf(
 		/* translators: 1: Item count, e.g. "3 items". 2: Where the menu is shown, e.g. "2 locations". */
-		__( '%1$s · %2$s', 'create-not-learn-editor' ),
+		__( '%1$s · %2$s', 'easel' ),
 		itemsText,
 		usageText
 	);

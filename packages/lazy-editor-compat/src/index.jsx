@@ -11,8 +11,7 @@ import { memo, useEffect, useMemo, useRef } from '@wordpress/element';
 import { PostSafety } from '../../../src/editor-layer/post-safety';
 import { openRoute } from '../../../src/open-route';
 
-const upstreamModuleUrl =
-	window.createNotLearnEditor?.lazyEditorModuleUrl || '';
+const upstreamModuleUrl = window.easel?.lazyEditorModuleUrl || '';
 
 if ( ! upstreamModuleUrl ) {
 	throw new Error( 'The Gutenberg lazy editor module URL is unavailable.' );

@@ -1,7 +1,7 @@
 // Setting up the homepage, a question at a time. See
 // `src/pickers/homepage-setup/index.jsx`.
 
-.cnl-homepage-setup {
+.easel-homepage-setup {
 
 	.components-modal__content {
 		display: flex;
@@ -11,12 +11,12 @@
 
 // The step's question is the heading that matters; its one line of why sits
 // under it, quieter.
-.cnl-homepage-setup__description {
+.easel-homepage-setup__description {
 	margin: 0;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-homepage-setup__footer {
+.easel-homepage-setup__footer {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -24,11 +24,11 @@
 	margin-top: var(--wpds-dimension-gap-2xl);
 }
 
-.cnl-homepage-setup__count {
+.easel-homepage-setup__count {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-homepage-setup__actions {
+.easel-homepage-setup__actions {
 	display: flex;
 	gap: var(--wpds-dimension-gap-sm);
 	margin-inline-start: auto;
@@ -36,7 +36,7 @@
 
 // Radio choices with a line of help, and what goes with each once chosen,
 // right under its label.
-.cnl-homepage-setup__choices {
+.easel-homepage-setup__choices {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-lg);
@@ -46,14 +46,14 @@
 }
 
 // The label, with "Recommended" beside the usual choice.
-.cnl-homepage-setup__option-label {
+.easel-homepage-setup__option-label {
 	display: inline-flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-sm);
 }
 
-.cnl-homepage-setup__option-detail {
+.easel-homepage-setup__option-detail {
 	display: flex;
 	flex-direction: column;
 	grid-column: 2;
@@ -62,13 +62,13 @@
 	margin-top: var(--wpds-dimension-gap-xs);
 }
 
-.cnl-homepage-setup__option-help {
+.easel-homepage-setup__option-help {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
 // WordPress's own guide: small and grey, there for anyone who wants it,
 // never in the way.
-.cnl-homepage-setup__doc {
+.easel-homepage-setup__doc {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 
 	a {

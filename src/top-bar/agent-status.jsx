@@ -43,18 +43,13 @@ export function getTimeAgo( time, now ) {
 	const minutes = Math.floor( ( now - time ) / 60000 );
 
 	if ( minutes < 1 ) {
-		return __( 'just now', 'create-not-learn-editor' );
+		return __( 'just now', 'easel' );
 	}
 
 	if ( minutes < 60 ) {
 		return sprintf(
 			/* translators: %d: A number of minutes. */
-			_n(
-				'%d min ago',
-				'%d mins ago',
-				minutes,
-				'create-not-learn-editor'
-			),
+			_n( '%d min ago', '%d mins ago', minutes, 'easel' ),
 			minutes
 		);
 	}
@@ -63,7 +58,7 @@ export function getTimeAgo( time, now ) {
 
 	return sprintf(
 		/* translators: %d: A number of hours. */
-		_n( '%d hour ago', '%d hours ago', hours, 'create-not-learn-editor' ),
+		_n( '%d hour ago', '%d hours ago', hours, 'easel' ),
 		hours
 	);
 }
@@ -83,12 +78,7 @@ function useNow() {
 function getBatchCount( batch ) {
 	return sprintf(
 		/* translators: %d: A number of changes. */
-		_n(
-			'%d change',
-			'%d changes',
-			batch.changes.length,
-			'create-not-learn-editor'
-		),
+		_n( '%d change', '%d changes', batch.changes.length, 'easel' ),
 		batch.changes.length
 	);
 }
@@ -114,22 +104,16 @@ function BatchList( { batches, isActive, name, now, onClose } ) {
 					name
 						? sprintf(
 								/* translators: %s: The name of an AI agent, like Claude. */
-								__(
-									'Changes by %s',
-									'create-not-learn-editor'
-								),
+								__( 'Changes by %s', 'easel' ),
 								name
 							)
-						: __(
-								'Changes by the agent',
-								'create-not-learn-editor'
-							)
+						: __( 'Changes by the agent', 'easel' )
 				}
 			>
 				{ batches.map( ( batch, index ) => {
 					let info = sprintf(
 						/* translators: 1: A number of changes, like 3 changes. 2: How long ago, like 2 mins ago. */
-						__( '%1$s · %2$s', 'create-not-learn-editor' ),
+						__( '%1$s · %2$s', 'easel' ),
 						getBatchCount( batch ),
 						getTimeAgo( batch.updatedAt, now )
 					);
@@ -137,11 +121,8 @@ function BatchList( { batches, isActive, name, now, onClose } ) {
 					if ( ! batch.changes.length ) {
 						info =
 							index === 0 && isActive
-								? __(
-										'Working on it',
-										'create-not-learn-editor'
-									)
-								: __( 'No changes', 'create-not-learn-editor' );
+								? __( 'Working on it', 'easel' )
+								: __( 'No changes', 'easel' );
 					}
 
 					return (
@@ -167,16 +148,13 @@ function BatchList( { batches, isActive, name, now, onClose } ) {
 					);
 				} ) }
 				{ ! batches.length && (
-					<p className="cnl-agent-status__empty">
-						{ __( 'No changes yet.', 'create-not-learn-editor' ) }
+					<p className="easel-agent-status__empty">
+						{ __( 'No changes yet.', 'easel' ) }
 					</p>
 				) }
 			</MenuGroup>
-			<p className="cnl-agent-status__note">
-				{ __(
-					'Nothing goes live until you save.',
-					'create-not-learn-editor'
-				) }
+			<p className="easel-agent-status__note">
+				{ __( 'Nothing goes live until you save.', 'easel' ) }
 			</p>
 		</>
 	);
@@ -188,13 +166,13 @@ function AgentStatusMenu( { batches, lastCallAt, name } ) {
 
 	return (
 		<Dropdown
-			className="cnl-agent-status"
+			className="easel-agent-status"
 			popoverProps={ { placement: 'bottom-start' } }
-			contentClassName="cnl-agent-status__menu"
+			contentClassName="easel-agent-status__menu"
 			renderToggle={ ( { isOpen, onToggle } ) => (
 				<Button
 					aria-expanded={ isOpen }
-					className="cnl-agent-status__toggle"
+					className="easel-agent-status__toggle"
 					icon={ chevronDown }
 					iconPosition="right"
 					iconSize={ 20 }
@@ -202,12 +180,12 @@ function AgentStatusMenu( { batches, lastCallAt, name } ) {
 				>
 					<span
 						aria-hidden
-						className={ `cnl-agent-status__indicator${
+						className={ `easel-agent-status__indicator${
 							isActive ? ' is-active' : ''
 						}` }
 					/>
 					<span role="status">
-						{ __( 'Agent: connected', 'create-not-learn-editor' ) }
+						{ __( 'Agent: connected', 'easel' ) }
 					</span>
 				</Button>
 			) }

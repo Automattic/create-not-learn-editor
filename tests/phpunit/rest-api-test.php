@@ -2,10 +2,10 @@
 /**
  * Tests for the plugin's REST routes and fields.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
-class CNL_Editor_REST_API_Test extends WP_UnitTestCase {
+class Easel_Editor_REST_API_Test extends WP_UnitTestCase {
 	private static $admin_id;
 	private static $editor_id;
 	private static $contributor_id;
@@ -24,7 +24,7 @@ class CNL_Editor_REST_API_Test extends WP_UnitTestCase {
 	}
 
 	private function dispatch( $method, $route, $params = array() ) {
-		$request = new WP_REST_Request( $method, '/' . CNL_EDITOR_REST_NAMESPACE . $route );
+		$request = new WP_REST_Request( $method, '/' . EASEL_EDITOR_REST_NAMESPACE . $route );
 		foreach ( $params as $key => $value ) {
 			$request->set_param( $key, $value );
 		}
@@ -34,7 +34,7 @@ class CNL_Editor_REST_API_Test extends WP_UnitTestCase {
 	public function test_routes_are_registered() {
 		$routes = rest_get_server()->get_routes();
 		foreach ( array( '/preview-context', '/site-overview', '/setup-defaults', '/auto-drafts' ) as $route ) {
-			$this->assertArrayHasKey( '/' . CNL_EDITOR_REST_NAMESPACE . $route, $routes );
+			$this->assertArrayHasKey( '/' . EASEL_EDITOR_REST_NAMESPACE . $route, $routes );
 		}
 	}
 
@@ -87,7 +87,7 @@ class CNL_Editor_REST_API_Test extends WP_UnitTestCase {
 
 	public function test_auto_draft_needs_a_block_editor_type() {
 		register_post_type(
-			'cnl_classic',
+			'easel_classic',
 			array(
 				'public'       => true,
 				'show_in_rest' => true,
@@ -96,9 +96,9 @@ class CNL_Editor_REST_API_Test extends WP_UnitTestCase {
 		);
 		wp_set_current_user( self::$admin_id );
 
-		$this->assertSame( 400, $this->dispatch( 'POST', '/auto-drafts', array( 'type' => 'cnl_classic' ) )->get_status() );
+		$this->assertSame( 400, $this->dispatch( 'POST', '/auto-drafts', array( 'type' => 'easel_classic' ) )->get_status() );
 
-		unregister_post_type( 'cnl_classic' );
+		unregister_post_type( 'easel_classic' );
 	}
 
 	public function test_comment_count_field_on_types_with_comments() {

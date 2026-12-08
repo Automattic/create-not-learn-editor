@@ -8,7 +8,7 @@ import { useNavigate, useSearch } from '@wordpress/route';
  */
 import { withCanvasRecovery } from '../../canvas-recovery';
 import { withUiTheme } from '../../theme';
-import { cnlEditorStore, getErrorMessage } from '../../records';
+import { easelEditorStore, getErrorMessage } from '../../records';
 import {
 	Button,
 	coreDataStore,
@@ -60,7 +60,7 @@ function Stage() {
 	const searchParams = useSearch( { strict: false } );
 	const { deleteEntityRecord, saveEntityRecord } =
 		useDispatch( coreDataStore );
-	const { invalidateNavigationMenus } = useDispatch( cnlEditorStore );
+	const { invalidateNavigationMenus } = useDispatch( easelEditorStore );
 	const { createErrorNotice, createSuccessNotice } =
 		useDispatch( noticesStore );
 	const {
@@ -130,20 +130,14 @@ function Stage() {
 			);
 			refreshNavigationMenus();
 			setMenuToRename( null );
-			createSuccessNotice(
-				__( 'Navigation menu renamed.', 'create-not-learn-editor' ),
-				{
-					type: 'snackbar',
-				}
-			);
+			createSuccessNotice( __( 'Navigation menu renamed.', 'easel' ), {
+				type: 'snackbar',
+			} );
 		} catch ( renameError ) {
 			createErrorNotice(
 				sprintf(
 					/* translators: %s: error message. */
-					__(
-						'Unable to rename navigation menu (%s).',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to rename navigation menu (%s).', 'easel' ),
 					getErrorMessage( renameError )
 				),
 				{ type: 'snackbar' }
@@ -166,7 +160,7 @@ function Stage() {
 					status: 'publish',
 					title: sprintf(
 						/* translators: %s: navigation menu title. */
-						__( '%s (Copy)', 'create-not-learn-editor' ),
+						__( '%s (Copy)', 'easel' ),
 						menuTitle
 					),
 				},
@@ -174,12 +168,9 @@ function Stage() {
 			);
 
 			refreshNavigationMenus();
-			createSuccessNotice(
-				__( 'Navigation menu duplicated.', 'create-not-learn-editor' ),
-				{
-					type: 'snackbar',
-				}
-			);
+			createSuccessNotice( __( 'Navigation menu duplicated.', 'easel' ), {
+				type: 'snackbar',
+			} );
 
 			if ( savedRecord?.id ) {
 				navigateToNavigationEditRoute( navigate, savedRecord );
@@ -188,10 +179,7 @@ function Stage() {
 			createErrorNotice(
 				sprintf(
 					/* translators: %s: error message. */
-					__(
-						'Unable to duplicate navigation menu (%s).',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to duplicate navigation menu (%s).', 'easel' ),
 					getErrorMessage( duplicateError )
 				),
 				{ type: 'snackbar' }
@@ -219,12 +207,9 @@ function Stage() {
 			);
 			refreshNavigationMenus();
 			setMenuToDelete( null );
-			createSuccessNotice(
-				__( 'Navigation menu deleted.', 'create-not-learn-editor' ),
-				{
-					type: 'snackbar',
-				}
-			);
+			createSuccessNotice( __( 'Navigation menu deleted.', 'easel' ), {
+				type: 'snackbar',
+			} );
 
 			if ( getNavigationMenuId( searchParams.menuId ) === menuId ) {
 				navigate( {
@@ -239,10 +224,7 @@ function Stage() {
 			createErrorNotice(
 				sprintf(
 					/* translators: %s: error message. */
-					__(
-						'Unable to delete navigation menu (%s).',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to delete navigation menu (%s).', 'easel' ),
 					getErrorMessage( deleteError )
 				),
 				{ type: 'snackbar' }
@@ -254,16 +236,16 @@ function Stage() {
 	const editNavigationMenu = ( menu ) =>
 		navigateToNavigationEditRoute( navigate, menu );
 	const navigationEmpty = (
-		<div className="cnl-editor-empty-state">
+		<div className="easel-editor-empty-state">
 			<EmptyState.Root>
 				<EmptyState.Icon icon={ compassIcon } />
 				<EmptyState.Title>
-					{ __( 'No menus yet', 'create-not-learn-editor' ) }
+					{ __( 'No menus yet', 'easel' ) }
 				</EmptyState.Title>
 				<EmptyState.Description>
 					{ __(
 						'Create your first menu to start adding links to your site navigation.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</EmptyState.Description>
 				<EmptyState.Actions>
@@ -272,10 +254,7 @@ function Stage() {
 						onClick={ () => setIsAddNavigationModalOpen( true ) }
 						variant="primary"
 					>
-						{ __(
-							'Add your first menu',
-							'create-not-learn-editor'
-						) }
+						{ __( 'Add your first menu', 'easel' ) }
 					</Button>
 				</EmptyState.Actions>
 			</EmptyState.Root>
@@ -289,10 +268,10 @@ function Stage() {
 					size="compact"
 					variant="primary"
 				>
-					{ __( 'Add menu', 'create-not-learn-editor' ) }
+					{ __( 'Add menu', 'easel' ) }
 				</Button>
 			}
-			className="cnl-editor-stage routes-navigation-list"
+			className="easel-editor-stage routes-navigation-list"
 			hasPadding={ false }
 			headingLevel={ 2 }
 			key="navigation-page"
@@ -300,18 +279,18 @@ function Stage() {
 				isMainMenuAuto
 					? __(
 							'The links visitors use to get around your site. Your main menu, the one in your header, lists your pages by itself. Choose which on the Pages screen.',
-							'create-not-learn-editor'
+							'easel'
 						)
 					: __(
 							'The links visitors use to get around your site.',
-							'create-not-learn-editor'
+							'easel'
 						)
 			}
-			title={ __( 'Menus', 'create-not-learn-editor' ) }
+			title={ __( 'Menus', 'easel' ) }
 		>
 			{ ( error || locationsError ) && (
 				<Notice
-					className="cnl-editor-panel__notice"
+					className="easel-editor-panel__notice"
 					isDismissible={ false }
 					status="error"
 				>
@@ -319,7 +298,7 @@ function Stage() {
 				</Notice>
 			) }
 			{ isLoading && (
-				<div className="cnl-editor-spinner">
+				<div className="easel-editor-spinner">
 					<Spinner />
 				</div>
 			) }
@@ -329,10 +308,7 @@ function Stage() {
 					{ ! isResolvingLocations && !! commonLocations.length && (
 						<section className="routes-navigation-list__group">
 							<h3 className="routes-navigation-list__group-title">
-								{ __(
-									'Common locations',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Common locations', 'easel' ) }
 							</h3>
 							{ commonLocations.map(
 								( { area, label, menu } ) => (
@@ -351,7 +327,7 @@ function Stage() {
 					) }
 					<section className="routes-navigation-list__group">
 						<h3 className="routes-navigation-list__group-title">
-							{ __( 'All menus', 'create-not-learn-editor' ) }
+							{ __( 'All menus', 'easel' ) }
 						</h3>
 						{ menus.map( ( menu ) => (
 							<NavigationMenuRow

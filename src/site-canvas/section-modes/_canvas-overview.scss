@@ -7,24 +7,24 @@
  */
 
 // The tab is core's, so its list view stays mounted beside ours, hidden.
-.editor-list-view-sidebar__list-view-panel-content:has(> .cnl-canvas-overview-host) > :not(.cnl-canvas-overview-host) {
+.editor-list-view-sidebar__list-view-panel-content:has(> .easel-canvas-overview-host) > :not(.easel-canvas-overview-host) {
 	display: none;
 }
 
-.cnl-canvas-overview {
+.easel-canvas-overview {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-xl);
 	padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-sm) var(--wpds-dimension-padding-2xl);
 }
 
-.cnl-canvas-overview__group {
+.easel-canvas-overview__group {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-xs);
 }
 
-.cnl-canvas-overview__heading {
+.easel-canvas-overview__heading {
 	margin: 0;
 	padding-inline: var(--wpds-dimension-padding-sm);
 	color: var(--wpds-color-foreground-content-neutral);
@@ -32,13 +32,13 @@
 
 // The rows wear core's list view classes, so its styles draw them. The
 // button only needs the browser's own look taken off.
-.cnl-canvas-overview__select {
+.easel-canvas-overview__select {
 	border: 0;
 	background: none;
 	cursor: pointer;
 }
 
-.cnl-canvas-overview__title {
+.easel-canvas-overview__title {
 	flex: 1;
 	min-width: 0;
 	overflow: hidden;
@@ -48,24 +48,24 @@
 
 // The header, footer and the layout's own blocks are in the colour the
 // canvas marks what more than this page shares.
-.cnl-canvas-overview__row.is-global:not(.is-selected) .cnl-canvas-overview__select > .block-editor-block-icon {
-	color: $cnl-global;
+.easel-canvas-overview__row.is-global:not(.is-selected) .easel-canvas-overview__select > .block-editor-block-icon {
+	color: $easel-global;
 }
 
 // A header or footer opens only once Edit header or Edit footer unlocks it.
 // Until then its row has no chevron, nor room for one, so its icon lines up
 // with the heading above.
-.cnl-canvas-overview__row.is-locked-part .block-editor-list-view__expander {
+.easel-canvas-overview__row.is-locked-part .block-editor-list-view__expander {
 	display: none;
 }
 
 // The icon's drawing sits inside its box, so the box is nudged in for the
 // drawing to line up with the heading's words.
-.cnl-canvas-overview__row.is-locked-part .cnl-canvas-overview__select {
+.easel-canvas-overview__row.is-locked-part .easel-canvas-overview__select {
 	padding-inline-start: var(--wpds-dimension-padding-xs);
 }
 
-.cnl-canvas-overview__lock {
+.easel-canvas-overview__lock {
 	display: flex;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 
@@ -74,6 +74,6 @@
 	}
 }
 
-.cnl-canvas-overview__add.components-button {
+.easel-canvas-overview__add.components-button {
 	align-self: flex-start;
 }

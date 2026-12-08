@@ -799,7 +799,7 @@ export function SectionModesLayer( {
 
 	const layer = createPortal(
 		<div
-			className="cnl-section-modes"
+			className="easel-section-modes"
 			// How far into the section picked the clicks have gone.
 			data-level={ getLevel() }
 			onKeyDown={ ( event ) => {
@@ -821,7 +821,7 @@ export function SectionModesLayer( {
 			role="presentation"
 		>
 			{ frame && (
-				<div className="cnl-section-modes__clip" style={ frame }>
+				<div className="easel-section-modes__clip" style={ frame }>
 					{ isEmpty && rects[ rootClientId ] && (
 						<EmptyPage
 							onAddSection={ () =>
@@ -959,7 +959,7 @@ export function SectionModesLayer( {
 					/>
 					{ freshRect && (
 						<div
-							className="cnl-section-modes__fresh"
+							className="easel-section-modes__fresh"
 							style={ local( freshRect, frame ) }
 						/>
 					) }

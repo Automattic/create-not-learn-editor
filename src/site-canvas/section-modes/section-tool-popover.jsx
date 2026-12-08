@@ -29,13 +29,13 @@ const LAYERS = 'layers';
 // Other popovers opened from this one, like a custom colour's palette, and
 // the toolbar's own buttons, which open, close and swap what is here.
 const STAYS_OPEN_FOR =
-	'.components-popover, [data-cnl-section-tool], .block-editor-block-switcher';
+	'.components-popover, [data-easel-section-tool], .block-editor-block-switcher';
 // The section's name on its toolbar, which Layers hangs from.
 const NAME =
 	'.block-editor-block-contextual-toolbar .block-editor-block-switcher .components-dropdown-menu__toggle';
 // The toolbar's options menu, which Width is in, and hangs from.
 const OPTIONS =
-	'.block-editor-block-contextual-toolbar .cnl-block-options__toggle';
+	'.block-editor-block-contextual-toolbar .easel-block-options__toggle';
 const ANCHORS = { [ LAYERS ]: NAME, width: OPTIONS };
 // How long a new layout has to take the old one's place and be selected.
 const REPLACE_GRACE = 500;
@@ -68,7 +68,7 @@ export function SectionToolPopover( { tool, onReplaced } ) {
 					? null
 					: document.querySelector(
 							ANCHORS[ view ] ??
-								`[data-cnl-section-tool="${ view }"]`
+								`[data-easel-section-tool="${ view }"]`
 						);
 
 				if ( button ) {
@@ -92,7 +92,7 @@ export function SectionToolPopover( { tool, onReplaced } ) {
 	return (
 		<Popover
 			anchor={ anchor }
-			className="cnl-section-tool-popover"
+			className="easel-section-tool-popover"
 			offset={ 8 }
 			onClose={ () => setSectionTool( null ) }
 			onFocusOutside={ ( event ) => {
@@ -107,7 +107,7 @@ export function SectionToolPopover( { tool, onReplaced } ) {
 			resize={ false }
 		>
 			<div
-				className={ `cnl-section-modes cnl-section-tool-panel is-${ view }` }
+				className={ `easel-section-modes easel-section-tool-panel is-${ view }` }
 			>
 				{ view === LAYERS ? (
 					<PrivateListView isExpanded rootClientId={ clientId } />

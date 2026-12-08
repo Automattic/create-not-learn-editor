@@ -84,12 +84,9 @@ export function MenuSearchProvider( { value, onValueChange, children } ) {
 export function MenuSearch( { children } ) {
 	return (
 		<>
-			<div className="cnl-menu-search">
+			<div className="easel-menu-search">
 				<BaseMenu.Input
-					aria-label={ __(
-						'Search options',
-						'create-not-learn-editor'
-					) }
+					aria-label={ __( 'Search options', 'easel' ) }
 					render={
 						<Input
 							size="compact"
@@ -102,10 +99,10 @@ export function MenuSearch( { children } ) {
 					}
 				/>
 			</div>
-			<BaseMenu.Empty className="cnl-menu-search__empty">
-				{ __( 'No options found.', 'create-not-learn-editor' ) }
+			<BaseMenu.Empty className="easel-menu-search__empty">
+				{ __( 'No options found.', 'easel' ) }
 			</BaseMenu.Empty>
-			<BaseMenu.List className="cnl-menu-search__list">
+			<BaseMenu.List className="easel-menu-search__list">
 				{ children }
 			</BaseMenu.List>
 		</>
@@ -140,7 +137,7 @@ export function Flyout( { label, trigger, popupClassName, children } ) {
 
 	if ( isSearching ) {
 		return (
-			<Menu.Group className="cnl-menu-search__results">
+			<Menu.Group className="easel-menu-search__results">
 				<Menu.GroupLabel>{ label }</Menu.GroupLabel>
 				<MenuSearchContext.Provider
 					value={ { isSearching, path: [ ...path, label ] } }

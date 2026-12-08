@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Create Not Learn Playground canvas fix
+ * Plugin Name: Easel Playground canvas fix
  * Description: Demo only. Keeps the edit canvas from staying blank in WordPress Playground.
  *
  * The blueprint installs this as a must-use plugin. It is not part of the
@@ -17,13 +17,13 @@
  * removed on the canvas's `load` event instead, which still happens before the
  * editor puts its own body in.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
 
 add_action(
-	'admin_head-create-not-learn-editor',
+	'admin_head-easel',
 	static function () {
 		?>
 		<script>

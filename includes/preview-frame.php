@@ -3,13 +3,13 @@
  * The front end, as the canvas previews show it.
  *
  * The Preview side of a canvas is the real site in an iframe, loaded with the
- * `cnl-editor-preview` query arg. On those requests this keeps the site's own
+ * `easel-editor-preview` query arg. On those requests this keeps the site's own
  * links and forms inside the preview, opens other sites in a new tab, and
  * hides the admin chrome. Only the editor loads previews, so all of that is
  * for people logged in; a visitor who adds the query arg gets the plain
  * site. Ported from Big Sky's Easy Mode preview (`Big_Sky_Easy_Mode_Preview`).
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -18,25 +18,25 @@ defined( 'ABSPATH' ) || exit;
  * The most posts a preview lists at once, however many it is asked for, as
  * the REST API caps a page of posts.
  */
-const CNL_EDITOR_PREVIEW_MAX_POSTS_PER_PAGE = 100;
+const EASEL_EDITOR_PREVIEW_MAX_POSTS_PER_PAGE = 100;
 
 /**
  * Register preview frame hooks.
  */
-function cnl_editor_register_preview_frame_hooks() {
-	add_action( 'wp_head', 'cnl_editor_output_preview_frame_styles', 999 );
-	add_action( 'wp_footer', 'cnl_editor_output_preview_navigation_script', 999 );
-	add_filter( 'page_template_hierarchy', 'cnl_editor_preview_page_template' );
+function easel_editor_register_preview_frame_hooks() {
+	add_action( 'wp_head', 'easel_editor_output_preview_frame_styles', 999 );
+	add_action( 'wp_footer', 'easel_editor_output_preview_navigation_script', 999 );
+	add_filter( 'page_template_hierarchy', 'easel_editor_preview_page_template' );
 
-	foreach ( cnl_editor_get_template_hierarchy_types() as $type ) {
-		add_filter( "{$type}_template_hierarchy", 'cnl_editor_preview_layout', 20 );
+	foreach ( easel_editor_get_template_hierarchy_types() as $type ) {
+		add_filter( "{$type}_template_hierarchy", 'easel_editor_preview_layout', 20 );
 	}
 
-	add_filter( 'pre_option_show_on_front', 'cnl_editor_preview_show_on_front' );
-	add_filter( 'pre_option_page_on_front', 'cnl_editor_preview_page_on_front' );
-	add_filter( 'pre_option_posts_per_page', 'cnl_editor_preview_posts_per_page' );
-	add_filter( 'show_admin_bar', 'cnl_editor_hide_admin_bar_in_preview', PHP_INT_MAX );
-	add_action( 'send_headers', 'cnl_editor_keep_preview_out_of_page_caches' );
+	add_filter( 'pre_option_show_on_front', 'easel_editor_preview_show_on_front' );
+	add_filter( 'pre_option_page_on_front', 'easel_editor_preview_page_on_front' );
+	add_filter( 'pre_option_posts_per_page', 'easel_editor_preview_posts_per_page' );
+	add_filter( 'show_admin_bar', 'easel_editor_hide_admin_bar_in_preview', PHP_INT_MAX );
+	add_action( 'send_headers', 'easel_editor_keep_preview_out_of_page_caches' );
 }
 
 /**
@@ -44,8 +44,8 @@ function cnl_editor_register_preview_frame_hooks() {
  * may show what isn't saved. WordPress already sends them no-cache headers;
  * `DONOTCACHEPAGE` is what caching plugins look for.
  */
-function cnl_editor_keep_preview_out_of_page_caches() {
-	if ( cnl_editor_is_preview_frame_request() && is_user_logged_in() && ! defined( 'DONOTCACHEPAGE' ) ) {
+function easel_editor_keep_preview_out_of_page_caches() {
+	if ( easel_editor_is_preview_frame_request() && is_user_logged_in() && ! defined( 'DONOTCACHEPAGE' ) ) {
 		define( 'DONOTCACHEPAGE', true );
 	}
 }
@@ -55,7 +55,7 @@ function cnl_editor_keep_preview_out_of_page_caches() {
  *
  * @return bool Whether the request is for a preview.
  */
-function cnl_editor_is_preview_frame_request() {
+function easel_editor_is_preview_frame_request() {
 	if ( is_admin() ) {
 		return false;
 	}
@@ -68,7 +68,7 @@ function cnl_editor_is_preview_frame_request() {
 	if ( null === $is_preview ) {
 		$is_preview = '1' === filter_input(
 			INPUT_GET,
-			'cnl-editor-preview',
+			'easel-editor-preview',
 			FILTER_SANITIZE_FULL_SPECIAL_CHARS
 		);
 	}
@@ -76,19 +76,19 @@ function cnl_editor_is_preview_frame_request() {
 	/**
 	 * Filters whether this front-end request is for a canvas preview.
 	 *
-	 * @param bool $is_preview Whether the request has `cnl-editor-preview=1`.
+	 * @param bool $is_preview Whether the request has `easel-editor-preview=1`.
 	 */
-	return (bool) apply_filters( CNL_EDITOR_SLUG . '_is_preview_frame_request', $is_preview );
+	return (bool) apply_filters( EASEL_EDITOR_SLUG . '_is_preview_frame_request', $is_preview );
 }
 
 /**
- * Hide the WordPress admin bar inside Create Not Learn preview iframes.
+ * Hide the WordPress admin bar inside Easel preview iframes.
  *
  * @param bool $show_admin_bar Whether to show the admin bar.
  * @return bool Whether to show the admin bar.
  */
-function cnl_editor_hide_admin_bar_in_preview( $show_admin_bar ) {
-	return cnl_editor_is_preview_frame_request() ? false : $show_admin_bar;
+function easel_editor_hide_admin_bar_in_preview( $show_admin_bar ) {
+	return easel_editor_is_preview_frame_request() ? false : $show_admin_bar;
 }
 
 /**
@@ -96,18 +96,18 @@ function cnl_editor_hide_admin_bar_in_preview( $show_admin_bar ) {
  *
  * Choosing a layout in the Pages sidebar is an unsaved change, so what is
  * saved can't show it. The canvas passes the chosen layout's slug along as
- * `cnl-editor-template` instead, `default` for the theme's own choice, and the
+ * `easel-editor-template` instead, `default` for the theme's own choice, and the
  * preview puts it first in line, for those who could save it.
  *
  * @param string[] $templates Template candidates, most specific first.
  * @return string[] The candidates, with the chosen layout leading.
  */
-function cnl_editor_preview_page_template( $templates ) {
-	if ( ! cnl_editor_is_preview_frame_request() ) {
+function easel_editor_preview_page_template( $templates ) {
+	if ( ! easel_editor_is_preview_frame_request() ) {
 		return $templates;
 	}
 
-	$slug = filter_input( INPUT_GET, 'cnl-editor-template', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+	$slug = filter_input( INPUT_GET, 'easel-editor-template', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 
 	if ( ! is_string( $slug ) || '' === $slug ) {
 		return $templates;
@@ -143,7 +143,7 @@ function cnl_editor_preview_page_template( $templates ) {
  *
  * @return string[] Template types, as they appear in the filter names.
  */
-function cnl_editor_get_template_hierarchy_types() {
+function easel_editor_get_template_hierarchy_types() {
 	return array(
 		'404',
 		'search',
@@ -170,18 +170,18 @@ function cnl_editor_get_template_hierarchy_types() {
  * The Layouts tabs preview the layout picked there on a page that would use
  * it, like the latest post for Single Post. Another layout could win that
  * page, a more specific one, so the canvas passes the picked layout's slug
- * along as `cnl-editor-layout`, and the preview puts it first in line, for
+ * along as `easel-editor-layout`, and the preview puts it first in line, for
  * those who could change layouts.
  *
  * @param string[] $templates Template candidates, most specific first.
  * @return string[] The candidates, with the layout leading.
  */
-function cnl_editor_preview_layout( $templates ) {
-	if ( ! cnl_editor_is_preview_frame_request() ) {
+function easel_editor_preview_layout( $templates ) {
+	if ( ! easel_editor_is_preview_frame_request() ) {
 		return $templates;
 	}
 
-	$slug = filter_input( INPUT_GET, 'cnl-editor-layout', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+	$slug = filter_input( INPUT_GET, 'easel-editor-layout', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 
 	if ( ! is_string( $slug ) || '' === $slug || ! current_user_can( 'edit_theme_options' ) ) {
 		return $templates;
@@ -197,19 +197,19 @@ function cnl_editor_preview_layout( $templates ) {
  *
  * Choosing between the homepage's page and the latest posts in the Pages
  * sidebar is an unsaved change too. The canvas passes the choice along as
- * `cnl-editor-show-on-front`, `page` or `posts`, and the preview shows it,
+ * `easel-editor-show-on-front`, `page` or `posts`, and the preview shows it,
  * for those who could save it.
  *
  * @param mixed $value The option's value, or false to read it as saved.
  * @return mixed The choice passed along, or `$value`.
  */
-function cnl_editor_preview_show_on_front( $value ) {
+function easel_editor_preview_show_on_front( $value ) {
 	// Who is asking is only known once WordPress has set up.
-	if ( ! did_action( 'init' ) || ! cnl_editor_is_preview_frame_request() ) {
+	if ( ! did_action( 'init' ) || ! easel_editor_is_preview_frame_request() ) {
 		return $value;
 	}
 
-	$choice = filter_input( INPUT_GET, 'cnl-editor-show-on-front', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+	$choice = filter_input( INPUT_GET, 'easel-editor-show-on-front', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 
 	if ( ! in_array( $choice, array( 'page', 'posts' ), true ) || ! current_user_can( 'manage_options' ) ) {
 		return $value;
@@ -222,18 +222,18 @@ function cnl_editor_preview_show_on_front( $value ) {
  * Show the homepage with the page it will show once that is saved.
  *
  * Picking a page for the homepage is an unsaved change like the choice above.
- * The canvas passes the page's ID along as `cnl-editor-page-on-front`, and the
+ * The canvas passes the page's ID along as `easel-editor-page-on-front`, and the
  * preview shows it, for those who could save it.
  *
  * @param mixed $value The option's value, or false to read it as saved.
  * @return mixed The page ID passed along, or `$value`.
  */
-function cnl_editor_preview_page_on_front( $value ) {
-	if ( ! did_action( 'init' ) || ! cnl_editor_is_preview_frame_request() ) {
+function easel_editor_preview_page_on_front( $value ) {
+	if ( ! did_action( 'init' ) || ! easel_editor_is_preview_frame_request() ) {
 		return $value;
 	}
 
-	$page_id = filter_input( INPUT_GET, 'cnl-editor-page-on-front', FILTER_VALIDATE_INT );
+	$page_id = filter_input( INPUT_GET, 'easel-editor-page-on-front', FILTER_VALIDATE_INT );
 
 	if ( ! is_int( $page_id ) || $page_id < 0 || ! current_user_can( 'manage_options' ) ) {
 		return $value;
@@ -246,24 +246,24 @@ function cnl_editor_preview_page_on_front( $value ) {
  * List as many posts at once as will be listed once that is saved.
  *
  * Choosing how many posts show at once is an unsaved change like the ones
- * above. The canvas passes the number along as `cnl-editor-posts-per-page`,
+ * above. The canvas passes the number along as `easel-editor-posts-per-page`,
  * and the preview lists that many, for those who could save it.
  *
  * @param mixed $value The option's value, or false to read it as saved.
  * @return mixed The number passed along, or `$value`.
  */
-function cnl_editor_preview_posts_per_page( $value ) {
-	if ( ! did_action( 'init' ) || ! cnl_editor_is_preview_frame_request() ) {
+function easel_editor_preview_posts_per_page( $value ) {
+	if ( ! did_action( 'init' ) || ! easel_editor_is_preview_frame_request() ) {
 		return $value;
 	}
 
-	$per_page = filter_input( INPUT_GET, 'cnl-editor-posts-per-page', FILTER_VALIDATE_INT );
+	$per_page = filter_input( INPUT_GET, 'easel-editor-posts-per-page', FILTER_VALIDATE_INT );
 
 	if ( ! is_int( $per_page ) || $per_page < 1 || ! current_user_can( 'manage_options' ) ) {
 		return $value;
 	}
 
-	return min( $per_page, CNL_EDITOR_PREVIEW_MAX_POSTS_PER_PAGE );
+	return min( $per_page, EASEL_EDITOR_PREVIEW_MAX_POSTS_PER_PAGE );
 }
 
 /**
@@ -278,12 +278,12 @@ function cnl_editor_preview_posts_per_page( $value ) {
  * editor, and that work landing while the iframe's transition runs crashes
  * Chrome's renderer outright (seen in Chrome and Chromium, headed only).
  */
-function cnl_editor_output_preview_frame_styles() {
-	if ( ! cnl_editor_is_preview_frame_request() || ! is_user_logged_in() ) {
+function easel_editor_output_preview_frame_styles() {
+	if ( ! easel_editor_is_preview_frame_request() || ! is_user_logged_in() ) {
 		return;
 	}
 	?>
-	<style id="cnl-editor-preview-frame-styles">
+	<style id="easel-editor-preview-frame-styles">
 		html {
 			margin-top: 0 !important;
 		}
@@ -303,17 +303,17 @@ function cnl_editor_output_preview_frame_styles() {
  * new tab, because other sites often refuse to be framed, and the preview
  * would be left on a page the canvas cannot read.
  */
-function cnl_editor_output_preview_navigation_script() {
-	if ( ! cnl_editor_is_preview_frame_request() || ! is_user_logged_in() ) {
+function easel_editor_output_preview_navigation_script() {
+	if ( ! easel_editor_is_preview_frame_request() || ! is_user_logged_in() ) {
 		return;
 	}
 	?>
-	<script id="cnl-editor-preview-navigation">
+	<script id="easel-editor-preview-navigation">
 		( function () {
-			var previewParam = 'cnl-editor-preview';
+			var previewParam = 'easel-editor-preview';
 			// The editor session whose unsaved changes the preview shows,
 			// carried from page to page. See `includes/preview-changes.php`.
-			var changesParam = 'cnl-editor-changes';
+			var changesParam = 'easel-editor-changes';
 			var changesSession = new URL( window.location.href ).searchParams.get(
 				changesParam
 			);

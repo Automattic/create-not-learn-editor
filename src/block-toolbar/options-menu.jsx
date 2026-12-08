@@ -292,7 +292,7 @@ function ToolbarTools( { items } ) {
  */
 function FormatSubmenu( { toolbarRef } ) {
 	return (
-		<Submenu label={ __( 'Format', 'create-not-learn-editor' ) }>
+		<Submenu label={ __( 'Format', 'easel' ) }>
 			<FormatItems toolbarRef={ toolbarRef } />
 		</Submenu>
 	);
@@ -321,26 +321,20 @@ function FormatItems( { toolbarRef } ) {
 	return (
 		<>
 			<Menu.Item
-				label={ searchLabel( __( 'Bold', 'create-not-learn-editor' ) ) }
+				label={ searchLabel( __( 'Bold', 'easel' ) ) }
 				prefix={ <Menu.PrefixIcon icon={ formatBold } /> }
 				shortcut={ toShortcut( 'primary', 'b' ) }
 				onClick={ press( CORE_FORMAT_LABELS.bold ) }
 			>
-				<Menu.ItemLabel>
-					{ __( 'Bold', 'create-not-learn-editor' ) }
-				</Menu.ItemLabel>
+				<Menu.ItemLabel>{ __( 'Bold', 'easel' ) }</Menu.ItemLabel>
 			</Menu.Item>
 			<Menu.Item
-				label={ searchLabel(
-					__( 'Italic', 'create-not-learn-editor' )
-				) }
+				label={ searchLabel( __( 'Italic', 'easel' ) ) }
 				prefix={ <Menu.PrefixIcon icon={ formatItalic } /> }
 				shortcut={ toShortcut( 'primary', 'i' ) }
 				onClick={ press( CORE_FORMAT_LABELS.italic ) }
 			>
-				<Menu.ItemLabel>
-					{ __( 'Italic', 'create-not-learn-editor' ) }
-				</Menu.ItemLabel>
+				<Menu.ItemLabel>{ __( 'Italic', 'easel' ) }</Menu.ItemLabel>
 			</Menu.Item>
 		</>
 	);
@@ -355,7 +349,7 @@ function FormatItems( { toolbarRef } ) {
  */
 function InsertSubmenu( { clientId } ) {
 	return (
-		<Submenu label={ __( 'Insert', 'create-not-learn-editor' ) }>
+		<Submenu label={ __( 'Insert', 'easel' ) }>
 			<InsertItems clientId={ clientId } />
 		</Submenu>
 	);
@@ -377,25 +371,21 @@ function InsertItems( { clientId } ) {
 	return (
 		<>
 			<Menu.Item
-				label={ searchLabel(
-					__( 'Block before', 'create-not-learn-editor' )
-				) }
+				label={ searchLabel( __( 'Block before', 'easel' ) ) }
 				shortcut={ shortcuts[ 'insert-before' ] }
 				onClick={ () => insertBeforeBlock( clientId ) }
 			>
 				<Menu.ItemLabel>
-					{ __( 'Block before', 'create-not-learn-editor' ) }
+					{ __( 'Block before', 'easel' ) }
 				</Menu.ItemLabel>
 			</Menu.Item>
 			<Menu.Item
-				label={ searchLabel(
-					__( 'Block after', 'create-not-learn-editor' )
-				) }
+				label={ searchLabel( __( 'Block after', 'easel' ) ) }
 				shortcut={ shortcuts[ 'insert-after' ] }
 				onClick={ () => insertAfterBlock( clientId ) }
 			>
 				<Menu.ItemLabel>
-					{ __( 'Block after', 'create-not-learn-editor' ) }
+					{ __( 'Block after', 'easel' ) }
 				</Menu.ItemLabel>
 			</Menu.Item>
 		</>
@@ -436,14 +426,12 @@ function useStyleChoices( name, editingMode ) {
 function StylesSubmenu( { clientId, className, styles, canCopy } ) {
 	return (
 		<Flyout
-			label={ __( 'Styles', 'create-not-learn-editor' ) }
+			label={ __( 'Styles', 'easel' ) }
 			trigger={
 				<Menu.SubmenuTrigger
 					suffix={ getActiveStyle( styles, className )?.label }
 				>
-					<Menu.ItemLabel>
-						{ __( 'Styles', 'create-not-learn-editor' ) }
-					</Menu.ItemLabel>
+					<Menu.ItemLabel>{ __( 'Styles', 'easel' ) }</Menu.ItemLabel>
 				</Menu.SubmenuTrigger>
 			}
 		>
@@ -506,23 +494,19 @@ function StylesItems( { clientId, className, styles, canCopy } ) {
 			{ canCopy && (
 				<>
 					<Menu.Item
-						label={ searchLabel(
-							__( 'Copy styles', 'create-not-learn-editor' )
-						) }
+						label={ searchLabel( __( 'Copy styles', 'easel' ) ) }
 						onClick={ () => copyStyles( registry, [ clientId ] ) }
 					>
 						<Menu.ItemLabel>
-							{ __( 'Copy styles', 'create-not-learn-editor' ) }
+							{ __( 'Copy styles', 'easel' ) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 					<Menu.Item
-						label={ searchLabel(
-							__( 'Paste styles', 'create-not-learn-editor' )
-						) }
+						label={ searchLabel( __( 'Paste styles', 'easel' ) ) }
 						onClick={ () => pasteStyles( registry, [ clientId ] ) }
 					>
 						<Menu.ItemLabel>
-							{ __( 'Paste styles', 'create-not-learn-editor' ) }
+							{ __( 'Paste styles', 'easel' ) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 				</>
@@ -580,7 +564,7 @@ function useStyleSections( {
 			? [
 					{
 						value: NONE,
-						label: __( 'Default', 'create-not-learn-editor' ),
+						label: __( 'Default', 'easel' ),
 					},
 					...fontSizes.map( ( fontSize ) => ( {
 						value: fontSize.slug,
@@ -593,17 +577,12 @@ function useStyleSections( {
 	const align = ( textAlign || showWidths ) && (
 		<Menu.Group key="align">
 			{ ! isSearching && (
-				<Menu.GroupLabel>
-					{ __( 'Align', 'create-not-learn-editor' ) }
-				</Menu.GroupLabel>
+				<Menu.GroupLabel>{ __( 'Align', 'easel' ) }</Menu.GroupLabel>
 			) }
 			{ textAlign && (
 				<ChoiceSubmenu
-					label={ __( 'Text', 'create-not-learn-editor' ) }
-					searchLabel={ __(
-						'Text alignment',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Text', 'easel' ) }
+					searchLabel={ __( 'Text alignment', 'easel' ) }
 					icon={
 						textAlign.options.find(
 							( option ) => option.value === textAlign.value
@@ -612,7 +591,7 @@ function useStyleSections( {
 					options={ [
 						{
 							value: NONE,
-							label: __( 'Default', 'create-not-learn-editor' ),
+							label: __( 'Default', 'easel' ),
 						},
 						...textAlign.options,
 					] }
@@ -624,11 +603,8 @@ function useStyleSections( {
 			) }
 			{ showWidths && (
 				<ChoiceSubmenu
-					label={ __( 'Block', 'create-not-learn-editor' ) }
-					searchLabel={ __(
-						'Block alignment',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Block', 'easel' ) }
+					searchLabel={ __( 'Block alignment', 'easel' ) }
 					icon={
 						widths.find( ( option ) => option.value === width )
 							?.icon
@@ -647,7 +623,7 @@ function useStyleSections( {
 		<Menu.Group key="text">
 			{ sizes.length > 0 && (
 				<ChoiceSubmenu
-					label={ __( 'Text size', 'create-not-learn-editor' ) }
+					label={ __( 'Text size', 'easel' ) }
 					icon={ typography }
 					options={ sizes }
 					value={
@@ -879,34 +855,34 @@ export function OptionsMenu( {
 			<Menu.Group key="clipboard">
 				{ isDefaultEditingMode && (
 					<Menu.Item
-						label={ __( 'Copy', 'create-not-learn-editor' ) }
+						label={ __( 'Copy', 'easel' ) }
 						shortcut={ toShortcut( 'primary', 'c' ) }
 						onClick={ () => copyBlocks( registry, [ clientId ] ) }
 					>
 						<Menu.ItemLabel>
-							{ __( 'Copy', 'create-not-learn-editor' ) }
+							{ __( 'Copy', 'easel' ) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 				) }
 				{ isDefaultEditingMode && canRemove && (
 					<Menu.Item
-						label={ __( 'Cut', 'create-not-learn-editor' ) }
+						label={ __( 'Cut', 'easel' ) }
 						shortcut={ toShortcut( 'primary', 'x' ) }
 						onClick={ () => cutBlocks( registry, [ clientId ] ) }
 					>
 						<Menu.ItemLabel>
-							{ __( 'Cut', 'create-not-learn-editor' ) }
+							{ __( 'Cut', 'easel' ) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 				) }
 				{ canDuplicate && (
 					<Menu.Item
-						label={ __( 'Duplicate', 'create-not-learn-editor' ) }
+						label={ __( 'Duplicate', 'easel' ) }
 						shortcut={ shortcuts.duplicate }
 						onClick={ () => duplicateBlocks( [ clientId ] ) }
 					>
 						<Menu.ItemLabel>
-							{ __( 'Duplicate', 'create-not-learn-editor' ) }
+							{ __( 'Duplicate', 'easel' ) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 				) }
@@ -917,22 +893,22 @@ export function OptionsMenu( {
 			<Menu.Group key="section">
 				{ sectionViews.includes( 'width' ) && (
 					<Menu.Item
-						label={ __( 'Width', 'create-not-learn-editor' ) }
+						label={ __( 'Width', 'easel' ) }
 						onClick={ () => toggleSectionTool( clientId, 'width' ) }
 					>
 						<Menu.ItemLabel>
-							{ __( 'Width', 'create-not-learn-editor' ) }
+							{ __( 'Width', 'easel' ) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 				) }
 				{ canRemove && (
 					<Menu.Item
-						label={ __( 'Delete', 'create-not-learn-editor' ) }
+						label={ __( 'Delete', 'easel' ) }
 						shortcut={ shortcuts.remove }
 						onClick={ () => removeBlocks( [ clientId ], true ) }
 					>
 						<Menu.ItemLabel>
-							{ __( 'Delete', 'create-not-learn-editor' ) }
+							{ __( 'Delete', 'easel' ) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 				) }
@@ -943,9 +919,7 @@ export function OptionsMenu( {
 				<Menu.Group key="core">
 					<CoreItems items={ topLevelCoreItems } />
 					{ moreCoreItems.length > 0 && (
-						<Submenu
-							label={ __( 'More', 'create-not-learn-editor' ) }
-						>
+						<Submenu label={ __( 'More', 'easel' ) }>
 							<CoreItems items={ moreCoreItems } />
 						</Submenu>
 					) }
@@ -959,14 +933,14 @@ export function OptionsMenu( {
 				<ToolbarMenu
 					ref={ setTriggerRef }
 					buttonProps={ {
-						className: 'cnl-block-options__toggle',
+						className: 'easel-block-options__toggle',
 						icon: optionsIcon,
-						label: __( 'Options', 'create-not-learn-editor' ),
+						label: __( 'Options', 'easel' ),
 					} }
 					popupClassName={
 						isSearching
-							? 'cnl-block-options is-searching'
-							: 'cnl-block-options'
+							? 'easel-block-options is-searching'
+							: 'easel-block-options'
 					}
 					disabled={ sections.length === 0 }
 					onOpen={ () => setCoreItems( readAllItems() ) }

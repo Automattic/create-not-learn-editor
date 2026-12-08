@@ -79,181 +79,169 @@ function getScreenCommands() {
 	const contentTypes = getPostTypes()
 		.filter( ( type ) => type.name !== 'page' )
 		.map( ( type ) => ( {
-			name: `create-not-learn-editor/screen-${ type.name }`,
+			name: `easel/screen-${ type.name }`,
 			label: type.menuName || type.label,
 			icon: postIcon,
 			to: `/types/${ type.name }`,
 			keywords:
 				type.name === 'post'
 					? [
-							__( 'blog', 'create-not-learn-editor' ),
-							__( 'articles', 'create-not-learn-editor' ),
-							__( 'news', 'create-not-learn-editor' ),
+							__( 'blog', 'easel' ),
+							__( 'articles', 'easel' ),
+							__( 'news', 'easel' ),
 						]
 					: [],
 		} ) );
 
 	return [
 		{
-			name: 'create-not-learn-editor/screen-site',
-			label: __( 'Home', 'create-not-learn-editor' ),
+			name: 'easel/screen-site',
+			label: __( 'Home', 'easel' ),
 			icon: homeIcon,
 			to: '/',
 			keywords: [
-				__( 'start', 'create-not-learn-editor' ),
-				__( 'dashboard', 'create-not-learn-editor' ),
-				__( 'my site', 'create-not-learn-editor' ),
+				__( 'start', 'easel' ),
+				__( 'dashboard', 'easel' ),
+				__( 'my site', 'easel' ),
 			],
 		},
 		{
-			name: 'create-not-learn-editor/screen-homepage',
-			label: __( 'Your homepage', 'create-not-learn-editor' ),
+			name: 'easel/screen-homepage',
+			label: __( 'Your homepage', 'easel' ),
 			icon: homeIcon,
 			callback: () => openPage( HOMEPAGE ),
 			keywords: [
-				__( 'homepage', 'create-not-learn-editor' ),
-				__( 'home page', 'create-not-learn-editor' ),
-				__( 'front page', 'create-not-learn-editor' ),
-				__( 'landing page', 'create-not-learn-editor' ),
+				__( 'homepage', 'easel' ),
+				__( 'home page', 'easel' ),
+				__( 'front page', 'easel' ),
+				__( 'landing page', 'easel' ),
 			],
 		},
 		{
-			name: 'create-not-learn-editor/screen-pages',
-			label: __( 'Pages', 'create-not-learn-editor' ),
+			name: 'easel/screen-pages',
+			label: __( 'Pages', 'easel' ),
 			icon: pagesIcon,
 			to: '/types/page/list/default',
 			keywords: [
-				__( 'pages', 'create-not-learn-editor' ),
-				__( 'menu', 'create-not-learn-editor' ),
-				__( 'navigation', 'create-not-learn-editor' ),
-				__( 'links', 'create-not-learn-editor' ),
+				__( 'pages', 'easel' ),
+				__( 'menu', 'easel' ),
+				__( 'navigation', 'easel' ),
+				__( 'links', 'easel' ),
 			],
 		},
 		{
-			name: 'create-not-learn-editor/screen-identity',
-			label: __( 'Name & logo', 'create-not-learn-editor' ),
+			name: 'easel/screen-identity',
+			label: __( 'Name & logo', 'easel' ),
 			icon: siteLogoIcon,
 			to: '/design/identity',
 			keywords: [
-				__( 'logo', 'create-not-learn-editor' ),
-				__( 'site name', 'create-not-learn-editor' ),
-				__( 'site title', 'create-not-learn-editor' ),
-				__( 'tagline', 'create-not-learn-editor' ),
-				__( 'site icon', 'create-not-learn-editor' ),
-				__( 'favicon', 'create-not-learn-editor' ),
-				__( 'brand', 'create-not-learn-editor' ),
+				__( 'logo', 'easel' ),
+				__( 'site name', 'easel' ),
+				__( 'site title', 'easel' ),
+				__( 'tagline', 'easel' ),
+				__( 'site icon', 'easel' ),
+				__( 'favicon', 'easel' ),
+				__( 'brand', 'easel' ),
 			],
 		},
 		{
-			name: 'create-not-learn-editor/screen-design',
-			label: __( 'Design', 'create-not-learn-editor' ),
+			name: 'easel/screen-design',
+			label: __( 'Design', 'easel' ),
 			icon: brushIcon,
 			to: '/design',
 			// Not colors or fonts: they have screens of their own, which
 			// should come first for them.
 			keywords: [
-				__( 'style', 'create-not-learn-editor' ),
-				__( 'look', 'create-not-learn-editor' ),
-				__( 'theme', 'create-not-learn-editor' ),
+				__( 'style', 'easel' ),
+				__( 'look', 'easel' ),
+				__( 'theme', 'easel' ),
 			],
 		},
 		{
-			name: 'create-not-learn-editor/screen-site-parts',
-			label: __( 'Site parts', 'create-not-learn-editor' ),
+			name: 'easel/screen-site-parts',
+			label: __( 'Site parts', 'easel' ),
 			icon: headerIcon,
 			to: '/site-parts',
-			keywords: [
-				__( 'top', 'create-not-learn-editor' ),
-				__( 'bottom', 'create-not-learn-editor' ),
-			],
+			keywords: [ __( 'top', 'easel' ), __( 'bottom', 'easel' ) ],
 		},
 		{
-			name: 'create-not-learn-editor/screen-colors',
-			label: __( 'Colors', 'create-not-learn-editor' ),
+			name: 'easel/screen-colors',
+			label: __( 'Colors', 'easel' ),
 			icon: colorIcon,
 			to: '/design/colors',
-			keywords: [
-				__( 'colours', 'create-not-learn-editor' ),
-				__( 'palette', 'create-not-learn-editor' ),
-			],
+			keywords: [ __( 'colours', 'easel' ), __( 'palette', 'easel' ) ],
 		},
 		{
-			name: 'create-not-learn-editor/screen-fonts',
-			label: __( 'Fonts', 'create-not-learn-editor' ),
+			name: 'easel/screen-fonts',
+			label: __( 'Fonts', 'easel' ),
 			icon: typographyIcon,
 			to: '/design/fonts',
 			keywords: [
-				__( 'typography', 'create-not-learn-editor' ),
-				__( 'text', 'create-not-learn-editor' ),
-				__( 'typeface', 'create-not-learn-editor' ),
+				__( 'typography', 'easel' ),
+				__( 'text', 'easel' ),
+				__( 'typeface', 'easel' ),
 			],
 		},
 		{
-			name: 'create-not-learn-editor/screen-header',
-			label: __( 'Header', 'create-not-learn-editor' ),
+			name: 'easel/screen-header',
+			label: __( 'Header', 'easel' ),
 			icon: headerIcon,
 			to: '/site-parts/header',
-			keywords: [
-				__( 'top', 'create-not-learn-editor' ),
-				__( 'banner', 'create-not-learn-editor' ),
-			],
+			keywords: [ __( 'top', 'easel' ), __( 'banner', 'easel' ) ],
 		},
 		{
-			name: 'create-not-learn-editor/screen-footer',
-			label: __( 'Footer', 'create-not-learn-editor' ),
+			name: 'easel/screen-footer',
+			label: __( 'Footer', 'easel' ),
 			icon: footerIcon,
 			to: '/site-parts/footer',
-			keywords: [ __( 'bottom', 'create-not-learn-editor' ) ],
+			keywords: [ __( 'bottom', 'easel' ) ],
 		},
 		{
-			name: 'create-not-learn-editor/screen-site-overview',
-			label: __( 'Site overview', 'create-not-learn-editor' ),
+			name: 'easel/screen-site-overview',
+			label: __( 'Site overview', 'easel' ),
 			icon: tableOfContentsIcon,
 			to: '/site-overview',
 			keywords: [
-				__( 'sitemap', 'create-not-learn-editor' ),
-				__( 'structure', 'create-not-learn-editor' ),
-				__( 'map', 'create-not-learn-editor' ),
+				__( 'sitemap', 'easel' ),
+				__( 'structure', 'easel' ),
+				__( 'map', 'easel' ),
 			],
 		},
 		...contentTypes,
 		{
-			name: 'create-not-learn-editor/screen-menus',
-			label: __( 'Menus', 'create-not-learn-editor' ),
+			name: 'easel/screen-menus',
+			label: __( 'Menus', 'easel' ),
 			icon: navigationIcon,
 			to: '/navigation',
 			keywords: [
-				__( 'menu', 'create-not-learn-editor' ),
-				__( 'navigation', 'create-not-learn-editor' ),
-				__( 'links', 'create-not-learn-editor' ),
+				__( 'menu', 'easel' ),
+				__( 'navigation', 'easel' ),
+				__( 'links', 'easel' ),
 			],
 		},
 		{
-			name: 'create-not-learn-editor/screen-sections',
-			label: __( 'Patterns', 'create-not-learn-editor' ),
+			name: 'easel/screen-sections',
+			label: __( 'Patterns', 'easel' ),
 			icon: symbolIcon,
 			to: '/patterns',
-			keywords: [
-				__( 'sections', 'create-not-learn-editor' ),
-				__( 'blocks', 'create-not-learn-editor' ),
-			],
+			keywords: [ __( 'sections', 'easel' ), __( 'blocks', 'easel' ) ],
 		},
 		{
-			name: 'create-not-learn-editor/screen-site-part-list',
-			label: __( 'All site parts', 'create-not-learn-editor' ),
+			name: 'easel/screen-site-part-list',
+			label: __( 'All site parts', 'easel' ),
 			icon: symbolFilledIcon,
 			to: '/template-parts',
 			keywords: [
-				__( 'template parts', 'create-not-learn-editor' ),
-				__( 'headers', 'create-not-learn-editor' ),
+				__( 'template parts', 'easel' ),
+				__( 'headers', 'easel' ),
 			],
 		},
 		{
-			name: 'create-not-learn-editor/screen-layouts',
-			label: __( 'Templates', 'create-not-learn-editor' ),
+			name: 'easel/screen-layouts',
+			label: __( 'Templates', 'easel' ),
 			icon: layoutIcon,
 			to: '/templates',
-			keywords: [ __( 'layouts', 'create-not-learn-editor' ) ],
+			keywords: [ __( 'layouts', 'easel' ) ],
 		},
 	];
 }
@@ -286,13 +274,13 @@ function useViewSiteCommand() {
 			settings.homeUrl
 				? [
 						{
-							name: 'create-not-learn-editor/view-site',
-							label: __( 'View site', 'create-not-learn-editor' ),
+							name: 'easel/view-site',
+							label: __( 'View site', 'easel' ),
 							icon: externalIcon,
 							category: 'view',
 							keywords: [
-								__( 'live site', 'create-not-learn-editor' ),
-								__( 'visit', 'create-not-learn-editor' ),
+								__( 'live site', 'easel' ),
+								__( 'visit', 'easel' ),
 							],
 							callback: ( { close } ) => {
 								close();
@@ -311,13 +299,13 @@ function usePreferencesCommand() {
 	const commands = useMemo(
 		() => [
 			{
-				name: 'create-not-learn-editor/preferences',
-				label: __( 'Preferences', 'create-not-learn-editor' ),
+				name: 'easel/preferences',
+				label: __( 'Preferences', 'easel' ),
 				icon: cogIcon,
 				category: 'view',
 				keywords: [
-					__( 'settings', 'create-not-learn-editor' ),
-					__( 'options', 'create-not-learn-editor' ),
+					__( 'settings', 'easel' ),
+					__( 'options', 'easel' ),
 				],
 				callback: ( { close } ) => {
 					close();
@@ -409,10 +397,10 @@ function usePageCommands( { search } ) {
 						: record.id;
 
 				return {
-					name: `create-not-learn-editor/page-${ record.id }`,
+					name: `easel/page-${ record.id }`,
 					label:
 						decodeEntities( record.title?.rendered ?? '' ) ||
-						__( '(no title)', 'create-not-learn-editor' ),
+						__( '(no title)', 'easel' ),
 					icon: pageIcon,
 					category: 'edit',
 					callback: ( { close } ) => {
@@ -498,7 +486,7 @@ function CommandPalette() {
 	useViewSiteCommand();
 	usePreferencesCommand();
 	useCommandLoader( {
-		name: 'create-not-learn-editor/pages',
+		name: 'easel/pages',
 		hook: usePageCommands,
 	} );
 

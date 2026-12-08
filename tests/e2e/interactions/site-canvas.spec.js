@@ -34,7 +34,7 @@ test.describe( 'Site canvas interactions', () => {
 
 		await expect( preview ).toHaveAttribute(
 			'src',
-			/cnl-editor-preview=1/
+			/easel-editor-preview=1/
 		);
 		await expect( frame.locator( 'body' ) ).toBeVisible();
 		await expect( frame.locator( '#wpadminbar' ) ).toHaveCount( 0 );
@@ -67,7 +67,7 @@ test.describe( 'Site canvas interactions', () => {
 			`/types/page/list/all?previewId=${ testPage.id }`
 		);
 		await expect(
-			page.locator( '.cnl-editor-homepage-document__title' )
+			page.locator( '.easel-editor-homepage-document__title' )
 		).toHaveText( testPage.title, { timeout: 15000 } );
 
 		const body = page.locator( 'body' );
@@ -79,13 +79,13 @@ test.describe( 'Site canvas interactions', () => {
 		await expect( zoomOut ).toHaveCount( 0 );
 		// Nothing to save yet, so no Save while on view.
 		await expect( getSaveControls( page ) ).toBeHidden();
-		await expect( body ).not.toHaveClass( /cnl-canvas-is-expanded/ );
+		await expect( body ).not.toHaveClass( /easel-canvas-is-expanded/ );
 
 		await setCanvasMode( page, 'Edit' );
 		await expect( getEditButton( page ) ).toHaveCount( 0 );
 		await expect( getExitButton( page ) ).toBeVisible();
 		await expect( getSaveControls( page ) ).toBeVisible();
-		await expect( body ).toHaveClass( /cnl-canvas-is-expanded/ );
+		await expect( body ).toHaveClass( /easel-canvas-is-expanded/ );
 		await expect( zoomOut ).toBeVisible( { timeout: 15000 } );
 		await expect( zoomOut ).toHaveAttribute( 'aria-pressed', 'false' );
 
@@ -100,7 +100,7 @@ test.describe( 'Site canvas interactions', () => {
 
 		await setCanvasMode( page, 'Browse' );
 		await expect( getEditButton( page ) ).toBeVisible();
-		await expect( body ).not.toHaveClass( /cnl-canvas-is-expanded/ );
+		await expect( body ).not.toHaveClass( /easel-canvas-is-expanded/ );
 	} );
 
 	test( 'a reload opens the page on view again', async ( { page } ) => {
@@ -122,7 +122,7 @@ test.describe( 'Site canvas interactions', () => {
 			`/types/page/list/all?previewId=${ testPage.id }`
 		);
 		await expect(
-			page.locator( '.cnl-editor-homepage-document__title' )
+			page.locator( '.easel-editor-homepage-document__title' )
 		).toHaveText( testPage.title, { timeout: 15000 } );
 		await setCanvasMode( page, 'Edit' );
 
@@ -205,7 +205,7 @@ test.describe( 'Site canvas interactions', () => {
 	} ) => {
 		await visitEditor( page );
 
-		const preview = page.locator( '.cnl-site-canvas__preview' );
+		const preview = page.locator( '.easel-site-canvas__preview' );
 
 		for ( const device of [ 'Mobile', 'Tablet', 'Desktop' ] ) {
 			const menu = await openViewMenu( page );
@@ -242,10 +242,12 @@ test.describe( 'Site canvas interactions', () => {
 			`/types/page/list/all?previewId=${ source.id }`
 		);
 
-		const toolbar = page.locator( '.cnl-editor-homepage-toolbar' );
-		const title = toolbar.locator( '.cnl-editor-homepage-document__title' );
+		const toolbar = page.locator( '.easel-editor-homepage-toolbar' );
+		const title = toolbar.locator(
+			'.easel-editor-homepage-document__title'
+		);
 		// The status is an icon, named in the bar's own name.
-		const bar = toolbar.locator( '.cnl-page-switcher__toggle' );
+		const bar = toolbar.locator( '.easel-page-switcher__toggle' );
 		const back = toolbar.getByRole( 'button', { name: 'Back in preview' } );
 		const frame = page.frameLocator( 'iframe[title="Site preview"]' );
 
@@ -291,14 +293,14 @@ test.describe( 'Site canvas interactions', () => {
 			}
 			await expectCanvasMode( page, 'Browse' );
 
-			const toolbar = page.locator( '.cnl-editor-homepage-toolbar' );
+			const toolbar = page.locator( '.easel-editor-homepage-toolbar' );
 
-			await toolbar.locator( '.cnl-page-switcher__toggle' ).click();
+			await toolbar.locator( '.easel-page-switcher__toggle' ).click();
 			await page.keyboard.type( target.title );
 			await page.getByRole( 'option', { name: target.title } ).click();
 
 			await expect(
-				toolbar.locator( '.cnl-editor-homepage-document__title' )
+				toolbar.locator( '.easel-editor-homepage-document__title' )
 			).toHaveText( target.title, { timeout: 15000 } );
 			await expectCanvasMode( page, 'Browse' );
 		} );
@@ -325,11 +327,11 @@ test.describe( 'Site canvas interactions', () => {
 		// It's in the View menu; the canvas has no overflow menu of its own.
 		await expect(
 			page
-				.locator( '.cnl-editor-homepage-toolbar' )
+				.locator( '.easel-editor-homepage-toolbar' )
 				.getByRole( 'button', { name: /^(More options|Options)$/ } )
 		).toHaveCount( 0 );
 		await page
-			.locator( '.cnl-editor-homepage-toolbar' )
+			.locator( '.easel-editor-homepage-toolbar' )
 			.getByRole( 'button', { name: 'View', exact: true } )
 			.click();
 		await expect( openFull ).toBeEnabled( { timeout: 15000 } );
@@ -356,7 +358,7 @@ test.describe( 'Site canvas interactions', () => {
 
 		await tab.waitForLoadState();
 		expect(
-			new URL( tab.url() ).searchParams.has( 'cnl-editor-preview' )
+			new URL( tab.url() ).searchParams.has( 'easel-editor-preview' )
 		).toBe( false );
 		await expect( tab.locator( 'body' ) ).toBeVisible();
 	} );

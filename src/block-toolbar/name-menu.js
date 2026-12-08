@@ -25,9 +25,9 @@ import { useEffect } from '@wordpress/element';
  */
 import { toggleSectionTool } from '../site-canvas/mode';
 
-const LABEL_CLASS = 'cnl-block-name-is-label';
-const SECTION_CLASS = 'cnl-block-name-is-section';
-const SECTION_NAME = '--cnl-block-name';
+const LABEL_CLASS = 'easel-block-name-is-label';
+const SECTION_CLASS = 'easel-block-name-is-section';
+const SECTION_NAME = '--easel-block-name';
 const TOGGLE =
 	'.block-editor-block-toolbar__block-controls .block-editor-block-switcher .components-dropdown-menu__toggle';
 const OPENING_KEYS = [ 'ArrowDown', 'ArrowUp' ];

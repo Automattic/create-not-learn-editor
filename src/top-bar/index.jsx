@@ -29,14 +29,13 @@ import { AgentStatus } from './agent-status';
 import { Publish } from './publish';
 import { SaveControls } from './save-controls';
 
-const HAS_CANVAS_SAVE_CLASS = 'cnl-has-canvas-save';
+const HAS_CANVAS_SAVE_CLASS = 'easel-has-canvas-save';
 
-const TOOLBAR_END_SELECTOR =
-	'#create-not-learn-editor-app .cnl-editor-homepage-toolbar__right';
+const TOOLBAR_END_SELECTOR = '#easel-app .easel-editor-homepage-toolbar__right';
 
 function CanvasSave() {
 	return (
-		<div className="cnl-canvas-save">
+		<div className="easel-canvas-save">
 			<AgentStatus />
 			<SaveControls />
 		</div>
@@ -52,14 +51,10 @@ function CanvasSave() {
  */
 export function mountSaveControls() {
 	// Publish at the foot of each screen (`src/stage-page.jsx`).
-	addFilter(
-		STAGE_PUBLISH_FILTER,
-		'create-not-learn-editor/publish',
-		() => Publish
-	);
+	addFilter( STAGE_PUBLISH_FILTER, 'easel/publish', () => Publish );
 
 	const container = document.createElement( 'div' );
-	container.className = 'cnl-canvas-save-host';
+	container.className = 'easel-canvas-save-host';
 	createRoot( container ).render( <CanvasSave /> );
 
 	let isScheduled = false;

@@ -1,6 +1,6 @@
 // A screen's links to the screens under it (`src/screen-links.jsx`).
 
-.cnl-screen-links {
+.easel-screen-links {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-xs);
@@ -8,7 +8,7 @@
 	padding-top: var(--wpds-dimension-padding-lg);
 }
 
-.components-button.cnl-screen-links__link {
+.components-button.easel-screen-links__link {
 	display: flex;
 	gap: var(--wpds-dimension-gap-md);
 	align-items: center;
@@ -26,7 +26,7 @@
 	}
 }
 
-.cnl-screen-links__text {
+.easel-screen-links__text {
 	display: flex;
 	flex: 1 1 auto;
 	flex-direction: column;
@@ -34,13 +34,13 @@
 	min-width: 0;
 }
 
-.cnl-screen-links__title {
+.easel-screen-links__title {
 	font-size: var(--wpds-typography-font-size-md);
 	font-weight: var(--wpds-typography-font-weight-emphasis);
 	line-height: var(--wpds-typography-line-height-sm);
 }
 
-.cnl-screen-links__description {
+.easel-screen-links__description {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: var(--wpds-typography-font-size-sm);
 	font-weight: var(--wpds-typography-font-weight-default);
@@ -48,13 +48,13 @@
 }
 
 // Each link's subject, in the icon Gutenberg's own Styles panel uses for it.
-.cnl-screen-links__icon,
-.cnl-screen-links__chevron {
+.easel-screen-links__icon,
+.easel-screen-links__chevron {
 	flex: 0 0 auto;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	fill: currentcolor;
 }
 
-.components-button.cnl-screen-links__link:not(:hover) .cnl-screen-links__chevron {
+.components-button.easel-screen-links__link:not(:hover) .easel-screen-links__chevron {
 	opacity: 0.6;
 }

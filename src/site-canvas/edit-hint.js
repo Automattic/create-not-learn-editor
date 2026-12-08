@@ -33,7 +33,7 @@ const OPEN_SELECTOR = [
 	'[role="menu"]',
 	'[role="dialog"]',
 	'[role="alertdialog"]',
-	'.cnl-page-switcher.is-finding',
+	'.easel-page-switcher.is-finding',
 ].join( ',' );
 
 /**
@@ -212,10 +212,7 @@ export function useEditHint( { anchorRef, frameDocument, isActive, onEdit } ) {
 			if ( ! hasSpoken ) {
 				hasSpoken = true;
 				speak(
-					__(
-						'To change this page, use the Edit button.',
-						'create-not-learn-editor'
-					)
+					__( 'To change this page, use the Edit button.', 'easel' )
 				);
 			}
 		};

@@ -83,7 +83,7 @@ const BLANK_PAGE_PATTERN = { content: '' };
  */
 function getTextPageContent( paragraph ) {
 	return `<!-- wp:group ${ JSON.stringify( {
-		metadata: { name: __( 'Page text', 'create-not-learn-editor' ) },
+		metadata: { name: __( 'Page text', 'easel' ) },
 		templateLock: false,
 		layout: { type: 'constrained' },
 	} ) } -->
@@ -93,14 +93,11 @@ function getTextPageContent( paragraph ) {
 
 const TEXT_PAGE_PATTERN = {
 	content: getTextPageContent( `<!-- wp:paragraph ${ JSON.stringify( {
-		placeholder: __(
-			'Start writing your page…',
-			'create-not-learn-editor'
-		),
+		placeholder: __( 'Start writing your page…', 'easel' ),
 	} ) } -->
 <p></p>
 <!-- /wp:paragraph -->` ),
-	title: __( 'Text page', 'create-not-learn-editor' ),
+	title: __( 'Text page', 'easel' ),
 };
 
 // The page starts empty, which a preview can't show, so it shows some text.
@@ -108,7 +105,7 @@ const TEXT_PAGE_PREVIEW_PATTERN = {
 	content: getTextPageContent( `<!-- wp:paragraph -->
 <p>${ __(
 		'Your text goes here. Write as much as you need, and add headings, lists and links where they help. Pages like this are for reading, so there are no sections to design.',
-		'create-not-learn-editor'
+		'easel'
 	) }</p>
 <!-- /wp:paragraph -->` ),
 };
@@ -131,17 +128,17 @@ const NEW_PAGE_TEMPLATE_SLUG = 'blank-page';
 const PAGE_LAYOUT_DENSITIES = [
 	{
 		columns: 3,
-		label: __( 'Small previews', 'create-not-learn-editor' ),
+		label: __( 'Small previews', 'easel' ),
 		rows: 2,
 	},
 	{
 		columns: 2,
-		label: __( 'Medium previews', 'create-not-learn-editor' ),
+		label: __( 'Medium previews', 'easel' ),
 		rows: 1,
 	},
 	{
 		columns: 1,
-		label: __( 'Large previews', 'create-not-learn-editor' ),
+		label: __( 'Large previews', 'easel' ),
 		rows: 1,
 	},
 ];
@@ -157,7 +154,7 @@ function getPageLayoutDensity( columns ) {
 function getPageTemplateOptions( templates ) {
 	return [
 		{
-			label: __( 'Standard layout', 'create-not-learn-editor' ),
+			label: __( 'Standard layout', 'easel' ),
 			value: '',
 		},
 		...templates
@@ -180,16 +177,13 @@ function getAddToMenuHelp( {
 		return addToMenu
 			? __(
 					'Your menu updates by itself, so new pages join it.',
-					'create-not-learn-editor'
+					'easel'
 				)
-			: __( 'It stays out of your menu.', 'create-not-learn-editor' );
+			: __( 'It stays out of your menu.', 'easel' );
 	}
 
 	if ( ! publishImmediately ) {
-		return __(
-			'It shows in your menu once you publish it.',
-			'create-not-learn-editor'
-		);
+		return __( 'It shows in your menu once you publish it.', 'easel' );
 	}
 
 	return menuTitle
@@ -197,14 +191,11 @@ function getAddToMenuHelp( {
 				/* translators: %s: navigation menu name. */
 				__(
 					'Adds a link to your “%s” menu so visitors can find it.',
-					'create-not-learn-editor'
+					'easel'
 				),
 				menuTitle
 			)
-		: __(
-				'Adds a link to your menu so visitors can find it.',
-				'create-not-learn-editor'
-			);
+		: __( 'Adds a link to your menu so visitors can find it.', 'easel' );
 }
 
 export default function AddPageFlow( {
@@ -241,7 +232,7 @@ export default function AddPageFlow( {
 	const [ publishImmediately, setPublishImmediately ] = useState( true );
 	const [ validationError, setValidationError ] = useState();
 	const [ isBusy, setIsBusy ] = useState( false );
-	const idPrefix = `cnl-add-page-${ useId().replace( /:/g, '' ) }`;
+	const idPrefix = `easel-add-page-${ useId().replace( /:/g, '' ) }`;
 	const { isResolving, kinds, patterns } = usePageLayoutPatterns();
 	const pageLayoutGroups = useMemo(
 		() => getPageLayoutGroups( patterns, kinds ),
@@ -269,7 +260,7 @@ export default function AddPageFlow( {
 	const activePageLayoutLabel =
 		pageLayoutGroups.length === 1 &&
 		activePageLayoutGroup?.slug === OTHER_PAGE_LAYOUT_TYPE
-			? __( 'All designs', 'create-not-learn-editor' )
+			? __( 'All designs', 'easel' )
 			: activePageLayoutGroup?.label;
 	const newPageTemplateContent = useSelect( ( select ) => {
 		const store = select( coreDataStore );
@@ -381,9 +372,7 @@ export default function AddPageFlow( {
 		const trimmedTitle = pageTitle.trim();
 
 		if ( ! trimmedTitle ) {
-			setValidationError(
-				__( 'Enter a page title.', 'create-not-learn-editor' )
-			);
+			setValidationError( __( 'Enter a page title.', 'easel' ) );
 			return;
 		}
 
@@ -457,8 +446,8 @@ export default function AddPageFlow( {
 	if ( isShowingForm ) {
 		return (
 			<DesignPicker
-				className="cnl-add-page-modal"
-				mainClassName={ `cnl-add-page-form${
+				className="easel-add-page-modal"
+				mainClassName={ `easel-add-page-form${
 					formPreviewContent ? ' has-preview' : ''
 				}` }
 				onClose={ onClose }
@@ -467,25 +456,25 @@ export default function AddPageFlow( {
 					isTextPage
 						? __(
 								'Your page uses your theme’s standard layout, with its title and featured image at the top and your text below. You can change its name later.',
-								'create-not-learn-editor'
+								'easel'
 							)
 						: selectedLayout
 							? sprintf(
 									/* translators: %s: page design name. */
 									__(
 										'Your page starts from the “%s” design. You can change its name later.',
-										'create-not-learn-editor'
+										'easel'
 									),
 									getPatternTitle( selectedLayout )
 								)
 							: __(
 									'Your page starts blank. You can change its name later.',
-									'create-not-learn-editor'
+									'easel'
 								)
 				}
-				title={ __( 'Name your page', 'create-not-learn-editor' ) }
+				title={ __( 'Name your page', 'easel' ) }
 			>
-				<div className="cnl-add-page-form__fields">
+				<div className="easel-add-page-form__fields">
 					{ validationError && (
 						<Notice
 							isDismissible
@@ -497,49 +486,43 @@ export default function AddPageFlow( {
 					) }
 					<InputControl
 						autoComplete="off"
-						className="cnl-add-page-form__title"
+						className="easel-add-page-form__title"
 						disabled={ isBusy }
-						label={ __( 'Page title', 'create-not-learn-editor' ) }
+						label={ __( 'Page title', 'easel' ) }
 						onValueChange={ setPageTitle }
-						placeholder={ __(
-							'Enter page title',
-							'create-not-learn-editor'
-						) }
+						placeholder={ __( 'Enter page title', 'easel' ) }
 						required
 						value={ pageTitle }
 					/>
-					<div className="cnl-add-page-form__settings">
+					<div className="easel-add-page-form__settings">
 						{ ! isForHomepage && (
-							<div className="cnl-add-page-form__checkbox-item">
+							<div className="easel-add-page-form__checkbox-item">
 								<CheckboxControl
 									checked={ publishImmediately }
 									disabled={ isBusy }
 									label={ __(
 										'Publish immediately',
-										'create-not-learn-editor'
+										'easel'
 									) }
 									onChange={ setPublishImmediately }
 								/>
-								<p className="cnl-add-page-form__checkbox-help">
+								<p className="easel-add-page-form__checkbox-help">
 									{ __(
 										'Your page will be visible to visitors immediately.',
-										'create-not-learn-editor'
+										'easel'
 									) }
 								</p>
 							</div>
 						) }
 						{ mainMenu.menuId && ! menuPlacement && (
-							<div className="cnl-add-page-form__checkbox-item">
+							<div className="easel-add-page-form__checkbox-item">
 								<CheckboxControl
 									checked={ addToMenu }
 									disabled={ isBusy }
-									label={ __(
-										'Add to my menu',
-										'create-not-learn-editor'
-									) }
+									label={ __( 'Add to my menu', 'easel' ) }
 									onChange={ setAddToMenu }
 								/>
-								<p className="cnl-add-page-form__checkbox-help">
+								<p className="easel-add-page-form__checkbox-help">
 									{ getAddToMenuHelp( {
 										addToMenu,
 										menuListsAllPages,
@@ -554,10 +537,7 @@ export default function AddPageFlow( {
 								__next40pxDefaultSize
 								__nextHasNoMarginBottom
 								disabled={ isBusy }
-								label={ __(
-									'Layout',
-									'create-not-learn-editor'
-								) }
+								label={ __( 'Layout', 'easel' ) }
 								onChange={ ( value ) =>
 									setSelectedTemplateSlug( String( value ) )
 								}
@@ -566,7 +546,7 @@ export default function AddPageFlow( {
 							/>
 						) }
 					</div>
-					<div className="cnl-add-page-form__actions">
+					<div className="easel-add-page-form__actions">
 						<Button
 							__next40pxDefaultSize
 							disabled={ isBusy }
@@ -574,10 +554,7 @@ export default function AddPageFlow( {
 							onClick={ handleBack }
 							variant="tertiary"
 						>
-							{ __(
-								'Back to designs',
-								'create-not-learn-editor'
-							) }
+							{ __( 'Back to designs', 'easel' ) }
 						</Button>
 						<Button
 							__next40pxDefaultSize
@@ -587,7 +564,7 @@ export default function AddPageFlow( {
 							onClick={ createPage }
 							variant="primary"
 						>
-							{ __( 'Create page', 'create-not-learn-editor' ) }
+							{ __( 'Create page', 'easel' ) }
 						</Button>
 					</div>
 				</div>
@@ -597,7 +574,7 @@ export default function AddPageFlow( {
 						description={
 							selectedLayout
 								? getPatternTitle( selectedLayout )
-								: __( 'Blank page', 'create-not-learn-editor' )
+								: __( 'Blank page', 'easel' )
 						}
 					/>
 				) }
@@ -643,10 +620,10 @@ export default function AddPageFlow( {
 		);
 	} else if ( ! activePageLayouts.length ) {
 		designs = (
-			<Text className="cnl-design-picker__empty" variant="body-md">
+			<Text className="easel-design-picker__empty" variant="body-md">
 				{ __(
 					'Your theme has no page designs to offer, so start from scratch.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</Text>
 		);
@@ -654,7 +631,7 @@ export default function AddPageFlow( {
 		designs = (
 			<section
 				aria-labelledby={ `${ idPrefix }-heading` }
-				className="cnl-add-page-layout-results"
+				className="easel-add-page-layout-results"
 			>
 				<GroupHeading
 					id={ `${ idPrefix }-heading` }
@@ -664,10 +641,10 @@ export default function AddPageFlow( {
 						<Stack
 							aria-label={ __(
 								'Page design pagination',
-								'create-not-learn-editor'
+								'easel'
 							) }
 							align="center"
-							className="cnl-add-page-layout-pagination"
+							className="easel-add-page-layout-pagination"
 							direction="row"
 							gap="xs"
 							render={ <nav /> }
@@ -676,24 +653,18 @@ export default function AddPageFlow( {
 								accessibleWhenDisabled
 								disabled={ currentPageLayoutPage === 1 }
 								icon={ chevronLeftIcon }
-								label={ __(
-									'Previous designs',
-									'create-not-learn-editor'
-								) }
+								label={ __( 'Previous designs', 'easel' ) }
 								onClick={ goToPreviousPageLayouts }
 								size="compact"
 								variant="tertiary"
 							/>
 							<Text
-								className="cnl-add-page-layout-pagination__label"
+								className="easel-add-page-layout-pagination__label"
 								variant="body-sm"
 							>
 								{ sprintf(
 									/* translators: 1: first visible design number, 2: last visible design number, 3: total designs. */
-									__(
-										'%1$d-%2$d of %3$d designs',
-										'create-not-learn-editor'
-									),
+									__( '%1$d-%2$d of %3$d designs', 'easel' ),
 									firstVisiblePageLayoutIndex,
 									lastVisiblePageLayoutIndex,
 									activePageLayouts.length
@@ -706,10 +677,7 @@ export default function AddPageFlow( {
 									pageLayoutPageCount
 								}
 								icon={ chevronRightIcon }
-								label={ __(
-									'Next designs',
-									'create-not-learn-editor'
-								) }
+								label={ __( 'Next designs', 'easel' ) }
 								onClick={ goToNextPageLayouts }
 								size="compact"
 								variant="tertiary"
@@ -718,11 +686,11 @@ export default function AddPageFlow( {
 					) }
 				</GroupHeading>
 				<div
-					className="cnl-add-page-layout-grid"
+					className="easel-add-page-layout-grid"
 					style={ {
-						'--cnl-add-page-layout-columns':
+						'--easel-add-page-layout-columns':
 							activePageLayoutDensity.columns,
-						'--cnl-add-page-layout-rows': visiblePageLayoutRows,
+						'--easel-add-page-layout-rows': visiblePageLayoutRows,
 					} }
 				>
 					{ visiblePageLayouts.map( ( pattern ) => (
@@ -746,12 +714,9 @@ export default function AddPageFlow( {
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						className="cnl-add-page-layout-template-select"
+						className="easel-add-page-layout-template-select"
 						key="template"
-						label={ __(
-							'Preview with',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'Preview with', 'easel' ) }
 						labelPosition="side"
 						onChange={ ( value ) =>
 							setSelectedTemplateSlug( String( value ) )
@@ -765,7 +730,7 @@ export default function AddPageFlow( {
 					hideLabelFromVision
 					isBlock={ false }
 					key="density"
-					label={ __( 'Preview size', 'create-not-learn-editor' ) }
+					label={ __( 'Preview size', 'easel' ) }
 					onChange={ ( value ) =>
 						setPageLayoutColumns( Number( value ) )
 					}
@@ -786,34 +751,28 @@ export default function AddPageFlow( {
 					) ) }
 				</ToggleGroupControl>,
 			] }
-			className="cnl-add-page-modal"
+			className="easel-add-page-modal"
 			footer={
 				<CheckboxControl
 					checked={ ! isShowingDesigns }
-					label={ __(
-						'Don’t show this again',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Don’t show this again', 'easel' ) }
 					onChange={ ( isChecked ) =>
 						setShowsPageDesigns( ! isChecked )
 					}
 				/>
 			}
-			mainClassName="cnl-add-page-layout-main"
+			mainClassName="easel-add-page-layout-main"
 			nav={
 				<DesignPickerNav
 					action={
 						<Button
 							__next40pxDefaultSize
-							className="cnl-add-page-start-blank"
+							className="easel-add-page-start-blank"
 							icon={ plusIcon }
 							onClick={ handleStartBlank }
 							variant="secondary"
 						>
-							{ __(
-								'Start from scratch',
-								'create-not-learn-editor'
-							) }
+							{ __( 'Start from scratch', 'easel' ) }
 						</Button>
 					}
 					current={ activePageType }
@@ -825,7 +784,7 @@ export default function AddPageFlow( {
 								} ) )
 							: []
 					}
-					label={ __( 'Page types', 'create-not-learn-editor' ) }
+					label={ __( 'Page types', 'easel' ) }
 					onSelect={ setSelectedPageType }
 				>
 					{ isLoadingPageLayouts && <PageLayoutSidebarPlaceholder /> }
@@ -834,19 +793,19 @@ export default function AddPageFlow( {
 			onClose={ onClose }
 			subtitle={ __(
 				'Choose a design to get started. You can change anything on it later.',
-				'create-not-learn-editor'
+				'easel'
 			) }
-			title={ __( 'Add a page', 'create-not-learn-editor' ) }
+			title={ __( 'Add a page', 'easel' ) }
 		>
-			<div className="cnl-design-picker__starts">
+			<div className="easel-design-picker__starts">
 				<StartFromScratch
 					description={ __(
 						'A title and text, for pages like a privacy policy',
-						'create-not-learn-editor'
+						'easel'
 					) }
 					icon={ postContentIcon }
 					onClick={ handleStartText }
-					title={ __( 'Text page', 'create-not-learn-editor' ) }
+					title={ __( 'Text page', 'easel' ) }
 				/>
 			</div>
 			{ designs }

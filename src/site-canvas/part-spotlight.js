@@ -16,10 +16,10 @@
 import { GLOBAL_COLOR } from '../global-scope';
 import { useEffect } from '../wordpress-packages';
 
-const SPOTLIGHT_ATTRIBUTE = 'data-cnl-spotlight';
-const FADED_ATTRIBUTE = 'data-cnl-spotlight-faded';
-const FOCUS_ATTRIBUTE = 'data-cnl-spotlight-focus';
-const STYLE_ID = 'cnl-site-part-spotlight';
+const SPOTLIGHT_ATTRIBUTE = 'data-easel-spotlight';
+const FADED_ATTRIBUTE = 'data-easel-spotlight-faded';
+const FOCUS_ATTRIBUTE = 'data-easel-spotlight-focus';
+const STYLE_ID = 'easel-site-part-spotlight';
 
 /*
  * The rest of the page is faded back, and the dark backdrop laid over it.
@@ -33,7 +33,7 @@ const STYLE_ID = 'cnl-site-part-spotlight';
  */
 export const SPOTLIGHT_STYLES = `
 [${ FOCUS_ATTRIBUTE }] {
-	outline: 2px solid var(--cnl-spotlight-accent) !important;
+	outline: 2px solid var(--easel-spotlight-accent) !important;
 	outline-offset: 4px !important;
 	border-radius: 2px;
 }
@@ -44,19 +44,19 @@ export const SPOTLIGHT_STYLES = `
 }
 [${ FADED_ATTRIBUTE }] { opacity: 0.3; }
 @media not (prefers-reduced-motion) {
-	[${ SPOTLIGHT_ATTRIBUTE }] { animation: cnl-spotlight-in 0.3s ease-out; }
-	[${ FADED_ATTRIBUTE }] { animation: cnl-spotlight-fade 0.3s ease-out; }
+	[${ SPOTLIGHT_ATTRIBUTE }] { animation: easel-spotlight-in 0.3s ease-out; }
+	[${ FADED_ATTRIBUTE }] { animation: easel-spotlight-fade 0.3s ease-out; }
 }
-@keyframes cnl-spotlight-in {
+@keyframes easel-spotlight-in {
 	from { box-shadow: 0 0 0 100000px rgba(0, 0, 0, 0); }
 }
-@keyframes cnl-spotlight-fade {
+@keyframes easel-spotlight-fade {
 	from { opacity: 1; }
 }
 @media not (prefers-reduced-motion) {
-	[${ FOCUS_ATTRIBUTE }] { animation: cnl-spotlight-focus 0.3s ease-out; }
+	[${ FOCUS_ATTRIBUTE }] { animation: easel-spotlight-focus 0.3s ease-out; }
 }
-@keyframes cnl-spotlight-focus {
+@keyframes easel-spotlight-focus {
 	from { outline-color: transparent; outline-offset: 10px; }
 }
 `;
@@ -85,7 +85,7 @@ export function addStyles( canvasDocument, css ) {
 
 	const style = canvasDocument.createElement( 'style' );
 	style.id = STYLE_ID;
-	style.textContent = `:root { --cnl-spotlight-accent: ${ GLOBAL_COLOR }; }
+	style.textContent = `:root { --easel-spotlight-accent: ${ GLOBAL_COLOR }; }
 ${ css }`;
 	canvasDocument.head.appendChild( style );
 

@@ -102,16 +102,16 @@ export default function BlogAdmin( { ids } ) {
 			 * already says it opens a new tab.
 			 */ }
 			<Text render={ <h2 /> } variant="heading-sm">
-				{ __( 'Run your blog', 'create-not-learn-editor' ) }
+				{ __( 'Run your blog', 'easel' ) }
 			</Text>
 			<ScreenLinks
-				label={ __( 'Run your blog', 'create-not-learn-editor' ) }
+				label={ __( 'Run your blog', 'easel' ) }
 				links={ links }
 			/>
 			{ settingsUrl && (
 				<Text variant="body-sm">
 					<Link href={ settingsUrl } openInNewTab>
-						{ __( 'All settings', 'create-not-learn-editor' ) }
+						{ __( 'All settings', 'easel' ) }
 					</Link>
 				</Text>
 			) }

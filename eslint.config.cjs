@@ -36,7 +36,7 @@ module.exports = [
 		rules: {
 			'@wordpress/i18n-text-domain': [
 				'error',
-				{ allowedTextDomain: 'create-not-learn-editor' },
+				{ allowedTextDomain: 'easel' },
 			],
 			// Words written straight into JSX skip translation altogether.
 			// Symbols that aren't words are allowed.

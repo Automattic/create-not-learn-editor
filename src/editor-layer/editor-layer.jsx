@@ -52,11 +52,8 @@ function DeferredSectionPicker() {
 		if ( error ) {
 			closeSectionPicker();
 			dispatch( noticesStore ).createErrorNotice(
-				__(
-					'The sections didn’t load. Try again.',
-					'create-not-learn-editor'
-				),
-				{ id: 'cnl-editor-section-picker-error', type: 'snackbar' }
+				__( 'The sections didn’t load. Try again.', 'easel' ),
+				{ id: 'easel-editor-section-picker-error', type: 'snackbar' }
 			);
 		}
 	}, [ error ] );
@@ -150,7 +147,7 @@ export function EditorLayer() {
 	return (
 		<>
 			<div
-				className="cnl-editor-layer"
+				className="easel-editor-layer"
 				data-has-sections={ isSectioned || undefined }
 				data-post-type={ postType || undefined }
 				data-selected-block={ selectedBlockName || undefined }

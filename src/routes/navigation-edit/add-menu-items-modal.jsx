@@ -36,67 +36,58 @@ import { useDataViews } from '../../use-dataviews';
 
 const MENU_ITEM_GROUPS = [
 	{
-		description: __(
-			'Site pages and page-like content.',
-			'create-not-learn-editor'
-		),
+		description: __( 'Site pages and page-like content.', 'easel' ),
 		icon: pageIcon,
 		id: 'pages',
-		title: __( 'Pages', 'create-not-learn-editor' ),
+		title: __( 'Pages', 'easel' ),
 	},
 	{
-		description: __(
-			'Posts and other individual content.',
-			'create-not-learn-editor'
-		),
+		description: __( 'Posts and other individual content.', 'easel' ),
 		icon: postListIcon,
 		id: 'content',
-		title: __( 'Content', 'create-not-learn-editor' ),
+		title: __( 'Content', 'easel' ),
 	},
 	{
 		description: __(
 			'Blocks that can be inserted into navigation menus.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		icon: blockDefaultIcon,
 		id: 'blocks',
-		title: __( 'Blocks', 'create-not-learn-editor' ),
+		title: __( 'Blocks', 'easel' ),
 	},
 	{
 		description: __(
 			'Categories, tags, and other term archives.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		icon: categoryIcon,
 		id: 'taxonomy',
-		title: __( 'Categories & tags', 'create-not-learn-editor' ),
+		title: __( 'Categories & tags', 'easel' ),
 	},
 	{
 		description: __(
 			'Post type archive index pages, such as all Posts, Products, or Events.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		icon: archiveIcon,
 		id: 'archives',
-		title: __( 'Archives', 'create-not-learn-editor' ),
+		title: __( 'Archives', 'easel' ),
 	},
 	{
-		description: __(
-			'Media files and downloads.',
-			'create-not-learn-editor'
-		),
+		description: __( 'Media files and downloads.', 'easel' ),
 		icon: imageIcon,
 		id: 'media',
-		title: __( 'Media', 'create-not-learn-editor' ),
+		title: __( 'Media', 'easel' ),
 	},
 	{
 		description: __(
 			'Any URL, email, phone, anchor, or relative link.',
-			'create-not-learn-editor'
+			'easel'
 		),
 		icon: customLinkIcon,
 		id: 'custom',
-		title: __( 'Custom link', 'create-not-learn-editor' ),
+		title: __( 'Custom link', 'easel' ),
 	},
 ];
 const PRIMARY_MENU_ITEM_GROUPS = new Set( [ 'pages', 'content', 'blocks' ] );
@@ -182,8 +173,8 @@ function isPickerItemInMenu( item, linkedState ) {
 
 function getRecordStatusLabel( status ) {
 	return status === 'publish'
-		? __( 'Published', 'create-not-learn-editor' )
-		: __( 'Draft', 'create-not-learn-editor' );
+		? __( 'Published', 'easel' )
+		: __( 'Draft', 'easel' );
 }
 
 function createBlockFromPickerItem( item ) {
@@ -339,7 +330,7 @@ export default function AddMenuItemsModal( {
 				sourceKind: 'custom',
 				sourceType: blockType.name,
 				title: blockType.title || blockType.name,
-				typeLabel: __( 'Block', 'create-not-learn-editor' ),
+				typeLabel: __( 'Block', 'easel' ),
 			} ) );
 	}, [ allowedBlocks, blockTypeList ] );
 	const linkedState = useMemo(
@@ -357,7 +348,7 @@ export default function AddMenuItemsModal( {
 				sourceType: 'page',
 				status: page.status || 'publish',
 				title: getPageTitle( page ),
-				typeLabel: __( 'Page', 'create-not-learn-editor' ),
+				typeLabel: __( 'Page', 'easel' ),
 				url: page.link || '',
 			} ) ),
 			...posts.map( ( post ) => ( {
@@ -369,7 +360,7 @@ export default function AddMenuItemsModal( {
 				sourceType: post.type || 'post',
 				status: post.status || 'publish',
 				title: getPageTitle( post ),
-				typeLabel: __( 'Post', 'create-not-learn-editor' ),
+				typeLabel: __( 'Post', 'easel' ),
 				url: post.link || '',
 			} ) ),
 			...blockItems,
@@ -381,12 +372,12 @@ export default function AddMenuItemsModal( {
 				sourceKind: 'taxonomy',
 				sourceType: term.taxonomy === 'post_tag' ? 'tag' : 'category',
 				title: decodeEntities(
-					term.name || __( '(no title)', 'create-not-learn-editor' )
+					term.name || __( '(no title)', 'easel' )
 				),
 				typeLabel:
 					term.taxonomy === 'post_tag'
-						? __( 'Tag', 'create-not-learn-editor' )
-						: __( 'Category', 'create-not-learn-editor' ),
+						? __( 'Tag', 'easel' )
+						: __( 'Category', 'easel' ),
 				url: term.link || '',
 			} ) ),
 			{
@@ -395,8 +386,8 @@ export default function AddMenuItemsModal( {
 				linkLabel: '/?post_type=post',
 				sourceKind: 'post-type-archive',
 				sourceType: 'post',
-				title: __( 'Posts', 'create-not-learn-editor' ),
-				typeLabel: __( 'Archive', 'create-not-learn-editor' ),
+				title: __( 'Posts', 'easel' ),
+				typeLabel: __( 'Archive', 'easel' ),
 				url: '/?post_type=post',
 			},
 			...media.map( ( item ) => ( {
@@ -412,8 +403,8 @@ export default function AddMenuItemsModal( {
 				title: getPageTitle( item ),
 				typeLabel:
 					item.media_type === 'image'
-						? __( 'Image', 'create-not-learn-editor' )
-						: __( 'Media', 'create-not-learn-editor' ),
+						? __( 'Image', 'easel' )
+						: __( 'Media', 'easel' ),
 				url: item.link || item.source_url || '',
 			} ) ),
 		];
@@ -470,7 +461,7 @@ export default function AddMenuItemsModal( {
 		const trimmedLabel = customLabel.trim();
 
 		if ( ! trimmedLabel ) {
-			setError( __( 'Enter link text', 'create-not-learn-editor' ) );
+			setError( __( 'Enter link text', 'easel' ) );
 			return;
 		}
 
@@ -487,7 +478,7 @@ export default function AddMenuItemsModal( {
 		<Modal
 			className="navigation-add-items-modal"
 			onRequestClose={ onClose }
-			title={ __( 'Add menu items', 'create-not-learn-editor' ) }
+			title={ __( 'Add menu items', 'easel' ) }
 		>
 			<div className="navigation-add-items-modal__inner">
 				<Tabs.Root
@@ -527,7 +518,7 @@ export default function AddMenuItemsModal( {
 									<Icon icon={ chevronDownIcon } />
 								</span>
 								<span className="navigation-add-items-modal__tab-label">
-									{ __( 'More', 'create-not-learn-editor' ) }
+									{ __( 'More', 'easel' ) }
 								</span>
 							</Button>
 						) }
@@ -548,10 +539,7 @@ export default function AddMenuItemsModal( {
 									<Notice status="error">{ error }</Notice>
 								) }
 								<InputControl
-									label={ __(
-										'URL',
-										'create-not-learn-editor'
-									) }
+									label={ __( 'URL', 'easel' ) }
 									onValueChange={ ( nextUrl ) => {
 										setError( '' );
 										setCustomUrl( nextUrl );
@@ -559,10 +547,7 @@ export default function AddMenuItemsModal( {
 									value={ customUrl }
 								/>
 								<InputControl
-									label={ __(
-										'Link text',
-										'create-not-learn-editor'
-									) }
+									label={ __( 'Link text', 'easel' ) }
 									onValueChange={ ( nextLabel ) => {
 										setError( '' );
 										setCustomLabel( nextLabel );
@@ -575,10 +560,7 @@ export default function AddMenuItemsModal( {
 										onClick={ onClose }
 										variant="tertiary"
 									>
-										{ __(
-											'Cancel',
-											'create-not-learn-editor'
-										) }
+										{ __( 'Cancel', 'easel' ) }
 									</Button>
 									<Button
 										disabled={ isSaving }
@@ -586,16 +568,13 @@ export default function AddMenuItemsModal( {
 										onClick={ addCustomLink }
 										variant="primary"
 									>
-										{ __(
-											'Add to menu',
-											'create-not-learn-editor'
-										) }
+										{ __( 'Add to menu', 'easel' ) }
 									</Button>
 								</div>
 							</div>
 						) }
 						{ activeGroup !== 'custom' && ! DataViewsPicker && (
-							<div className="cnl-editor-spinner">
+							<div className="easel-editor-spinner">
 								<Spinner />
 							</div>
 						) }
@@ -606,10 +585,7 @@ export default function AddMenuItemsModal( {
 										callback: addSelectedItems,
 										id: 'add-to-menu',
 										isPrimary: true,
-										label: __(
-											'Add to menu',
-											'create-not-learn-editor'
-										),
+										label: __( 'Add to menu', 'easel' ),
 										supportsBulk: true,
 									},
 								] }
@@ -632,7 +608,7 @@ export default function AddMenuItemsModal( {
 									<DataViewsPicker.Search
 										label={ __(
 											'Search menu items',
-											'create-not-learn-editor'
+											'easel'
 										) }
 									/>
 									<div className="navigation-add-items-modal__toolbar-actions">
@@ -708,7 +684,7 @@ const pickerFields = [
 		enableSorting: false,
 		filterBy: false,
 		id: 'preview',
-		label: __( 'Preview', 'create-not-learn-editor' ),
+		label: __( 'Preview', 'easel' ),
 		render: PickerPreview,
 		type: 'media',
 	},
@@ -716,7 +692,7 @@ const pickerFields = [
 		enableGlobalSearch: true,
 		enableHiding: false,
 		id: 'title',
-		label: __( 'Title', 'create-not-learn-editor' ),
+		label: __( 'Title', 'easel' ),
 		render: ( { item } ) => (
 			<span className="navigation-add-items-picker__title-cell">
 				<PickerSourceIcon item={ item } />
@@ -732,7 +708,7 @@ const pickerFields = [
 		enableSorting: false,
 		filterBy: false,
 		id: 'description',
-		label: __( 'Description', 'create-not-learn-editor' ),
+		label: __( 'Description', 'easel' ),
 		render: ( { item } ) => (
 			<span className="navigation-add-items-picker__description">
 				{ item.description || item.typeLabel }
@@ -746,7 +722,7 @@ const pickerFields = [
 		enableSorting: false,
 		filterBy: false,
 		id: 'typeLabel',
-		label: __( 'Type', 'create-not-learn-editor' ),
+		label: __( 'Type', 'easel' ),
 		render: ( { item } ) => (
 			<span className="navigation-add-items-picker__type">
 				{ item.typeLabel }
@@ -759,7 +735,7 @@ const pickerFields = [
 		enableSorting: false,
 		filterBy: false,
 		id: 'linkLabel',
-		label: __( 'Link', 'create-not-learn-editor' ),
+		label: __( 'Link', 'easel' ),
 		render: ( { item } ) => (
 			<span className="navigation-add-items-picker__link">
 				{ item.linkLabel }
@@ -773,7 +749,7 @@ const pickerFields = [
 		enableSorting: false,
 		filterBy: false,
 		id: 'status',
-		label: __( 'Status', 'create-not-learn-editor' ),
+		label: __( 'Status', 'easel' ),
 		render: ( { item } ) => (
 			<span
 				className={
@@ -793,11 +769,11 @@ const pickerFields = [
 		enableSorting: false,
 		filterBy: false,
 		id: 'inThisMenu',
-		label: __( 'Menu', 'create-not-learn-editor' ),
+		label: __( 'Menu', 'easel' ),
 		render: ( { item } ) =>
 			item.inThisMenu ? (
 				<span className="navigation-add-items-picker__badge is-linked">
-					{ __( 'In this menu', 'create-not-learn-editor' ) }
+					{ __( 'In this menu', 'easel' ) }
 				</span>
 			) : (
 				<span className="navigation-add-items-picker__empty">-</span>

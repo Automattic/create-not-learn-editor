@@ -80,28 +80,28 @@ export function getPostLayouts( { hasManyAuthors = false } = {} ) {
 }
 
 const STATUS_OPTIONS = [
-	{ label: __( 'Published', 'create-not-learn-editor' ), value: 'publish' },
-	{ label: __( 'Draft', 'create-not-learn-editor' ), value: 'draft' },
-	{ label: __( 'Scheduled', 'create-not-learn-editor' ), value: 'future' },
+	{ label: __( 'Published', 'easel' ), value: 'publish' },
+	{ label: __( 'Draft', 'easel' ), value: 'draft' },
+	{ label: __( 'Scheduled', 'easel' ), value: 'future' },
 	{
-		label: __( 'Pending review', 'create-not-learn-editor' ),
+		label: __( 'Pending review', 'easel' ),
 		value: 'pending',
 	},
-	{ label: __( 'Private', 'create-not-learn-editor' ), value: 'private' },
-	{ label: __( 'Trash', 'create-not-learn-editor' ), value: 'trash' },
+	{ label: __( 'Private', 'easel' ), value: 'private' },
+	{ label: __( 'Trash', 'easel' ), value: 'trash' },
 ];
 
 function getDateLabel( post ) {
 	const date = post?.date || post?.modified;
 
 	if ( ! date ) {
-		return __( 'No date', 'create-not-learn-editor' );
+		return __( 'No date', 'easel' );
 	}
 
 	const prefix =
 		post.status === 'publish'
-			? __( 'Published', 'create-not-learn-editor' )
-			: __( 'Modified', 'create-not-learn-editor' );
+			? __( 'Published', 'easel' )
+			: __( 'Modified', 'easel' );
 	const formatted = new Date( date ).toLocaleString( undefined, {
 		day: 'numeric',
 		hour: 'numeric',
@@ -112,7 +112,7 @@ function getDateLabel( post ) {
 
 	return sprintf(
 		/* translators: 1: date prefix, 2: formatted date. */
-		__( '%1$s: %2$s', 'create-not-learn-editor' ),
+		__( '%1$s: %2$s', 'easel' ),
 		prefix,
 		formatted
 	);
@@ -151,14 +151,14 @@ function renderSiteRoleBadges( item, siteRoles ) {
 	if ( Number( item.id ) === siteRoles.frontPageId ) {
 		badges.push( {
 			intent: 'informational',
-			label: __( 'Homepage', 'create-not-learn-editor' ),
+			label: __( 'Homepage', 'easel' ),
 		} );
 	}
 
 	if ( Number( item.id ) === siteRoles.postsPageId ) {
 		badges.push( {
 			intent: 'informational',
-			label: __( 'Blog', 'create-not-learn-editor' ),
+			label: __( 'Blog', 'easel' ),
 		} );
 	}
 
@@ -167,11 +167,11 @@ function renderSiteRoleBadges( item, siteRoles ) {
 			isPageInMenu( item, siteRoles.menuPages )
 				? {
 						intent: 'stable',
-						label: __( 'In menu', 'create-not-learn-editor' ),
+						label: __( 'In menu', 'easel' ),
 					}
 				: {
 						intent: 'none',
-						label: __( 'Not in menu', 'create-not-learn-editor' ),
+						label: __( 'Not in menu', 'easel' ),
 					}
 		);
 	}
@@ -387,7 +387,7 @@ function getAuthorName( item, authors ) {
 	const authorId = Number( item.author );
 
 	if ( ! authorId ) {
-		return __( 'No author', 'create-not-learn-editor' );
+		return __( 'No author', 'easel' );
 	}
 
 	return authors.get( authorId ) || '';
@@ -413,9 +413,9 @@ export function getContentFields(
 			enableHiding: false,
 			getValue: ( { item } ) => getTitleText( item.title ),
 			id: 'title',
-			label: __( 'Title', 'create-not-learn-editor' ),
+			label: __( 'Title', 'easel' ),
 			render: ( { item } ) => (
-				<span className="cnl-editor-dataviews-title">
+				<span className="easel-editor-dataviews-title">
 					{ getTitleText( item.title ) }
 				</span>
 			),
@@ -426,7 +426,7 @@ export function getContentFields(
 			filterBy: false,
 			getValue: ( { item } ) => getAuthorName( item, authors ),
 			id: 'author',
-			label: __( 'Author', 'create-not-learn-editor' ),
+			label: __( 'Author', 'easel' ),
 			type: 'text',
 		},
 		{
@@ -440,7 +440,7 @@ export function getContentFields(
 					},
 			getValue: ( { item } ) => getStatusLabel( item.status ),
 			id: 'status',
-			label: __( 'Status', 'create-not-learn-editor' ),
+			label: __( 'Status', 'easel' ),
 			render: ( { item } ) =>
 				item.status === 'publish' ? (
 					getStatusLabel( item.status )
@@ -456,10 +456,10 @@ export function getContentFields(
 			filterBy: false,
 			getValue: ( { item } ) =>
 				isPageInMenu( item, siteRoles.menuPages )
-					? __( 'In menu', 'create-not-learn-editor' )
-					: __( 'Not in menu', 'create-not-learn-editor' ),
+					? __( 'In menu', 'easel' )
+					: __( 'Not in menu', 'easel' ),
 			id: 'on-site',
-			label: __( 'Details', 'create-not-learn-editor' ),
+			label: __( 'Details', 'easel' ),
 			render: ( { item } ) => renderSiteRoleBadges( item, siteRoles ),
 			type: 'text',
 		},
@@ -468,7 +468,7 @@ export function getContentFields(
 			filterBy: false,
 			getValue: ( { item } ) => Number( item.comment_count ) || 0,
 			id: 'comments',
-			label: __( 'Comments', 'create-not-learn-editor' ),
+			label: __( 'Comments', 'easel' ),
 			render: ( { item } ) => Number( item.comment_count ) || 0,
 			type: 'integer',
 		},
@@ -477,7 +477,7 @@ export function getContentFields(
 			filterBy: false,
 			getValue: ( { item } ) => getCategoryText( item, categories ),
 			id: 'categories',
-			label: __( 'Categories', 'create-not-learn-editor' ),
+			label: __( 'Categories', 'easel' ),
 			type: 'text',
 		},
 		{
@@ -486,9 +486,9 @@ export function getContentFields(
 			filterBy: false,
 			getValue: ( { item } ) => getExcerptText( item ),
 			id: 'excerpt',
-			label: __( 'Excerpt', 'create-not-learn-editor' ),
+			label: __( 'Excerpt', 'easel' ),
 			render: ( { item } ) => (
-				<span className="cnl-editor-dataviews-excerpt">
+				<span className="easel-editor-dataviews-excerpt">
 					{ getExcerptText( item ) }
 				</span>
 			),
@@ -497,7 +497,7 @@ export function getContentFields(
 		{
 			getValue: ( { item } ) => item.date || item.modified || '',
 			id: 'date',
-			label: __( 'Date', 'create-not-learn-editor' ),
+			label: __( 'Date', 'easel' ),
 			render: ( { item } ) => getDateLabel( item ),
 			type: 'datetime',
 		},
@@ -506,7 +506,7 @@ export function getContentFields(
 			filterBy: false,
 			getValue: ( { item } ) => Number( item.featured_media ) || 0,
 			id: 'featured-image',
-			label: __( 'Featured image', 'create-not-learn-editor' ),
+			label: __( 'Featured image', 'easel' ),
 			render: ( { item } ) => {
 				const image = featuredImages.get(
 					Number( item.featured_media )
@@ -534,7 +534,7 @@ export function getContentActions( navigate, type ) {
 			},
 			id: 'edit',
 			isPrimary: true,
-			label: __( 'Edit', 'create-not-learn-editor' ),
+			label: __( 'Edit', 'easel' ),
 			supportsBulk: false,
 		},
 		{
@@ -546,7 +546,7 @@ export function getContentActions( navigate, type ) {
 			},
 			id: 'open-preview',
 			isEligible: ( item ) => !! item.link,
-			label: __( 'Open preview', 'create-not-learn-editor' ),
+			label: __( 'Open preview', 'easel' ),
 			supportsBulk: false,
 		},
 	];
@@ -567,10 +567,7 @@ export function PostListDataViewsLayout( { layout = null } ) {
 			<div className="routes-post-list__dataviews-toolbar">
 				<div className="routes-post-list__dataviews-toolbar-start">
 					<DataViews.Search
-						label={ __(
-							'Search content',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'Search content', 'easel' ) }
 					/>
 					<DataViews.FiltersToggle />
 				</div>

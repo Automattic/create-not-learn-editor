@@ -23,37 +23,37 @@ export function getPostViews() {
 		{
 			slug: 'all',
 			statuses: LISTED_STATUSES,
-			title: __( 'All', 'create-not-learn-editor' ),
+			title: __( 'All', 'easel' ),
 		},
 		{
 			slug: 'published',
 			statuses: [ 'publish' ],
-			title: __( 'Published', 'create-not-learn-editor' ),
+			title: __( 'Published', 'easel' ),
 		},
 		{
 			slug: 'future',
 			statuses: [ 'future' ],
-			title: __( 'Scheduled', 'create-not-learn-editor' ),
+			title: __( 'Scheduled', 'easel' ),
 		},
 		{
 			slug: 'drafts',
 			statuses: [ 'draft' ],
-			title: __( 'Drafts', 'create-not-learn-editor' ),
+			title: __( 'Drafts', 'easel' ),
 		},
 		{
 			slug: 'pending',
 			statuses: [ 'pending' ],
-			title: __( 'Pending', 'create-not-learn-editor' ),
+			title: __( 'Pending', 'easel' ),
 		},
 		{
 			slug: 'private',
 			statuses: [ 'private' ],
-			title: __( 'Private', 'create-not-learn-editor' ),
+			title: __( 'Private', 'easel' ),
 		},
 		{
 			slug: 'trash',
 			statuses: [ 'trash' ],
-			title: __( 'Trash', 'create-not-learn-editor' ),
+			title: __( 'Trash', 'easel' ),
 		},
 	];
 }
@@ -86,11 +86,11 @@ export function getPostViewEmpty( view, search = '' ) {
 			canWrite: false,
 			description: __(
 				'Try other words, or look in another tab.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			title: sprintf(
 				/* translators: %s: What the posts were searched for. */
-				__( 'Nothing matches “%s”', 'create-not-learn-editor' ),
+				__( 'Nothing matches “%s”', 'easel' ),
 				search
 			),
 		};
@@ -102,66 +102,63 @@ export function getPostViewEmpty( view, search = '' ) {
 				canWrite: true,
 				description: __(
 					'Posts show here once they’re published for everyone to read.',
-					'create-not-learn-editor'
+					'easel'
 				),
-				title: __( 'Nothing published yet', 'create-not-learn-editor' ),
+				title: __( 'Nothing published yet', 'easel' ),
 			};
 		case 'future':
 			return {
 				canWrite: false,
 				description: __(
 					'To publish a post later, pick a date and time when you publish it. It waits here until then.',
-					'create-not-learn-editor'
+					'easel'
 				),
-				title: __( 'Nothing scheduled', 'create-not-learn-editor' ),
+				title: __( 'Nothing scheduled', 'easel' ),
 			};
 		case 'drafts':
 			return {
 				canWrite: true,
 				description: __(
 					'Posts you’ve started but not published wait here, so you can pick them up again.',
-					'create-not-learn-editor'
+					'easel'
 				),
-				title: __( 'No drafts', 'create-not-learn-editor' ),
+				title: __( 'No drafts', 'easel' ),
 			};
 		case 'pending':
 			return {
 				canWrite: false,
 				description: __(
 					'Posts someone has sent in for review wait here until they’re published.',
-					'create-not-learn-editor'
+					'easel'
 				),
-				title: __(
-					'Nothing waiting for review',
-					'create-not-learn-editor'
-				),
+				title: __( 'Nothing waiting for review', 'easel' ),
 			};
 		case 'private':
 			return {
 				canWrite: false,
 				description: __(
 					'Posts only you and other people who run the site can read show here.',
-					'create-not-learn-editor'
+					'easel'
 				),
-				title: __( 'No private posts', 'create-not-learn-editor' ),
+				title: __( 'No private posts', 'easel' ),
 			};
 		case 'trash':
 			return {
 				canWrite: false,
 				description: __(
 					'Posts you move to the trash wait here, in case you want them back.',
-					'create-not-learn-editor'
+					'easel'
 				),
-				title: __( 'The trash is empty', 'create-not-learn-editor' ),
+				title: __( 'The trash is empty', 'easel' ),
 			};
 		default:
 			return {
 				canWrite: true,
 				description: __(
 					'Write your first post and it will show here.',
-					'create-not-learn-editor'
+					'easel'
 				),
-				title: __( 'No posts yet', 'create-not-learn-editor' ),
+				title: __( 'No posts yet', 'easel' ),
 			};
 	}
 }

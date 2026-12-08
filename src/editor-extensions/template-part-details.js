@@ -14,12 +14,12 @@ export function getTemplatePartEditLabel( areaLabel, title ) {
 	const name = ( areaLabel || title || '' ).trim();
 
 	if ( ! name ) {
-		return __( 'Edit template part', 'create-not-learn-editor' );
+		return __( 'Edit template part', 'easel' );
 	}
 
 	return sprintf(
 		/* translators: %s: template part area or title, for example "Header". */
-		__( 'Edit %s', 'create-not-learn-editor' ),
+		__( 'Edit %s', 'easel' ),
 		name
 	);
 }

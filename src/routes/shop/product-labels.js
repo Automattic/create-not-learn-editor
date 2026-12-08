@@ -15,15 +15,15 @@ import { formatPrice } from './product-entity';
 import { getShop } from './shop';
 
 export const STATUS_LABELS = {
-	draft: __( 'Draft', 'create-not-learn-editor' ),
-	future: __( 'Scheduled', 'create-not-learn-editor' ),
-	pending: __( 'Waiting for review', 'create-not-learn-editor' ),
-	private: __( 'Private', 'create-not-learn-editor' ),
+	draft: __( 'Draft', 'easel' ),
+	future: __( 'Scheduled', 'easel' ),
+	pending: __( 'Waiting for review', 'easel' ),
+	private: __( 'Private', 'easel' ),
 };
 
 export const STOCK_LABELS = {
-	onbackorder: __( 'Taking orders', 'create-not-learn-editor' ),
-	outofstock: __( 'Sold out', 'create-not-learn-editor' ),
+	onbackorder: __( 'Taking orders', 'easel' ),
+	outofstock: __( 'Sold out', 'easel' ),
 };
 
 // Products whose price and stock belong to something else.
@@ -48,14 +48,14 @@ export function getPriceLabel( product ) {
 		return product.price
 			? sprintf(
 					/* translators: %s: The lowest price. */
-					__( 'From %s', 'create-not-learn-editor' ),
+					__( 'From %s', 'easel' ),
 					formatPrice( product.price )
 				)
-			: __( 'Priced by option', 'create-not-learn-editor' );
+			: __( 'Priced by option', 'easel' );
 	}
 
 	return (
 		formatPrice( product.sale_price || product.regular_price ) ||
-		__( 'No price yet', 'create-not-learn-editor' )
+		__( 'No price yet', 'easel' )
 	);
 }

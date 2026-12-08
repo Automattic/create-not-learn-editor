@@ -31,7 +31,7 @@ function getCanvasLabel( {
 	if ( showTemplates ) {
 		return selectedTemplate
 			? getTemplateTitle( selectedTemplate )
-			: __( 'Template', 'create-not-learn-editor' );
+			: __( 'Template', 'easel' );
 	}
 
 	return selectedPost
@@ -49,13 +49,13 @@ function getCanvasDescription( {
 		if ( selectedTemplate ) {
 			return (
 				selectedTemplate.description ||
-				__( 'Template preview placeholder.', 'create-not-learn-editor' )
+				__( 'Template preview placeholder.', 'easel' )
 			);
 		}
 
 		return sprintf(
 			/* translators: %s: post type label. */
-			__( 'Select a template used by %s.', 'create-not-learn-editor' ),
+			__( 'Select a template used by %s.', 'easel' ),
 			( type.label || type.name ).toLowerCase()
 		);
 	}
@@ -63,10 +63,7 @@ function getCanvasDescription( {
 	if ( selectedPost ) {
 		return sprintf(
 			/* translators: 1: post type label, 2: post status. */
-			__(
-				'%1$s preview placeholder. Status: %2$s.',
-				'create-not-learn-editor'
-			),
+			__( '%1$s preview placeholder. Status: %2$s.', 'easel' ),
 			type.singular || type.label,
 			selectedPost.status
 		);
@@ -74,10 +71,7 @@ function getCanvasDescription( {
 
 	return sprintf(
 		/* translators: %s: post type label. */
-		__(
-			'Select %s from the list to populate this canvas.',
-			'create-not-learn-editor'
-		),
+		__( 'Select %s from the list to populate this canvas.', 'easel' ),
 		( type.label || type.name ).toLowerCase()
 	);
 }
@@ -172,8 +166,8 @@ function ContentCanvas() {
 
 	if ( isLoading ) {
 		return (
-			<section className="cnl-editor-canvas">
-				<div className="cnl-editor-spinner">
+			<section className="easel-editor-canvas">
+				<div className="easel-editor-spinner">
 					<Spinner />
 				</div>
 			</section>
@@ -208,16 +202,15 @@ function ContentCanvas() {
 	} );
 
 	return (
-		<section className="cnl-editor-canvas">
-			<header className="cnl-editor-canvas__toolbar">
+		<section className="easel-editor-canvas">
+			<header className="easel-editor-canvas__toolbar">
 				<div>
-					<div className="cnl-editor-canvas__label">{ label }</div>
-					<div className="cnl-editor-canvas__status">
-						{ selectedPost?.status ||
-							__( 'Preview', 'create-not-learn-editor' ) }
+					<div className="easel-editor-canvas__label">{ label }</div>
+					<div className="easel-editor-canvas__status">
+						{ selectedPost?.status || __( 'Preview', 'easel' ) }
 					</div>
 				</div>
-				<div className="cnl-editor-canvas__actions">
+				<div className="easel-editor-canvas__actions">
 					{ selectedPost?.link && (
 						<Button
 							href={ selectedPost.link }
@@ -225,7 +218,7 @@ function ContentCanvas() {
 							target="_blank"
 							variant="tertiary"
 						>
-							{ __( 'Open preview', 'create-not-learn-editor' ) }
+							{ __( 'Open preview', 'easel' ) }
 						</Button>
 					) }
 					{ showTemplates && (
@@ -233,10 +226,7 @@ function ContentCanvas() {
 							onClick={ () => navigate( { to: '/templates' } ) }
 							variant="secondary"
 						>
-							{ __(
-								'See all layouts',
-								'create-not-learn-editor'
-							) }
+							{ __( 'See all layouts', 'easel' ) }
 						</Button>
 					) }
 					{ showTemplates && selectedTemplate && (
@@ -251,7 +241,7 @@ function ContentCanvas() {
 							}
 							variant="primary"
 						>
-							{ __( 'Edit', 'create-not-learn-editor' ) }
+							{ __( 'Edit', 'easel' ) }
 						</Button>
 					) }
 					{ ! showTemplates && selectedPost && (
@@ -263,36 +253,36 @@ function ContentCanvas() {
 							}
 							variant="primary"
 						>
-							{ __( 'Edit', 'create-not-learn-editor' ) }
+							{ __( 'Edit', 'easel' ) }
 						</Button>
 					) }
 				</div>
 			</header>
-			<div className="cnl-editor-canvas__frame-wrap">
-				<div className="cnl-editor-canvas-placeholder">
+			<div className="easel-editor-canvas__frame-wrap">
+				<div className="easel-editor-canvas-placeholder">
 					<span
 						aria-hidden
-						className={ `cnl-editor-canvas-placeholder__icon dashicons ${ getCanvasIconClass(
+						className={ `easel-editor-canvas-placeholder__icon dashicons ${ getCanvasIconClass(
 							{ showTemplates, type }
 						) }` }
 					/>
-					<h2 className="cnl-editor-canvas-placeholder__title">
+					<h2 className="easel-editor-canvas-placeholder__title">
 						{ label }
 					</h2>
-					<p className="cnl-editor-canvas-placeholder__description">
+					<p className="easel-editor-canvas-placeholder__description">
 						{ description }
 					</p>
 					{ selectedPost?.id && ! showTemplates && (
-						<div className="cnl-editor-canvas-placeholder__meta">
+						<div className="easel-editor-canvas-placeholder__meta">
 							{ sprintf(
 								/* translators: %d: post ID. */
-								__( 'ID %d', 'create-not-learn-editor' ),
+								__( 'ID %d', 'easel' ),
 								selectedPost.id
 							) }
 						</div>
 					) }
 					{ selectedTemplate?.id && showTemplates && (
-						<div className="cnl-editor-canvas-placeholder__meta">
+						<div className="easel-editor-canvas-placeholder__meta">
 							{ selectedTemplate.id }
 						</div>
 					) }

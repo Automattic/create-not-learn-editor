@@ -415,7 +415,7 @@ const designedGroup = ( own, blocks ) =>
 const RECIPES = [
 	{
 		key: 'stacked',
-		label: () => __( 'Stacked', 'create-not-learn-editor' ),
+		label: () => __( 'Stacked', 'easel' ),
 		// Already one stack, it would look the same.
 		applies: ( pictures, text, parts, section ) =>
 			hasSideBySide( section ) || hasCover( section ),
@@ -423,7 +423,7 @@ const RECIPES = [
 	},
 	{
 		key: 'centred',
-		label: () => __( 'Centered', 'create-not-learn-editor' ),
+		label: () => __( 'Centered', 'easel' ),
 		applies: ( pictures, text, parts, section ) =>
 			parts.length <= SHORT && ! hasSideBySide( section ),
 		build: ( parts, own ) =>
@@ -448,8 +448,8 @@ const RECIPES = [
 		key: 'picture-moved',
 		label: ( parts ) =>
 			isPicture( parts[ 0 ] )
-				? __( 'Picture last', 'create-not-learn-editor' )
-				: __( 'Picture first', 'create-not-learn-editor' ),
+				? __( 'Picture last', 'easel' )
+				: __( 'Picture first', 'easel' ),
 		applies: ( pictures, text ) => pictures.length === 1 && text.length > 0,
 		build: ( parts, own, [ picture ], text ) =>
 			designedGroup(
@@ -465,8 +465,8 @@ const RECIPES = [
 		key: 'split-' + side,
 		label: () =>
 			side === 'left'
-				? __( 'Picture on the left', 'create-not-learn-editor' )
-				: __( 'Picture on the right', 'create-not-learn-editor' ),
+				? __( 'Picture on the left', 'easel' )
+				: __( 'Picture on the right', 'easel' ),
 		applies: ( pictures, text ) => pictures.length === 1 && text.length > 0,
 		build: ( parts, own, [ picture ], text ) => {
 			const cols = [ column( [ picture ] ), column( text ) ];
@@ -481,7 +481,7 @@ const RECIPES = [
 	} ) ),
 	{
 		key: 'cover',
-		label: () => __( 'Picture behind', 'create-not-learn-editor' ),
+		label: () => __( 'Picture behind', 'easel' ),
 		applies: ( pictures, text ) =>
 			pictures.length === 1 &&
 			canCover( pictures[ 0 ] ) &&
@@ -506,7 +506,7 @@ const RECIPES = [
 	},
 	{
 		key: 'two-columns',
-		label: () => __( 'Split in two', 'create-not-learn-editor' ),
+		label: () => __( 'Split in two', 'easel' ),
 		// For text: the split layouts are for a picture. The first heading goes
 		// above both columns.
 		applies: ( pictures, text ) =>
@@ -526,7 +526,7 @@ const RECIPES = [
 	},
 	{
 		key: 'card',
-		label: () => __( 'Card', 'create-not-learn-editor' ),
+		label: () => __( 'Card', 'easel' ),
 		applies: ( pictures, text, parts, section ) =>
 			parts.length <= SHORT &&
 			! hasCard( section ) &&
@@ -717,7 +717,7 @@ function columnCounts( section, top ) {
 			key: 'content:columns-' + n,
 			label: sprintf(
 				/* translators: %d: a number of columns. */
-				_n( '%d column', '%d columns', n, 'create-not-learn-editor' ),
+				_n( '%d column', '%d columns', n, 'easel' ),
 				n
 			),
 			block: asSection( found.rebuild( inColumns( found, n ) ), top ),
@@ -789,7 +789,7 @@ function shapesFor( count ) {
 			key: String( n ),
 			label: sprintf(
 				/* translators: 1: rows, 2: columns. */
-				__( '%1$d × %2$d grid', 'create-not-learn-editor' ),
+				__( '%1$d × %2$d grid', 'easel' ),
 				Math.ceil( count / n ),
 				n
 			),
@@ -803,7 +803,7 @@ function shapesFor( count ) {
 				key: 'featured-' + n,
 				label: sprintf(
 					/* translators: %d: a number of columns. */
-					__( 'Featured, %d across', 'create-not-learn-editor' ),
+					__( 'Featured, %d across', 'easel' ),
 					n
 				),
 				across: n,
@@ -817,7 +817,7 @@ function shapesFor( count ) {
 				key: 'banner-' + n,
 				label: sprintf(
 					/* translators: %d: a number of columns. */
-					__( 'Banner, then %d across', 'create-not-learn-editor' ),
+					__( 'Banner, then %d across', 'easel' ),
 					n
 				),
 				across: n,

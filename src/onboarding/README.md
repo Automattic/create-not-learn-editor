@@ -30,7 +30,7 @@ Register it in `tips.js`.
 ```js
 registerOnboardingTip( {
 	id: 'publish-site-wide',
-	target: '.cnl-publish',
+	target: '.easel-publish',
 	title: __( 'Publish your site-wide changes' ),
 	description: __(
 		'You have changes that apply across your entire site, and this is where you publish them.'
@@ -113,7 +113,7 @@ It answers whether the tip is showing or will show. When it won't, because the t
 
 ## Preferences
 
-All three are in core's preferences store, in the `create-not-learn-editor` scope, saved to user meta.
+All three are in core's preferences store, in the `easel` scope, saved to user meta.
 
 | Preference | What it holds |
 |---|---|
@@ -124,7 +124,7 @@ All three are in core's preferences store, in the `create-not-learn-editor` scop
 To see the tips again while working on them, run this in the browser console, or call `resetOnboarding()`.
 
 ```js
-wp.data.dispatch( 'core/preferences' ).set( 'create-not-learn-editor', 'onboardingSeen', [] );
+wp.data.dispatch( 'core/preferences' ).set( 'easel', 'onboardingSeen', [] );
 ```
 
 ## Tests

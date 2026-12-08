@@ -25,7 +25,7 @@ import { createModuleLoader } from './module-loader';
  * Held in a variable so the build leaves the import for the browser to
  * resolve through the import map, where PHP registers the module.
  */
-const DEFERRED_MODULE = '@create-not-learn-editor/app-init-deferred';
+const DEFERRED_MODULE = '@easel/app-init-deferred';
 
 const loader = createModuleLoader(
 	() => import( /* webpackIgnore: true */ DEFERRED_MODULE )

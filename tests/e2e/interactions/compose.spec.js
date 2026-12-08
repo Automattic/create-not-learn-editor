@@ -92,7 +92,7 @@ async function openPage( page, rest, options = {} ) {
 		`/types/page/list/all?previewId=${ testPage.id }`
 	);
 	await expect(
-		page.locator( '.cnl-editor-homepage-document__title' )
+		page.locator( '.easel-editor-homepage-document__title' )
 	).toHaveText( testPage.title, { timeout: 15000 } );
 
 	return testPage;
@@ -106,7 +106,7 @@ test.describe( 'Compose', () => {
 		await openPage( page, rest, { content: tallSection( 'A section' ) } );
 		await setCanvasMode( page, 'Compose' );
 
-		const bar = page.locator( '.cnl-section-modes__bar' );
+		const bar = page.locator( '.easel-section-modes__bar' );
 
 		// Compose lays the page out as on a desktop.
 		const menu = await openViewMenu( page );
@@ -119,7 +119,7 @@ test.describe( 'Compose', () => {
 		await pointAtSection( page, getWords( page, 'A section' ) );
 		await expect( bar ).toHaveClass( /is-composing/ );
 		await expect(
-			bar.locator( '.cnl-section-modes__bar-name' )
+			bar.locator( '.easel-section-modes__bar-name' )
 		).toBeVisible();
 		await expect(
 			bar.getByRole( 'button', { name: 'Delete section' } )
@@ -153,7 +153,7 @@ test.describe( 'Compose', () => {
 		await openPage( page, rest, { content: EMPTY_PAGE } );
 		await setCanvasMode( page, 'Compose' );
 
-		const placeholder = page.locator( '.cnl-section-modes__empty' );
+		const placeholder = page.locator( '.easel-section-modes__empty' );
 
 		await expect( placeholder ).toBeVisible( { timeout: 15000 } );
 		await placeholder
@@ -177,7 +177,10 @@ test.describe( 'Compose', () => {
 				.contentFrame()
 				.locator( `#block-${ sectionId }` )
 		);
-		await page.locator( '.cnl-section-modes__add-section' ).last().click();
+		await page
+			.locator( '.easel-section-modes__add-section' )
+			.last()
+			.click();
 		await pickSectionTemplate( page, 'Image left, text right' );
 
 		await expect
@@ -210,7 +213,7 @@ test.describe( 'Compose', () => {
 		await page.mouse.down();
 		await page.mouse.move( first.x + 5, first.y + 40, { steps: 5 } );
 		await expect(
-			page.locator( '.cnl-section-modes__drop-line' )
+			page.locator( '.easel-section-modes__drop-line' )
 		).toBeVisible();
 		await page.mouse.move( third.x + 5, third.y + third.height + 60, {
 			steps: 10,
@@ -234,7 +237,7 @@ test.describe( 'Compose', () => {
 		} );
 		await setCanvasMode( page, 'Compose' );
 
-		const bar = page.locator( '.cnl-section-modes__bar' );
+		const bar = page.locator( '.easel-section-modes__bar' );
 
 		await pointAtSection( page, getWords( page, 'Second section' ) );
 		await bar.getByRole( 'button', { name: 'Move section up' } ).click();
@@ -247,7 +250,7 @@ test.describe( 'Compose', () => {
 		await getSettledBox( getWords( page, 'First section' ) );
 		await pointAtSection( page, getWords( page, 'First section' ) );
 		await expect(
-			bar.locator( '.cnl-section-modes__bar-name' )
+			bar.locator( '.easel-section-modes__bar-name' )
 		).toHaveText( 'First section' );
 		await bar.getByRole( 'button', { name: 'Delete section' } ).click();
 		await expect

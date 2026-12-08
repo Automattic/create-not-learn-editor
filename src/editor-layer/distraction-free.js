@@ -19,7 +19,7 @@ import { store as preferencesStore } from '@wordpress/preferences';
 const PREFERENCE_SCOPE = 'core';
 const PREFERENCE_NAME = 'distractionFree';
 
-const REQUEST_FLAG = '__cnlEditorDistractionFreeRequested';
+const REQUEST_FLAG = '__easelEditorDistractionFreeRequested';
 
 /**
  * Ask the next edit canvas to open in distraction-free mode.

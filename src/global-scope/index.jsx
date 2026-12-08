@@ -18,7 +18,7 @@
 import { ThemeProvider } from '@wordpress/theme';
 
 // Core's `--wp-block-synced-color`. The design system only takes a colour,
-// not a custom property, as its seed. `$cnl-global` in `src/_colors.scss`
+// not a custom property, as its seed. `$easel-global` in `src/_colors.scss`
 // is the same colour for stylesheets.
 export const GLOBAL_COLOR = '#7a00df';
 

@@ -192,9 +192,7 @@ function loadSection( source, slug ) {
 	} );
 
 	const patternName =
-		source === 'layout'
-			? `create-not-learn-editor/layout-${ slug }`
-			: `mainstay/${ slug }`;
+		source === 'layout' ? `easel/layout-${ slug }` : `mainstay/${ slug }`;
 
 	return cloneBlock( block, {
 		metadata: { ...block.attributes.metadata, name: slug, patternName },
@@ -432,7 +430,7 @@ describe( 'getFamilyArrangements', () => {
 		expect( columns.attributes.metadata ).toEqual(
 			cover.attributes.metadata
 		);
-		expect( columns.attributes.className ).toBe( 'cnl-layout' );
+		expect( columns.attributes.className ).toBe( 'easel-layout' );
 		expect( apply( columns, 'text-over-image' ).name ).toBe( 'core/cover' );
 	} );
 

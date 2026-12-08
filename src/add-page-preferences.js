@@ -13,7 +13,7 @@
 import { dispatch } from '@wordpress/data';
 import { store as preferencesStore } from '@wordpress/preferences';
 
-export const ADD_PAGE_PREFERENCES_SCOPE = 'create-not-learn-editor';
+export const ADD_PAGE_PREFERENCES_SCOPE = 'easel';
 export const SHOW_PAGE_DESIGNS_PREFERENCE = 'showPageDesigns';
 
 /**

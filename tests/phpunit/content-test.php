@@ -2,10 +2,10 @@
 /**
  * Tests for page defaults, Page List exclusions and post kinds.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
-class CNL_Editor_Content_Test extends WP_UnitTestCase {
+class Easel_Editor_Content_Test extends WP_UnitTestCase {
 	public function test_new_pages_get_the_blank_layout() {
 		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
 		$this->assertSame( 'blank-page', get_post_meta( $page_id, '_wp_page_template', true ) );
@@ -25,12 +25,12 @@ class CNL_Editor_Content_Test extends WP_UnitTestCase {
 	}
 
 	public function test_blank_layout_is_registered() {
-		$this->assertNotNull( get_block_template( 'create-not-learn-editor//blank-page' ) );
+		$this->assertNotNull( get_block_template( 'easel//blank-page' ) );
 	}
 
 	public function test_page_list_excluded_ids_are_sanitised() {
-		$this->assertSame( array( 3, 7 ), cnl_editor_get_page_list_excluded_ids( array( 'excludedPageIDs' => array( '3', 0, -7, 'x' ) ) ) );
-		$this->assertSame( array(), cnl_editor_get_page_list_excluded_ids( array( 'excludedPageIDs' => 'nope' ) ) );
+		$this->assertSame( array( 3, 7 ), easel_editor_get_page_list_excluded_ids( array( 'excludedPageIDs' => array( '3', 0, -7, 'x' ) ) ) );
+		$this->assertSame( array(), easel_editor_get_page_list_excluded_ids( array( 'excludedPageIDs' => 'nope' ) ) );
 	}
 
 	public function test_page_list_leaves_out_excluded_pages() {
@@ -46,7 +46,7 @@ class CNL_Editor_Content_Test extends WP_UnitTestCase {
 	}
 
 	public function test_post_kinds_are_registered_for_posts_only() {
-		$kinds = cnl_editor_get_post_kind_settings();
+		$kinds = easel_editor_get_post_kind_settings();
 		$this->assertNotEmpty( $kinds );
 		foreach ( $kinds as $kind ) {
 			$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $kind['name'] );
@@ -56,7 +56,7 @@ class CNL_Editor_Content_Test extends WP_UnitTestCase {
 	}
 
 	public function test_content_post_types_sort_pages_then_posts() {
-		$sorted = cnl_editor_sort_content_post_types(
+		$sorted = easel_editor_sort_content_post_types(
 			array(
 				'zebra' => 1,
 				'post'  => 1,

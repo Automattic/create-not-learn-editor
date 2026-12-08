@@ -2,7 +2,7 @@
  * Kinds of post: what a writer picks from when they write a post, each a
  * starting point of blocks ready to fill in.
  *
- * The kinds are block patterns in the `cnl-post-kinds` category
+ * The kinds are block patterns in the `easel-post-kinds` category
  * (`includes/post-kinds.php`), so a theme can add its own. They come with the
  * page, in the editor's settings, so the picker can offer them as it opens
  * without waiting on every pattern the site has. A plain Post, with nothing
@@ -53,7 +53,7 @@ export {
 // The kind with nothing to start from.
 export const PLAIN_POST = 'post';
 
-const PREFIX = 'create-not-learn-editor/post-kind-';
+const PREFIX = 'easel/post-kind-';
 
 /*
  * `sketch` names the drawing the picker shows for a kind
@@ -84,15 +84,12 @@ const KIND_DETAILS = {
 export function getPostKinds( patterns = settings.postKinds || [] ) {
 	return [
 		{
-			description: __(
-				'With a title, as long as you like',
-				'create-not-learn-editor'
-			),
+			description: __( 'With a title, as long as you like', 'easel' ),
 			format: 'standard',
 			icon: pencil,
 			name: PLAIN_POST,
 			sketch: 'post',
-			title: __( 'Post', 'create-not-learn-editor' ),
+			title: __( 'Post', 'easel' ),
 		},
 		...patterns.map( ( pattern ) => ( {
 			content: pattern.content || '',

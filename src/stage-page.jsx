@@ -56,9 +56,9 @@ function StageBack( { parent } ) {
 	// screen's title.
 	return (
 		<Button
-			className="cnl-stage-back"
+			className="easel-stage-back"
 			icon={ isRTL() ? chevronRight : chevronLeft }
-			label={ __( 'Back', 'create-not-learn-editor' ) }
+			label={ __( 'Back', 'easel' ) }
 			onClick={ () => {
 				if ( isOnHomeTrip() ) {
 					navigate( { to: '/' } );
@@ -80,7 +80,7 @@ const IsInPage = createContext( false );
  * rather than an import: every route bundles this file, and importing
  * Publish would bundle the changes list and `@wordpress/editor` with it.
  */
-export const STAGE_PUBLISH_FILTER = 'createNotLearnEditor.stagePublish';
+export const STAGE_PUBLISH_FILTER = 'easel.stagePublish';
 
 /**
  * Admin UI's page, with Back at the start of its header, and Publish at its
@@ -113,7 +113,7 @@ export function Page( { isRoot = false, children, ...props } ) {
 		>
 			<IsInPage.Provider value>{ children }</IsInPage.Provider>
 			{ ! isNested && Publish && (
-				<div className="cnl-stage-publish">
+				<div className="easel-stage-publish">
 					<Publish />
 				</div>
 			) }

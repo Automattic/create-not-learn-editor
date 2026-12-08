@@ -24,9 +24,9 @@ import {
 	useEffect,
 } from '../wordpress-packages';
 
-const STYLE_ID = 'cnl-drag-from-anywhere';
-const HOVER_CLASS = 'cnl-drag-from-anywhere';
-const PRESSED_CLASS = 'cnl-pressed-to-drag';
+const STYLE_ID = 'easel-drag-from-anywhere';
+const HOVER_CLASS = 'easel-drag-from-anywhere';
+const PRESSED_CLASS = 'easel-pressed-to-drag';
 
 // What a block keeps its own pointer behaviour for.
 const INTERACTIVE =

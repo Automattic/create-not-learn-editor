@@ -402,10 +402,10 @@ function TemplatePartEditButton( { attributes, clientId, isSelected } ) {
 		<BlockToolbarLastItem>
 			<ToolbarGroup>
 				<ToolbarButton
-					className="cnl-template-part-edit-button"
+					className="easel-template-part-edit-button"
 					description={ __(
 						'Changes show on every page that uses it.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 					icon={ symbolFilledIcon }
 					label={ label }
@@ -453,7 +453,7 @@ function withTemplatePartEditButton( BlockEdit ) {
 export function registerTemplatePartEditing() {
 	addFilter(
 		'editor.BlockEdit',
-		'create-not-learn-editor/template-part-editing',
+		'easel/template-part-editing',
 		withTemplatePartEditButton
 	);
 }

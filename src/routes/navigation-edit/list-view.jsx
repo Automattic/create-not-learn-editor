@@ -419,7 +419,7 @@ export function NavigationListViewContent( {
 
 	const description = sprintf(
 		/* translators: %s: Navigation menu title. */
-		__( 'Structure for Navigation Menu: %s', 'create-not-learn-editor' ),
+		__( 'Structure for Navigation Menu: %s', 'easel' ),
 		menuTitle
 	);
 
@@ -476,10 +476,7 @@ export function NavigationListViewContent( {
 					>
 						<InputControl
 							autoComplete="off"
-							label={ __(
-								'Submenu label',
-								'create-not-learn-editor'
-							) }
+							label={ __( 'Submenu label', 'easel' ) }
 							onValueChange={ setLabelOnlySubmenuLabel }
 							value={ labelOnlySubmenuLabel }
 						/>
@@ -490,7 +487,7 @@ export function NavigationListViewContent( {
 								type="button"
 								variant="tertiary"
 							>
-								{ __( 'Cancel', 'create-not-learn-editor' ) }
+								{ __( 'Cancel', 'easel' ) }
 							</Button>
 							<Button
 								__next40pxDefaultSize
@@ -499,10 +496,7 @@ export function NavigationListViewContent( {
 								type="submit"
 								variant="primary"
 							>
-								{ __(
-									'Add drop-down',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Add drop-down', 'easel' ) }
 							</Button>
 						</div>
 					</form>
@@ -528,7 +522,7 @@ export function showMenuSetByHandNotice( {
 	editEntityRecord,
 	message = __(
 		'Your menu is now set by hand. New pages won’t be added to it automatically.',
-		'create-not-learn-editor'
+		'easel'
 	),
 	navigationId,
 	previousContent,
@@ -536,7 +530,7 @@ export function showMenuSetByHandNotice( {
 	createSuccessNotice( message, {
 		actions: [
 			{
-				label: __( 'Undo', 'create-not-learn-editor' ),
+				label: __( 'Undo', 'easel' ),
 				onClick: () =>
 					editEntityRecord(
 						'postType',
@@ -550,7 +544,7 @@ export function showMenuSetByHandNotice( {
 					),
 			},
 		],
-		id: 'cnl-menu-set-by-hand',
+		id: 'easel-menu-set-by-hand',
 		type: 'snackbar',
 	} );
 }

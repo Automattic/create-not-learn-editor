@@ -3,7 +3,7 @@
  * A Page template with nothing but the header, the page's own content, and
  * the footer, available regardless of what the active theme ships.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -11,9 +11,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register block template hooks.
  */
-function cnl_editor_register_block_template_hooks() {
-	add_action( 'init', 'cnl_editor_register_block_templates' );
-	add_action( 'wp_insert_post', 'cnl_editor_set_default_page_template', 10, 3 );
+function easel_editor_register_block_template_hooks() {
+	add_action( 'init', 'easel_editor_register_block_templates' );
+	add_action( 'wp_insert_post', 'easel_editor_set_default_page_template', 10, 3 );
 }
 
 /**
@@ -23,19 +23,19 @@ function cnl_editor_register_block_template_hooks() {
  * template. Registering our own gives every site a Page template that
  * doesn't, independent of the active theme.
  */
-function cnl_editor_register_block_templates() {
+function easel_editor_register_block_templates() {
 	if ( ! function_exists( 'register_block_template' ) ) {
 		return;
 	}
 
 	register_block_template(
-		CNL_EDITOR_SLUG . '//blank-page',
+		EASEL_EDITOR_SLUG . '//blank-page',
 		array(
-			'title'       => __( 'Blank', 'create-not-learn-editor' ),
-			'description' => __( 'Just the header, the page content, and the footer.', 'create-not-learn-editor' ),
-			'content'     => cnl_editor_get_blank_page_template_content(),
+			'title'       => __( 'Blank', 'easel' ),
+			'description' => __( 'Just the header, the page content, and the footer.', 'easel' ),
+			'content'     => easel_editor_get_blank_page_template_content(),
 			'post_types'  => array( 'page' ),
-			'plugin'      => CNL_EDITOR_SLUG,
+			'plugin'      => EASEL_EDITOR_SLUG,
 		)
 	);
 }
@@ -50,7 +50,7 @@ function cnl_editor_register_block_templates() {
  *
  * @return string Block markup.
  */
-function cnl_editor_get_blank_page_template_content() {
+function easel_editor_get_blank_page_template_content() {
 	return <<<'HTML'
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
@@ -74,7 +74,7 @@ HTML;
  * @param WP_Post $post    Post object.
  * @param bool    $update  Whether this is an existing post being updated.
  */
-function cnl_editor_set_default_page_template( $post_id, $post, $update ) {
+function easel_editor_set_default_page_template( $post_id, $post, $update ) {
 	if ( $update || 'page' !== $post->post_type ) {
 		return;
 	}

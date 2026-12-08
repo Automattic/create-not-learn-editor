@@ -31,32 +31,32 @@ const SYSTEM_PAGES = [
 	{
 		icon: notFoundIcon,
 		slug: '404',
-		title: __( 'Page not found', 'create-not-learn-editor' ),
+		title: __( 'Page not found', 'easel' ),
 	},
 	{
 		icon: searchIcon,
 		slug: 'search',
-		title: __( 'Search results', 'create-not-learn-editor' ),
+		title: __( 'Search results', 'easel' ),
 	},
 	{
 		icon: categoryIcon,
 		slug: 'category',
-		title: __( 'Posts in a category', 'create-not-learn-editor' ),
+		title: __( 'Posts in a category', 'easel' ),
 	},
 	{
 		icon: tagIcon,
 		slug: 'tag',
-		title: __( 'Posts with a tag', 'create-not-learn-editor' ),
+		title: __( 'Posts with a tag', 'easel' ),
 	},
 	{
 		icon: userIcon,
 		slug: 'author',
-		title: __( 'Posts by an author', 'create-not-learn-editor' ),
+		title: __( 'Posts by an author', 'easel' ),
 	},
 	{
 		icon: calendarIcon,
 		slug: 'date',
-		title: __( 'Posts by date', 'create-not-learn-editor' ),
+		title: __( 'Posts by date', 'easel' ),
 	},
 ];
 

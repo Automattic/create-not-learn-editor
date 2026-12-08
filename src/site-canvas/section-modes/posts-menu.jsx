@@ -50,23 +50,20 @@ function PostsControls( { clientId, onManageAll } ) {
 		: [ ...counts, layout.perPage ].sort( ( a, b ) => a - b );
 
 	return (
-		<div className="cnl-section-modes__posts-menu">
+		<div className="easel-section-modes__posts-menu">
 			{ ! layout.inherit && (
 				<>
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __(
-							'How many to show',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'How many to show', 'easel' ) }
 						onChange={ ( value ) =>
 							posts.onCount( Number( value ) )
 						}
 						options={ countOptions.map( ( count ) => ( {
 							label: sprintf(
 								/* translators: 1: how many. 2: the posts' plural name, lowercase, like posts. */
-								__( '%1$d %2$s', 'create-not-learn-editor' ),
+								__( '%1$d %2$s', 'easel' ),
 								count,
 								name
 							),
@@ -80,7 +77,7 @@ function PostsControls( { clientId, onManageAll } ) {
 							__nextHasNoMarginBottom
 							label={ sprintf(
 								/* translators: %s: the posts' plural name, lowercase, like posts. */
-								__( 'Show %s from', 'create-not-learn-editor' ),
+								__( 'Show %s from', 'easel' ),
 								name
 							) }
 							onChange={ ( value ) =>
@@ -88,10 +85,7 @@ function PostsControls( { clientId, onManageAll } ) {
 							}
 							options={ [
 								{
-									label: __(
-										'All categories',
-										'create-not-learn-editor'
-									),
+									label: __( 'All categories', 'easel' ),
 									value: '0',
 								},
 								...terms.map( ( term ) => ( {
@@ -105,21 +99,15 @@ function PostsControls( { clientId, onManageAll } ) {
 					<SelectControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Order', 'create-not-learn-editor' ) }
+						label={ __( 'Order', 'easel' ) }
 						onChange={ posts.onOrder }
 						options={ [
 							{
-								label: __(
-									'Newest first',
-									'create-not-learn-editor'
-								),
+								label: __( 'Newest first', 'easel' ),
 								value: ORDER_NEWEST,
 							},
 							{
-								label: __(
-									'Oldest first',
-									'create-not-learn-editor'
-								),
+								label: __( 'Oldest first', 'easel' ),
 								value: ORDER_OLDEST,
 							},
 						] }
@@ -129,13 +117,13 @@ function PostsControls( { clientId, onManageAll } ) {
 			) }
 			<Button
 				__next40pxDefaultSize
-				className="cnl-section-modes__posts-manage-all"
+				className="easel-section-modes__posts-manage-all"
 				onClick={ onManageAll }
 				variant="secondary"
 			>
 				{ sprintf(
 					/* translators: %s: the posts' plural name, lowercase, like posts. */
-					__( 'Manage all %s', 'create-not-learn-editor' ),
+					__( 'Manage all %s', 'easel' ),
 					name
 				) }
 			</Button>
@@ -161,13 +149,13 @@ export default function PostsMenu( {
 } ) {
 	const text = sprintf(
 		/* translators: %s: the posts' plural name, lowercase, like posts. */
-		__( 'Manage %s', 'create-not-learn-editor' ),
+		__( 'Manage %s', 'easel' ),
 		posts.label.toLowerCase()
 	);
 
 	return (
 		<Dropdown
-			contentClassName="cnl-section-modes__posts-popover"
+			contentClassName="easel-section-modes__posts-popover"
 			onToggle={ onToggle }
 			popoverProps={ { placement: 'bottom' } }
 			renderContent={ ( { onClose } ) => (
@@ -183,7 +171,7 @@ export default function PostsMenu( {
 				<Button
 					aria-expanded={ isOpen }
 					aria-haspopup="dialog"
-					className="cnl-section-modes__bar-button"
+					className="easel-section-modes__bar-button"
 					icon={ postListIcon }
 					isPressed={ isOpen }
 					label={ isCompact ? text : undefined }

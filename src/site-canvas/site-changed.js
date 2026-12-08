@@ -10,7 +10,7 @@
  * route are built separately, each with its own copy of this module.
  */
 
-export const SITE_CHANGED_EVENT = 'cnl-editor-site-changed';
+export const SITE_CHANGED_EVENT = 'easel-editor-site-changed';
 
 /**
  * Tell every canvas the saved site has changed.

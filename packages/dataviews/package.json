@@ -1,5 +1,5 @@
 {
-	"name": "@create-not-learn-editor/dataviews",
+	"name": "@easel/dataviews",
 	"version": "0.1.0",
 	"private": true,
 	"dependencies": {

@@ -320,7 +320,7 @@ export function useLayerEffects( {
 		const onWheel = ( event ) => {
 			const view = getCanvasFrame( editorRef.current )?.contentWindow;
 
-			const bar = event.target.closest( '.cnl-section-modes__design' );
+			const bar = event.target.closest( '.easel-section-modes__design' );
 
 			if (
 				! view ||

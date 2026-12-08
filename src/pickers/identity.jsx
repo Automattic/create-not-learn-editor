@@ -141,8 +141,8 @@ const MediaPickerButton = forwardRef( function UnforwardedMediaPickerButton(
 			aria-label={ label }
 			className={
 				hasMedia
-					? 'cnl-editor-media-field__picker has-media'
-					: 'cnl-editor-media-field__picker'
+					? 'easel-editor-media-field__picker has-media'
+					: 'easel-editor-media-field__picker'
 			}
 			onClick={ () => ! isUploading && open() }
 			onKeyDown={ ( event ) => {
@@ -209,7 +209,7 @@ export function SiteMediaSetting( {
 		} );
 
 	return (
-		<Fieldset.Root className="cnl-editor-media-field">
+		<Fieldset.Root className="easel-editor-media-field">
 			<Fieldset.Legend>{ label }</Fieldset.Legend>
 			<MediaUpload
 				allowedTypes={ [ 'image' ] }
@@ -217,20 +217,12 @@ export function SiteMediaSetting( {
 				onSelect={ ( nextMedia ) => onChange( nextMedia?.id || 0 ) }
 				render={ ( { open } ) =>
 					value || isUploading ? (
-						<div className="cnl-editor-media-field__item">
-							<Tooltip
-								text={ __(
-									'Replace',
-									'create-not-learn-editor'
-								) }
-							>
+						<div className="easel-editor-media-field__item">
+							<Tooltip text={ __( 'Replace', 'easel' ) }>
 								<MediaPickerButton
 									hasMedia
 									isUploading={ isUploading }
-									label={ __(
-										'Replace',
-										'create-not-learn-editor'
-									) }
+									label={ __( 'Replace', 'easel' ) }
 									onFilesDrop={ onFilesDrop }
 									open={ open }
 								>
@@ -241,11 +233,11 @@ export function SiteMediaSetting( {
 											{ imageUrl && (
 												<img
 													alt=""
-													className="cnl-editor-media-field__thumbnail"
+													className="easel-editor-media-field__thumbnail"
 													src={ imageUrl }
 												/>
 											) }
-											<span className="cnl-editor-media-field__filename">
+											<span className="easel-editor-media-field__filename">
 												{ fileName }
 											</span>
 										</>
@@ -254,12 +246,9 @@ export function SiteMediaSetting( {
 							</Tooltip>
 							{ ! isUploading && (
 								<Button
-									className="cnl-editor-media-field__remove"
+									className="easel-editor-media-field__remove"
 									icon={ closeSmall }
-									label={ __(
-										'Remove',
-										'create-not-learn-editor'
-									) }
+									label={ __( 'Remove', 'easel' ) }
 									onClick={ () => onChange( 0 ) }
 									size="small"
 								/>
@@ -271,7 +260,7 @@ export function SiteMediaSetting( {
 							onFilesDrop={ onFilesDrop }
 							open={ open }
 						>
-							<span className="cnl-editor-media-field__placeholder">
+							<span className="easel-editor-media-field__placeholder">
 								{ chooseLabel }
 							</span>
 						</MediaPickerButton>
@@ -306,7 +295,7 @@ export function SiteIdentityFields( { fields = ALL_FIELDS, onEdit } = {} ) {
 
 	if ( isLoading ) {
 		return (
-			<div className="cnl-editor-spinner">
+			<div className="easel-editor-spinner">
 				<Spinner />
 			</div>
 		);
@@ -318,9 +307,9 @@ export function SiteIdentityFields( { fields = ALL_FIELDS, onEdit } = {} ) {
 				<InputControl
 					description={ __(
 						'Usually your business or project name.',
-						'create-not-learn-editor'
+						'easel'
 					) }
-					label={ __( 'Site name', 'create-not-learn-editor' ) }
+					label={ __( 'Site name', 'easel' ) }
 					onValueChange={ ( value ) => update( { title: value } ) }
 					value={ site.title || '' }
 				/>
@@ -329,45 +318,36 @@ export function SiteIdentityFields( { fields = ALL_FIELDS, onEdit } = {} ) {
 				<InputControl
 					description={ __(
 						'A few words about what you do, like “Pottery classes in Hackney”.',
-						'create-not-learn-editor'
+						'easel'
 					) }
-					label={ __( 'Tagline', 'create-not-learn-editor' ) }
+					label={ __( 'Tagline', 'easel' ) }
 					onValueChange={ ( value ) =>
 						update( { description: value } )
 					}
-					placeholder={ __(
-						'What does your site offer?',
-						'create-not-learn-editor'
-					) }
+					placeholder={ __( 'What does your site offer?', 'easel' ) }
 					value={ site.description || '' }
 				/>
 			) }
 			{ shows( 'logo' ) && (
 				<SiteMediaSetting
-					chooseLabel={ __(
-						'Choose logo',
-						'create-not-learn-editor'
-					) }
+					chooseLabel={ __( 'Choose logo', 'easel' ) }
 					description={ __(
 						'Shown in your header. Wide or square images both work.',
-						'create-not-learn-editor'
+						'easel'
 					) }
-					label={ __( 'Logo', 'create-not-learn-editor' ) }
+					label={ __( 'Logo', 'easel' ) }
 					onChange={ ( id ) => update( { site_logo: id } ) }
 					value={ logoId }
 				/>
 			) }
 			{ shows( 'icon' ) && (
 				<SiteMediaSetting
-					chooseLabel={ __(
-						'Choose icon',
-						'create-not-learn-editor'
-					) }
+					chooseLabel={ __( 'Choose icon', 'easel' ) }
 					description={ __(
 						'The small picture in browser tabs and bookmarks. Use a square image.',
-						'create-not-learn-editor'
+						'easel'
 					) }
-					label={ __( 'Browser icon', 'create-not-learn-editor' ) }
+					label={ __( 'Browser icon', 'easel' ) }
 					onChange={ ( id ) => update( { site_icon: id } ) }
 					value={ site.site_icon || 0 }
 				/>
@@ -375,14 +355,11 @@ export function SiteIdentityFields( { fields = ALL_FIELDS, onEdit } = {} ) {
 			{ shows( 'icon' ) &&
 				Boolean( logoId && site.site_icon !== logoId ) && (
 					<Button
-						className="cnl-editor-identity__use-logo"
+						className="easel-editor-identity__use-logo"
 						onClick={ () => update( { site_icon: logoId } ) }
 						variant="link"
 					>
-						{ __(
-							'Use my logo as the browser icon',
-							'create-not-learn-editor'
-						) }
+						{ __( 'Use my logo as the browser icon', 'easel' ) }
 					</Button>
 				) }
 		</div>

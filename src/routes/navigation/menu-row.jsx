@@ -30,18 +30,21 @@ export function NavigationMenuRow( {
 	return (
 		<div className="routes-navigation-list__row">
 			<Button
-				className="routes-navigation-list__row-link cnl-screen-links__link"
+				className="routes-navigation-list__row-link easel-screen-links__link"
 				onClick={ () => onEdit( menu ) }
 			>
-				<Icon className="cnl-screen-links__icon" icon={ compassIcon } />
-				<span className="cnl-screen-links__text">
-					<span className="cnl-screen-links__title">{ title }</span>
-					<span className="cnl-screen-links__description">
+				<Icon
+					className="easel-screen-links__icon"
+					icon={ compassIcon }
+				/>
+				<span className="easel-screen-links__text">
+					<span className="easel-screen-links__title">{ title }</span>
+					<span className="easel-screen-links__description">
 						{ description }
 					</span>
 				</span>
 				<Icon
-					className="cnl-screen-links__chevron"
+					className="easel-screen-links__chevron"
 					icon={ chevronRightIcon }
 				/>
 			</Button>
@@ -51,7 +54,7 @@ export function NavigationMenuRow( {
 				icon={ moreVerticalIcon }
 				label={ sprintf(
 					/* translators: %s: navigation menu title. */
-					__( '%s options', 'create-not-learn-editor' ),
+					__( '%s options', 'easel' ),
 					title
 				) }
 				popoverProps={ { placement: 'bottom-end' } }
@@ -68,7 +71,7 @@ export function NavigationMenuRow( {
 								onClose();
 							} }
 						>
-							{ __( 'Rename', 'create-not-learn-editor' ) }
+							{ __( 'Rename', 'easel' ) }
 						</MenuItem>
 						<MenuItem
 							onClick={ () => {
@@ -76,7 +79,7 @@ export function NavigationMenuRow( {
 								onClose();
 							} }
 						>
-							{ __( 'Duplicate', 'create-not-learn-editor' ) }
+							{ __( 'Duplicate', 'easel' ) }
 						</MenuItem>
 						<MenuItem
 							isDestructive
@@ -85,7 +88,7 @@ export function NavigationMenuRow( {
 								onClose();
 							} }
 						>
-							{ __( 'Delete', 'create-not-learn-editor' ) }
+							{ __( 'Delete', 'easel' ) }
 						</MenuItem>
 					</>
 				) }
@@ -108,18 +111,18 @@ export function MenuLocationRow( { description, icon, label, onEdit } ) {
 	return (
 		<div className="routes-navigation-list__row">
 			<Button
-				className="routes-navigation-list__row-link cnl-screen-links__link"
+				className="routes-navigation-list__row-link easel-screen-links__link"
 				onClick={ onEdit }
 			>
-				<Icon className="cnl-screen-links__icon" icon={ icon } />
-				<span className="cnl-screen-links__text">
-					<span className="cnl-screen-links__title">{ label }</span>
-					<span className="cnl-screen-links__description">
+				<Icon className="easel-screen-links__icon" icon={ icon } />
+				<span className="easel-screen-links__text">
+					<span className="easel-screen-links__title">{ label }</span>
+					<span className="easel-screen-links__description">
 						{ description }
 					</span>
 				</span>
 				<Icon
-					className="cnl-screen-links__chevron"
+					className="easel-screen-links__chevron"
 					icon={ chevronRightIcon }
 				/>
 			</Button>
@@ -139,11 +142,11 @@ export function RenameNavigationMenuModal( {
 		<Modal
 			className="routes-navigation-edit__item-modal"
 			onRequestClose={ onClose }
-			title={ __( 'Rename navigation menu', 'create-not-learn-editor' ) }
+			title={ __( 'Rename navigation menu', 'easel' ) }
 		>
 			<InputControl
 				disabled={ isSaving }
-				label={ __( 'Name', 'create-not-learn-editor' ) }
+				label={ __( 'Name', 'easel' ) }
 				onValueChange={ onChangeTitle }
 				value={ title }
 			/>
@@ -153,7 +156,7 @@ export function RenameNavigationMenuModal( {
 					onClick={ onClose }
 					variant="tertiary"
 				>
-					{ __( 'Cancel', 'create-not-learn-editor' ) }
+					{ __( 'Cancel', 'easel' ) }
 				</Button>
 				<Button
 					disabled={
@@ -163,7 +166,7 @@ export function RenameNavigationMenuModal( {
 					onClick={ onSave }
 					variant="primary"
 				>
-					{ __( 'Save', 'create-not-learn-editor' ) }
+					{ __( 'Save', 'easel' ) }
 				</Button>
 			</div>
 		</Modal>
@@ -180,14 +183,14 @@ export function DeleteNavigationMenuModal( {
 		<Modal
 			className="routes-navigation-edit__item-modal"
 			onRequestClose={ onClose }
-			title={ __( 'Delete navigation menu', 'create-not-learn-editor' ) }
+			title={ __( 'Delete navigation menu', 'easel' ) }
 		>
 			<p>
 				{ sprintf(
 					/* translators: %s: navigation menu title. */
 					__(
 						'Are you sure you want to delete "%s"? This cannot be undone.',
-						'create-not-learn-editor'
+						'easel'
 					),
 					menuTitle
 				) }
@@ -198,7 +201,7 @@ export function DeleteNavigationMenuModal( {
 					onClick={ onClose }
 					variant="tertiary"
 				>
-					{ __( 'Cancel', 'create-not-learn-editor' ) }
+					{ __( 'Cancel', 'easel' ) }
 				</Button>
 				<Button
 					disabled={ isSaving }
@@ -207,7 +210,7 @@ export function DeleteNavigationMenuModal( {
 					onClick={ onDelete }
 					variant="primary"
 				>
-					{ __( 'Delete', 'create-not-learn-editor' ) }
+					{ __( 'Delete', 'easel' ) }
 				</Button>
 			</div>
 		</Modal>

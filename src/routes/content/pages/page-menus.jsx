@@ -11,7 +11,7 @@
 /**
  * Internal dependencies
  */
-import { cnlEditorStore } from '../../../records';
+import { easelEditorStore } from '../../../records';
 import {
 	buildNavigationLocationsMap,
 	TEMPLATE_PARTS_QUERY,
@@ -43,9 +43,7 @@ const EMPTY_ARRAY = [];
 function getMenuName( menu ) {
 	const title = menu?.title?.raw || menu?.title?.rendered || '';
 
-	return title
-		? decodeEntities( title )
-		: __( 'Untitled menu', 'create-not-learn-editor' );
+	return title ? decodeEntities( title ) : __( 'Untitled menu', 'easel' );
 }
 
 /**
@@ -60,10 +58,7 @@ function getPlacesText( places ) {
 	].map( ( area ) => area.toLocaleLowerCase() );
 
 	if ( ! areas.length ) {
-		return __(
-			'This menu is not shown on your site',
-			'create-not-learn-editor'
-		);
+		return __( 'This menu is not shown on your site', 'easel' );
 	}
 
 	const list = new Intl.ListFormat(
@@ -75,7 +70,7 @@ function getPlacesText( places ) {
 
 	return sprintf(
 		/* translators: %s: where a menu shows, like "header and footer". */
-		__( 'Shown in the %s', 'create-not-learn-editor' ),
+		__( 'Shown in the %s', 'easel' ),
 		list
 	);
 }
@@ -89,7 +84,7 @@ function getPlacesText( places ) {
  */
 export function usePageMenus() {
 	const { isLoading, menus, templateParts } = useSelect( ( select ) => {
-		const menuStore = select( cnlEditorStore );
+		const menuStore = select( easelEditorStore );
 		const store = select( coreDataStore );
 		const templatePartArgs = [
 			'postType',
@@ -141,11 +136,9 @@ export function usePageMenus() {
  */
 function MenusLoading() {
 	return (
-		<span className="cnl-page-menus__loading" role="status">
+		<span className="easel-page-menus__loading" role="status">
 			<Skeleton aria-hidden style={ { height: 16, width: 120 } } />
-			<VisuallyHidden>
-				{ __( 'Loading menus', 'create-not-learn-editor' ) }
-			</VisuallyHidden>
+			<VisuallyHidden>{ __( 'Loading menus', 'easel' ) }</VisuallyHidden>
 		</span>
 	);
 }
@@ -217,16 +210,16 @@ export function PageMenusView( { item } ) {
 			pages,
 		} )
 	);
-	let text = __( 'Not in a menu', 'create-not-learn-editor' );
+	let text = __( 'Not in a menu', 'easel' );
 
 	if ( inMenus.length === 1 ) {
 		text = inMenus[ 0 ].name;
 	} else if ( inMenus.length > 1 ) {
-		text = __( 'Shown in multiple menus', 'create-not-learn-editor' );
+		text = __( 'Shown in multiple menus', 'easel' );
 	}
 
 	return (
-		<span className="cnl-page-menus__value" title={ text }>
+		<span className="easel-page-menus__value" title={ text }>
 			{ text }
 		</span>
 	);
@@ -258,13 +251,13 @@ function PageMenuSwitch( { homepage, menu, pages, target } ) {
 	const description = ( ! isWaitingToPublish && note ) || menu.placesText;
 
 	return (
-		<li className="cnl-page-menus__item">
-			<span className="cnl-page-menus__text">
-				<span className="cnl-page-menus__name" id={ nameId }>
+		<li className="easel-page-menus__item">
+			<span className="easel-page-menus__text">
+				<span className="easel-page-menus__name" id={ nameId }>
 					{ menu.name }
 				</span>
 				<span
-					className="cnl-page-menus__description"
+					className="easel-page-menus__description"
 					id={ descriptionId }
 				>
 					{ description }
@@ -274,7 +267,7 @@ function PageMenuSwitch( { homepage, menu, pages, target } ) {
 				aria-describedby={ descriptionId }
 				aria-labelledby={ nameId }
 				checked={ checked }
-				className="cnl-page-menus__switch"
+				className="easel-page-menus__switch"
 				disabled={ disabled }
 				onCheckedChange={ () => switches.toggle( target ) }
 			/>
@@ -303,10 +296,7 @@ export function PageMenusEdit( { data } ) {
 	if ( ! menus.length ) {
 		return (
 			<Text variant="body-sm">
-				{ __(
-					'Your site doesn’t have a menu yet.',
-					'create-not-learn-editor'
-				) }
+				{ __( 'Your site doesn’t have a menu yet.', 'easel' ) }
 			</Text>
 		);
 	}
@@ -318,14 +308,14 @@ export function PageMenusEdit( { data } ) {
 					<UiNotice.Description>
 						{ __(
 							'This page won’t show in your menus until it’s published.',
-							'create-not-learn-editor'
+							'easel'
 						) }
 					</UiNotice.Description>
 				</UiNotice.Root>
 			) }
 			<ul
-				aria-label={ __( 'Menus', 'create-not-learn-editor' ) }
-				className="cnl-page-menus"
+				aria-label={ __( 'Menus', 'easel' ) }
+				className="easel-page-menus"
 			>
 				{ menus.map( ( menu ) => (
 					<PageMenuSwitch

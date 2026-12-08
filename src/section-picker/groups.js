@@ -38,47 +38,38 @@ export function getSectionGroups() {
 	return [
 		{
 			name: 'introduce',
-			label: __( 'Introduce', 'create-not-learn-editor' ),
-			description: __( 'Say who you are', 'create-not-learn-editor' ),
+			label: __( 'Introduce', 'easel' ),
+			description: __( 'Say who you are', 'easel' ),
 			categories: [ 'banner', 'about', 'team' ],
 		},
 		{
 			name: 'sell',
-			label: __( 'Sell', 'create-not-learn-editor' ),
-			description: __( 'Win people over', 'create-not-learn-editor' ),
+			label: __( 'Sell', 'easel' ),
+			description: __( 'Win people over', 'easel' ),
 			categories: [ 'call-to-action', 'services', 'testimonials' ],
 		},
 		{
 			name: 'showcase',
-			label: __( 'Showcase', 'create-not-learn-editor' ),
-			description: __( 'Show off your work', 'create-not-learn-editor' ),
+			label: __( 'Showcase', 'easel' ),
+			description: __( 'Show off your work', 'easel' ),
 			categories: [ 'portfolio', 'gallery', 'media', 'videos', 'audio' ],
 		},
 		{
 			name: 'write',
-			label: __( 'Write', 'create-not-learn-editor' ),
-			description: __(
-				'Words, quotes and lists',
-				'create-not-learn-editor'
-			),
+			label: __( 'Write', 'easel' ),
+			description: __( 'Words, quotes and lists', 'easel' ),
 			categories: [ 'text', 'columns', 'buttons' ],
 		},
 		{
 			name: 'posts',
-			label: __( 'Posts', 'create-not-learn-editor' ),
-			description: __(
-				'Share your latest writing',
-				'create-not-learn-editor'
-			),
+			label: __( 'Posts', 'easel' ),
+			description: __( 'Share your latest writing', 'easel' ),
 			categories: [ 'posts' ],
 		},
 		{
 			name: 'contact',
-			label: __( 'Get in touch', 'create-not-learn-editor' ),
-			description: __(
-				'Help people reach you',
-				'create-not-learn-editor'
-			),
+			label: __( 'Get in touch', 'easel' ),
+			description: __( 'Help people reach you', 'easel' ),
 			categories: [ 'contact' ],
 		},
 	];
@@ -87,7 +78,7 @@ export function getSectionGroups() {
 /**
  * The layout groups, in the order they are shown, and the category each one
  * takes in. Each layout's group is set where it is registered, in
- * `cnl_editor_get_layouts()`.
+ * `easel_editor_get_layouts()`.
  *
  * @return {Object[]} `{ name, label, description, categories }` groups.
  */
@@ -95,48 +86,39 @@ export function getLayoutGroups() {
 	return [
 		{
 			name: 'layout-banners',
-			label: __( 'Banners', 'create-not-learn-editor' ),
-			description: __(
-				'Big openers for the top of a page',
-				'create-not-learn-editor'
-			),
-			categories: [ 'cnl-layouts-banners' ],
+			label: __( 'Banners', 'easel' ),
+			description: __( 'Big openers for the top of a page', 'easel' ),
+			categories: [ 'easel-layouts-banners' ],
 		},
 		{
 			name: 'layout-text',
-			label: __( 'Text', 'create-not-learn-editor' ),
-			description: __( 'Words on their own', 'create-not-learn-editor' ),
-			categories: [ 'cnl-layouts-text' ],
+			label: __( 'Text', 'easel' ),
+			description: __( 'Words on their own', 'easel' ),
+			categories: [ 'easel-layouts-text' ],
 		},
 		{
 			name: 'layout-image-text',
-			label: __( 'Image and text', 'create-not-learn-editor' ),
-			description: __(
-				'A picture with words beside it',
-				'create-not-learn-editor'
-			),
-			categories: [ 'cnl-layouts-image-text' ],
+			label: __( 'Image and text', 'easel' ),
+			description: __( 'A picture with words beside it', 'easel' ),
+			categories: [ 'easel-layouts-image-text' ],
 		},
 		{
 			name: 'layout-columns',
-			label: __( 'Columns', 'create-not-learn-editor' ),
-			description: __( 'Things side by side', 'create-not-learn-editor' ),
-			categories: [ 'cnl-layouts-columns' ],
+			label: __( 'Columns', 'easel' ),
+			description: __( 'Things side by side', 'easel' ),
+			categories: [ 'easel-layouts-columns' ],
 		},
 		{
 			name: 'layout-images',
-			label: __( 'Images', 'create-not-learn-editor' ),
-			description: __( 'Pictures first', 'create-not-learn-editor' ),
-			categories: [ 'cnl-layouts-images' ],
+			label: __( 'Images', 'easel' ),
+			description: __( 'Pictures first', 'easel' ),
+			categories: [ 'easel-layouts-images' ],
 		},
 		{
 			name: 'layout-calls-to-action',
-			label: __( 'Calls to action', 'create-not-learn-editor' ),
-			description: __(
-				'Ask people to do something',
-				'create-not-learn-editor'
-			),
-			categories: [ 'cnl-layouts-calls-to-action' ],
+			label: __( 'Calls to action', 'easel' ),
+			description: __( 'Ask people to do something', 'easel' ),
+			categories: [ 'easel-layouts-calls-to-action' ],
 		},
 	];
 }
@@ -183,14 +165,11 @@ export function groupSectionDesigns( patterns, themeName ) {
 			label: themeName
 				? sprintf(
 						/* translators: %s: theme name. */
-						__( 'From %s', 'create-not-learn-editor' ),
+						__( 'From %s', 'easel' ),
 						themeName
 					)
-				: __( 'More designs', 'create-not-learn-editor' ),
-			description: __(
-				'Designs from your theme',
-				'create-not-learn-editor'
-			),
+				: __( 'More designs', 'easel' ),
+			description: __( 'Designs from your theme', 'easel' ),
 			categories: EMPTY_ARRAY,
 		},
 	] );
@@ -207,8 +186,8 @@ export function groupLayouts( patterns ) {
 		...getLayoutGroups(),
 		{
 			name: 'layout-more',
-			label: __( 'More templates', 'create-not-learn-editor' ),
-			description: __( 'Other shapes', 'create-not-learn-editor' ),
+			label: __( 'More templates', 'easel' ),
+			description: __( 'Other shapes', 'easel' ),
 			categories: EMPTY_ARRAY,
 		},
 	] );

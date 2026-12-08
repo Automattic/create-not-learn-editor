@@ -24,16 +24,16 @@ const LANE_LABEL_MIN_WIDTH = 160;
 
 function getLaneDescription( lane, group ) {
 	if ( lane.name === 'home' ) {
-		return __( 'The first page visitors see', 'create-not-learn-editor' );
+		return __( 'The first page visitors see', 'easel' );
 	}
 
 	if ( lane.name === 'page' ) {
-		return __( 'Made by you', 'create-not-learn-editor' );
+		return __( 'Made by you', 'easel' );
 	}
 
 	return sprintf(
 		/* translators: %s: Content type label, e.g. "posts". */
-		__( 'Made from your %s', 'create-not-learn-editor' ),
+		__( 'Made from your %s', 'easel' ),
 		String( group?.label || '' ).toLowerCase()
 	);
 }
@@ -54,7 +54,7 @@ function StackSheets( { node } ) {
 	return [ ...STACK_OFFSETS ].reverse().map( ( offset ) => (
 		<div
 			aria-hidden
-			className="cnl-site-overview__stack-sheet"
+			className="easel-site-overview__stack-sheet"
 			key={ offset }
 			style={ {
 				height: node.height,
@@ -71,7 +71,7 @@ function Lane( { lane } ) {
 
 	return (
 		<div
-			className={ `cnl-site-overview__lane ${ kind || 'is-dynamic' }` }
+			className={ `easel-site-overview__lane ${ kind || 'is-dynamic' }` }
 			style={ {
 				height: lane.height,
 				left: lane.x,
@@ -118,7 +118,7 @@ export function LaneLabel( { group, lane, nextLane, view } ) {
 
 	return (
 		<div
-			className="cnl-site-overview__lane-header"
+			className="easel-site-overview__lane-header"
 			style={ {
 				left,
 				maxWidth: Number.isFinite( width )
@@ -129,23 +129,23 @@ export function LaneLabel( { group, lane, nextLane, view } ) {
 		>
 			{ lane.name === 'home' && (
 				<Icon
-					className="cnl-site-overview__lane-icon"
+					className="easel-site-overview__lane-icon"
 					icon={ homeIcon }
 					size={ 20 }
 				/>
 			) }
-			<span className="cnl-site-overview__lane-label">
+			<span className="easel-site-overview__lane-label">
 				{ lane.label }
 			</span>
 			<Tooltip.Root>
 				<Tooltip.Trigger
 					aria-label={ sprintf(
 						/* translators: 1: Lane name, e.g. "Pages". 2: What it holds. */
-						__( 'About %1$s: %2$s', 'create-not-learn-editor' ),
+						__( 'About %1$s: %2$s', 'easel' ),
 						lane.label,
 						getLaneDescription( lane, group )
 					) }
-					className="cnl-site-overview__lane-help"
+					className="easel-site-overview__lane-help"
 					type="button"
 				>
 					<Icon icon={ helpIcon } size={ 18 } />
@@ -180,10 +180,10 @@ function Edges( { activeId, edges, nodesById, groupsByName } ) {
 	];
 
 	return [
-		<svg aria-hidden className="cnl-site-overview__edges" key="edges">
+		<svg aria-hidden className="easel-site-overview__edges" key="edges">
 			{ sorted.map( ( path ) => (
 				<path
-					className={ `cnl-site-overview__edge is-${ path.kind }${
+					className={ `easel-site-overview__edge is-${ path.kind }${
 						path.isActive ? ' is-active' : ''
 					}` }
 					d={ path.d }
@@ -196,7 +196,7 @@ function Edges( { activeId, edges, nodesById, groupsByName } ) {
 			.map( ( path ) => (
 				<div
 					aria-hidden
-					className={ `cnl-site-overview__edge-label${
+					className={ `easel-site-overview__edge-label${
 						path.isActive ? ' is-active' : ''
 					}` }
 					key={ `label-${ path.id }` }
@@ -204,7 +204,7 @@ function Edges( { activeId, edges, nodesById, groupsByName } ) {
 				>
 					{ sprintf(
 						/* translators: %s: Number of items, e.g. "12 posts". */
-						__( 'Shows each of %s', 'create-not-learn-editor' ),
+						__( 'Shows each of %s', 'easel' ),
 						getItemCountLabel(
 							path.count || 0,
 							groupsByName.get( nodesById.get( path.to )?.group )

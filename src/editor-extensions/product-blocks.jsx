@@ -66,13 +66,13 @@ const GALLERY_BLOCK = 'woocommerce/product-image-gallery';
 const TABS = [
 	{
 		id: 'description',
-		label: __( 'Description', 'create-not-learn-editor' ),
+		label: __( 'Description', 'easel' ),
 	},
 	{
 		id: 'additional_information',
-		label: __( 'Additional Information', 'create-not-learn-editor' ),
+		label: __( 'Additional Information', 'easel' ),
 	},
-	{ id: 'reviews', label: __( 'Reviews', 'create-not-learn-editor' ) },
+	{ id: 'reviews', label: __( 'Reviews', 'easel' ) },
 ];
 const DESCRIPTION_BLOCKS = [
 	'woocommerce/product-details',
@@ -196,10 +196,10 @@ function PriceToolbar( { product, update } ) {
 		<BlockControls group="other">
 			<ToolbarGroup>
 				<Dropdown
-					contentClassName="cnl-product-price-popover"
+					contentClassName="easel-product-price-popover"
 					popoverProps={ { placement: 'bottom-start' } }
 					renderContent={ () => (
-						<div className="cnl-product-price-popover__fields">
+						<div className="easel-product-price-popover__fields">
 							<ProductPriceFields
 								product={ product }
 								update={ update }
@@ -211,7 +211,7 @@ function PriceToolbar( { product, update } ) {
 							aria-expanded={ isOpen }
 							onClick={ onToggle }
 						>
-							{ __( 'Change price', 'create-not-learn-editor' ) }
+							{ __( 'Change price', 'easel' ) }
 						</ToolbarButton>
 					) }
 				/>
@@ -275,7 +275,7 @@ function ProductPrice( { BlockEdit, blockEdit } ) {
  */
 function ProductPhoto( { blockEdit, productId } ) {
 	const { product, update } = useProduct( productId );
-	const blockProps = useBlockProps( { className: 'cnl-product-photo' } );
+	const blockProps = useBlockProps( { className: 'easel-product-photo' } );
 	const images = product?.images || [];
 	const src = images[ 0 ]?.src;
 
@@ -306,7 +306,7 @@ function ProductPhoto( { blockEdit, productId } ) {
 							justifyContent: 'center',
 						} }
 					>
-						{ __( 'No photo yet', 'create-not-learn-editor' ) }
+						{ __( 'No photo yet', 'easel' ) }
 					</div>
 				) }
 			</div>
@@ -332,14 +332,8 @@ function ProductPhoto( { blockEdit, productId } ) {
 							render={ ( { open } ) => (
 								<ToolbarButton onClick={ open }>
 									{ src
-										? __(
-												'Replace photo',
-												'create-not-learn-editor'
-											)
-										: __(
-												'Add a photo',
-												'create-not-learn-editor'
-											) }
+										? __( 'Replace photo', 'easel' )
+										: __( 'Add a photo', 'easel' ) }
 								</ToolbarButton>
 							) }
 							value={ images[ 0 ]?.id }
@@ -408,7 +402,7 @@ function ProductDescription( { blockEdit, productId } ) {
 	const isTabs = blockEdit.name === 'woocommerce/product-details';
 	const blockProps = useBlockProps();
 	const innerBlocksProps = useInnerBlocksProps(
-		{ className: 'cnl-product-description entry-content' },
+		{ className: 'easel-product-description entry-content' },
 		{
 			onChange,
 			onInput,
@@ -447,7 +441,7 @@ function ProductDescription( { blockEdit, productId } ) {
 				) ) }
 			</ul>
 			<div className="description_tab">
-				<h2>{ __( 'Description', 'create-not-learn-editor' ) }</h2>
+				<h2>{ __( 'Description', 'easel' ) }</h2>
 				<div { ...innerBlocksProps } />
 			</div>
 		</div>
@@ -520,9 +514,5 @@ export function registerProductBlocks() {
 	}
 
 	registerProductEntity();
-	addFilter(
-		'editor.BlockEdit',
-		'create-not-learn-editor/product-blocks',
-		withProductBlocks
-	);
+	addFilter( 'editor.BlockEdit', 'easel/product-blocks', withProductBlocks );
 }

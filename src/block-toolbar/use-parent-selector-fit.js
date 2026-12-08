@@ -24,10 +24,10 @@ function fit() {
 		return;
 	}
 
-	toolbar.style.removeProperty( '--cnl-toolbar-shift' );
+	toolbar.style.removeProperty( '--easel-toolbar-shift' );
 
 	const hanging = toolbar.querySelector(
-		'.components-toolbar-group:has(.cnl-block-parent__button)'
+		'.components-toolbar-group:has(.easel-block-parent__button)'
 	);
 
 	if ( ! hanging ) {
@@ -42,7 +42,7 @@ function fit() {
 	const overflow = bound + MARGIN - left;
 
 	if ( overflow > 0 ) {
-		toolbar.style.setProperty( '--cnl-toolbar-shift', `${ overflow }px` );
+		toolbar.style.setProperty( '--easel-toolbar-shift', `${ overflow }px` );
 	}
 }
 

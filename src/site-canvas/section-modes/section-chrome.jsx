@@ -104,10 +104,10 @@ export function getModes(
 					{
 						description: __(
 							'Change the layout, colour and width',
-							'create-not-learn-editor'
+							'easel'
 						),
 						icon: designIcon,
-						label: __( 'Edit design', 'create-not-learn-editor' ),
+						label: __( 'Edit design', 'easel' ),
 						mode: MODE_DESIGN,
 					},
 				];
@@ -124,14 +124,14 @@ export function getModes(
  */
 export function getPartTitle( part ) {
 	if ( part.area === 'header' ) {
-		return __( 'Header', 'create-not-learn-editor' );
+		return __( 'Header', 'easel' );
 	}
 
 	if ( part.area === 'footer' ) {
-		return __( 'Footer', 'create-not-learn-editor' );
+		return __( 'Footer', 'easel' );
 	}
 
-	return part.title || __( 'Template part', 'create-not-learn-editor' );
+	return part.title || __( 'Template part', 'easel' );
 }
 
 /**
@@ -143,7 +143,7 @@ export function getPartTitle( part ) {
 export function getPartModeLabel( title ) {
 	return sprintf(
 		/* translators: %s: template part name, like header, lowercase. */
-		__( 'Edit %s', 'create-not-learn-editor' ),
+		__( 'Edit %s', 'easel' ),
 		title.toLowerCase()
 	);
 }
@@ -157,10 +157,7 @@ export function getPartModeLabel( title ) {
 export function getSitewideText( title ) {
 	return sprintf(
 		/* translators: %s: template part name, like header, lowercase. */
-		__(
-			'Changes to the %s show on every page of your site',
-			'create-not-learn-editor'
-		),
+		__( 'Changes to the %s show on every page of your site', 'easel' ),
 		title.toLowerCase()
 	);
 }
@@ -174,7 +171,9 @@ export function getSitewideText( title ) {
  * @return {Element} The children, marked as the layout's.
  */
 export function LayoutScope( { children } ) {
-	return <div className="cnl-section-modes__layout-scope">{ children }</div>;
+	return (
+		<div className="easel-section-modes__layout-scope">{ children }</div>
+	);
 }
 
 /**
@@ -204,27 +203,24 @@ export function SectionTab( {
 		<span
 			aria-hidden
 			title={ title }
-			className={ `cnl-section-modes__tab${
+			className={ `easel-section-modes__tab${
 				isInside ? ' is-inside' : ''
 			}${ isBelow ? ' is-below' : '' }` }
 			style={ style }
 		>
 			{ isPart && <LegacyIcon icon={ symbolFilledIcon } size={ 14 } /> }
 			{ layout && <LegacyIcon icon={ layoutIcon } size={ 14 } /> }
-			<span className="cnl-section-modes__tab-title">{ title }</span>
+			<span className="easel-section-modes__tab-title">{ title }</span>
 			{ isPart && (
-				<span className="cnl-section-modes__tab-note">
-					{ __( 'shown on every page', 'create-not-learn-editor' ) }
+				<span className="easel-section-modes__tab-note">
+					{ __( 'shown on every page', 'easel' ) }
 				</span>
 			) }
 			{ layout && (
-				<span className="cnl-section-modes__tab-note">
+				<span className="easel-section-modes__tab-note">
 					{ sprintf(
 						/* translators: %s: layout name, like Standard. */
-						__(
-							'part of the %s layout',
-							'create-not-learn-editor'
-						),
+						__( 'part of the %s layout', 'easel' ),
 						layout
 					) }
 				</span>
@@ -250,7 +246,7 @@ function BarButton( { className = '', icon, label, text, ...props } ) {
 		return (
 			<Button
 				accessibleWhenDisabled
-				className={ `cnl-section-modes__bar-button ${ className }` }
+				className={ `easel-section-modes__bar-button ${ className }` }
 				icon={ icon }
 				label={ label }
 				showTooltip
@@ -264,7 +260,7 @@ function BarButton( { className = '', icon, label, text, ...props } ) {
 	return (
 		<Tooltip placement="bottom" text={ label }>
 			<Button
-				className={ `cnl-section-modes__bar-button ${ className }` }
+				className={ `easel-section-modes__bar-button ${ className }` }
 				description={ label }
 				icon={ icon }
 				size="compact"
@@ -288,15 +284,15 @@ function BarButton( { className = '', icon, label, text, ...props } ) {
 function AddMenu( { onAdd, onToggle, title } ) {
 	return (
 		<Dropdown
-			className="cnl-section-modes__add"
-			contentClassName="cnl-section-modes__add-menu"
+			className="easel-section-modes__add"
+			contentClassName="easel-section-modes__add-menu"
 			onToggle={ onToggle }
 			popoverProps={ { placement: 'bottom-start' } }
 			renderContent={ ( { onClose } ) => (
 				<MenuGroup
 					label={ sprintf(
 						/* translators: %s: section name. */
-						__( 'Add to %s', 'create-not-learn-editor' ),
+						__( 'Add to %s', 'easel' ),
 						title
 					) }
 				>
@@ -316,17 +312,17 @@ function AddMenu( { onAdd, onToggle, title } ) {
 				</MenuGroup>
 			) }
 			renderToggle={ ( { isOpen, onToggle: toggle } ) => (
-				<div className="cnl-section-modes__group">
+				<div className="easel-section-modes__group">
 					<Button
 						aria-expanded={ isOpen }
 						aria-haspopup="menu"
-						className="cnl-section-modes__bar-button"
+						className="easel-section-modes__bar-button"
 						icon={ plusIcon }
 						isPressed={ isOpen }
 						onClick={ toggle }
 						size="compact"
 					>
-						{ __( 'Add', 'create-not-learn-editor' ) }
+						{ __( 'Add', 'easel' ) }
 					</Button>
 				</div>
 			) }
@@ -421,10 +417,10 @@ export function HoverBar( {
 
 	return (
 		<div
-			className={ `cnl-section-modes__bar${ isNarrow ? ' is-narrow' : '' }` }
+			className={ `easel-section-modes__bar${ isNarrow ? ' is-narrow' : '' }` }
 			style={ style }
 		>
-			<div className="cnl-section-modes__bar-start">
+			<div className="easel-section-modes__bar-start">
 				{ hasOwnTools && ! isComposing && (
 					<AddMenu
 						onAdd={ onAdd }
@@ -439,10 +435,10 @@ export function HoverBar( {
 				<div
 					aria-label={ sprintf(
 						/* translators: %s: section name. */
-						__( 'Edit %s', 'create-not-learn-editor' ),
+						__( 'Edit %s', 'easel' ),
 						title
 					) }
-					className="cnl-section-modes__group"
+					className="easel-section-modes__group"
 					role="group"
 				>
 					{ modes.map( ( { description, icon, label, mode } ) => (
@@ -465,49 +461,34 @@ export function HoverBar( {
 					) }
 				</div>
 			) }
-			<div className="cnl-section-modes__bar-end">
+			<div className="easel-section-modes__bar-end">
 				{ hasOwnTools && (
 					<div
-						aria-label={ __(
-							'Section',
-							'create-not-learn-editor'
-						) }
-						className="cnl-section-modes__group"
+						aria-label={ __( 'Section', 'easel' ) }
+						className="easel-section-modes__group"
 						role="group"
 					>
 						<BarButton
 							disabled={ ! canMoveUp }
 							icon={ arrowUpIcon }
-							label={ __(
-								'Move section up',
-								'create-not-learn-editor'
-							) }
+							label={ __( 'Move section up', 'easel' ) }
 							onClick={ () => onMove( -1 ) }
 						/>
 						<BarButton
 							disabled={ ! canMoveDown }
 							icon={ arrowDownIcon }
-							label={ __(
-								'Move section down',
-								'create-not-learn-editor'
-							) }
+							label={ __( 'Move section down', 'easel' ) }
 							onClick={ () => onMove( 1 ) }
 						/>
 						<BarButton
 							icon={ copyIcon }
-							label={ __(
-								'Duplicate section',
-								'create-not-learn-editor'
-							) }
+							label={ __( 'Duplicate section', 'easel' ) }
 							onClick={ onDuplicate }
 						/>
 						<BarButton
 							className="is-delete"
 							icon={ trashIcon }
-							label={ __(
-								'Delete section',
-								'create-not-learn-editor'
-							) }
+							label={ __( 'Delete section', 'easel' ) }
 							onClick={ onDelete }
 						/>
 					</div>
@@ -557,18 +538,18 @@ function ComposeBar( {
 	title,
 } ) {
 	return (
-		<div className="cnl-section-modes__bar is-composing" style={ style }>
+		<div className="easel-section-modes__bar is-composing" style={ style }>
 			<div
 				aria-label={ title }
-				className="cnl-section-modes__group"
+				className="easel-section-modes__group"
 				role="group"
 			>
-				<span className="cnl-section-modes__bar-name" title={ title }>
+				<span className="easel-section-modes__bar-name" title={ title }>
 					<LegacyIcon
 						icon={ isText ? paragraphIcon : groupIcon }
 						size={ 24 }
 					/>
-					<span className="cnl-section-modes__bar-name-text">
+					<span className="easel-section-modes__bar-name-text">
 						{ title }
 					</span>
 				</span>
@@ -584,30 +565,24 @@ function ComposeBar( {
 				<BarButton
 					disabled={ ! canMoveUp }
 					icon={ arrowUpIcon }
-					label={ __( 'Move section up', 'create-not-learn-editor' ) }
+					label={ __( 'Move section up', 'easel' ) }
 					onClick={ () => onMove( -1 ) }
 				/>
 				<BarButton
 					disabled={ ! canMoveDown }
 					icon={ arrowDownIcon }
-					label={ __(
-						'Move section down',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Move section down', 'easel' ) }
 					onClick={ () => onMove( 1 ) }
 				/>
 				<BarButton
 					icon={ copyIcon }
-					label={ __(
-						'Duplicate section',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Duplicate section', 'easel' ) }
 					onClick={ onDuplicate }
 				/>
 				<BarButton
 					className="is-delete"
 					icon={ trashIcon }
-					label={ __( 'Delete section', 'create-not-learn-editor' ) }
+					label={ __( 'Delete section', 'easel' ) }
 					onClick={ onDelete }
 				/>
 			</div>
@@ -625,12 +600,12 @@ function ComposeBar( {
 export function DoneButton( { onDone } ) {
 	return (
 		<Button
-			className="cnl-section-modes__done"
+			className="easel-section-modes__done"
 			onClick={ onDone }
 			size="compact"
 			variant="primary"
 		>
-			{ __( 'Done editing', 'create-not-learn-editor' ) }
+			{ __( 'Done editing', 'easel' ) }
 		</Button>
 	);
 }
@@ -659,25 +634,22 @@ export const ModeBar = forwardRef( function UnforwardedModeBar(
 	return (
 		<div
 			aria-label={ label }
-			className={ `cnl-section-modes__mode-bar${ isSmall ? ' is-small' : '' }` }
+			className={ `easel-section-modes__mode-bar${ isSmall ? ' is-small' : '' }` }
 			ref={ ref }
 			role="group"
 			style={ style }
 		>
 			{ removedCount > 0 && (
 				<Button
-					className="cnl-section-modes__text-button"
-					description={ __(
-						'Bring back removed items',
-						'create-not-learn-editor'
-					) }
+					className="easel-section-modes__text-button"
+					description={ __( 'Bring back removed items', 'easel' ) }
 					onClick={ onRestore }
 					size="compact"
 					variant="secondary"
 				>
 					{ sprintf(
 						/* translators: %d: number of items removed. */
-						__( 'Restore (%d)', 'create-not-learn-editor' ),
+						__( 'Restore (%d)', 'easel' ),
 						removedCount
 					) }
 				</Button>

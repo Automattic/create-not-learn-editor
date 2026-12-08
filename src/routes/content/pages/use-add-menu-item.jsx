@@ -62,7 +62,7 @@ export function AddOptions( { onAddMenuItem, onAddPage, onClose } ) {
 						onAddPage();
 					} }
 				>
-					{ __( 'Page', 'create-not-learn-editor' ) }
+					{ __( 'Page', 'easel' ) }
 				</MenuItem>
 			) }
 			{ onAddMenuItem && (
@@ -72,10 +72,7 @@ export function AddOptions( { onAddMenuItem, onAddPage, onClose } ) {
 						onAddMenuItem();
 					} }
 				>
-					{ __(
-						'Link or something else',
-						'create-not-learn-editor'
-					) }
+					{ __( 'Link or something else', 'easel' ) }
 				</MenuItem>
 			) }
 		</MenuGroup>
@@ -135,7 +132,7 @@ export default function useAddMenuItem( menuId ) {
 			editEntityRecord,
 			message: __(
 				'Menu customized. New pages won’t be added to it for you.',
-				'create-not-learn-editor'
+				'easel'
 			),
 			navigationId: menuId,
 			previousContent,
@@ -148,12 +145,12 @@ export default function useAddMenuItem( menuId ) {
 			className="routes-navigation-edit__item-modal"
 			onRequestClose={ () => setIsConfirming( false ) }
 			size="medium"
-			title={ __( 'Customize your menu?', 'create-not-learn-editor' ) }
+			title={ __( 'Customize your menu?', 'easel' ) }
 		>
 			<p>
 				{ __(
 					'Customizing lets you add other types of links (e.g. Posts or links to external websites), but your menu will stop adding new pages automatically.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</p>
 			<div className="routes-navigation-edit__modal-actions">
@@ -161,10 +158,10 @@ export default function useAddMenuItem( menuId ) {
 					onClick={ () => setIsConfirming( false ) }
 					variant="tertiary"
 				>
-					{ __( 'Cancel', 'create-not-learn-editor' ) }
+					{ __( 'Cancel', 'easel' ) }
 				</Button>
 				<Button onClick={ setByHandAndOpen } variant="primary">
-					{ __( 'Customize menu', 'create-not-learn-editor' ) }
+					{ __( 'Customize menu', 'easel' ) }
 				</Button>
 			</div>
 		</Modal>

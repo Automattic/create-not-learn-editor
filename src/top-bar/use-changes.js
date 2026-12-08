@@ -25,14 +25,14 @@ import { unlock } from '../lock-unlock';
  * Named as the editor names them, so a change reads as the place it was made.
  */
 const SITE_SETTING_LABELS = {
-	title: __( 'Site name', 'create-not-learn-editor' ),
-	description: __( 'Tagline', 'create-not-learn-editor' ),
-	site_logo: __( 'Logo', 'create-not-learn-editor' ),
-	site_icon: __( 'Browser icon', 'create-not-learn-editor' ),
-	show_on_front: __( 'Your homepage', 'create-not-learn-editor' ),
-	page_on_front: __( 'Your homepage', 'create-not-learn-editor' ),
-	page_for_posts: __( 'Blog page', 'create-not-learn-editor' ),
-	posts_per_page: __( 'Posts shown at once', 'create-not-learn-editor' ),
+	title: __( 'Site name', 'easel' ),
+	description: __( 'Tagline', 'easel' ),
+	site_logo: __( 'Logo', 'easel' ),
+	site_icon: __( 'Browser icon', 'easel' ),
+	show_on_front: __( 'Your homepage', 'easel' ),
+	page_on_front: __( 'Your homepage', 'easel' ),
+	page_for_posts: __( 'Blog page', 'easel' ),
+	posts_per_page: __( 'Posts shown at once', 'easel' ),
 };
 
 /*
@@ -52,12 +52,12 @@ const HOMEPAGE_CHANGE = {
 };
 
 const TYPE_LABELS = {
-	'postType/page': __( 'Page', 'create-not-learn-editor' ),
-	'postType/post': __( 'Post', 'create-not-learn-editor' ),
-	'postType/wp_navigation': __( 'Menu', 'create-not-learn-editor' ),
-	'postType/wp_template': __( 'Layout', 'create-not-learn-editor' ),
-	'postType/wp_template_part': __( 'Site part', 'create-not-learn-editor' ),
-	'postType/wp_block': __( 'Section', 'create-not-learn-editor' ),
+	'postType/page': __( 'Page', 'easel' ),
+	'postType/post': __( 'Post', 'easel' ),
+	'postType/wp_navigation': __( 'Menu', 'easel' ),
+	'postType/wp_template': __( 'Layout', 'easel' ),
+	'postType/wp_template_part': __( 'Site part', 'easel' ),
+	'postType/wp_block': __( 'Section', 'easel' ),
 };
 
 /*
@@ -82,7 +82,7 @@ export function isSiteWideChange( { kind, name, property } ) {
 
 function describeHomepage( site, getPageTitle ) {
 	if ( site?.show_on_front !== 'page' ) {
-		return __( 'Shows your latest posts', 'create-not-learn-editor' );
+		return __( 'Shows your latest posts', 'easel' );
 	}
 
 	const title = getPageTitle( site?.page_on_front );
@@ -90,36 +90,35 @@ function describeHomepage( site, getPageTitle ) {
 	return title
 		? sprintf(
 				/* translators: %s: page title. */
-				__( 'Shows “%s”', 'create-not-learn-editor' ),
+				__( 'Shows “%s”', 'easel' ),
 				title
 			)
-		: __( 'Shows a page', 'create-not-learn-editor' );
+		: __( 'Shows a page', 'easel' );
 }
 
 function describeSiteSetting( property, value, { site, getPageTitle } ) {
-	let detail = __( 'Site setting', 'create-not-learn-editor' );
+	let detail = __( 'Site setting', 'easel' );
 
 	if ( property === 'title' || property === 'description' ) {
 		detail = value
 			? sprintf(
 					/* translators: %s: The new value of a site setting. */
-					__( 'Changed to “%s”', 'create-not-learn-editor' ),
+					__( 'Changed to “%s”', 'easel' ),
 					value
 				)
-			: __( 'Left empty', 'create-not-learn-editor' );
+			: __( 'Left empty', 'easel' );
 	} else if ( property === 'site_logo' || property === 'site_icon' ) {
 		detail = value
-			? __( 'New image', 'create-not-learn-editor' )
-			: __( 'Image removed', 'create-not-learn-editor' );
+			? __( 'New image', 'easel' )
+			: __( 'Image removed', 'easel' );
 	} else if ( property === 'show_on_front' || property === 'page_on_front' ) {
 		detail = describeHomepage( site, getPageTitle );
 	} else if ( property === 'page_for_posts' ) {
-		detail =
-			getPageTitle( value ) || __( 'None', 'create-not-learn-editor' );
+		detail = getPageTitle( value ) || __( 'None', 'easel' );
 	} else if ( property === 'posts_per_page' ) {
 		detail = sprintf(
 			/* translators: %d: How many posts a listing shows at once. */
-			__( '%d at a time', 'create-not-learn-editor' ),
+			__( '%d at a time', 'easel' ),
 			Number( value ) || 0
 		);
 	}
@@ -142,10 +141,10 @@ function describeChange( record, { site, getEntityConfig, getPageTitle } ) {
 
 	if ( kind === 'root' && name === 'globalStyles' ) {
 		return {
-			label: __( 'Site look', 'create-not-learn-editor' ),
+			label: __( 'Site look', 'easel' ),
 			detail: __(
 				'The colors, fonts, and spacing of your whole site',
-				'create-not-learn-editor'
+				'easel'
 			),
 		};
 	}

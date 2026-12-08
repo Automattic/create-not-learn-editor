@@ -26,26 +26,26 @@ function LayoutCard( { isSelected, label, onPick, outline, sectionCount } ) {
 	const descriptionId = useId();
 
 	return (
-		<li className="cnl-page-layouts__item">
+		<li className="easel-page-layouts__item">
 			<button
 				aria-describedby={ descriptionId }
 				aria-pressed={ isSelected }
-				className="cnl-page-layout"
+				className="easel-page-layout"
 				disabled={ ! onPick }
 				onClick={ onPick }
 				type="button"
 			>
-				<span className="cnl-page-layout__preview">
+				<span className="easel-page-layout__preview">
 					<LayoutSketch
 						outline={ outline }
 						sectionCount={ sectionCount }
 					/>
 				</span>
-				<span className="cnl-page-layout__footer">
-					<span className="cnl-page-layout__name">{ label }</span>
+				<span className="easel-page-layout__footer">
+					<span className="easel-page-layout__name">{ label }</span>
 					{ isSelected && (
 						<Icon
-							className="cnl-page-layout__check"
+							className="easel-page-layout__check"
 							icon={ checkIcon }
 							size={ 20 }
 						/>
@@ -88,18 +88,14 @@ function useLayoutOptions( slug, isFrontPage, showsLatestPosts ) {
 				toOption(
 					frontPageTemplate,
 					getTemplateDisplayTitle( frontPageTemplate ) ||
-						__( 'Homepage', 'create-not-learn-editor' )
+						__( 'Homepage', 'easel' )
 				),
 			];
 		}
 
 		return [
 			defaultTemplate &&
-				toOption(
-					defaultTemplate,
-					__( 'Standard', 'create-not-learn-editor' ),
-					''
-				),
+				toOption( defaultTemplate, __( 'Standard', 'easel' ), '' ),
 			...custom
 				.filter( ( template ) => template.content?.raw )
 				.map( ( template ) =>
@@ -184,7 +180,7 @@ function PageLayouts( {
 
 	if ( isLoading ) {
 		body = (
-			<div aria-hidden className="cnl-page-layouts__grid">
+			<div aria-hidden className="easel-page-layouts__grid">
 				{ [ 0, 1 ].map( ( key ) => (
 					<Skeleton key={ key } style={ { height: 150 } } />
 				) ) }
@@ -193,8 +189,8 @@ function PageLayouts( {
 	} else {
 		body = (
 			<ul
-				aria-label={ __( 'Layouts', 'create-not-learn-editor' ) }
-				className="cnl-page-layouts__grid"
+				aria-label={ __( 'Layouts', 'easel' ) }
+				className="easel-page-layouts__grid"
 				role="list"
 			>
 				{ options.map( ( option ) => (
@@ -228,18 +224,18 @@ function PageLayouts( {
 
 	return (
 		<section
-			aria-label={ __( 'Change layout', 'create-not-learn-editor' ) }
-			className="cnl-page-layouts"
+			aria-label={ __( 'Change layout', 'easel' ) }
+			className="easel-page-layouts"
 		>
-			<Text className="cnl-page-sections__hint" variant="body-sm">
+			<Text className="easel-page-sections__hint" variant="body-sm">
 				{ frontPageTemplate
 					? __(
 							'Your homepage always uses this layout. WordPress calls layouts templates.',
-							'create-not-learn-editor'
+							'easel'
 						)
 					: __(
 							'How the page is set out around its sections. WordPress calls these templates.',
-							'create-not-learn-editor'
+							'easel'
 						) }
 			</Text>
 			{ body }

@@ -177,9 +177,9 @@ function PhotoField( { product, update } ) {
 	const images = product.images || [];
 
 	return (
-		<div className="cnl-shop-product__photo-field">
+		<div className="easel-shop-product__photo-field">
 			<ProductPhoto
-				className="cnl-shop-product__photo"
+				className="easel-shop-product__photo"
 				product={ product }
 			/>
 			<MediaUpload
@@ -205,8 +205,8 @@ function PhotoField( { product, update } ) {
 						variant="secondary"
 					>
 						{ images.length
-							? __( 'Replace photo', 'create-not-learn-editor' )
-							: __( 'Add a photo', 'create-not-learn-editor' ) }
+							? __( 'Replace photo', 'easel' )
+							: __( 'Add a photo', 'easel' ) }
 					</Button>
 				) }
 				value={ images[ 0 ]?.id }
@@ -267,7 +267,7 @@ function DescriptionField( { description, onChange, productId } ) {
 		return (
 			<Stack direction="column" gap="xs">
 				<Text render={ <h3 /> } variant="heading-sm">
-					{ __( 'Short description', 'create-not-learn-editor' ) }
+					{ __( 'Short description', 'easel' ) }
 				</Text>
 				<Text className="routes-styles__muted" variant="body-sm">
 					{ stripTags( description ) }
@@ -275,13 +275,10 @@ function DescriptionField( { description, onChange, productId } ) {
 				<Text variant="body-sm">
 					{ __(
 						'It has formatting, like a list or a link, that can’t be changed here without losing it.',
-						'create-not-learn-editor'
+						'easel'
 					) }{ ' ' }
 					<Link href={ getProductEditUrl( productId ) } openInNewTab>
-						{ __(
-							'Change it in WP Admin',
-							'create-not-learn-editor'
-						) }
+						{ __( 'Change it in WP Admin', 'easel' ) }
 					</Link>
 				</Text>
 			</Stack>
@@ -292,9 +289,9 @@ function DescriptionField( { description, onChange, productId } ) {
 		<TextareaControl
 			description={ __(
 				'A sentence or two, shown beside the photo.',
-				'create-not-learn-editor'
+				'easel'
 			) }
-			label={ __( 'Short description', 'create-not-learn-editor' ) }
+			label={ __( 'Short description', 'easel' ) }
 			onValueChange={ ( next ) => {
 				setText( next );
 
@@ -328,12 +325,12 @@ function LongDescriptionField( { productId } ) {
 	return (
 		<Stack direction="column" gap="xs">
 			<Text render={ <h3 /> } variant="heading-sm">
-				{ __( 'Long description', 'create-not-learn-editor' ) }
+				{ __( 'Long description', 'easel' ) }
 			</Text>
 			<Text className="routes-styles__muted" variant="body-sm">
 				{ __(
 					'Everything else about it, with headings, lists and pictures. Written on the page, in the Description tab.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</Text>
 			<div>
@@ -347,7 +344,7 @@ function LongDescriptionField( { productId } ) {
 					} }
 					variant="secondary"
 				>
-					{ __( 'Write it on the page', 'create-not-learn-editor' ) }
+					{ __( 'Write it on the page', 'easel' ) }
 				</Button>
 			</div>
 		</Stack>
@@ -368,10 +365,10 @@ function StockField( { product, update } ) {
 			<InputControl
 				description={ __(
 					'Goes down as people buy it. At 0 it shows as sold out.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 				inputMode="numeric"
-				label={ __( 'How many you have', 'create-not-learn-editor' ) }
+				label={ __( 'How many you have', 'easel' ) }
 				onValueChange={ ( value ) =>
 					update( {
 						stock_quantity:
@@ -388,22 +385,19 @@ function StockField( { product, update } ) {
 		<SelectControl
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
-			label={ __( 'Stock', 'create-not-learn-editor' ) }
+			label={ __( 'Stock', 'easel' ) }
 			onChange={ ( value ) => update( { stock_status: value } ) }
 			options={ [
 				{
-					label: __( 'In stock', 'create-not-learn-editor' ),
+					label: __( 'In stock', 'easel' ),
 					value: 'instock',
 				},
 				{
-					label: __( 'Sold out', 'create-not-learn-editor' ),
+					label: __( 'Sold out', 'easel' ),
 					value: 'outofstock',
 				},
 				{
-					label: __(
-						'Sold out, but taking orders',
-						'create-not-learn-editor'
-					),
+					label: __( 'Sold out, but taking orders', 'easel' ),
 					value: 'onbackorder',
 				},
 			] }
@@ -422,15 +416,15 @@ function ExternalFields( { product, update } ) {
 			<InputControl
 				description={ __(
 					'It’s sold on another site. Its button takes visitors there.',
-					'create-not-learn-editor'
+					'easel'
 				) }
-				label={ __( 'Where it’s sold', 'create-not-learn-editor' ) }
+				label={ __( 'Where it’s sold', 'easel' ) }
 				onValueChange={ ( value ) => update( { external_url: value } ) }
 				type="url"
 				value={ product.external_url }
 			/>
 			<InputControl
-				label={ __( 'Button text', 'create-not-learn-editor' ) }
+				label={ __( 'Button text', 'easel' ) }
 				onValueChange={ ( value ) => update( { button_text: value } ) }
 				value={ product.button_text }
 			/>
@@ -443,22 +437,16 @@ function getVisibilityDescription( status ) {
 		case 'pending':
 			return __(
 				'Waiting for someone to review it before it shows.',
-				'create-not-learn-editor'
+				'easel'
 			);
 		case 'private':
-			return __(
-				'Only people who run the site can see it.',
-				'create-not-learn-editor'
-			);
+			return __( 'Only people who run the site can see it.', 'easel' );
 		case 'future':
-			return __(
-				'It is scheduled to show later.',
-				'create-not-learn-editor'
-			);
+			return __( 'It is scheduled to show later.', 'easel' );
 		default:
 			return __(
 				'When it’s off, visitors can’t see or buy it.',
-				'create-not-learn-editor'
+				'easel'
 			);
 	}
 }
@@ -483,15 +471,12 @@ function ProductFields( { id } ) {
 	const fieldProps = { product, update };
 
 	return (
-		<div className="routes-styles__section cnl-shop-product">
+		<div className="routes-styles__section easel-shop-product">
 			<PhotoField { ...fieldProps } />
 			<InputControl
-				label={ __( 'Name', 'create-not-learn-editor' ) }
+				label={ __( 'Name', 'easel' ) }
 				onValueChange={ ( title ) => editPost( { title } ) }
-				placeholder={ __(
-					'What is it called?',
-					'create-not-learn-editor'
-				) }
+				placeholder={ __( 'What is it called?', 'easel' ) }
 				value={ getPostText( post?.title, product.name ) }
 			/>
 			<ProductPriceFields { ...fieldProps } />
@@ -512,7 +497,7 @@ function ProductFields( { id } ) {
 			<SwitchControl
 				checked={ product.status === 'publish' }
 				description={ getVisibilityDescription( product.status ) }
-				label={ __( 'Show in your shop', 'create-not-learn-editor' ) }
+				label={ __( 'Show in your shop', 'easel' ) }
 				onCheckedChange={ ( isShown ) =>
 					update( { status: isShown ? 'publish' : 'draft' } )
 				}
@@ -521,16 +506,13 @@ function ProductFields( { id } ) {
 				<Text className="routes-styles__muted" variant="body-sm">
 					{ __(
 						'Visitors see your changes once you save.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</Text>
 			) }
 			<Text variant="body-sm">
 				<Link href={ getProductEditUrl( id ) } openInNewTab>
-					{ __(
-						'Options, delivery, tax and more',
-						'create-not-learn-editor'
-					) }
+					{ __( 'Options, delivery, tax and more', 'easel' ) }
 				</Link>
 			</Text>
 		</div>
@@ -555,7 +537,7 @@ function ProductsActions() {
 				onClick={ add }
 				variant="primary"
 			>
-				{ __( 'Add product', 'create-not-learn-editor' ) }
+				{ __( 'Add product', 'easel' ) }
 			</Button>
 			<ProductsOptions />
 		</div>
@@ -586,7 +568,7 @@ function ProductsOptions() {
 		<DropdownMenu
 			icon={ moreVerticalIcon }
 			className="routes-post-list__more-options"
-			label={ __( 'Product Options', 'create-not-learn-editor' ) }
+			label={ __( 'Product Options', 'easel' ) }
 			popoverProps={ { placement: 'bottom-end' } }
 			toggleProps={ { __next40pxDefaultSize: true, variant: 'tertiary' } }
 		>
@@ -598,7 +580,7 @@ function ProductsOptions() {
 							onClose();
 						} }
 					>
-						{ __( 'Manage products', 'create-not-learn-editor' ) }
+						{ __( 'Manage products', 'easel' ) }
 					</MenuItem>
 					{ adminUrls.products && (
 						<MenuItem
@@ -607,10 +589,7 @@ function ProductsOptions() {
 							rel="noopener noreferrer"
 							target="_blank"
 						>
-							{ __(
-								'Products in WP Admin',
-								'create-not-learn-editor'
-							) }
+							{ __( 'Products in WP Admin', 'easel' ) }
 						</MenuItem>
 					) }
 				</MenuGroup>
@@ -632,7 +611,7 @@ function ProductOptions( { product } ) {
 		<DropdownMenu
 			className="routes-post-list__more-options"
 			icon={ moreVerticalIcon }
-			label={ __( 'Product Options', 'create-not-learn-editor' ) }
+			label={ __( 'Product Options', 'easel' ) }
 			popoverProps={ { placement: 'bottom-end' } }
 			toggleProps={ { __next40pxDefaultSize: true, variant: 'tertiary' } }
 		>
@@ -645,10 +624,7 @@ function ProductOptions( { product } ) {
 							rel="noopener noreferrer"
 							target="_blank"
 						>
-							{ __(
-								'View in your shop',
-								'create-not-learn-editor'
-							) }
+							{ __( 'View in your shop', 'easel' ) }
 						</MenuItem>
 					) }
 					<MenuItem
@@ -657,7 +633,7 @@ function ProductOptions( { product } ) {
 						rel="noopener noreferrer"
 						target="_blank"
 					>
-						{ __( 'Edit in WP Admin', 'create-not-learn-editor' ) }
+						{ __( 'Edit in WP Admin', 'easel' ) }
 					</MenuItem>
 				</MenuGroup>
 			) }
@@ -674,12 +650,10 @@ export function ProductsStage() {
 	if ( ! getShop().can.editProducts ) {
 		return (
 			<ShopPage
-				crumbs={ [
-					{ label: __( 'Products', 'create-not-learn-editor' ) },
-				] }
+				crumbs={ [ { label: __( 'Products', 'easel' ) } ] }
 				description={ __(
 					'You don’t have permission to change the shop’s products.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			/>
 		);
@@ -697,13 +671,13 @@ export function ProductsStage() {
 				}
 				crumbs={ [
 					{
-						label: __( 'Products', 'create-not-learn-editor' ),
+						label: __( 'Products', 'easel' ),
 						to: PRODUCTS_PATH,
 					},
 					{
 						label:
 							getPostText( post?.title, product?.name ) ||
-							__( 'Product', 'create-not-learn-editor' ),
+							__( 'Product', 'easel' ),
 					},
 				] }
 			>
@@ -715,12 +689,10 @@ export function ProductsStage() {
 	return (
 		<ShopPage
 			actions={ <ProductsActions /> }
-			crumbs={ [
-				{ label: __( 'Products', 'create-not-learn-editor' ) },
-			] }
+			crumbs={ [ { label: __( 'Products', 'easel' ) } ] }
 			description={ __(
 				'What you sell, with photos and prices.',
-				'create-not-learn-editor'
+				'easel'
 			) }
 		>
 			<ProductsList />

@@ -52,11 +52,11 @@ export function withBlackAndWhite( palette ) {
 		...[
 			{
 				color: '#000000',
-				name: __( 'Black', 'create-not-learn-editor' ),
+				name: __( 'Black', 'easel' ),
 			},
 			{
 				color: '#ffffff',
-				name: __( 'White', 'create-not-learn-editor' ),
+				name: __( 'White', 'easel' ),
 			},
 		].filter( ( item ) => ! has( item.color ) ),
 	];
@@ -98,8 +98,8 @@ export default function ColorWell( {
 
 	return (
 		<Dropdown
-			className="cnl-color-well"
-			contentClassName="cnl-color-well__popover"
+			className="easel-color-well"
+			contentClassName="easel-color-well__popover"
 			popoverProps={ { placement, offset: 8 } }
 			renderToggle={ ( { isOpen, onToggle } ) => (
 				<Button
@@ -109,12 +109,12 @@ export default function ColorWell( {
 					size="compact"
 				>
 					<ColorIndicator colorValue={ color } />
-					<span className="cnl-color-well__label">{ label }</span>
+					<span className="easel-color-well__label">{ label }</span>
 					{ children }
 				</Button>
 			) }
 			renderContent={ () => (
-				<div className="cnl-color-well__content">
+				<div className="easel-color-well__content">
 					<ColorPalette
 						aria-label={ label }
 						clearable={ false }
@@ -140,7 +140,7 @@ export default function ColorWell( {
 					/>
 					{ note && (
 						<Text
-							className="cnl-color-well__note"
+							className="easel-color-well__note"
 							render={ <p /> }
 							variant="body-sm"
 						>

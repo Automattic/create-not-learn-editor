@@ -89,11 +89,11 @@ function place( isExpanded ) {
 	const selection = isExpanded && getSelectionRect();
 
 	if ( ! selection ) {
-		delete group.dataset.cnlFormat;
+		delete group.dataset.easelFormat;
 		return;
 	}
 
-	group.dataset.cnlFormat = 'floating';
+	group.dataset.easelFormat = 'floating';
 
 	const origin = toolbar.getBoundingClientRect();
 	const box = toolbar
@@ -112,8 +112,11 @@ function place( isExpanded ) {
 		selection.left + selection.width / 2 - width / 2
 	);
 
-	group.style.setProperty( '--cnl-format-top', `${ top - origin.top }px` );
-	group.style.setProperty( '--cnl-format-left', `${ left - origin.left }px` );
+	group.style.setProperty( '--easel-format-top', `${ top - origin.top }px` );
+	group.style.setProperty(
+		'--easel-format-left',
+		`${ left - origin.left }px`
+	);
 }
 
 /**

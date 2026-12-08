@@ -73,14 +73,14 @@ async function changeSiteName( page ) {
  * Read the editor's own preferences as they're saved for the user.
  *
  * @param {import('./../utils/rest').RestClient} rest
- * @return {Promise<Object>} The `create-not-learn-editor` scope.
+ * @return {Promise<Object>} The `easel` scope.
  */
 async function getSavedPreferences( rest ) {
 	const user = await rest.fetch( '/wp/v2/users/me', {
 		params: { context: 'edit' },
 	} );
 
-	return user.meta?.persisted_preferences?.[ 'create-not-learn-editor' ];
+	return user.meta?.persisted_preferences?.easel;
 }
 
 test.describe( 'Onboarding hints', () => {
@@ -161,7 +161,7 @@ test.describe( 'Onboarding hints', () => {
 	} ) => {
 		const words = await browsePage( page, rest );
 		const tip = page.getByRole( 'dialog', { name: EDIT_TIP } );
-		const edit = page.locator( '.cnl-site-canvas__edit' );
+		const edit = page.locator( '.easel-site-canvas__edit' );
 
 		await clickWords( words );
 		await expect( tip ).toBeVisible();
@@ -215,7 +215,7 @@ test.describe( 'Onboarding hints', () => {
 		const words = await browsePage( page, rest );
 
 		await clickWords( words );
-		await expect( page.locator( '.cnl-site-canvas__edit' ) ).toHaveClass(
+		await expect( page.locator( '.easel-site-canvas__edit' ) ).toHaveClass(
 			/is-pulsing/
 		);
 		await expect(
@@ -228,7 +228,7 @@ test.describe( 'Onboarding hints', () => {
 		rest,
 	} ) => {
 		await browsePage( page, rest );
-		await page.locator( '.cnl-site-canvas__edit' ).click();
+		await page.locator( '.easel-site-canvas__edit' ).click();
 
 		await expect
 			.poll(

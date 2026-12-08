@@ -29,7 +29,7 @@ import {
 	useSelect,
 } from '@wordpress/data';
 
-const STORE_NAME = 'create-not-learn-editor/edit-session';
+const STORE_NAME = 'easel/edit-session';
 
 if ( ! select( STORE_NAME ) ) {
 	register(

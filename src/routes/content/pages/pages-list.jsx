@@ -58,7 +58,7 @@ function ListSkeleton() {
 	return (
 		<Stack
 			aria-hidden
-			className="cnl-pages-list cnl-pages-list--loading"
+			className="easel-pages-list easel-pages-list--loading"
 			direction="column"
 			gap="md"
 		>
@@ -80,23 +80,17 @@ function ListSkeleton() {
  */
 function getOtherMenusDescription( otherMenuAreas ) {
 	if ( ! otherMenuAreas.length ) {
-		return __(
-			'Add a menu for your footer, or anywhere else.',
-			'create-not-learn-editor'
-		);
+		return __( 'Add a menu for your footer, or anywhere else.', 'easel' );
 	}
 
 	if ( otherMenuAreas.length === 1 && otherMenuAreas[ 0 ] === 'footer' ) {
 		return __(
 			'Your footer has a menu too. Change it, and any others, here.',
-			'create-not-learn-editor'
+			'easel'
 		);
 	}
 
-	return __(
-		'Your site has other menus too. Change them here.',
-		'create-not-learn-editor'
-	);
+	return __( 'Your site has other menus too. Change them here.', 'easel' );
 }
 
 /**
@@ -184,21 +178,21 @@ export default function PagesList( { canCreate, onAddMenuItem, onAddPage } ) {
 
 	if ( ! pages.length ) {
 		return (
-			<EmptyState.Root className="cnl-pages-list__empty">
+			<EmptyState.Root className="easel-pages-list__empty">
 				<EmptyState.Icon icon={ pageIcon } />
 				<EmptyState.Title>
-					{ __( 'No pages yet', 'create-not-learn-editor' ) }
+					{ __( 'No pages yet', 'easel' ) }
 				</EmptyState.Title>
 				<EmptyState.Description>
 					{ __(
 						'Add your first page to start building your site.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</EmptyState.Description>
 				{ canCreate && (
 					<EmptyState.Actions>
 						<UiButton onClick={ () => onAddPage() }>
-							{ __( 'Add page', 'create-not-learn-editor' ) }
+							{ __( 'Add page', 'easel' ) }
 						</UiButton>
 					</EmptyState.Actions>
 				) }
@@ -207,17 +201,17 @@ export default function PagesList( { canCreate, onAddMenuItem, onAddPage } ) {
 	}
 
 	return (
-		<div className="cnl-pages-list">
-			<div className="cnl-pages-list__group">
+		<div className="easel-pages-list">
+			<div className="easel-pages-list__group">
 				{ isMenuSetByHand && (
 					<UiNotice.Root
-						className="cnl-pages-list__menu-notice"
+						className="easel-pages-list__menu-notice"
 						intent="info"
 					>
 						<UiNotice.Description>
 							{ __(
 								'Your menu is set by hand, so new pages aren’t added to it. Change what’s in it on the Menus screen.',
-								'create-not-learn-editor'
+								'easel'
 							) }
 						</UiNotice.Description>
 						<UiNotice.Actions>
@@ -229,7 +223,7 @@ export default function PagesList( { canCreate, onAddMenuItem, onAddPage } ) {
 								}
 								variant="outline"
 							>
-								{ __( 'Edit menu', 'create-not-learn-editor' ) }
+								{ __( 'Edit menu', 'easel' ) }
 							</UiNotice.ActionButton>
 						</UiNotice.Actions>
 					</UiNotice.Root>
@@ -248,12 +242,9 @@ export default function PagesList( { canCreate, onAddMenuItem, onAddPage } ) {
 				{ ! isMenuSetByHand && pageCount > SEARCH_THRESHOLD && (
 					<SearchControl
 						__nextHasNoMarginBottom
-						label={ __( 'Find a page', 'create-not-learn-editor' ) }
+						label={ __( 'Find a page', 'easel' ) }
 						onChange={ setSearch }
-						placeholder={ __(
-							'Find a page',
-							'create-not-learn-editor'
-						) }
+						placeholder={ __( 'Find a page', 'easel' ) }
 						value={ search }
 					/>
 				) }
@@ -273,17 +264,17 @@ export default function PagesList( { canCreate, onAddMenuItem, onAddPage } ) {
 				) }
 			</div>
 			<ScreenLinks
-				label={ __( 'More options', 'create-not-learn-editor' ) }
+				label={ __( 'More options', 'easel' ) }
 				links={ [
 					// Pages that are templates in WordPress, a step down.
 					{
 						description: __(
 							'Change pages your site makes for itself, like the 404 page.',
-							'create-not-learn-editor'
+							'easel'
 						),
 						icon: pagesIcon,
 						search: { content: SYSTEM_PAGES_CONTENT },
-						title: __( 'System pages', 'create-not-learn-editor' ),
+						title: __( 'System pages', 'easel' ),
 						to: LIST_PATH,
 					},
 					menuId && {
@@ -291,10 +282,7 @@ export default function PagesList( { canCreate, onAddMenuItem, onAddPage } ) {
 							mainMenu.otherMenuAreas
 						),
 						icon: compassIcon,
-						title: __(
-							'Manage all menus',
-							'create-not-learn-editor'
-						),
+						title: __( 'Manage all menus', 'easel' ),
 						to: '/navigation',
 					},
 				].filter( Boolean ) }

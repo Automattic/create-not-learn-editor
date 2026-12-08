@@ -68,7 +68,7 @@ function describe( registry, clientIds ) {
 	if ( clientIds.length > 1 ) {
 		return sprintf(
 			/* translators: %d: number of blocks. */
-			__( '%d blocks', 'create-not-learn-editor' ),
+			__( '%d blocks', 'easel' ),
 			clientIds.length
 		);
 	}
@@ -76,9 +76,7 @@ function describe( registry, clientIds ) {
 	const name = registry
 		.select( blockEditorStore )
 		.getBlockName( clientIds[ 0 ] );
-	return (
-		getBlockType( name )?.title ?? __( 'Block', 'create-not-learn-editor' )
-	);
+	return getBlockType( name )?.title ?? __( 'Block', 'easel' );
 }
 
 export async function copyBlocks( registry, clientIds ) {
@@ -87,7 +85,7 @@ export async function copyBlocks( registry, clientIds ) {
 			registry,
 			sprintf(
 				/* translators: %s: block name, or a number of blocks. */
-				__( 'Copied %s to clipboard.', 'create-not-learn-editor' ),
+				__( 'Copied %s to clipboard.', 'easel' ),
 				describe( registry, clientIds )
 			)
 		);
@@ -103,7 +101,7 @@ export async function cutBlocks( registry, clientIds ) {
 			registry,
 			sprintf(
 				/* translators: %s: block name, or a number of blocks. */
-				__( 'Moved %s to clipboard.', 'create-not-learn-editor' ),
+				__( 'Moved %s to clipboard.', 'easel' ),
 				label
 			)
 		);
@@ -112,7 +110,7 @@ export async function cutBlocks( registry, clientIds ) {
 
 export async function copyStyles( registry, clientIds ) {
 	if ( await writeBlocks( registry, clientIds ) ) {
-		notify( registry, __( 'Copied styles.', 'create-not-learn-editor' ) );
+		notify( registry, __( 'Copied styles.', 'easel' ) );
 	}
 }
 
@@ -136,10 +134,7 @@ export async function pasteStyles( registry, clientIds ) {
 		registry
 			.dispatch( noticesStore )
 			.createErrorNotice(
-				__(
-					'There are no styles to paste.',
-					'create-not-learn-editor'
-				),
+				__( 'There are no styles to paste.', 'easel' ),
 				{
 					type: 'snackbar',
 				}
@@ -161,5 +156,5 @@ export async function pasteStyles( registry, clientIds ) {
 		updateBlockAttributes( clientId, styles );
 	} );
 
-	notify( registry, __( 'Pasted styles.', 'create-not-learn-editor' ) );
+	notify( registry, __( 'Pasted styles.', 'easel' ) );
 }

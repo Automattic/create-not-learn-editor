@@ -197,7 +197,7 @@ test.describe( 'Advanced interactions', () => {
 
 		const stage = getStage( page );
 		const firstTitle = stage
-			.locator( '.cnl-editor-dataviews-title' )
+			.locator( '.easel-editor-dataviews-title' )
 			.first();
 
 		await expect( firstTitle ).toBeVisible( { timeout: 15000 } );

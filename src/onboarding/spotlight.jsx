@@ -117,21 +117,21 @@ export function Spotlight( { tip, target, onClose } ) {
 
 	return (
 		<>
-			<div className="cnl-onboarding__overlay">
+			<div className="easel-onboarding__overlay">
 				<div
 					aria-hidden="true"
-					className="cnl-onboarding__backdrop"
+					className="easel-onboarding__backdrop"
 					onClick={ onCloseFromOutside }
 					style={ { clipPath } }
 				/>
 				<div
 					aria-hidden="true"
-					className="cnl-onboarding__ring"
+					className="easel-onboarding__ring"
 					style={ hole }
 				/>
 			</div>
 			<Popover
-				className="cnl-onboarding"
+				className="easel-onboarding"
 				anchor={ target }
 				placement={ tip.placement ?? 'top' }
 				offset={ PADDING + 8 }
@@ -141,13 +141,13 @@ export function Spotlight( { tip, target, onClose } ) {
 				resize={ false }
 				focusOnMount
 				role="dialog"
-				aria-labelledby="cnl-onboarding-title"
-				aria-describedby="cnl-onboarding-description"
+				aria-labelledby="easel-onboarding-title"
+				aria-describedby="easel-onboarding-description"
 			>
-				<div className="cnl-onboarding__content">
+				<div className="easel-onboarding__content">
 					{ tip.video && (
 						<video
-							className="cnl-onboarding__video"
+							className="easel-onboarding__video"
 							src={ tip.video }
 							autoPlay={ ! reduceMotion }
 							controls={ reduceMotion }
@@ -158,27 +158,27 @@ export function Spotlight( { tip, target, onClose } ) {
 							aria-hidden={ ! reduceMotion }
 						/>
 					) }
-					<div className="cnl-onboarding__text">
+					<div className="easel-onboarding__text">
 						<h2
-							id="cnl-onboarding-title"
-							className="cnl-onboarding__title"
+							id="easel-onboarding-title"
+							className="easel-onboarding__title"
 						>
 							{ tip.title }
 						</h2>
 						<p
-							id="cnl-onboarding-description"
-							className="cnl-onboarding__description"
+							id="easel-onboarding-description"
+							className="easel-onboarding__description"
 						>
 							{ tip.description }
 						</p>
 					</div>
-					<div className="cnl-onboarding__actions">
+					<div className="easel-onboarding__actions">
 						<CheckboxControl
 							__nextHasNoMarginBottom
-							className="cnl-onboarding__opt-out"
+							className="easel-onboarding__opt-out"
 							label={ __(
 								'Don’t show hints like these',
-								'create-not-learn-editor'
+								'easel'
 							) }
 							checked={ isOptedOut }
 							onChange={ ( isChecked ) => {
@@ -194,7 +194,7 @@ export function Spotlight( { tip, target, onClose } ) {
 							variant="primary"
 							onClick={ onClose }
 						>
-							{ __( 'Got it', 'create-not-learn-editor' ) }
+							{ __( 'Got it', 'easel' ) }
 						</Button>
 					</div>
 				</div>

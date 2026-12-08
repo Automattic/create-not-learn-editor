@@ -103,7 +103,7 @@ export function observeHost( selector, className, onHost, root = document ) {
  * A host element inside one of the editor's regions, to portal into.
  *
  * @example
- * const host = usePortalHost( EDITOR_REGIONS.header, 'cnl-editor-layer__header' );
+ * const host = usePortalHost( EDITOR_REGIONS.header, 'easel-editor-layer__header' );
  * return host && createPortal( <MyHeader />, host );
  *
  * @param {string} selector  Region to mount into. See `EDITOR_REGIONS`.

@@ -66,7 +66,7 @@ export function InlineAdd( {
 	return (
 		<Fragment key={ inlineAdd.index }>
 			<div
-				className="cnl-section-modes__inline-add-slot"
+				className="easel-section-modes__inline-add-slot"
 				style={ {
 					height: height + INLINE_ADD_GAP * 2,
 					left: slotLeft,
@@ -75,7 +75,7 @@ export function InlineAdd( {
 				} }
 			/>
 			<div
-				className="cnl-section-modes__inline-add"
+				className="easel-section-modes__inline-add"
 				ref={ setInlineAddNode }
 				style={ { left, top, width } }
 			>

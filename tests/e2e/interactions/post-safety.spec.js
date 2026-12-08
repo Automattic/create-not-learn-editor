@@ -18,10 +18,10 @@ const {
 } = require( '../utils' );
 
 const SECOND_USER = {
-	email: 'cnl-second-editor@example.com',
+	email: 'easel-second-editor@example.com',
 	name: 'Second Editor',
 	password: 'second-editor-password',
-	username: 'cnl-second-editor',
+	username: 'easel-second-editor',
 };
 
 /**
@@ -242,7 +242,7 @@ test.describe( 'Browse with unsaved changes', () => {
 		// changes for the preview to show.
 		await page.evaluate( () =>
 			window.wp.data
-				.dispatch( 'create-not-learn-editor/canvas-mode' )
+				.dispatch( 'easel/canvas-mode' )
 				.setModeRequest( 'browse' )
 		);
 		await expectCanvasMode( page, 'Browse' );
@@ -342,7 +342,7 @@ test.describe( 'Post locks', () => {
 		// Exit editor leaves for the editor's own list, not wp-admin's.
 		await lockedDialog.getByRole( 'link', { name: 'Exit editor' } ).click();
 		await expect( lockedDialog ).toBeHidden();
-		await expect( second ).toHaveURL( /page=create-not-learn-editor/ );
+		await expect( second ).toHaveURL( /page=easel/ );
 		await expect
 			.poll( () => new URL( second.url() ).searchParams.get( 'p' ) )
 			.toBe( '/types/page' );
@@ -350,7 +350,7 @@ test.describe( 'Post locks', () => {
 		// Taking over comes back to where it was taken over.
 		await visitEditor( second, route );
 		await lockedDialog.getByRole( 'link', { name: 'Take over' } ).click();
-		await expect( second ).toHaveURL( /page=create-not-learn-editor/ );
+		await expect( second ).toHaveURL( /page=easel/ );
 		await expect(
 			getEditorCanvas( second ).getByText( 'Locked words' )
 		).toBeVisible( { timeout: 15000 } );
@@ -377,10 +377,9 @@ test.describe( 'Post locks', () => {
 		} );
 
 		// Opened by the first user, as their editor does.
-		await rest.fetch(
-			`/create-not-learn-editor/v1/post-lock/${ testPage.id }`,
-			{ method: 'POST' }
-		);
+		await rest.fetch( `/easel/v1/post-lock/${ testPage.id }`, {
+			method: 'POST',
+		} );
 
 		const second = await logInSecondUser(
 			browser,
@@ -404,7 +403,7 @@ test.describe( 'Post locks', () => {
 		await lockedDialog.getByRole( 'link', { name: 'Exit editor' } ).click();
 		await expect( lockedDialog ).toBeHidden();
 		await expectCanvasMode( second, 'Browse' );
-		await expect( second ).toHaveURL( /page=create-not-learn-editor/ );
+		await expect( second ).toHaveURL( /page=easel/ );
 
 		await second.context().close();
 	} );

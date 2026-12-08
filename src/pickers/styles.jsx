@@ -121,7 +121,7 @@ function getBodyFontName( variation, fontFamilies ) {
 		resolveFontName(
 			variation?.styles?.typography?.fontFamily,
 			fontFamilies
-		) || __( 'Body', 'create-not-learn-editor' )
+		) || __( 'Body', 'easel' )
 	);
 }
 
@@ -255,7 +255,7 @@ function LookCard( {
 				aria-hidden
 				className="routes-styles__look-preview"
 				style={ {
-					'--cnl-look-background': background,
+					'--easel-look-background': background,
 					background,
 					color: text,
 				} }
@@ -315,7 +315,7 @@ function PaletteOption( {
 			) }
 			{ ! children && ! colors.length && (
 				<span aria-hidden className="routes-styles__palette-default">
-					{ __( 'Theme', 'create-not-learn-editor' ) }
+					{ __( 'Theme', 'easel' ) }
 				</span>
 			) }
 			{ isSelected && <SelectedCheck /> }
@@ -376,12 +376,12 @@ const THEME_DEFAULT_LOOK = {};
 
 function getLookTitle( look, index ) {
 	return look === THEME_DEFAULT_LOOK
-		? __( 'Theme default', 'create-not-learn-editor' )
+		? __( 'Theme default', 'easel' )
 		: getVariationTitle(
 				look,
 				sprintf(
 					/* translators: %d: Style number. */
-					__( 'Look %d', 'create-not-learn-editor' ),
+					__( 'Look %d', 'easel' ),
 					index
 				)
 			);
@@ -389,7 +389,7 @@ function getLookTitle( look, index ) {
 
 function Loading() {
 	return (
-		<div className="cnl-editor-spinner">
+		<div className="easel-editor-spinner">
 			<Spinner />
 		</div>
 	);
@@ -430,7 +430,7 @@ export function LookPicker( { onPick } ) {
 
 	return (
 		<section
-			aria-label={ __( 'Site look', 'create-not-learn-editor' ) }
+			aria-label={ __( 'Site look', 'easel' ) }
 			className="routes-styles__section"
 		>
 			<div className="routes-styles__looks">
@@ -461,7 +461,7 @@ export function LookPicker( { onPick } ) {
 				<EmptyNote>
 					{ __(
 						'Your theme only offers its default look.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 				</EmptyNote>
 			) }
@@ -525,12 +525,9 @@ export function PalettePicker( { allowCustom = false, onPick } ) {
 					colors={ getSwatches( basePalette ) }
 					isSelected={ ! activeColors && ! isCustom }
 					onSelect={ () =>
-						pick(
-							null,
-							__( 'Theme colors', 'create-not-learn-editor' )
-						)
+						pick( null, __( 'Theme colors', 'easel' ) )
 					}
-					title={ __( 'Theme colors', 'create-not-learn-editor' ) }
+					title={ __( 'Theme colors', 'easel' ) }
 				/>
 				{ groups.colors.map( ( preset ) => (
 					<PaletteOption
@@ -549,7 +546,7 @@ export function PalettePicker( { allowCustom = false, onPick } ) {
 						isSelected={ isCustom }
 						isTitleShown={ ! isCustom }
 						onSelect={ () => setIsCustomOpen( ! isCustomOpen ) }
-						title={ __( 'Custom', 'create-not-learn-editor' ) }
+						title={ __( 'Custom', 'easel' ) }
 					>
 						<span
 							aria-hidden
@@ -569,10 +566,7 @@ export function PalettePicker( { allowCustom = false, onPick } ) {
 								<>
 									<span className="routes-styles__palette-wheel" />
 									<span className="routes-styles__palette-custom-label">
-										{ __(
-											'Custom',
-											'create-not-learn-editor'
-										) }
+										{ __( 'Custom', 'easel' ) }
 									</span>
 								</>
 							) }
@@ -582,10 +576,7 @@ export function PalettePicker( { allowCustom = false, onPick } ) {
 			</div>
 			{ ! groups.colors.length && ! allowCustom && (
 				<EmptyNote>
-					{ __(
-						'Your theme only offers its own palette.',
-						'create-not-learn-editor'
-					) }
+					{ __( 'Your theme only offers its own palette.', 'easel' ) }
 				</EmptyNote>
 			) }
 			{ allowCustom && isCustomOpen && (
@@ -651,25 +642,22 @@ function CustomColors( { baseStyles, setConfig, userConfig } ) {
 	);
 	const textNote =
 		! canRead( resolved.text, resolved.background ) &&
-		__(
-			'Text may be hard to read on this background.',
-			'create-not-learn-editor'
-		);
+		__( 'Text may be hard to read on this background.', 'easel' );
 	const labels = {
-		background: __( 'Background', 'create-not-learn-editor' ),
-		button: __( 'Buttons', 'create-not-learn-editor' ),
-		text: __( 'Text', 'create-not-learn-editor' ),
+		background: __( 'Background', 'easel' ),
+		button: __( 'Buttons', 'easel' ),
+		text: __( 'Text', 'easel' ),
 	};
 
 	return (
 		<section
-			aria-label={ __( 'Custom colors', 'create-not-learn-editor' ) }
+			aria-label={ __( 'Custom colors', 'easel' ) }
 			className="routes-styles__custom-colors"
 		>
 			<Text className="routes-styles__muted" variant="body-sm">
 				{ __(
 					'Change the three colors your site is built on. Everything that uses them follows.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</Text>
 			<div className="routes-styles__color-rows">
@@ -755,12 +743,9 @@ export function FontPicker( { onPick } ) {
 					) }
 					isSelected={ ! activeFonts }
 					onSelect={ () =>
-						pick(
-							null,
-							__( 'Theme fonts', 'create-not-learn-editor' )
-						)
+						pick( null, __( 'Theme fonts', 'easel' ) )
 					}
-					title={ __( 'Theme fonts', 'create-not-learn-editor' ) }
+					title={ __( 'Theme fonts', 'easel' ) }
 				/>
 				{ groups.fonts.map( ( preset ) => {
 					const fontFamilies = getVariationFontFamilies( preset )
@@ -798,10 +783,7 @@ export function FontPicker( { onPick } ) {
 			</div>
 			{ ! groups.fonts.length && (
 				<EmptyNote>
-					{ __(
-						'Your theme only offers its own fonts.',
-						'create-not-learn-editor'
-					) }
+					{ __( 'Your theme only offers its own fonts.', 'easel' ) }
 				</EmptyNote>
 			) }
 		</>

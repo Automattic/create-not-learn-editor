@@ -74,8 +74,8 @@ test.describe( 'Home view', () => {
 	test( 'opens the homepage, and shows it in Browse', async ( { page } ) => {
 		await page.setViewportSize( { height: 1003, width: 2048 } );
 
-		const toolbar = page.locator( '.cnl-editor-homepage-toolbar' );
-		const document = toolbar.locator( '.cnl-editor-homepage-document' );
+		const toolbar = page.locator( '.easel-editor-homepage-toolbar' );
+		const document = toolbar.locator( '.easel-editor-homepage-document' );
 
 		// The canvas opens with the page on view.
 		await expectCanvasMode( page, 'Browse' );
@@ -96,7 +96,7 @@ test.describe( 'Home view', () => {
 			document.getByRole( 'heading', { level: 1, name: 'Home' } )
 		).toBeVisible();
 		await expect(
-			document.locator( '.cnl-page-switcher__status' )
+			document.locator( '.easel-page-switcher__status' )
 		).toHaveCount( 1 );
 
 		await writeParityScreenshot(
@@ -105,17 +105,17 @@ test.describe( 'Home view', () => {
 			'plugin-homepage-full.png'
 		);
 		await writeParityScreenshot(
-			toolbar.locator( '.cnl-editor-homepage-toolbar__left' ),
+			toolbar.locator( '.easel-editor-homepage-toolbar__left' ),
 			'homepage-parity',
 			'plugin-homepage-left-controls.png'
 		);
 		await writeParityScreenshot(
-			toolbar.locator( '.cnl-editor-homepage-toolbar__center' ),
+			toolbar.locator( '.easel-editor-homepage-toolbar__center' ),
 			'homepage-parity',
 			'plugin-homepage-title-controls.png'
 		);
 		await writeParityScreenshot(
-			toolbar.locator( '.cnl-editor-homepage-toolbar__right' ),
+			toolbar.locator( '.easel-editor-homepage-toolbar__right' ),
 			'homepage-parity',
 			'plugin-homepage-device-controls.png'
 		);

@@ -65,7 +65,7 @@ describe( 'pattern data', () => {
 		).toBe( 'Hero, About' );
 		expect(
 			getPatternCategoryLabels(
-				{ categories: [ 'cnl-layouts-columns' ] },
+				{ categories: [ 'easel-layouts-columns' ] },
 				categoryMap
 			)
 		).toBe( 'Other' );

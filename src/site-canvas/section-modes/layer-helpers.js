@@ -77,7 +77,7 @@ export function useContentHost( editorRef ) {
 
 		return observeHost(
 			CONTENT_REGION,
-			'cnl-section-modes-host',
+			'easel-section-modes-host',
 			setHost,
 			editorRef.current
 		);
@@ -151,7 +151,7 @@ export function getLayerTitle(
 	}
 
 	if ( isTextSection( clientId ) ) {
-		return __( 'Text', 'create-not-learn-editor' );
+		return __( 'Text', 'easel' );
 	}
 
 	if ( layoutItemsById[ clientId ] ) {
@@ -163,7 +163,5 @@ export function getLayerTitle(
 
 	const block = registry.select( blockEditorStore ).getBlock( clientId );
 
-	return block
-		? getCachedSectionTitle( block )
-		: __( 'Section', 'create-not-learn-editor' );
+	return block ? getCachedSectionTitle( block ) : __( 'Section', 'easel' );
 }

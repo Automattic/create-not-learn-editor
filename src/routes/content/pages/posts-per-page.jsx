@@ -46,13 +46,13 @@ export default function PostsPerPage() {
 	return (
 		<ToggleGroupControl
 			__next40pxDefaultSize
-			className="cnl-posts-per-page"
+			className="easel-posts-per-page"
 			help={ __(
 				'Older posts are a click away, on the next page.',
-				'create-not-learn-editor'
+				'easel'
 			) }
 			isBlock
-			label={ __( 'Posts to show at once', 'create-not-learn-editor' ) }
+			label={ __( 'Posts to show at once', 'easel' ) }
 			onChange={ ( value ) =>
 				editEntityRecord( 'root', 'site', undefined, {
 					posts_per_page: Number( value ),

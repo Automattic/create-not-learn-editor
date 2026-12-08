@@ -1,5 +1,5 @@
 /**
- * A "Create not Learn" section of preferences, for the ones that are this
+ * A "Easel" section of preferences, for the ones that are this
  * editor's own rather than core's. It shows in two places.
  *
  * - In the editor's Preferences. Core's preferences modal takes extra
@@ -58,7 +58,7 @@ const GENERAL_PANEL =
 	'.preferences-modal [role="tabpanel"][id$="-general-view"]';
 
 // Preferences of its own, for every screen but the editor.
-const PREFERENCES_MODAL = 'create-not-learn-editor/preferences';
+const PREFERENCES_MODAL = 'easel/preferences';
 
 /**
  * Keep a host last in its parent, as the parent's own children may be drawn
@@ -91,42 +91,34 @@ function useKeptLast( host ) {
 /**
  * @return {Element} The section.
  */
-function CreateNotLearnSection() {
+function EaselSection() {
 	return (
-		<PreferencesModalSection
-			title={ __( 'Create not Learn', 'create-not-learn-editor' ) }
-		>
+		<PreferencesModalSection title={ __( 'Easel', 'easel' ) }>
 			<PreferenceToggleControl
 				featureName={ ASK_POST_KIND_PREFERENCE }
 				help={ __(
 					'Writing a post starts by asking what kind it is, like a note, a photo or a quote.',
-					'create-not-learn-editor'
+					'easel'
 				) }
-				label={ __(
-					'Ask what I’m posting',
-					'create-not-learn-editor'
-				) }
+				label={ __( 'Ask what I’m posting', 'easel' ) }
 				scope={ POST_KINDS_PREFERENCES_SCOPE }
 			/>
 			<PreferenceToggleControl
 				featureName={ SHOW_PAGE_DESIGNS_PREFERENCE }
 				help={ __(
 					'Adding a page starts with designs to choose from. Turned off, it goes straight to naming a blank page.',
-					'create-not-learn-editor'
+					'easel'
 				) }
-				label={ __(
-					'Show designs when adding a page',
-					'create-not-learn-editor'
-				) }
+				label={ __( 'Show designs when adding a page', 'easel' ) }
 				scope={ ADD_PAGE_PREFERENCES_SCOPE }
 			/>
 			<PreferenceToggleControl
 				featureName={ SHOW_HINTS_PREFERENCE }
 				help={ __(
 					'The first time you use some parts of the editor, a short hint shows what they’re for.',
-					'create-not-learn-editor'
+					'easel'
 				) }
-				label={ __( 'Show hints', 'create-not-learn-editor' ) }
+				label={ __( 'Show hints', 'easel' ) }
 				scope={ ONBOARDING_PREFERENCES_SCOPE }
 			/>
 		</PreferencesModalSection>
@@ -139,7 +131,7 @@ function CreateNotLearnSection() {
  * @return {?Element} The section.
  */
 function InEditorPreferences() {
-	const host = usePortalHost( GENERAL_PANEL, 'cnl-preferences-host' );
+	const host = usePortalHost( GENERAL_PANEL, 'easel-preferences-host' );
 
 	useKeptLast( host );
 
@@ -147,7 +139,7 @@ function InEditorPreferences() {
 		return null;
 	}
 
-	return createPortal( <CreateNotLearnSection />, host );
+	return createPortal( <EaselSection />, host );
 }
 
 /**
@@ -156,7 +148,7 @@ function InEditorPreferences() {
  */
 export function openPreferences() {
 	const isInEditor = !! document.querySelector(
-		'#create-not-learn-editor-app [class*="__has-full-canvas"]'
+		'#easel-app [class*="__has-full-canvas"]'
 	);
 
 	dispatch( 'core/interface' ).openModal(
@@ -185,14 +177,14 @@ function Preferences() {
 	if ( activeModal === PREFERENCES_MODAL ) {
 		return (
 			<Modal
-				className="cnl-preferences"
+				className="easel-preferences"
 				onRequestClose={ () =>
 					dispatch( 'core/interface' ).closeModal()
 				}
 				size="medium"
-				title={ __( 'Preferences', 'create-not-learn-editor' ) }
+				title={ __( 'Preferences', 'easel' ) }
 			>
-				<CreateNotLearnSection />
+				<EaselSection />
 			</Modal>
 		);
 	}
@@ -209,7 +201,7 @@ export function mountPreferences() {
 	registerOnboardingPreferences();
 
 	const container = document.createElement( 'div' );
-	container.className = 'cnl-preferences-root';
+	container.className = 'easel-preferences-root';
 	document.body.append( container );
 	createRoot( container ).render( <Preferences /> );
 }

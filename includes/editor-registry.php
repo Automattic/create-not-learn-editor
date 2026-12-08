@@ -2,10 +2,10 @@
 /**
  * The routes and sidebar menu items of the full-page editor.
  *
- * Extensions add their own on the `create-not-learn-editor_init` action with
- * `cnl_editor_register_route()` and `cnl_editor_register_menu_item()`.
+ * Extensions add their own on the `easel_init` action with
+ * `easel_editor_register_route()` and `easel_editor_register_menu_item()`.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,26 +13,26 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register editor registry hooks.
  */
-function cnl_editor_register_editor_registry_hooks() {
-	add_action( CNL_EDITOR_SLUG . '_init', 'cnl_editor_register_default_routes_and_menu', 5 );
+function easel_editor_register_editor_registry_hooks() {
+	add_action( EASEL_EDITOR_SLUG . '_init', 'easel_editor_register_default_routes_and_menu', 5 );
 }
 
 /**
  * Reset the per-request editor route and menu registries.
  */
-function cnl_editor_reset_editor_registry() {
-	$GLOBALS['cnl_editor_routes']     = array();
-	$GLOBALS['cnl_editor_menu_items'] = array();
+function easel_editor_reset_editor_registry() {
+	$GLOBALS['easel_editor_routes']     = array();
+	$GLOBALS['easel_editor_menu_items'] = array();
 }
 
 /**
- * Register a route for the Create Not Learn full-page editor.
+ * Register a route for the Easel full-page editor.
  *
  * @param string      $path           Route path.
  * @param string|null $content_module Script module ID for stage/inspector content.
  * @param string|null $route_module   Script module ID for route lifecycle hooks.
  */
-function cnl_editor_register_route( $path, $content_module = null, $route_module = null ) {
+function easel_editor_register_route( $path, $content_module = null, $route_module = null ) {
 	$route = array( 'path' => $path );
 	if ( ! empty( $content_module ) ) {
 		$route['content_module'] = $content_module;
@@ -41,11 +41,11 @@ function cnl_editor_register_route( $path, $content_module = null, $route_module
 		$route['route_module'] = $route_module;
 	}
 
-	$GLOBALS['cnl_editor_routes'][] = $route;
+	$GLOBALS['easel_editor_routes'][] = $route;
 }
 
 /**
- * Register a menu item for the Create Not Learn full-page editor.
+ * Register a menu item for the Easel full-page editor.
  *
  * @param string $id           Menu item ID.
  * @param string $label        Menu item label.
@@ -58,7 +58,7 @@ function cnl_editor_register_route( $path, $content_module = null, $route_module
  * @param bool   $always_shown Whether the item stays listed when its section
  *                             puts the rest behind a "…".
  */
-function cnl_editor_register_menu_item( $id, $label, $to, $parent_id = '', $parent_type = '', $icon = '', $section = '', $always_shown = false ) {
+function easel_editor_register_menu_item( $id, $label, $to, $parent_id = '', $parent_type = '', $icon = '', $section = '', $always_shown = false ) {
 	$menu_item = array(
 		'id'    => $id,
 		'label' => $label,
@@ -85,7 +85,7 @@ function cnl_editor_register_menu_item( $id, $label, $to, $parent_id = '', $pare
 		$menu_item['alwaysShown'] = true;
 	}
 
-	$GLOBALS['cnl_editor_menu_items'][] = $menu_item;
+	$GLOBALS['easel_editor_menu_items'][] = $menu_item;
 }
 
 /**
@@ -93,8 +93,8 @@ function cnl_editor_register_menu_item( $id, $label, $to, $parent_id = '', $pare
  *
  * @return array[] Registered routes.
  */
-function cnl_editor_get_registered_routes() {
-	return $GLOBALS['cnl_editor_routes'] ?? array();
+function easel_editor_get_registered_routes() {
+	return $GLOBALS['easel_editor_routes'] ?? array();
 }
 
 /**
@@ -102,24 +102,24 @@ function cnl_editor_get_registered_routes() {
  *
  * @return array[] Registered menu items.
  */
-function cnl_editor_get_registered_menu_items() {
-	return $GLOBALS['cnl_editor_menu_items'] ?? array();
+function easel_editor_get_registered_menu_items() {
+	return $GLOBALS['easel_editor_menu_items'] ?? array();
 }
 
 /**
  * Register the plugin's default routes and menu items.
  */
-function cnl_editor_register_default_routes_and_menu() {
-	foreach ( cnl_editor_get_routes() as $route ) {
-		cnl_editor_register_route(
+function easel_editor_register_default_routes_and_menu() {
+	foreach ( easel_editor_get_routes() as $route ) {
+		easel_editor_register_route(
 			$route['path'],
 			$route['content_module'] ?? null,
 			$route['route_module'] ?? null
 		);
 	}
 
-	foreach ( cnl_editor_get_menu_items() as $item ) {
-		cnl_editor_register_menu_item(
+	foreach ( easel_editor_get_menu_items() as $item ) {
+		easel_editor_register_menu_item(
 			$item['id'],
 			$item['label'],
 			$item['to'],
@@ -137,58 +137,58 @@ function cnl_editor_register_default_routes_and_menu() {
  *
  * @return array[] Route definitions.
  */
-function cnl_editor_get_routes() {
+function easel_editor_get_routes() {
 	$routes = array(
 		array(
 			'path'           => '/',
-			'route_module'   => 'create-not-learn-editor/routes/home/route',
-			'content_module' => 'create-not-learn-editor/routes/home/content',
+			'route_module'   => 'easel/routes/home/route',
+			'content_module' => 'easel/routes/home/content',
 		),
 		array(
 			'path'           => '/site-overview',
-			'route_module'   => 'create-not-learn-editor/routes/site-overview/route',
-			'content_module' => 'create-not-learn-editor/routes/site-overview/content',
+			'route_module'   => 'easel/routes/site-overview/route',
+			'content_module' => 'easel/routes/site-overview/content',
 		),
 		array(
 			'path'           => '/types/$type',
-			'route_module'   => 'create-not-learn-editor/routes/content/route',
-			'content_module' => 'create-not-learn-editor/routes/content/content',
+			'route_module'   => 'easel/routes/content/route',
+			'content_module' => 'easel/routes/content/content',
 		),
 		array(
 			'path'           => '/types/$type/list/$view',
-			'route_module'   => 'create-not-learn-editor/routes/content/route',
-			'content_module' => 'create-not-learn-editor/routes/content/content',
+			'route_module'   => 'easel/routes/content/route',
+			'content_module' => 'easel/routes/content/content',
 		),
 		array(
 			'path'         => '/types/$type/edit/$id',
-			'route_module' => 'create-not-learn-editor/routes/post-edit/route',
+			'route_module' => 'easel/routes/post-edit/route',
 		),
 		array(
 			'path'         => '/types/$type/new',
-			'route_module' => 'create-not-learn-editor/routes/post-new/route',
+			'route_module' => 'easel/routes/post-new/route',
 		),
 		array(
 			'path'           => '/navigation',
-			'route_module'   => 'create-not-learn-editor/routes/navigation/route',
-			'content_module' => 'create-not-learn-editor/routes/navigation/content',
+			'route_module'   => 'easel/routes/navigation/route',
+			'content_module' => 'easel/routes/navigation/content',
 		),
 		array(
 			'path'           => '/navigation/edit/$id',
-			'route_module'   => 'create-not-learn-editor/routes/navigation-edit/route',
-			'content_module' => 'create-not-learn-editor/routes/navigation-edit/content',
+			'route_module'   => 'easel/routes/navigation-edit/route',
+			'content_module' => 'easel/routes/navigation-edit/content',
 		),
 		array(
 			'path'         => '/wp_template',
-			'route_module' => 'create-not-learn-editor/routes/template-edit/route',
+			'route_module' => 'easel/routes/template-edit/route',
 		),
 		array(
 			'path'         => '/wp_template_part',
-			'route_module' => 'create-not-learn-editor/routes/template-part-edit/route',
+			'route_module' => 'easel/routes/template-part-edit/route',
 		),
 		array(
 			'path'           => '/media',
-			'route_module'   => 'create-not-learn-editor/routes/static/route',
-			'content_module' => 'create-not-learn-editor/routes/static/content',
+			'route_module'   => 'easel/routes/static/route',
+			'content_module' => 'easel/routes/static/content',
 		),
 		/*
 		 * Gutenberg's media editor links back to its own media list, here.
@@ -196,57 +196,57 @@ function cnl_editor_get_routes() {
 		 */
 		array(
 			'path'         => '/types/attachment/list/$view',
-			'route_module' => 'create-not-learn-editor/routes/static/route',
+			'route_module' => 'easel/routes/static/route',
 		),
 		array(
 			'path'           => '/design',
-			'route_module'   => 'create-not-learn-editor/routes/static/route',
-			'content_module' => 'create-not-learn-editor/routes/static/content',
+			'route_module'   => 'easel/routes/static/route',
+			'content_module' => 'easel/routes/static/content',
 		),
 		array(
 			'path'           => '/design/colors',
-			'route_module'   => 'create-not-learn-editor/routes/static/route',
-			'content_module' => 'create-not-learn-editor/routes/static/content',
+			'route_module'   => 'easel/routes/static/route',
+			'content_module' => 'easel/routes/static/content',
 		),
 		array(
 			'path'           => '/design/fonts',
-			'route_module'   => 'create-not-learn-editor/routes/static/route',
-			'content_module' => 'create-not-learn-editor/routes/static/content',
+			'route_module'   => 'easel/routes/static/route',
+			'content_module' => 'easel/routes/static/content',
 		),
 		array(
 			'path'           => '/design/identity',
-			'route_module'   => 'create-not-learn-editor/routes/static/route',
-			'content_module' => 'create-not-learn-editor/routes/static/content',
+			'route_module'   => 'easel/routes/static/route',
+			'content_module' => 'easel/routes/static/content',
 		),
 		array(
 			'path'           => '/site-parts',
-			'route_module'   => 'create-not-learn-editor/routes/site-parts/route',
-			'content_module' => 'create-not-learn-editor/routes/site-part/content',
+			'route_module'   => 'easel/routes/site-parts/route',
+			'content_module' => 'easel/routes/site-part/content',
 		),
 		array(
 			'path'           => '/site-parts/header',
-			'route_module'   => 'create-not-learn-editor/routes/header/route',
-			'content_module' => 'create-not-learn-editor/routes/site-part/content',
+			'route_module'   => 'easel/routes/header/route',
+			'content_module' => 'easel/routes/site-part/content',
 		),
 		array(
 			'path'           => '/site-parts/footer',
-			'route_module'   => 'create-not-learn-editor/routes/footer/route',
-			'content_module' => 'create-not-learn-editor/routes/site-part/content',
+			'route_module'   => 'easel/routes/footer/route',
+			'content_module' => 'easel/routes/site-part/content',
 		),
 		array(
 			'path'           => '/patterns',
-			'route_module'   => 'create-not-learn-editor/routes/static/route',
-			'content_module' => 'create-not-learn-editor/routes/static/content',
+			'route_module'   => 'easel/routes/static/route',
+			'content_module' => 'easel/routes/static/content',
 		),
 		array(
 			'path'           => '/template-parts',
-			'route_module'   => 'create-not-learn-editor/routes/static/route',
-			'content_module' => 'create-not-learn-editor/routes/static/content',
+			'route_module'   => 'easel/routes/static/route',
+			'content_module' => 'easel/routes/static/content',
 		),
 		// `/templates` is Gutenberg's own, see `includes/gutenberg-routes.php`.
 	);
 
-	return array_merge( $routes, cnl_editor_get_shop_routes() );
+	return array_merge( $routes, easel_editor_get_shop_routes() );
 }
 
 /**
@@ -254,13 +254,13 @@ function cnl_editor_get_routes() {
  *
  * @return array[] Menu item definitions.
  */
-function cnl_editor_get_menu_items() {
-	$post_types = cnl_editor_get_content_post_type_data();
+function easel_editor_get_menu_items() {
+	$post_types = easel_editor_get_content_post_type_data();
 	$items      = array(
 		array(
 			'id'    => 'home',
 			'icon'  => 'dashicons-admin-home',
-			'label' => __( 'Home', 'create-not-learn-editor' ),
+			'label' => __( 'Home', 'easel' ),
 			'to'    => '/',
 		),
 	);
@@ -276,7 +276,7 @@ function cnl_editor_get_menu_items() {
 	foreach ( $post_types as $post_type ) {
 		// The shop's products open its own Products screen, and are always
 		// listed, after Posts, rather than behind the section's "…".
-		if ( 'product' === $post_type['name'] && cnl_editor_has_shop() ) {
+		if ( 'product' === $post_type['name'] && easel_editor_has_shop() ) {
 			$products = array(
 				'id'          => 'content-product',
 				'icon'        => $post_type['menuIcon'],
@@ -313,7 +313,7 @@ function cnl_editor_get_menu_items() {
 			array(
 				'id'      => 'site-overview',
 				'icon'    => 'dashicons-networking',
-				'label'   => __( 'Site overview', 'create-not-learn-editor' ),
+				'label'   => __( 'Site overview', 'easel' ),
 				'to'      => '/site-overview',
 				'section' => 'site',
 			),
@@ -322,28 +322,28 @@ function cnl_editor_get_menu_items() {
 			array(
 				'id'      => 'site-parts',
 				'icon'    => 'dashicons-layout',
-				'label'   => __( 'Site parts', 'create-not-learn-editor' ),
+				'label'   => __( 'Site parts', 'easel' ),
 				'to'      => '/site-parts',
 				'section' => 'site',
 			),
 			// The main menu is managed on the Pages screen; this is for the rest.
 			array(
 				'id'      => 'navigation',
-				'label'   => __( 'Menus', 'create-not-learn-editor' ),
+				'label'   => __( 'Menus', 'easel' ),
 				'to'      => '/navigation',
 				'section' => 'site',
 			),
 			array(
 				'id'      => 'identity',
 				'icon'    => 'dashicons-id',
-				'label'   => __( 'Name & logo', 'create-not-learn-editor' ),
+				'label'   => __( 'Name & logo', 'easel' ),
 				'to'      => '/design/identity',
 				'section' => 'site',
 			),
 			array(
 				'id'      => 'media',
 				'icon'    => 'dashicons-admin-media',
-				'label'   => __( 'Media', 'create-not-learn-editor' ),
+				'label'   => __( 'Media', 'easel' ),
 				'to'      => '/media',
 				'section' => 'site',
 			),
@@ -351,44 +351,44 @@ function cnl_editor_get_menu_items() {
 			array(
 				'id'      => 'colors',
 				'icon'    => 'dashicons-art',
-				'label'   => __( 'Colors', 'create-not-learn-editor' ),
+				'label'   => __( 'Colors', 'easel' ),
 				'to'      => '/design/colors',
 				'section' => 'design',
 			),
 			array(
 				'id'      => 'fonts',
 				'icon'    => 'dashicons-editor-textcolor',
-				'label'   => __( 'Fonts', 'create-not-learn-editor' ),
+				'label'   => __( 'Fonts', 'easel' ),
 				'to'      => '/design/fonts',
 				'section' => 'design',
 			),
 		),
 		// Plugins: those that add to the site, each leading to its screens.
-		cnl_editor_get_shop_extension_menu_items(),
+		easel_editor_get_shop_extension_menu_items(),
 		array(
 			// Gutenberg's full Styles editor (`includes/gutenberg-routes.php`),
 			// for every style setting the Design screens leave out.
 			array(
 				'id'      => 'styles',
-				'label'   => __( 'Styles', 'create-not-learn-editor' ),
+				'label'   => __( 'Styles', 'easel' ),
 				'to'      => '/styles',
 				'section' => 'advanced',
 			),
 			array(
 				'id'      => 'patterns',
-				'label'   => __( 'Patterns', 'create-not-learn-editor' ),
+				'label'   => __( 'Patterns', 'easel' ),
 				'to'      => '/patterns',
 				'section' => 'advanced',
 			),
 			array(
 				'id'      => 'templateParts',
-				'label'   => __( 'All site parts', 'create-not-learn-editor' ),
+				'label'   => __( 'All site parts', 'easel' ),
 				'to'      => '/template-parts',
 				'section' => 'advanced',
 			),
 			array(
 				'id'      => 'templates',
-				'label'   => __( 'Templates', 'create-not-learn-editor' ),
+				'label'   => __( 'Templates', 'easel' ),
 				'to'      => '/templates',
 				'section' => 'advanced',
 			),

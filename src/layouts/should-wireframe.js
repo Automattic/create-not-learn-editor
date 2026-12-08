@@ -5,7 +5,7 @@
 /**
  * The class on every layout's root block. See `patterns/layouts/`.
  */
-export const LAYOUT_MARKER = 'cnl-layout';
+export const LAYOUT_MARKER = 'easel-layout';
 
 const TEXT_BLOCKS = [ 'core/heading', 'core/paragraph', 'core/button' ];
 const MEDIA_BLOCKS = [ 'core/image', 'core/cover' ];
