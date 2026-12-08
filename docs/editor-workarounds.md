@@ -109,6 +109,10 @@ This depends on that private selector and its arguments. Remove it once the edit
 
 Pointing at one of a section's layouts puts it in the section's place on the canvas, and pointing away puts the section back (`src/site-canvas/section-modes/use-layout-choice.js`). Both swaps are marked with core's `__unstableMarkNextChangeAsNotPersistent` first, so the block editor hands them to the entity as a passing change: only its `blocks`, which core-data treats as a transient edit, so they make no undo level and don't count as unsaved. This relies on that action, on the post's `blocks` and `selection` staying transient edits, and on core-data's undo manager folding passing changes into the last undo level, which is why the section is always put back before a pick goes in. Replace it if core gets a public way to preview a change to the blocks.
 
+## Core's block bindings sources in the lazy editor
+
+Core's editors register what reads and writes a bound value for core's block bindings sources as they start, and the lazy editor doesn't, so `src/editor-extensions/block-bindings.js` registers them whenever a source is there without them. It calls `registerCoreBlockBindingsSources` from `@wordpress/editor`, public since WordPress/gutenberg#86896, and on older Gutenberg releases the same function from the editor's private APIs, through `unlock`. Drop the private fallback once the minimum Gutenberg version has the public one, and the whole file once the lazy editor registers the sources itself.
+
 ## Autosaves and post locks outside edit-post
 
 Boot and the lazy editor mount none of core's `AutosaveMonitor`, `LocalAutosaveMonitor` or `PostLockedModal`, and the Easel page has no heartbeat, so `PostSafety` (`src/editor-layer/post-safety.jsx`, mounted from `packages/lazy-editor-compat`) mounts them, and `includes/post-safety.php` mirrors `wp-admin/edit-form-blocks.php`. See "Autosaves and post locks" in `docs/architecture.md`. It leans on these:
