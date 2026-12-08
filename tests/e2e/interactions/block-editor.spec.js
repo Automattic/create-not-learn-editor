@@ -405,7 +405,14 @@ test.describe( 'Drag from anywhere on a page', () => {
 		// edited, whose text a drag selects instead.
 		await clickIntoSection( page, canvas.getByText( 'Alpha two.' ) );
 
-		await alphaOne.hover( { force: true } );
+		// Alpha one. is under Alpha two.'s toolbar, so it's pointed at near
+		// its end, clear of the toolbar, rather than in its middle.
+		const clear = await alphaOne.boundingBox();
+		const clearOfToolbar = {
+			x: clear.width - 24,
+			y: clear.height / 2,
+		};
+		await alphaOne.hover( { force: true, position: clearOfToolbar } );
 		await expect( alphaOne ).toHaveClass( /easel-drag-from-anywhere/ );
 		await betaOne.hover( { force: true } );
 		await expect( betaOne ).not.toHaveClass( /easel-drag-from-anywhere/ );
@@ -414,7 +421,10 @@ test.describe( 'Drag from anywhere on a page', () => {
 		const target = await canvas.getByText( 'Alpha two.' ).boundingBox();
 		await dragBetween(
 			page,
-			{ x: from.x + from.width / 2, y: from.y + from.height / 2 },
+			{
+				x: from.x + clearOfToolbar.x,
+				y: from.y + clearOfToolbar.y,
+			},
 			{ x: target.x + 40, y: target.y + target.height * 0.85 }
 		);
 

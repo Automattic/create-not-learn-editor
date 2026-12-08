@@ -128,3 +128,14 @@ Boot and the lazy editor mount none of core's `AutosaveMonitor`, `LocalAutosaveM
 - **The autosave notice.** Core shows "There is an autosave of this post that is more recent" from the provider's `settings.autosave`, read only on mount, so an editor boot has already mounted never sees it. `PostSafety` shows the notice itself, with the same ID and words. It also sets `settings.autosave`, which `LocalAutosaveMonitor` reads to defer to it.
 
 Remove these once boot or the lazy editor mounts core's monitors and lock dialog for post types, and its settings include the lock. The Gutenberg issue drafted in the pull request that added this asks for that.
+
+## Block settings beside the block
+
+The site canvas's editor hides core's sidebar, so `src/block-settings/` renders core's `BlockInspector` in a card of its own beside the selected block, from a plugin registered with `registerPlugin` (boot's plugin area is inside the slot fill provider the editor's slots use). It leans on:
+
+- **One inspector at a time.** `InspectorControls` slots are registered by name, and two inspectors on the page would fight over them. While the panel is open, core's hidden sidebar is kept off its Block tab by switching `core/interface`'s active area in the `core` scope from `edit-post/block` to `edit-post/document`, ids that are core's, not an API.
+- **Core's markup for placing it.** Each frame it reads the canvas iframe (`iframe[name="editor-canvas"]`), the selected blocks' `#block-<clientId>` elements, the toolbar's `.block-editor-block-popover .block-editor-block-contextual-toolbar` and the parent selector, and portals into `.interface-interface-skeleton__content`.
+- **Core's popovers' inline styles.** A pop-out opened from the panel, like a colour picker, is moved beside the panel by overriding its position with `!important` rules on `.components-popover`.
+- **The inspector's markup.** The block card is hidden by `.block-editor-block-card`, and the tabs' names are read from their `aria-label`s.
+
+Remove it if the site canvas gets a sidebar for the block, or if core offers its inspector in a popover.
