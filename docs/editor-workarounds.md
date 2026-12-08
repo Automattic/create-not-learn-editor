@@ -46,6 +46,14 @@ Remove it if the editor gains its own click-into-section behaviour for template 
 
 `src/editor-extensions/` imports each `@wordpress/*` package directly rather than through `src/wordpress-packages.js`, which is the convention everywhere else. The barrel reaches `@wordpress/lazy-editor`, and these modules are registered from app init, so going through it would make the editor a static dependency of page boot and stop it loading lazily.
 
+## Core's block bindings sources
+
+The lazy editor doesn't register the editor half of core's block bindings sources, what reads and writes a bound value, so `src/editor-extensions/block-bindings.js` calls `registerCoreBlockBindingsSources()` whenever a core source is there without it. Gutenberg 24.5 made the function a public export of `@wordpress/editor` and took it out of the private APIs, and from then on registers it itself once the editor's assets load. The module calls the public export when there is one and falls back to the private API before 24.5. Drop the fallback once the minimum Gutenberg is 24.5, and the module once app init no longer needs the sources before the editor's assets load.
+
+## The active theme, before the editor mounts
+
+The editor sidebar's Design panel for a layout or template part (`PostTransformPanel`), and the pattern picker for an empty layout (`StartTemplateOptions`), read `getCurrentTheme().stylesheet` on their first render with no check for a theme still loading. Boot's own canvas waits for the theme before it mounts the editor on the homepage. The CnL site canvas mounted it straight away, and with Gutenberg's trunk of December 2026 the editor started rendering before the theme arrived: the canvas on Home, which edits the home layout, crashed into "This view stopped working". So the lazy editor's compat wrapper (`packages/lazy-editor-compat`) renders nothing until `getCurrentTheme` has resolved. Remove the wait once both components handle a missing theme.
+
 ## Dragging a block from anywhere on it
 
 `src/editor-layer/drag-from-anywhere.js` lets a block that isn't being edited be dragged from anywhere on it, its text included. Core has no option for this, but it already drags the selected block by its body, in `useBlockProps`'s event handlers, so the layer arranges for core's handler to accept the press rather than running a drag of its own.
