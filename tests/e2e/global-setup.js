@@ -98,15 +98,13 @@ async function warmUp( baseURL ) {
 			storageState: STORAGE_STATE_PATH,
 		} );
 
-		await page.goto(
-			'/wp-admin/admin.php?page=create-not-learn-editor&p=%2Ftypes%2Fpage'
-		);
+		await page.goto( '/wp-admin/admin.php?page=easel&p=%2Ftypes%2Fpage' );
 		await page
 			.locator( 'iframe[name="editor-canvas"]' )
 			.first()
 			.waitFor( { timeout: 60000 } );
 		await page
-			.locator( '.cnl-editor-stage' )
+			.locator( '.easel-editor-stage' )
 			.getByRole( 'button', { name: 'Add page' } )
 			.click( { timeout: 30000 } );
 
@@ -118,7 +116,7 @@ async function warmUp( baseURL ) {
 			await pageItem.click();
 		}
 		await dialog
-			.locator( '.cnl-add-page-layout-card' )
+			.locator( '.easel-add-page-layout-card' )
 			.first()
 			.waitFor( { timeout: 60000 } );
 	} catch ( error ) {

@@ -18,11 +18,11 @@ import { store as preferencesStore } from '@wordpress/preferences';
 /**
  * The pattern category the kinds of post are in (`includes/post-kinds.php`).
  */
-export const POST_KINDS_CATEGORY = 'cnl-post-kinds';
+export const POST_KINDS_CATEGORY = 'easel-post-kinds';
 
 // The person's own choice whether to be asked what they're posting, set in
 // Preferences (`src/preferences/`) or from the picker.
-export const POST_KINDS_PREFERENCES_SCOPE = 'create-not-learn-editor';
+export const POST_KINDS_PREFERENCES_SCOPE = 'easel';
 export const ASK_POST_KIND_PREFERENCE = 'askPostKinds';
 
 // The post formats whose posts usually go without a title, like a note.
@@ -34,7 +34,7 @@ const UNTITLED_FORMATS = [ 'aside' ];
  * as the route that makes the post and the editor layer are built
  * separately.
  */
-const FOCUS_FLAG = '__cnlEditorFocusPostKind';
+const FOCUS_FLAG = '__easelEditorFocusPostKind';
 
 /**
  * Whether a post format is one whose posts usually go without a title.

@@ -17,9 +17,7 @@ function visit( path ) {
 	window.history.pushState(
 		{},
 		'',
-		`/wp-admin/admin.php?page=create-not-learn-editor&p=${ encodeURIComponent(
-			path
-		) }`
+		`/wp-admin/admin.php?page=easel&p=${ encodeURIComponent( path ) }`
 	);
 }
 

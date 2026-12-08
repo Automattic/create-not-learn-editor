@@ -29,11 +29,7 @@ export function getStyleChoices( styles ) {
 		: [
 				{
 					name: 'default',
-					label: _x(
-						'Default',
-						'block style',
-						'create-not-learn-editor'
-					),
+					label: _x( 'Default', 'block style', 'easel' ),
 					isDefault: true,
 				},
 				...styles,

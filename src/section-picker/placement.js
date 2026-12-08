@@ -12,33 +12,24 @@ import { __, sprintf } from '@wordpress/i18n';
  */
 export function getPlacementText( previousTitle, nextTitle ) {
 	if ( ! previousTitle && ! nextTitle ) {
-		return __(
-			'It will be the first thing on the page.',
-			'create-not-learn-editor'
-		);
+		return __( 'It will be the first thing on the page.', 'easel' );
 	}
 
 	if ( ! previousTitle ) {
 		return sprintf(
 			/* translators: %s: section name. */
-			__(
-				'It will go at the top, above “%s”.',
-				'create-not-learn-editor'
-			),
+			__( 'It will go at the top, above “%s”.', 'easel' ),
 			nextTitle
 		);
 	}
 
 	if ( ! nextTitle ) {
-		return __(
-			'It will go at the end of the page.',
-			'create-not-learn-editor'
-		);
+		return __( 'It will go at the end of the page.', 'easel' );
 	}
 
 	return sprintf(
 		/* translators: %s: section name. */
-		__( 'It will go after “%s”.', 'create-not-learn-editor' ),
+		__( 'It will go after “%s”.', 'easel' ),
 		previousTitle
 	);
 }

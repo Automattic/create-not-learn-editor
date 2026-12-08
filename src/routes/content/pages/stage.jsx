@@ -86,14 +86,14 @@ export function PageDetailStage( {
 	} );
 	const listPage = pages.find( ( item ) => Number( item.id ) === pageId );
 	const title = isHomepage
-		? __( 'Homepage', 'create-not-learn-editor' )
+		? __( 'Homepage', 'easel' )
 		: getPageTitle( listPage || page );
 	const ancestors = isHomepage
 		? []
 		: getPageAncestorTitles( pages, pageId, getPageTitle );
 	const viewTitles = {
-		[ DETAILS_VIEW ]: __( 'Details', 'create-not-learn-editor' ),
-		[ LAYOUT_VIEW ]: __( 'Change layout', 'create-not-learn-editor' ),
+		[ DETAILS_VIEW ]: __( 'Details', 'easel' ),
+		[ LAYOUT_VIEW ]: __( 'Change layout', 'easel' ),
 	};
 	const view = viewTitles[ searchParams.view ] ? searchParams.view : null;
 	const openLayouts = useCallback(
@@ -140,57 +140,39 @@ export function PageDetailStage( {
 				<PageSummary pageId={ pageId } />
 				{ intro }
 				<ScreenLinks
-					label={ __(
-						'More about this page',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'More about this page', 'easel' ) }
 					links={ [
 						{
 							description: layoutName
 								? sprintf(
 										/* translators: %s: layout name. */
-										__(
-											'Uses the %s layout',
-											'create-not-learn-editor'
-										),
+										__( 'Uses the %s layout', 'easel' ),
 										layoutName
 									)
-								: __(
-										'How the page is set out',
-										'create-not-learn-editor'
-									),
+								: __( 'How the page is set out', 'easel' ),
 							icon: layoutIcon,
 							search: { ...searchParams, view: LAYOUT_VIEW },
-							title: __(
-								'Change layout',
-								'create-not-learn-editor'
-							),
+							title: __( 'Change layout', 'easel' ),
 							to: LIST_PATH,
 						},
 						{
 							description: __(
 								'Author, dates and more',
-								'create-not-learn-editor'
+								'easel'
 							),
 							icon: infoIcon,
 							search: { ...searchParams, view: DETAILS_VIEW },
-							title: __(
-								'See all details',
-								'create-not-learn-editor'
-							),
+							title: __( 'See all details', 'easel' ),
 							to: LIST_PATH,
 						},
 						onConfigureHomepage && {
 							description: __(
 								'Choose what visitors see first',
-								'create-not-learn-editor'
+								'easel'
 							),
 							icon: settingsIcon,
 							onOpen: onConfigureHomepage,
-							title: __(
-								'Configure homepage',
-								'create-not-learn-editor'
-							),
+							title: __( 'Configure homepage', 'easel' ),
 						},
 					].filter( Boolean ) }
 				/>
@@ -206,7 +188,7 @@ export function PageDetailStage( {
 				<Breadcrumbs
 					items={ [
 						{
-							label: __( 'Pages', 'create-not-learn-editor' ),
+							label: __( 'Pages', 'easel' ),
 							to: LIST_PATH,
 						},
 						...ancestors.map( ( label ) => ( { label } ) ),
@@ -223,11 +205,11 @@ export function PageDetailStage( {
 					] }
 				/>
 			}
-			className="cnl-editor-stage cnl-pages-detail"
+			className="easel-editor-stage easel-pages-detail"
 			hasPadding={ false }
 			headingLevel={ 2 }
 		>
-			<div className="cnl-pages-detail__body">{ body }</div>
+			<div className="easel-pages-detail__body">{ body }</div>
 		</Page>
 	);
 }

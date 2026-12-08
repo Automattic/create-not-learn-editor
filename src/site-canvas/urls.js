@@ -5,35 +5,35 @@
 
 import { settings } from '../settings';
 
-export const PREVIEW_PARAM = 'cnl-editor-preview';
+export const PREVIEW_PARAM = 'easel-editor-preview';
 
 // The editor session whose unsaved changes the preview shows. Read by the
 // preview's PHP, `includes/preview-changes.php`.
-export const CHANGES_PARAM = 'cnl-editor-changes';
+export const CHANGES_PARAM = 'easel-editor-changes';
 
 // A layout to show a page in before it is saved. Read by the preview's PHP.
-export const TEMPLATE_PARAM = 'cnl-editor-template';
+export const TEMPLATE_PARAM = 'easel-editor-template';
 
 // A layout to show any page in, whatever layout WordPress would pick. Read by
 // the preview's PHP.
-export const LAYOUT_PARAM = 'cnl-editor-layout';
+export const LAYOUT_PARAM = 'easel-editor-layout';
 
 // What the homepage shows, page or posts, before it is saved. Read by the
 // preview's PHP.
-export const SHOW_ON_FRONT_PARAM = 'cnl-editor-show-on-front';
+export const SHOW_ON_FRONT_PARAM = 'easel-editor-show-on-front';
 
 // Which page the homepage shows, before it is saved. Read by the preview's PHP.
-export const PAGE_ON_FRONT_PARAM = 'cnl-editor-page-on-front';
+export const PAGE_ON_FRONT_PARAM = 'easel-editor-page-on-front';
 
 // How many posts a listing shows at once, before it is saved. Read by the
 // preview's PHP.
-export const POSTS_PER_PAGE_PARAM = 'cnl-editor-posts-per-page';
+export const POSTS_PER_PAGE_PARAM = 'easel-editor-posts-per-page';
 
 // Query args that say how a page is being looked at, not which page it is.
 const VIEWING_PARAMS = [
 	PREVIEW_PARAM,
 	CHANGES_PARAM,
-	'cnl-editor-preview-refresh',
+	'easel-editor-preview-refresh',
 	'preview',
 ];
 
@@ -96,7 +96,7 @@ export function getLiveUrl( url ) {
 
 	parsed.searchParams.delete( PREVIEW_PARAM );
 	parsed.searchParams.delete( CHANGES_PARAM );
-	parsed.searchParams.delete( 'cnl-editor-preview-refresh' );
+	parsed.searchParams.delete( 'easel-editor-preview-refresh' );
 	parsed.searchParams.delete( TEMPLATE_PARAM );
 	parsed.searchParams.delete( LAYOUT_PARAM );
 	parsed.searchParams.delete( SHOW_ON_FRONT_PARAM );

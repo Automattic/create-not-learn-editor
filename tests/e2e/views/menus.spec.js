@@ -53,7 +53,7 @@ test.describe( 'Menus views', () => {
 		).toBeVisible( { timeout: 15000 } );
 
 		await expect(
-			canvas.locator( '.cnl-editor-homepage-document__meta' )
+			canvas.locator( '.easel-editor-homepage-document__meta' )
 		).toHaveText( /^Shown in \d+ locations?$/, { timeout: 15000 } );
 		await expect(
 			canvas.getByRole( 'radio', { name: 'Preview', exact: true } )
@@ -111,7 +111,7 @@ test.describe( 'Menus views', () => {
 		const canvas = page.locator( '.routes-navigation-canvas' );
 
 		await expect(
-			canvas.locator( '.cnl-editor-homepage-document__meta' )
+			canvas.locator( '.easel-editor-homepage-document__meta' )
 		).toHaveText( 'Not shown on your site', { timeout: 15000 } );
 		await expect(
 			canvas.getByText(

@@ -19,22 +19,22 @@ export function getStatusBadge( status ) {
 		case 'auto-draft':
 			return {
 				intent: 'draft',
-				label: __( 'Draft', 'create-not-learn-editor' ),
+				label: __( 'Draft', 'easel' ),
 			};
 		case 'pending':
 			return {
 				intent: 'draft',
-				label: __( 'Pending review', 'create-not-learn-editor' ),
+				label: __( 'Pending review', 'easel' ),
 			};
 		case 'future':
 			return {
 				intent: 'informational',
-				label: __( 'Scheduled', 'create-not-learn-editor' ),
+				label: __( 'Scheduled', 'easel' ),
 			};
 		case 'private':
 			return {
 				intent: 'informational',
-				label: __( 'Private', 'create-not-learn-editor' ),
+				label: __( 'Private', 'easel' ),
 			};
 		default:
 			return null;

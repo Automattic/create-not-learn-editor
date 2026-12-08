@@ -8,7 +8,7 @@
  * event through to the canvas but those on its own controls.
  */
 
-// The bars are the design system's overlays (`cnl-overlay-surface`): white,
+// The bars are the design system's overlays (`easel-overlay-surface`): white,
 // edged and lifted, as its popovers and menus are and as the block toolbar
 // is, with core's buttons, as the rest of the editor has. Edit design's bar
 // is the same surface.
@@ -22,7 +22,7 @@ $stroke-active: var(--wpds-color-stroke-interactive-neutral-active);
 $stroke-brand: var(--wpds-color-stroke-interactive-brand);
 $focus-ring: var(--wpds-border-width-focus) solid var(--wpds-color-stroke-focus);
 $edge: var(--wpds-border-width-xs) solid $stroke;
-$lift: $cnl-popover-elevation;
+$lift: $easel-popover-elevation;
 $error-ink: var(--wpds-color-foreground-interactive-error);
 $error-stroke: var(--wpds-color-stroke-interactive-error);
 $error-wash: var(--wpds-color-background-interactive-error-weak-active);
@@ -47,11 +47,11 @@ $easing-subtle: var(--wpds-motion-easing-subtle);
 $easing-expressive: var(--wpds-motion-easing-expressive);
 $easing-balanced: var(--wpds-motion-easing-balanced);
 
-.cnl-section-modes-host {
+.easel-section-modes-host {
 	display: contents;
 }
 
-.cnl-section-modes {
+.easel-section-modes {
 	position: absolute;
 	z-index: 1;
 	inset: 0;
@@ -60,7 +60,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	font-size: var(--wpds-typography-font-size-md);
 }
 
-.cnl-section-modes__clip {
+.easel-section-modes__clip {
 	position: absolute;
 	overflow: hidden;
 }
@@ -69,7 +69,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * What a section pointed at shows, remade for each one. Lays out as nothing,
  * so its parts are placed on the clip as before.
  */
-.cnl-section-modes__hover {
+.easel-section-modes__hover {
 	display: contents;
 }
 
@@ -78,14 +78,14 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * little as they come. Only on arrival, never as a section moves, so they
  * stay with the page as it scrolls.
  */
-@keyframes cnl-section-modes-fade {
+@keyframes easel-section-modes-fade {
 
 	from {
 		opacity: 0;
 	}
 }
 
-@keyframes cnl-section-modes-rise {
+@keyframes easel-section-modes-rise {
 
 	from {
 		opacity: 0;
@@ -93,42 +93,42 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__tint,
-.cnl-section-modes__outline,
-.cnl-section-modes__tab,
-.cnl-section-modes__add-section,
-.cnl-section-modes__design,
-.cnl-section-modes__mode-bar {
-	animation: cnl-section-modes-rise $duration-md $easing-expressive both;
+.easel-section-modes__tint,
+.easel-section-modes__outline,
+.easel-section-modes__tab,
+.easel-section-modes__add-section,
+.easel-section-modes__design,
+.easel-section-modes__mode-bar {
+	animation: easel-section-modes-rise $duration-md $easing-expressive both;
 }
 
 // The bar follows the tint a moment later, so it reads as arriving on it.
-.cnl-section-modes__bar {
-	animation: cnl-section-modes-rise $duration-md $easing-expressive $duration-xs both;
+.easel-section-modes__bar {
+	animation: easel-section-modes-rise $duration-md $easing-expressive $duration-xs both;
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.cnl-section-modes *,
-	.cnl-section-modes *::before {
+	.easel-section-modes *,
+	.easel-section-modes *::before {
 		animation: none !important;
 	}
 }
 
-.cnl-section-modes button {
+.easel-section-modes button {
 	pointer-events: auto;
 }
 
-.cnl-section-modes .components-button {
+.easel-section-modes .components-button {
 	border-radius: $button-radius;
 }
 
-.cnl-section-modes svg {
+.easel-section-modes svg {
 	fill: currentcolor;
 }
 
 /* The section pointed at: tinted, with its outline drawn inside its edges. */
-.cnl-section-modes__tint {
+.easel-section-modes__tint {
 	position: absolute;
 	box-sizing: border-box;
 	background: rgba(17, 17, 17, 0.4);
@@ -142,7 +142,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 }
 
 /* The section in a mode: outlined, untinted. */
-.cnl-section-modes__outline {
+.easel-section-modes__outline {
 	position: absolute;
 	box-sizing: border-box;
 	box-shadow: inset 0 0 0 2px $theme;
@@ -153,12 +153,12 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * grey rather than the admin colour, and dashed, as it isn't the page's to
  * move or restyle. Lays out as nothing, as the hover does.
  */
-.cnl-section-modes__layout-scope {
+.easel-section-modes__layout-scope {
 	display: contents;
 	--wp-admin-theme-color: #{$ink-weak};
 
-	.cnl-section-modes__tint,
-	.cnl-section-modes__outline {
+	.easel-section-modes__tint,
+	.easel-section-modes__outline {
 		box-shadow: none;
 		outline: 2px dashed $theme;
 		outline-offset: -2px;
@@ -169,7 +169,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * Its name, in a tab above its top edge, inside it at the canvas's top, or
  * under its bottom edge at the page's top.
  */
-.cnl-section-modes__tab {
+.easel-section-modes__tab {
 	position: absolute;
 	display: inline-flex;
 	align-items: center;
@@ -194,13 +194,13 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__tab-title {
+.easel-section-modes__tab-title {
 	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
-.cnl-section-modes__tab-note {
+.easel-section-modes__tab-note {
 	font-weight: var(--wpds-typography-font-weight-default);
 	opacity: 0.85;
 }
@@ -209,19 +209,19 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * The bar over a section pointed at: Add at the start, the three modes in
  * the middle, the section's own moves at the end.
  */
-.cnl-section-modes__bar {
+.easel-section-modes__bar {
 	position: absolute;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	align-items: center;
 	gap: var(--wpds-dimension-gap-md);
 
-	> .cnl-section-modes__bar-start {
+	> .easel-section-modes__bar-start {
 		justify-self: start;
 	}
 
 	// In the last column, even with no modes before it, as on a run of text.
-	> .cnl-section-modes__bar-end {
+	> .easel-section-modes__bar-end {
 		grid-column: -2;
 		justify-self: end;
 	}
@@ -231,20 +231,69 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 		grid-template-columns: minmax(0, 1fr) auto;
 		row-gap: var(--wpds-dimension-gap-sm);
 
-		> .cnl-section-modes__group {
+		> .easel-section-modes__group {
 			grid-column: 1 / -1;
 			grid-row: 2;
 			justify-self: center;
 		}
 
-		> .cnl-section-modes__bar-end {
+		> .easel-section-modes__bar-end {
 			grid-column: 2;
 			grid-row: 1;
 		}
 	}
 }
 
-.cnl-section-modes__group {
+// In Compose, one toolbar at the section's top left, as core's block toolbar
+// sits in Edit: its name, then its moves.
+.easel-section-modes__bar.is-composing {
+	display: flex;
+	justify-content: flex-start;
+
+	> .easel-section-modes__group {
+		min-width: 0;
+	}
+}
+
+// The section's name, as core's toolbar shows a block's: its icon, then its
+// name, cut short rather than pushing the moves off the section.
+.easel-section-modes__bar-name {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wpds-dimension-gap-xs);
+	min-width: 0;
+	max-width: 240px;
+	padding-inline: var(--wpds-dimension-padding-sm);
+	font-weight: 500;
+	white-space: nowrap;
+
+	svg {
+		flex: none;
+	}
+
+	// Set apart from the tools after it, as Delete is from the moves.
+	&:not(:last-child) {
+		position: relative;
+		margin-inline-end: calc(var(--wpds-dimension-gap-xs) + 1px);
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: var(--wpds-dimension-padding-sm);
+			bottom: var(--wpds-dimension-padding-sm);
+			inset-inline-end: calc(var(--wpds-dimension-gap-xs) * -1 - 1px);
+			width: var(--wpds-border-width-xs);
+			background: $stroke;
+		}
+	}
+}
+
+.easel-section-modes__bar-name-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.easel-section-modes__group {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-xs);
@@ -252,10 +301,10 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	padding: $bar-padding;
 	pointer-events: auto;
 
-	@include cnl-overlay-surface;
+	@include easel-overlay-surface;
 }
 
-.cnl-section-modes .cnl-section-modes__bar-button {
+.easel-section-modes .easel-section-modes__bar-button {
 	white-space: nowrap;
 
 	// Delete, set apart from the moves before it.
@@ -280,12 +329,12 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__add-menu .components-popover__content {
+.easel-section-modes__add-menu .components-popover__content {
 	min-width: 180px;
 }
 
 /* "Add section", on a section's top and bottom edges. */
-.cnl-section-modes .cnl-section-modes__add-section {
+.easel-section-modes .easel-section-modes__add-section {
 	position: absolute;
 	transform: translate(-50%, -50%);
 	white-space: nowrap;
@@ -296,7 +345,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * The bar on a section in Edit content and Freeform: the size of the bar
  * over a section pointed at, inside a big section or outside a small one.
  */
-.cnl-section-modes__mode-bar {
+.easel-section-modes__mode-bar {
 	position: absolute;
 	display: flex;
 	align-items: center;
@@ -308,7 +357,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	white-space: nowrap;
 	pointer-events: auto;
 
-	@include cnl-overlay-surface;
+	@include easel-overlay-surface;
 }
 
 /*
@@ -316,7 +365,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * design choices, or of the one drilled into, with its options, and the
  * tray of layouts under it when Layout is.
  */
-.cnl-section-modes__design {
+.easel-section-modes__design {
 	position: absolute;
 	display: flex;
 	flex-direction: column;
@@ -328,10 +377,10 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	color: $ink;
 	pointer-events: auto;
 
-	@include cnl-overlay-surface;
+	@include easel-overlay-surface;
 }
 
-.cnl-section-modes__design-row {
+.easel-section-modes__design-row {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -340,20 +389,20 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	gap: var(--wpds-dimension-gap-xs);
 
 	// An open header's Done editing, at the far end.
-	> .cnl-section-modes__design-end {
+	> .easel-section-modes__design-end {
 		display: flex;
 		margin-inline-start: auto;
 		padding-inline-start: var(--wpds-dimension-gap-sm);
 	}
 
 	// A choice's options, set apart from the way back.
-	> .cnl-section-modes__swatches {
+	> .easel-section-modes__swatches {
 		gap: var(--wpds-dimension-gap-xs);
 		margin-inline-start: var(--wpds-dimension-gap-sm);
 	}
 }
 
-.cnl-section-modes__design-tray {
+.easel-section-modes__design-tray {
 	display: flex;
 	justify-content: center;
 	margin-top: $bar-padding;
@@ -361,7 +410,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	border-top: $edge;
 }
 
-.cnl-section-modes__swatches {
+.easel-section-modes__swatches {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
@@ -369,9 +418,9 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 }
 
 // Layouts as a grid, every one at once.
-.cnl-section-modes__options {
+.easel-section-modes__options {
 	display: grid;
-	grid-template-columns: repeat(var(--cnl-layout-columns, 3), 176px);
+	grid-template-columns: repeat(var(--easel-layout-columns, 3), 176px);
 	gap: 8px;
 }
 
@@ -379,12 +428,12 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * Holding Shift fades the whole popover, so the section a layout is shown in
  * can be seen under it, and leaves the layouts be until it is let go.
  */
-.cnl-section-tool-popover .components-popover__content {
+.easel-section-tool-popover .components-popover__content {
 	transition: opacity var(--wpds-motion-duration-sm) var(--wpds-motion-easing-subtle);
 }
 
 // Looked through, not used: the pointer passes through to the canvas.
-.cnl-section-tool-popover:has([data-peeking]) .components-popover__content {
+.easel-section-tool-popover:has([data-peeking]) .components-popover__content {
 	opacity: 0.1;
 	pointer-events: none;
 	transition-duration: 600ms;
@@ -393,7 +442,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 }
 
 // A one-line tip, so less padding than a notice's own.
-.cnl-section-modes__layouts-hint {
+.easel-section-modes__layouts-hint {
 	margin-top: var(--wpds-dimension-gap-sm);
 	padding-block: var(--wpds-dimension-padding-xs);
 }
@@ -402,7 +451,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * A layout, as the layout cards in Header and Footer are: edged, ringed in
  * the brand colour when in use.
  */
-.cnl-section-modes__option {
+.easel-section-modes__option {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -444,7 +493,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 }
 
 // The layout the section had when the layouts opened, the way back to it.
-.cnl-section-modes__option-tag {
+.easel-section-modes__option-tag {
 	position: absolute;
 	inset-block-start: var(--wpds-dimension-padding-sm);
 	inset-inline-start: var(--wpds-dimension-padding-sm);
@@ -459,7 +508,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 
 // The card, not the preview's frame inside it, takes the pointer, so moving
 // off the card is always seen.
-.cnl-section-modes__preview {
+.easel-section-modes__preview {
 	position: relative;
 	pointer-events: none;
 	display: block;
@@ -474,7 +523,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * Colours as Design's colour palettes show them: overlapping circles in a
  * pill, ringed when in use, named in a tooltip.
  */
-.cnl-section-modes .components-button.cnl-section-modes__swatch {
+.easel-section-modes .components-button.easel-section-modes__swatch {
 	justify-content: center;
 	height: auto;
 	min-height: 32px;
@@ -509,7 +558,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__swatch-colors {
+.easel-section-modes__swatch-colors {
 	display: flex;
 
 	.component-color-indicator {
@@ -527,14 +576,14 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__swatch-default {
+.easel-section-modes__swatch-default {
 	padding: 0 8px;
 }
 
 // The default: its colours, and its name in their place while pointed at
 // or focused, both in one spot, so the pill keeps its size. Its name alone
 // when the page has no colours to show.
-.cnl-section-modes .components-button.cnl-section-modes__swatch.is-default {
+.easel-section-modes .components-button.easel-section-modes__swatch.is-default {
 	display: inline-grid;
 
 	> * {
@@ -542,18 +591,18 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 		justify-self: center;
 	}
 
-	.cnl-section-modes__swatch-colors + .cnl-section-modes__swatch-default {
+	.easel-section-modes__swatch-colors + .easel-section-modes__swatch-default {
 		visibility: hidden;
 	}
 
 	&:hover,
 	&:focus-visible {
 
-		.cnl-section-modes__swatch-colors {
+		.easel-section-modes__swatch-colors {
 			visibility: hidden;
 		}
 
-		.cnl-section-modes__swatch-default {
+		.easel-section-modes__swatch-default {
 			visibility: visible;
 		}
 	}
@@ -562,7 +611,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 // Custom: a colour wheel, for any colour, until the section has its own.
 // Shaded while its tray is open, rather than ringed, so it isn't mistaken
 // for the colour in use.
-.cnl-section-modes__swatch-wheel {
+.easel-section-modes__swatch-wheel {
 	width: 24px;
 	height: 24px;
 	border-radius: 50%;
@@ -571,19 +620,19 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 }
 
 // Its name beside it, until there are colours to show in its place.
-.cnl-section-modes__swatch-custom-label {
+.easel-section-modes__swatch-custom-label {
 	align-self: center;
 	padding: 0 8px 0 6px;
 }
 
-.cnl-section-modes .components-button.cnl-section-modes__custom[aria-expanded="true"] {
+.easel-section-modes .components-button.easel-section-modes__custom[aria-expanded="true"] {
 	border-color: $stroke-active;
 	background: var(--wpds-color-background-interactive-neutral-weak-active);
 }
 
 // One of the custom colours: its colour and name, and a caution mark when
 // it doesn't read against the others.
-.cnl-section-modes .components-button.cnl-section-modes__well {
+.easel-section-modes .components-button.easel-section-modes__well {
 	gap: var(--wpds-dimension-gap-xs);
 	padding-inline: 3px 14px;
 
@@ -598,7 +647,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__well-alert {
+.easel-section-modes__well-alert {
 	color: var(--wpds-color-foreground-content-caution);
 	fill: currentcolor;
 }
@@ -608,7 +657,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * options, drawn as they are in the bar, or Layers. The panel borrows the
  * layer's class for the options' styles, without its place over the canvas.
  */
-.cnl-section-modes.cnl-section-tool-panel {
+.easel-section-modes.easel-section-tool-panel {
 	position: static;
 	z-index: auto;
 	inset: auto;
@@ -629,12 +678,12 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * colours and name, ticked when in use, as a menu's choices are. The
  * circles are core's, sized and overlapped as its block Color panel has them.
  */
-.cnl-section-modes__color-list {
+.easel-section-modes__color-list {
 	display: flex;
 	flex-direction: column;
 }
 
-.cnl-section-modes .components-button.cnl-section-modes__color-row {
+.easel-section-modes .components-button.easel-section-modes__color-row {
 	width: 100%;
 	min-height: 36px;
 	padding-inline: var(--wpds-dimension-padding-sm);
@@ -674,11 +723,11 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 }
 
 // The menu and Custom colours' screen, one at a time, as Global Styles'.
-.cnl-section-modes__color-navigator {
+.easel-section-modes__color-navigator {
 	min-width: 220px;
 }
 
-.cnl-section-modes__color-header {
+.easel-section-modes__color-header {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-sm);
@@ -689,7 +738,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__color-title {
+.easel-section-modes__color-title {
 	margin: 0;
 	color: $ink;
 	font-size: var(--wpds-typography-font-size-md);
@@ -700,20 +749,20 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * The custom colours as core's block Color panel lists colours: bordered
  * rows of the colour and its use, each opening the palette beside them.
  */
-.cnl-section-modes__custom-rows {
+.easel-section-modes__custom-rows {
 	border: $edge;
 	border-radius: var(--wpds-border-radius-sm);
 
-	.cnl-color-well {
+	.easel-color-well {
 		display: block;
 	}
 
-	.cnl-color-well + .cnl-color-well {
+	.easel-color-well + .easel-color-well {
 		border-top: $edge;
 	}
 }
 
-.cnl-section-modes .components-button.cnl-section-modes__custom-row {
+.easel-section-modes .components-button.easel-section-modes__custom-row {
 	gap: var(--wpds-dimension-gap-sm);
 	width: 100%;
 	height: auto;
@@ -723,7 +772,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	color: $ink;
 	font-weight: 400;
 
-	.cnl-color-well__label {
+	.easel-color-well__label {
 		flex: 1;
 		text-align: start;
 	}
@@ -745,7 +794,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__color-stack {
+.easel-section-modes__color-stack {
 	display: flex;
 	flex-shrink: 0;
 
@@ -754,7 +803,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__color-wheel {
+.easel-section-modes__color-wheel {
 	width: 20px;
 	height: 20px;
 	flex-shrink: 0;
@@ -764,7 +813,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
 }
 
-.cnl-section-modes__color-divider {
+.easel-section-modes__color-divider {
 	margin: var(--wpds-dimension-gap-xs) calc(-1 * var(--wpds-dimension-padding-sm));
 	border: 0;
 	border-top: $edge;
@@ -775,29 +824,29 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * way to every post, across the menu's width.
  */
 
-.cnl-section-modes__posts-popover .components-popover__content {
+.easel-section-modes__posts-popover .components-popover__content {
 	width: 280px;
 }
 
-.cnl-section-modes__posts-menu {
+.easel-section-modes__posts-menu {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-lg);
 	padding: var(--wpds-dimension-padding-lg);
 }
 
-.cnl-section-modes__posts-manage-all {
+.easel-section-modes__posts-manage-all {
 	justify-content: center;
 }
 
-.cnl-section-modes__posts-notice-actions {
+.easel-section-modes__posts-notice-actions {
 	display: flex;
 	gap: 12px;
 	justify-content: flex-end;
 }
 
 // A width: its icon and name in the same pill.
-.cnl-section-modes .components-button.cnl-section-modes__width {
+.easel-section-modes .components-button.easel-section-modes__width {
 	gap: var(--wpds-dimension-gap-xs);
 	padding-inline: 8px 14px;
 }
@@ -806,7 +855,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * An empty page's placeholder: the design system's empty state, across the
  * canvas in a dotted box.
  */
-.cnl-section-modes__empty {
+.easel-section-modes__empty {
 	position: absolute;
 	display: flex;
 	align-items: center;
@@ -818,7 +867,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	background: var(--wpds-color-background-surface-neutral);
 	color: var(--wpds-color-foreground-content-neutral);
 	pointer-events: auto;
-	animation: cnl-section-modes-fade $duration-sm $easing-subtle both;
+	animation: easel-section-modes-fade $duration-sm $easing-subtle both;
 }
 
 /*
@@ -827,15 +876,15 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
  * in a dashed box inside it. Nothing lifts it off the page: it is a place in
  * the page, not a panel over it.
  */
-.cnl-section-modes__inline-add-slot {
+.easel-section-modes__inline-add-slot {
 	position: absolute;
 	box-sizing: border-box;
 	border-block: var(--wpds-border-width-xs) solid $stroke-weak;
 	background: var(--wpds-color-background-surface-neutral-weak);
-	animation: cnl-section-modes-fade $duration-md $easing-subtle both;
+	animation: easel-section-modes-fade $duration-md $easing-subtle both;
 }
 
-.cnl-section-modes__inline-add {
+.easel-section-modes__inline-add {
 	position: absolute;
 	box-sizing: border-box;
 	padding: var(--wpds-dimension-padding-lg);
@@ -844,25 +893,25 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	background: $surface;
 	color: $ink;
 	pointer-events: auto;
-	animation: cnl-section-modes-rise $duration-md $easing-expressive both;
+	animation: easel-section-modes-rise $duration-md $easing-expressive both;
 }
 
 /*
  * A section dragged in Compose: its ghost under the pointer, held where it
  * was grabbed, and the line where it would drop.
  */
-.cnl-section-modes__ghost {
+.easel-section-modes__ghost {
 	position: absolute;
 	z-index: 1;
 	max-height: 240px;
 	overflow: hidden;
 	border-radius: var(--wpds-border-radius-md);
 	opacity: 0.85;
-	box-shadow: $cnl-drag-shadow;
+	box-shadow: $easel-drag-shadow;
 	pointer-events: none;
 }
 
-.cnl-section-modes__dragged {
+.easel-section-modes__dragged {
 	position: absolute;
 	box-sizing: border-box;
 	background: rgba(255, 255, 255, 0.6);
@@ -870,7 +919,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	outline-offset: calc(var(--wpds-border-width-sm) * -1);
 }
 
-.cnl-section-modes__drop-line {
+.easel-section-modes__drop-line {
 	position: absolute;
 	height: 4px;
 	margin-top: -2px;
@@ -880,13 +929,13 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 }
 
 /* A new item, highlighted a moment. */
-.cnl-section-modes__fresh {
+.easel-section-modes__fresh {
 	position: absolute;
 	border-radius: var(--wpds-border-radius-sm);
-	animation: cnl-section-modes-fresh 0.9s ease-out forwards;
+	animation: easel-section-modes-fresh 0.9s ease-out forwards;
 }
 
-@keyframes cnl-section-modes-fresh {
+@keyframes easel-section-modes-fresh {
 
 	from {
 		box-shadow: 0 0 0 4px color-mix(in srgb, #{$theme} 80%, transparent);
@@ -899,7 +948,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 
 @media (prefers-reduced-motion: reduce) {
 
-	.cnl-section-modes__fresh {
+	.easel-section-modes__fresh {
 		animation: none;
 		box-shadow: 0 0 0 4px color-mix(in srgb, #{$theme} 50%, transparent);
 	}
@@ -912,7 +961,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 
 // A row of cards: outlined while pointed at, once its section is picked, as
 // a click opens it, and solid while open.
-.cnl-section-modes__row-outline {
+.easel-section-modes__row-outline {
 	position: absolute;
 	box-sizing: border-box;
 	border: 1px dashed color-mix(in srgb, #{$theme} 80%, transparent);
@@ -924,7 +973,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__row-tag {
+.easel-section-modes__row-tag {
 	position: absolute;
 	bottom: 100%;
 	left: -1px;
@@ -937,12 +986,12 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	white-space: nowrap;
 }
 
-.cnl-section-modes__row-outline:not(.is-open) .cnl-section-modes__row-tag {
+.easel-section-modes__row-outline:not(.is-open) .easel-section-modes__row-tag {
 	background: color-mix(in srgb, #{$theme} 80%, transparent);
 }
 
 // The item pointed at, outlined.
-.cnl-section-modes__row-item {
+.easel-section-modes__row-item {
 	position: absolute;
 	box-sizing: border-box;
 	border: 1px dashed color-mix(in srgb, #{$theme} 70%, transparent);
@@ -952,7 +1001,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 
 // A slim strip on the right of the last card, where one more would go,
 // with a + in its middle, as "Add section" sits on a section's edge.
-.cnl-section-modes .cnl-section-modes__row-add {
+.easel-section-modes .easel-section-modes__row-add {
 	position: absolute;
 	box-sizing: border-box;
 	min-width: 0;
@@ -964,7 +1013,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	border-radius: 999px;
 	background: color-mix(in srgb, #{$theme} 10%, $surface);
 	color: #fff;
-	animation: cnl-section-modes-rise $duration-md $easing-expressive both;
+	animation: easel-section-modes-rise $duration-md $easing-expressive both;
 
 	svg {
 		flex: none;
@@ -985,7 +1034,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 }
 
 // A placeholder card in the gap beside the cards in the last line.
-.cnl-section-modes .cnl-section-modes__row-cell {
+.easel-section-modes .easel-section-modes__row-cell {
 	position: absolute;
 	display: flex;
 	align-items: center;
@@ -998,7 +1047,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	color: $theme;
 	font: inherit;
 	cursor: pointer;
-	animation: cnl-section-modes-rise $duration-md $easing-expressive both;
+	animation: easel-section-modes-rise $duration-md $easing-expressive both;
 
 	&:hover,
 	&:focus-visible {
@@ -1012,7 +1061,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	}
 }
 
-.cnl-section-modes__row-cell-label {
+.easel-section-modes__row-cell-label {
 	padding: 6px 12px;
 	border-radius: var(--wpds-border-radius-sm);
 	background: $theme;
@@ -1025,7 +1074,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 }
 
 // The remove button on the item pointed at's corner.
-.cnl-section-modes .cnl-section-modes__row-remove {
+.easel-section-modes .easel-section-modes__row-remove {
 	position: absolute;
 	width: 24px;
 	min-width: 24px;
@@ -1044,7 +1093,7 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 }
 
 // Under a row's end: how many items sit side by side.
-.cnl-section-modes__per-row {
+.easel-section-modes__per-row {
 	position: absolute;
 	display: flex;
 	align-items: center;
@@ -1053,19 +1102,19 @@ $easing-balanced: var(--wpds-motion-easing-balanced);
 	transform: translateX(-100%);
 	color: $ink;
 
-	@include cnl-overlay-surface;
+	@include easel-overlay-surface;
 	font-size: var(--wpds-typography-font-size-sm);
 	white-space: nowrap;
 	pointer-events: auto;
-	animation: cnl-section-modes-rise $duration-md $easing-expressive both;
+	animation: easel-section-modes-rise $duration-md $easing-expressive both;
 }
 
-.cnl-section-modes__per-row-label {
+.easel-section-modes__per-row-label {
 	margin-inline-end: 6px;
 	color: $ink-weak;
 }
 
-.cnl-section-modes .cnl-section-modes__per-row-option {
+.easel-section-modes .easel-section-modes__per-row-option {
 	min-width: 28px;
 	justify-content: center;
 	border-radius: $button-radius;

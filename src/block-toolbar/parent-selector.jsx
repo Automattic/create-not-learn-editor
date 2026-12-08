@@ -163,11 +163,11 @@ function LineageItem( { clientId, depth } ) {
 			suffix={ label !== type ? type : undefined }
 		>
 			<Menu.ItemLabel>
-				<span className="cnl-block-lineage__label">
+				<span className="easel-block-lineage__label">
 					{ depth ? (
 						<span
-							className="cnl-block-lineage__rule"
-							style={ { '--cnl-lineage-depth': depth } }
+							className="easel-block-lineage__rule"
+							style={ { '--easel-lineage-depth': depth } }
 							aria-hidden="true"
 						/>
 					) : (
@@ -203,14 +203,11 @@ export function ParentSelector( { clientId } ) {
 			{ ancestorIds.length > 1 && (
 				<ToolbarMenu
 					buttonProps={ {
-						className: 'cnl-block-parent__lineage',
+						className: 'easel-block-parent__lineage',
 						icon: moreHorizontal,
-						label: __(
-							'Select a block further up',
-							'create-not-learn-editor'
-						),
+						label: __( 'Select a block further up', 'easel' ),
 					} }
-					popupClassName="cnl-block-lineage"
+					popupClassName="easel-block-lineage"
 					side="top"
 				>
 					{ ancestorIds.map( ( id, depth ) => (
@@ -223,11 +220,11 @@ export function ParentSelector( { clientId } ) {
 				</ToolbarMenu>
 			) }
 			<ToolbarButton
-				className="cnl-block-parent__button cnl-block-toolbar__keep"
+				className="easel-block-parent__button easel-block-toolbar__keep"
 				icon={ selectParent }
 				label={ sprintf(
 					/* translators: %s: the parent block's name, like Group. */
-					__( 'Select parent block: %s', 'create-not-learn-editor' ),
+					__( 'Select parent block: %s', 'easel' ),
 					label
 				) }
 				onClick={ () => selectBlock( parentId ) }

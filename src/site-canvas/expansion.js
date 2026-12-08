@@ -15,8 +15,8 @@ import { useEffect } from '../wordpress-packages';
 import { endEditSession, startEditSession } from '../edit-session';
 import { setCanvasExpanded, useIsCanvasExpanded } from './mode';
 
-const EXPANDED_CLASS = 'cnl-canvas-is-expanded';
-const TRANSITION_CLASS = 'cnl-canvas-is-transitioning';
+const EXPANDED_CLASS = 'easel-canvas-is-expanded';
+const TRANSITION_CLASS = 'easel-canvas-is-transitioning';
 
 /**
  * Change the page's shape as a view transition where the browser can, so

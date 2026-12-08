@@ -51,10 +51,10 @@ import {
 
 const EDITOR_STORE = 'core/editor';
 const LIST_PANEL = '.editor-list-view-sidebar__list-view-panel-content';
-const HOST_CLASS = 'cnl-canvas-overview-host';
+const HOST_CLASS = 'easel-canvas-overview-host';
 const PART_ICONS = { footer: footerIcon, header: headerIcon };
 // What a run of text is listed as: no block's name, with a paragraph's icon.
-const TEXT_SECTION_NAME = 'cnl/text';
+const TEXT_SECTION_NAME = 'easel/text';
 
 /**
  * Rows for the parts, layout items and sections, in page order, each `{
@@ -325,7 +325,7 @@ function LayerRow( {
 			className={ [
 				'block-editor-list-view-leaf',
 				! action && 'has-single-cell',
-				'cnl-canvas-overview__row',
+				'easel-canvas-overview__row',
 				isSelected && 'is-selected',
 				className,
 			]
@@ -347,7 +347,7 @@ function LayerRow( {
 						{ ...cellProps }
 						{ ...buttonProps }
 						aria-expanded={ isExpanded }
-						className="block-editor-list-view-block-select-button block-editor-list-view-block-contents cnl-canvas-overview__select"
+						className="block-editor-list-view-block-select-button block-editor-list-view-block-contents easel-canvas-overview__select"
 						onClick={ onPick }
 						type="button"
 					>
@@ -391,7 +391,7 @@ function BlockRow( { row, ...rest } ) {
 	return (
 		<LayerRow clientId={ row.clientId } level={ row.level } { ...rest }>
 			<BlockIcon icon={ information?.icon } showColors />
-			<span className="block-editor-list-view-block-select-button__label-wrapper cnl-canvas-overview__title">
+			<span className="block-editor-list-view-block-select-button__label-wrapper easel-canvas-overview__title">
 				<BlockTitle
 					clientId={ row.clientId }
 					context="list-view"
@@ -474,22 +474,19 @@ function SectionRows( {
 				setSize={ count }
 			>
 				<BlockIcon icon={ row.icon } />
-				<span className="block-editor-list-view-block-select-button__label-wrapper cnl-canvas-overview__title">
+				<span className="block-editor-list-view-block-select-button__label-wrapper easel-canvas-overview__title">
 					{ row.title }
 				</span>
 				{ row.isLayoutItem && (
 					<Tooltip.Root>
 						<Tooltip.Trigger
-							className="cnl-canvas-overview__lock"
+							className="easel-canvas-overview__lock"
 							render={ <span /> }
 						>
 							<BlockIcon icon={ lockSmallIcon } />
 						</Tooltip.Trigger>
 						<Tooltip.Popup>
-							{ __(
-								'Part of the layout',
-								'create-not-learn-editor'
-							) }
+							{ __( 'Part of the layout', 'easel' ) }
 						</Tooltip.Popup>
 					</Tooltip.Root>
 				) }
@@ -550,9 +547,9 @@ function OverviewGroup( {
 	};
 
 	return (
-		<section className="cnl-canvas-overview__group">
+		<section className="easel-canvas-overview__group">
 			<Text
-				className="cnl-canvas-overview__heading"
+				className="easel-canvas-overview__heading"
 				id={ headingId }
 				render={ <h2 /> }
 				variant="heading-sm"
@@ -562,7 +559,7 @@ function OverviewGroup( {
 			{ rows.length > 0 && (
 				<TreeGrid
 					aria-labelledby={ headingId }
-					className="block-editor-list-view-tree cnl-canvas-overview__tree"
+					className="block-editor-list-view-tree easel-canvas-overview__tree"
 					onCollapseRow={ ( row ) => toggleRow( row, false ) }
 					onExpandRow={ ( row ) => toggleRow( row, true ) }
 				>
@@ -746,8 +743,8 @@ function OverviewList( {
 	useEffect( () => {
 		const target =
 			ref.current?.querySelector(
-				'.is-selected .cnl-canvas-overview__select'
-			) || ref.current?.querySelector( '.cnl-canvas-overview__select' );
+				'.is-selected .easel-canvas-overview__select'
+			) || ref.current?.querySelector( '.easel-canvas-overview__select' );
 
 		target?.focus();
 		// Only as the list opens.
@@ -766,36 +763,36 @@ function OverviewList( {
 	};
 
 	return (
-		<div className="cnl-canvas-overview" ref={ ref }>
+		<div className="easel-canvas-overview" ref={ ref }>
 			<VisuallyHidden id={ layoutNoteId }>
-				{ __( 'Part of the layout', 'create-not-learn-editor' ) }
+				{ __( 'Part of the layout', 'easel' ) }
 			</VisuallyHidden>
 			{ header.length > 0 && (
 				<OverviewGroup
 					{ ...groupProps }
-					label={ __( 'Header', 'create-not-learn-editor' ) }
+					label={ __( 'Header', 'easel' ) }
 					rows={ header }
 				/>
 			) }
 			<OverviewGroup
 				{ ...groupProps }
-				label={ __( 'Content', 'create-not-learn-editor' ) }
+				label={ __( 'Content', 'easel' ) }
 				rows={ content }
 			>
 				<Button
-					className="cnl-canvas-overview__add"
+					className="easel-canvas-overview__add"
 					icon={ plusIcon }
 					onClick={ onAddSection }
 					size="compact"
 					variant="tertiary"
 				>
-					{ __( 'Add section', 'create-not-learn-editor' ) }
+					{ __( 'Add section', 'easel' ) }
 				</Button>
 			</OverviewGroup>
 			{ footer.length > 0 && (
 				<OverviewGroup
 					{ ...groupProps }
-					label={ __( 'Footer', 'create-not-learn-editor' ) }
+					label={ __( 'Footer', 'easel' ) }
 					rows={ footer }
 				/>
 			) }

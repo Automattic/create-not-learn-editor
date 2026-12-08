@@ -15,7 +15,7 @@ export const route = {
 			throw notFound();
 		}
 	},
-	title: () => __( 'Edit template part', 'create-not-learn-editor' ),
+	title: () => __( 'Edit template part', 'easel' ),
 	async canvas( { search } ) {
 		return {
 			postId: search.postId,

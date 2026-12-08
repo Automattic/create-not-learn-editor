@@ -2,10 +2,10 @@
 /**
  * Tests for the explicit "set up site defaults" action.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
-class CNL_Editor_Setup_Defaults_Test extends WP_UnitTestCase {
+class Easel_Editor_Setup_Defaults_Test extends WP_UnitTestCase {
 	private function count_posts( $type ) {
 		return count(
 			get_posts(
@@ -20,21 +20,21 @@ class CNL_Editor_Setup_Defaults_Test extends WP_UnitTestCase {
 	}
 
 	public function test_sets_a_static_home_page_and_a_menu() {
-		$result = cnl_editor_setup_site_defaults();
+		$result = easel_editor_setup_site_defaults();
 
 		$this->assertTrue( $result['success'] );
 		$this->assertSame( 'page', get_option( 'show_on_front' ) );
 		$this->assertSame( $result['homePageId'], (int) get_option( 'page_on_front' ) );
 		$this->assertSame( 'publish', get_post_status( $result['homePageId'] ) );
-		$this->assertTrue( cnl_editor_has_navigation_menu() );
+		$this->assertTrue( easel_editor_has_navigation_menu() );
 	}
 
 	public function test_is_idempotent() {
-		$first = cnl_editor_setup_site_defaults();
+		$first = easel_editor_setup_site_defaults();
 		$pages = $this->count_posts( 'page' );
 		$menus = $this->count_posts( 'wp_navigation' );
 
-		$second = cnl_editor_setup_site_defaults();
+		$second = easel_editor_setup_site_defaults();
 
 		$this->assertSame( $first['homePageId'], $second['homePageId'] );
 		$this->assertFalse( $second['navigationCreated'] );
@@ -51,7 +51,7 @@ class CNL_Editor_Setup_Defaults_Test extends WP_UnitTestCase {
 			)
 		);
 
-		$this->assertSame( $home_id, cnl_editor_setup_site_defaults()['homePageId'] );
+		$this->assertSame( $home_id, easel_editor_setup_site_defaults()['homePageId'] );
 	}
 
 	/**
@@ -67,12 +67,12 @@ class CNL_Editor_Setup_Defaults_Test extends WP_UnitTestCase {
 			)
 		);
 
-		$result = cnl_editor_setup_site_defaults();
+		$result = easel_editor_setup_site_defaults();
 
 		$this->assertNotSame( $home_id, $result['homePageId'] );
 		$this->assertSame( $status, get_post_status( $home_id ) );
 		// And the page it made instead is the one it finds next time.
-		$this->assertSame( $result['homePageId'], cnl_editor_setup_site_defaults()['homePageId'] );
+		$this->assertSame( $result['homePageId'], easel_editor_setup_site_defaults()['homePageId'] );
 	}
 
 	public function data_unpublished_statuses() {
@@ -91,7 +91,7 @@ class CNL_Editor_Setup_Defaults_Test extends WP_UnitTestCase {
 			)
 		);
 
-		$navigation = cnl_editor_ensure_default_navigation_menu();
+		$navigation = easel_editor_ensure_default_navigation_menu();
 
 		$this->assertFalse( $navigation['created'] );
 		$this->assertSame( 1, $this->count_posts( 'wp_navigation' ) );

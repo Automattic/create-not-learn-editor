@@ -11,7 +11,7 @@ export const route = {
 			throw notFound();
 		}
 	},
-	title: () => __( 'Edit navigation menu', 'create-not-learn-editor' ),
+	title: () => __( 'Edit navigation menu', 'easel' ),
 	async canvas() {
 		return null;
 	},

@@ -400,7 +400,7 @@ test.describe( 'Menus interactions', () => {
 		await openMenu( page, menu );
 
 		const canvas = page.locator( '.routes-navigation-canvas' );
-		const meta = canvas.locator( '.cnl-editor-homepage-document__meta' );
+		const meta = canvas.locator( '.easel-editor-homepage-document__meta' );
 
 		await expect( meta ).toHaveText( 'Not shown on your site', {
 			timeout: 15000,

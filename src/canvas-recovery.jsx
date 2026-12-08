@@ -47,7 +47,7 @@ function copyError( error, componentStack ) {
 
 	window.navigator.clipboard?.writeText( text ).then( () =>
 		dispatch( noticesStore ).createSuccessNotice(
-			__( 'Error copied.', 'create-not-learn-editor' ),
+			__( 'Error copied.', 'easel' ),
 			{
 				type: 'snackbar',
 			}
@@ -95,19 +95,16 @@ class CanvasErrorBoundary extends Component {
 		}
 
 		return (
-			<div className="cnl-canvas-recovery" role="alert">
+			<div className="easel-canvas-recovery" role="alert">
 				<EmptyState.Root>
 					<EmptyState.Icon icon={ cautionIcon } />
 					<EmptyState.Title>
-						{ __(
-							'This view stopped working',
-							'create-not-learn-editor'
-						) }
+						{ __( 'This view stopped working', 'easel' ) }
 					</EmptyState.Title>
 					<EmptyState.Description>
 						{ __(
 							'Your unsaved changes are safe. Try again to load it afresh.',
-							'create-not-learn-editor'
+							'easel'
 						) }
 					</EmptyState.Description>
 					<EmptyState.Actions>
@@ -116,14 +113,14 @@ class CanvasErrorBoundary extends Component {
 							onClick={ this.retry }
 							variant="primary"
 						>
-							{ __( 'Try again', 'create-not-learn-editor' ) }
+							{ __( 'Try again', 'easel' ) }
 						</Button>
 						<Button
 							__next40pxDefaultSize
 							onClick={ () => copyError( error, componentStack ) }
 							variant="tertiary"
 						>
-							{ __( 'Copy error', 'create-not-learn-editor' ) }
+							{ __( 'Copy error', 'easel' ) }
 						</Button>
 					</EmptyState.Actions>
 				</EmptyState.Root>

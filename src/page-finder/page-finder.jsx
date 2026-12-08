@@ -67,9 +67,9 @@ const ROLE_POSTS = 'posts';
 function getRoleLabel( role ) {
 	switch ( role ) {
 		case ROLE_HOMEPAGE:
-			return __( 'Homepage', 'create-not-learn-editor' );
+			return __( 'Homepage', 'easel' );
 		case ROLE_POSTS:
-			return __( 'Latest posts', 'create-not-learn-editor' );
+			return __( 'Latest posts', 'easel' );
 		default:
 			return '';
 	}
@@ -79,13 +79,13 @@ function getStatusLabel( status ) {
 	switch ( status ) {
 		case 'draft':
 		case 'auto-draft':
-			return __( 'Draft', 'create-not-learn-editor' );
+			return __( 'Draft', 'easel' );
 		case 'future':
-			return __( 'Scheduled', 'create-not-learn-editor' );
+			return __( 'Scheduled', 'easel' );
 		case 'pending':
-			return __( 'Pending review', 'create-not-learn-editor' );
+			return __( 'Pending review', 'easel' );
 		case 'private':
-			return __( 'Private', 'create-not-learn-editor' );
+			return __( 'Private', 'easel' );
 		default:
 			return '';
 	}
@@ -152,7 +152,7 @@ function getPageTree( records ) {
 function getTitle( page ) {
 	return (
 		decodeEntities( page.title?.raw ?? page.title?.rendered ?? '' ) ||
-		__( '(no title)', 'create-not-learn-editor' )
+		__( '(no title)', 'easel' )
 	);
 }
 
@@ -212,7 +212,7 @@ function usePageEntries() {
 			status: homepage?.status,
 			title: homepage
 				? titles.get( homepage.id )
-				: __( 'Latest posts', 'create-not-learn-editor' ),
+				: __( 'Latest posts', 'easel' ),
 		};
 		const toEntry = ( page, depth ) => ( {
 			id: page.id,
@@ -305,12 +305,12 @@ function PageFinderPanel( {
 		onActiveChange( activeIndex >= 0 ? optionId( activeIndex ) : '' );
 	} );
 
-	let heading = __( 'Main pages', 'create-not-learn-editor' );
+	let heading = __( 'Main pages', 'easel' );
 
 	if ( term ) {
-		heading = __( 'Pages', 'create-not-learn-editor' );
+		heading = __( 'Pages', 'easel' );
 	} else if ( isShowingAll ) {
-		heading = __( 'All pages', 'create-not-learn-editor' );
+		heading = __( 'All pages', 'easel' );
 	}
 
 	// The button goes once clicked, so typing carries on in the field.
@@ -371,26 +371,26 @@ function PageFinderPanel( {
 		// finder stays open and typing carries on.
 		// eslint-disable-next-line jsx-a11y/no-static-element-interactions
 		<div
-			className="cnl-page-finder__panel"
+			className="easel-page-finder__panel"
 			onMouseDown={ ( event ) => event.preventDefault() }
 		>
-			<div className="cnl-page-finder__group">
-				<div className="cnl-page-finder__heading">
+			<div className="easel-page-finder__group">
+				<div className="easel-page-finder__heading">
 					<h2 id={ `${ listId }-h` }>{ heading }</h2>
 					{ /* Kept in reach while the long list scrolls. */ }
 					{ isShowingAll && ! term && (
 						<button
-							className="cnl-page-finder__more"
+							className="easel-page-finder__more"
 							onClick={ toggleShowingAll }
 							type="button"
 						>
-							{ __( 'Show fewer', 'create-not-learn-editor' ) }
+							{ __( 'Show fewer', 'easel' ) }
 						</button>
 					) }
 				</div>
 				<ul
 					aria-labelledby={ `${ listId }-h` }
-					className="cnl-page-finder__list"
+					className="easel-page-finder__list"
 					id={ listId }
 					ref={ listRef }
 					role="listbox"
@@ -405,7 +405,7 @@ function PageFinderPanel( {
 							<li
 								aria-selected={ index === activeIndex }
 								className={ [
-									'cnl-page-finder__option',
+									'easel-page-finder__option',
 									index === activeIndex && 'is-active',
 									entry.id === currentId && 'is-current',
 								]
@@ -417,32 +417,29 @@ function PageFinderPanel( {
 								onMouseMove={ () => setActiveIndex( index ) }
 								role="option"
 								style={ {
-									'--cnl-page-finder-depth': entry.depth,
+									'--easel-page-finder-depth': entry.depth,
 								} }
 							>
-								<span className="cnl-page-finder__title">
+								<span className="easel-page-finder__title">
 									{ entry.title }
 								</span>
 								{ entry.role && (
-									<span className="cnl-page-finder__role">
+									<span className="easel-page-finder__role">
 										{ sprintf(
 											/* translators: %s: What the page is, like Homepage. */
-											__(
-												'(%s)',
-												'create-not-learn-editor'
-											),
+											__( '(%s)', 'easel' ),
 											getRoleLabel( entry.role )
 										) }
 									</span>
 								) }
 								{ entry.showsParent && entry.parentTitle && (
-									<span className="cnl-page-finder__parent">
+									<span className="easel-page-finder__parent">
 										{ entry.parentTitle }
 									</span>
 								) }
 								{ status && (
 									<Badge
-										className="cnl-page-finder__status"
+										className="easel-page-finder__status"
 										intent="draft"
 									>
 										{ status }
@@ -454,7 +451,7 @@ function PageFinderPanel( {
 				</ul>
 				{ canShowAll && ! isShowingAll && (
 					<button
-						className="cnl-page-finder__more cnl-page-finder__more--row"
+						className="easel-page-finder__more easel-page-finder__more--row"
 						onClick={ toggleShowingAll }
 						type="button"
 					>
@@ -464,44 +461,41 @@ function PageFinderPanel( {
 								'Show all %d page',
 								'Show all %d pages',
 								all.length,
-								'create-not-learn-editor'
+								'easel'
 							),
 							all.length
 						) }
 					</button>
 				) }
 				{ ! shown.length && (
-					<p className="cnl-page-finder__empty">
+					<p className="easel-page-finder__empty">
 						{ isLoading
-							? __( 'Loading pages…', 'create-not-learn-editor' )
-							: __(
-									'No pages found.',
-									'create-not-learn-editor'
-								) }
+							? __( 'Loading pages…', 'easel' )
+							: __( 'No pages found.', 'easel' ) }
 					</p>
 				) }
 			</div>
-			<div className="cnl-page-finder__footer">
+			<div className="easel-page-finder__footer">
 				<button
-					className="cnl-page-finder__action"
+					className="easel-page-finder__action"
 					onClick={ () => {
 						onClose();
 						openRoute( PAGES_PATH, { add: 1 } );
 					} }
 					type="button"
 				>
-					{ __( 'Add a page', 'create-not-learn-editor' ) }
+					{ __( 'Add a page', 'easel' ) }
 					<Icon icon={ plus } />
 				</button>
 				<button
-					className="cnl-page-finder__action"
+					className="easel-page-finder__action"
 					onClick={ () => {
 						onClose();
 						openRoute( PAGES_PATH );
 					} }
 					type="button"
 				>
-					{ __( 'Manage pages', 'create-not-learn-editor' ) }
+					{ __( 'Manage pages', 'easel' ) }
 					<Icon icon={ pagesIcon } />
 				</button>
 			</div>
@@ -536,7 +530,7 @@ export function PageFinder( {
 	onDone,
 } ) {
 	const id = useId();
-	const listId = `cnl-page-finder-list-${ id }`;
+	const listId = `easel-page-finder-list-${ id }`;
 	const [ isOpen, setIsOpen ] = useState( startsOpen );
 	const [ filter, setFilter ] = useState( '' );
 	const [ activeDescendant, setActiveDescendant ] = useState( '' );
@@ -599,7 +593,7 @@ export function PageFinder( {
 
 	return (
 		<div
-			className={ [ 'cnl-page-finder', className, isOpen && 'is-open' ]
+			className={ [ 'easel-page-finder', className, isOpen && 'is-open' ]
 				.filter( Boolean )
 				.join( ' ' ) }
 			onBlur={ ( event ) => {
@@ -609,9 +603,9 @@ export function PageFinder( {
 				}
 			} }
 		>
-			<div className="cnl-page-finder__field">
+			<div className="easel-page-finder__field">
 				<Icon
-					className="cnl-page-finder__search-icon"
+					className="easel-page-finder__search-icon"
 					icon={ search }
 					size={ 20 }
 				/>
@@ -620,12 +614,9 @@ export function PageFinder( {
 					aria-autocomplete="list"
 					aria-controls={ isOpen ? listId : undefined }
 					aria-expanded={ isOpen }
-					aria-label={ __(
-						'Find or go to any page',
-						'create-not-learn-editor'
-					) }
+					aria-label={ __( 'Find or go to any page', 'easel' ) }
 					autoComplete="off"
-					className="cnl-page-finder__input"
+					className="easel-page-finder__input"
 					onChange={ ( event ) => {
 						setFilter( event.target.value );
 						open();

@@ -26,7 +26,7 @@ import { useEffect, useRef } from '@wordpress/element';
  */
 import { EDITOR_STORE } from './settings-guard';
 
-const STORE_NAME = 'create-not-learn-editor/block-request';
+const STORE_NAME = 'easel/block-request';
 
 // Long enough for the editor to load, short enough not to surprise someone
 // who opens the same thing later another way.

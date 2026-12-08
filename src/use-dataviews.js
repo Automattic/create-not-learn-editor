@@ -13,7 +13,7 @@ import { useLoadedModule } from './use-loaded-module';
  * Held in a variable so the build leaves the import for the browser to
  * resolve through the import map, where PHP registers the module.
  */
-const DATAVIEWS_MODULE = '@create-not-learn-editor/dataviews';
+const DATAVIEWS_MODULE = '@easel/dataviews';
 
 const loader = createModuleLoader(
 	() => import( /* webpackIgnore: true */ DATAVIEWS_MODULE )

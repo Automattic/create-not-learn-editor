@@ -18,6 +18,11 @@ import { setShowsHints } from './preferences';
 // Room between the control and the edge of the light round it.
 const PADDING = 6;
 
+// How long a click outside the tip is ignored once it shows. The click that
+// brings a tip is often one of a few in a row, and the next would close it
+// before it could be read.
+export const DISMISS_DELAY_MS = 2000;
+
 /**
  * Keeps an element's place on screen up to date, as the layout round it
  * changes, the window resizes or anything scrolls.
@@ -58,7 +63,8 @@ const prefersReducedMotion = () =>
  *
  * The dark layer catches clicks everywhere but a gap round the control, cut
  * out with `clip-path`, so the control can still be used straight away. Using
- * it, Got it, Escape or a click on the dark layer closes the tip. Its
+ * it, Got it, Escape or a click on the dark layer closes the tip, though a
+ * click outside it in its first `DISMISS_DELAY_MS` is ignored. Its
  * checkbox turns every hint off, for good, until Preferences turns them on.
  *
  * @param {Object}   props         Component props.
@@ -72,6 +78,17 @@ export function Spotlight( { tip, target, onClose } ) {
 	const reduceMotion = prefersReducedMotion();
 	const [ isOptedOut, setIsOptedOut ] = useState( false );
 	const gotItRef = useRef();
+	const shownAt = useRef( Date.now() );
+
+	// A click outside too soon keeps the tip, with focus back on Got it so
+	// Escape still closes it.
+	const onCloseFromOutside = () => {
+		if ( Date.now() - shownAt.current < DISMISS_DELAY_MS ) {
+			gotItRef.current?.focus();
+			return;
+		}
+		onClose();
+	};
 
 	// Got it first, not the opt-out before it, so a stray Space or Enter
 	// only closes the tip. Once the popover has placed itself.
@@ -100,36 +117,37 @@ export function Spotlight( { tip, target, onClose } ) {
 
 	return (
 		<>
-			<div className="cnl-onboarding__overlay">
+			<div className="easel-onboarding__overlay">
 				<div
 					aria-hidden="true"
-					className="cnl-onboarding__backdrop"
-					onClick={ onClose }
+					className="easel-onboarding__backdrop"
+					onClick={ onCloseFromOutside }
 					style={ { clipPath } }
 				/>
 				<div
 					aria-hidden="true"
-					className="cnl-onboarding__ring"
+					className="easel-onboarding__ring"
 					style={ hole }
 				/>
 			</div>
 			<Popover
-				className="cnl-onboarding"
+				className="easel-onboarding"
 				anchor={ target }
 				placement={ tip.placement ?? 'top' }
 				offset={ PADDING + 8 }
 				onClose={ onClose }
+				onFocusOutside={ onCloseFromOutside }
 				shift
 				resize={ false }
 				focusOnMount
 				role="dialog"
-				aria-labelledby="cnl-onboarding-title"
-				aria-describedby="cnl-onboarding-description"
+				aria-labelledby="easel-onboarding-title"
+				aria-describedby="easel-onboarding-description"
 			>
-				<div className="cnl-onboarding__content">
+				<div className="easel-onboarding__content">
 					{ tip.video && (
 						<video
-							className="cnl-onboarding__video"
+							className="easel-onboarding__video"
 							src={ tip.video }
 							autoPlay={ ! reduceMotion }
 							controls={ reduceMotion }
@@ -140,27 +158,27 @@ export function Spotlight( { tip, target, onClose } ) {
 							aria-hidden={ ! reduceMotion }
 						/>
 					) }
-					<div className="cnl-onboarding__text">
+					<div className="easel-onboarding__text">
 						<h2
-							id="cnl-onboarding-title"
-							className="cnl-onboarding__title"
+							id="easel-onboarding-title"
+							className="easel-onboarding__title"
 						>
 							{ tip.title }
 						</h2>
 						<p
-							id="cnl-onboarding-description"
-							className="cnl-onboarding__description"
+							id="easel-onboarding-description"
+							className="easel-onboarding__description"
 						>
 							{ tip.description }
 						</p>
 					</div>
-					<div className="cnl-onboarding__actions">
+					<div className="easel-onboarding__actions">
 						<CheckboxControl
 							__nextHasNoMarginBottom
-							className="cnl-onboarding__opt-out"
+							className="easel-onboarding__opt-out"
 							label={ __(
 								'Don’t show hints like these',
-								'create-not-learn-editor'
+								'easel'
 							) }
 							checked={ isOptedOut }
 							onChange={ ( isChecked ) => {
@@ -176,7 +194,7 @@ export function Spotlight( { tip, target, onClose } ) {
 							variant="primary"
 							onClick={ onClose }
 						>
-							{ __( 'Got it', 'create-not-learn-editor' ) }
+							{ __( 'Got it', 'easel' ) }
 						</Button>
 					</div>
 				</div>

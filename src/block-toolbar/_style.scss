@@ -13,7 +13,7 @@
 
 // Scoped to the block popover's toolbar, as core's own rules are, so these
 // win over them.
-$toolbar: "html.cnl-has-block-toolbar .components-popover .block-editor-block-contextual-toolbar";
+$toolbar: "html.easel-has-block-toolbar .components-popover .block-editor-block-contextual-toolbar";
 
 // Core's style controls, which move to the options or Layout menu.
 $style-controls: (
@@ -54,7 +54,7 @@ $well-known-label: "";
 
 // Any other icon-only button, which the options menu takes instead, named.
 // `readToolbarTools()` in `core-menu-items.jsx` lists what this hides.
-$tool-button: ".block-editor-block-toolbar__slot > button.has-icon:not(.has-text, [aria-haspopup], .cnl-block-toolbar__keep, #{$well-known-label})";
+$tool-button: ".block-editor-block-toolbar__slot > button.has-icon:not(.has-text, [aria-haspopup], .easel-block-toolbar__keep, #{$well-known-label})";
 
 // Core's format buttons, which mark the format group.
 $format-buttons: '[aria-label="Bold"], [aria-label="Italic"], [aria-label="More"]';
@@ -79,7 +79,7 @@ $arrows: (
 // border: the proposal draws the toolbar as a light box.
 @mixin box {
 
-	@include cnl-overlay-surface;
+	@include easel-overlay-surface;
 }
 
 $group-gap: var(--wpds-dimension-gap-xs);
@@ -170,7 +170,7 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 	.block-editor-block-toolbar > .components-toolbar-group + .components-toolbar-group,
 	.block-editor-block-toolbar > div + .components-toolbar-group,
 	.block-editor-block-toolbar__block-controls .block-editor-block-mover,
-	.block-editor-block-toolbar__slot > .cnl-block-toolbar__end:not(:first-child) {
+	.block-editor-block-toolbar__slot > .easel-block-toolbar__end:not(:first-child) {
 		position: relative;
 		margin-inline-start: $group-gap;
 		padding-inline-start: $group-gap;
@@ -183,7 +183,7 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 
 	// The options menu and trash are their own group inside the slot they
 	// share with core's other tools, like an image's Replace.
-	.cnl-block-toolbar__end.components-toolbar-group {
+	.easel-block-toolbar__end.components-toolbar-group {
 		padding: 0;
 	}
 
@@ -209,8 +209,8 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 			box-shadow: none;
 
 			// A section of the page, named by `name-menu.js`.
-			html.cnl-block-name-is-section & {
-				content: var(--cnl-block-name);
+			html.easel-block-name-is-section & {
+				content: var(--easel-block-name);
 			}
 		}
 
@@ -306,7 +306,7 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 	}
 
 	// Options with nothing in them, faded as a mover with nowhere to go is.
-	.cnl-block-options__toggle.components-button[aria-disabled="true"] {
+	.easel-block-options__toggle.components-button[aria-disabled="true"] {
 		color: var(--wpds-color-foreground-interactive-neutral-weak);
 		background: none;
 		opacity: 0.4;
@@ -330,18 +330,18 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 	}
 
 	// The options menu stands in for core's.
-	.block-editor-block-toolbar:has(.cnl-block-options__toggle) .components-toolbar-group:has(> .block-editor-block-settings-menu),
-	.block-editor-block-toolbar:has(.cnl-block-options__toggle) > .block-editor-block-settings-menu {
+	.block-editor-block-toolbar:has(.easel-block-options__toggle) .components-toolbar-group:has(> .block-editor-block-settings-menu),
+	.block-editor-block-toolbar:has(.easel-block-options__toggle) > .block-editor-block-settings-menu {
 		display: none;
 	}
 
 	// Edit content's own Remove stands in for Delete, beside the options
 	// menu as Delete is, rather than after a divider of its own.
-	.block-editor-block-toolbar:has(.cnl-remove-control) .cnl-block-toolbar__trash {
+	.block-editor-block-toolbar:has(.easel-remove-control) .easel-block-toolbar__trash {
 		display: none;
 	}
 
-	.block-editor-block-toolbar > .components-toolbar-group:has(.cnl-remove-control) {
+	.block-editor-block-toolbar > .components-toolbar-group:has(.easel-remove-control) {
 		padding-inline-start: 0;
 
 		&::before {
@@ -349,7 +349,7 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 		}
 	}
 
-	.block-editor-block-toolbar > .components-toolbar-group:has(+ .components-toolbar-group .cnl-remove-control) {
+	.block-editor-block-toolbar > .components-toolbar-group:has(+ .components-toolbar-group .easel-remove-control) {
 		padding-inline-end: 0;
 	}
 
@@ -375,10 +375,10 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 
 	&.has-parent,
 	&.has-parent:has(.block-editor-block-parent-selector__inserter) {
-		margin-left: var(--cnl-toolbar-shift, 0);
+		margin-left: var(--easel-toolbar-shift, 0);
 	}
 
-	.block-editor-block-toolbar > .components-toolbar-group:has(.cnl-block-parent__button) {
+	.block-editor-block-toolbar > .components-toolbar-group:has(.easel-block-parent__button) {
 		position: absolute;
 		top: calc(-1 * var(--wpds-border-width-xs));
 		bottom: calc(-1 * var(--wpds-border-width-xs));
@@ -397,25 +397,25 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 		}
 	}
 
-	&:not(.has-parent) .components-toolbar-group:has(.cnl-block-parent__button) {
+	&:not(.has-parent) .components-toolbar-group:has(.easel-block-parent__button) {
 		display: none;
 	}
 
-	:is(.cnl-block-parent__button, .cnl-block-parent__lineage).components-button {
+	:is(.easel-block-parent__button, .easel-block-parent__lineage).components-button {
 		height: $button-size;
 	}
 
-	// A section's Add, Layout, Colour, Width and Layers, each an icon and
+	// A section's Add, Layout, Colour, Rearrange and Layers, each an icon and
 	// its name, without the Layout menu's chevron.
-	.cnl-section-tools__button.components-button,
-	.cnl-block-toolbar__keep.has-text.components-button {
+	.easel-section-tools__button.components-button,
+	.easel-block-toolbar__keep.has-text.components-button {
 		gap: var(--wpds-dimension-gap-xs);
 		padding-inline: var(--wpds-dimension-padding-sm);
 		font-weight: 500;
 	}
 
 	// The Layout menu's button, labelled, with a chevron like the name's.
-	.cnl-block-layout__toggle.components-button {
+	.easel-block-layout__toggle.components-button {
 		gap: var(--wpds-dimension-gap-xs);
 		padding-inline: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-sm);
 		font-weight: 500;
@@ -435,12 +435,12 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 	.block-editor-block-toolbar > .components-toolbar-group:has(#{$format-buttons}) {
 		display: none;
 
-		&[data-cnl-format="floating"] {
+		&[data-easel-format="floating"] {
 			display: flex;
 			position: absolute;
 			z-index: 1;
-			top: var(--cnl-format-top, 0);
-			left: var(--cnl-format-left, 0);
+			top: var(--easel-format-top, 0);
+			left: var(--easel-format-left, 0);
 			box-sizing: border-box;
 			height: auto;
 			min-height: 0;
@@ -502,13 +502,13 @@ $divider: var(--wpds-border-width-xs) solid var(--wpds-color-stroke-surface-neut
 }
 
 // Core's styles leave the menu on the block's name for the options menu.
-html.cnl-has-block-toolbar .block-editor-block-switcher__styles__menugroup {
+html.easel-has-block-toolbar .block-editor-block-switcher__styles__menugroup {
 	display: none;
 }
 
 // A name with nothing left in its menu is a label: no chevron, and it
 // doesn't open (`name-menu.js`).
-html.cnl-has-block-toolbar.cnl-block-name-is-label .components-popover .block-editor-block-contextual-toolbar .block-editor-block-toolbar__block-controls .block-editor-block-switcher .components-dropdown-menu__toggle {
+html.easel-has-block-toolbar.easel-block-name-is-label .components-popover .block-editor-block-contextual-toolbar .block-editor-block-toolbar__block-controls .block-editor-block-switcher .components-dropdown-menu__toggle {
 	padding-inline-end: var(--wpds-dimension-padding-md);
 	cursor: default;
 
@@ -525,12 +525,12 @@ html.cnl-has-block-toolbar.cnl-block-name-is-label .components-popover .block-ed
  * The options, Layout and lineage menus, at a width that fits a value
  * beside each name.
  */
-.cnl-block-options {
+.easel-block-options {
 	min-width: 240px;
 }
 
 // The options menu's search field, kept in view as the menu scrolls.
-.cnl-menu-search {
+.easel-menu-search {
 	position: sticky;
 	top: calc(-1 * var(--wp-ui-menu-popup-padding));
 	z-index: 1;
@@ -540,7 +540,7 @@ html.cnl-has-block-toolbar.cnl-block-name-is-label .components-popover .block-ed
 	background: var(--wpds-color-background-surface-neutral-strong);
 }
 
-.cnl-menu-search__empty {
+.easel-menu-search__empty {
 	grid-column: 1 / -1;
 	padding: var(--wpds-dimension-padding-sm) var(--wpds-dimension-padding-sm) var(--wpds-dimension-padding-xs);
 	color: var(--wpds-color-foreground-content-neutral-weak);
@@ -552,7 +552,7 @@ html.cnl-has-block-toolbar.cnl-block-name-is-label .components-popover .block-ed
 
 // Base UI's list of the menu's items, between the menu and its groups,
 // lined up on the menu's columns as they are.
-.cnl-menu-search__list {
+.easel-menu-search__list {
 	display: grid;
 	grid-column: 1 / -1;
 	grid-template-columns: subgrid;
@@ -567,28 +567,28 @@ html.cnl-has-block-toolbar.cnl-block-name-is-label .components-popover .block-ed
 
 // Search results are grouped under their flyouts' names instead, with a
 // little room between them.
-.cnl-block-options.is-searching {
+.easel-block-options.is-searching {
 
 	[role="separator"] {
 		display: none;
 	}
 
-	.cnl-menu-search__list {
+	.easel-menu-search__list {
 		padding-block-end: var(--wpds-dimension-padding-xs);
 	}
 }
 
-.cnl-menu-search__results {
+.easel-menu-search__results {
 	margin-block-start: var(--wpds-dimension-gap-xs);
 }
 
-.cnl-block-layout {
+.easel-block-layout {
 	min-width: 220px;
 }
 
 // Text color: a swatch of each colour in place of an icon, as Word draws
 // its theme colours, and a colour wheel for Custom.
-.cnl-block-options__swatch {
+.easel-block-options__swatch {
 	flex: none;
 	width: 20px;
 	height: 20px;
@@ -607,15 +607,15 @@ html.cnl-has-block-toolbar.cnl-block-name-is-label .components-popover .block-ed
 	}
 }
 
-.cnl-block-options__colors {
+.easel-block-options__colors {
 	min-width: 220px;
 }
 
-.cnl-block-options__color-picker .components-popover__content {
+.easel-block-options__color-picker .components-popover__content {
 	padding: var(--wpds-dimension-padding-lg);
 }
 
-.cnl-block-options__color-picker-content {
+.easel-block-options__color-picker-content {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-md);
@@ -625,24 +625,31 @@ html.cnl-has-block-toolbar.cnl-block-name-is-label .components-popover .block-ed
 		margin: 0;
 	}
 
-	.cnl-color-well__note {
+	.easel-color-well__note {
 		max-width: 216px;
 	}
 }
 
-.cnl-block-lineage {
+.easel-block-lineage {
 	min-width: 260px;
 }
 
-.cnl-block-lineage__label {
+.easel-block-lineage__label {
 	display: inline-flex;
 	gap: 8px;
 	align-items: center;
 }
 
 // How deep a block is, as a rule before its name, as the proposal draws it.
-.cnl-block-lineage__rule {
-	width: calc(var(--cnl-lineage-depth) * 16px);
+.easel-block-lineage__rule {
+	width: calc(var(--easel-lineage-depth) * 16px);
 	margin-inline-end: -6px;
 	border-top: 1px solid currentcolor;
+}
+
+// A section of the page has no moves on its toolbar: a section is often
+// taller than the screen, so it is rearranged zoomed out, where the whole
+// page shows. Its toolbar's Rearrange goes there.
+html.easel-has-block-toolbar.easel-block-name-is-section .components-popover .block-editor-block-contextual-toolbar .block-editor-block-mover {
+	display: none;
 }

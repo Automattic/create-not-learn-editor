@@ -16,28 +16,31 @@ import { Button, __, minusIcon, plusIcon } from '../../wordpress-packages';
 export function ZoomControls( { canZoomIn, isReset, onReset, onZoom, zoom } ) {
 	return (
 		<div
-			aria-label={ __( 'Zoom', 'create-not-learn-editor' ) }
-			className="cnl-site-overview__zoom"
+			aria-label={ __( 'Zoom', 'easel' ) }
+			className="easel-site-overview__zoom"
 			role="group"
 		>
 			<Button
 				accessibleWhenDisabled
 				disabled={ isReset }
 				icon={ minusIcon }
-				label={ __( 'Zoom out', 'create-not-learn-editor' ) }
+				label={ __( 'Zoom out', 'easel' ) }
 				onClick={ () => onZoom( -1 ) }
 				shortcut="-"
 				showTooltip
 				size="compact"
 			/>
-			<span aria-live="polite" className="cnl-site-overview__zoom-level">
+			<span
+				aria-live="polite"
+				className="easel-site-overview__zoom-level"
+			>
 				{ `${ Math.round( zoom * 100 ) }%` }
 			</span>
 			<Button
 				accessibleWhenDisabled
 				disabled={ ! canZoomIn }
 				icon={ plusIcon }
-				label={ __( 'Zoom in', 'create-not-learn-editor' ) }
+				label={ __( 'Zoom in', 'easel' ) }
 				onClick={ () => onZoom( 1 ) }
 				shortcut="+"
 				showTooltip
@@ -45,16 +48,16 @@ export function ZoomControls( { canZoomIn, isReset, onReset, onZoom, zoom } ) {
 			/>
 			<Button
 				accessibleWhenDisabled
-				className="cnl-site-overview__zoom-reset"
+				className="easel-site-overview__zoom-reset"
 				disabled={ isReset }
-				label={ __( 'Show the whole site', 'create-not-learn-editor' ) }
+				label={ __( 'Show the whole site', 'easel' ) }
 				onClick={ onReset }
 				shortcut="0"
 				showTooltip
 				size="compact"
 				variant="tertiary"
 			>
-				{ __( 'Reset', 'create-not-learn-editor' ) }
+				{ __( 'Reset', 'easel' ) }
 			</Button>
 		</div>
 	);

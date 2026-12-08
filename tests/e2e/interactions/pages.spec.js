@@ -24,10 +24,10 @@ test.describe( 'Pages interactions', () => {
 			new RegExp( `previewId%3D${ testPage.id }` )
 		);
 		await expect(
-			page.locator( '.cnl-editor-homepage-document__title' )
+			page.locator( '.easel-editor-homepage-document__title' )
 		).toHaveText( testPage.title, { timeout: 15000 } );
 		await expect(
-			getEditorCanvas( page, '.cnl-site-canvas' ).getByText(
+			getEditorCanvas( page, '.easel-site-canvas' ).getByText(
 				testPage.body
 			)
 		).toBeVisible( { timeout: 15000 } );
@@ -68,7 +68,7 @@ test.describe( 'Pages interactions', () => {
 			new RegExp( `previewId%3D${ to.id }` )
 		);
 		await expect(
-			page.locator( '.cnl-editor-homepage-document__title' )
+			page.locator( '.easel-editor-homepage-document__title' )
 		).toHaveText( to.title, { timeout: 15000 } );
 	} );
 
@@ -91,7 +91,7 @@ test.describe( 'Pages interactions', () => {
 			stage.getByRole( 'region', { name: 'About this page' } )
 		).toBeVisible( { timeout: 15000 } );
 		await expect(
-			getEditorCanvas( page, '.cnl-site-canvas' ).getByText(
+			getEditorCanvas( page, '.easel-site-canvas' ).getByText(
 				testPage.body
 			)
 		).toBeAttached( { timeout: 15000 } );
@@ -101,7 +101,7 @@ test.describe( 'Pages interactions', () => {
 			.getByRole( 'link', { name: 'Pages' } )
 			.click();
 		await expect(
-			stage.locator( '.cnl-pages-list-view' ).getByRole( 'treegrid' )
+			stage.locator( '.easel-pages-list-view' ).getByRole( 'treegrid' )
 		).toBeVisible();
 	} );
 
@@ -192,9 +192,9 @@ test.describe( 'Pages interactions', () => {
 			await expect(
 				stage.locator( '.dataviews-view-list__item' ).first()
 			).toBeVisible( { timeout: 15000 } );
-			await expect( stage.locator( '.cnl-pages-list-view' ) ).toHaveCount(
-				0
-			);
+			await expect(
+				stage.locator( '.easel-pages-list-view' )
+			).toHaveCount( 0 );
 			await expect( stage.getByRole( 'switch' ) ).toHaveCount( 0 );
 
 			// Picking a page opens its details.
@@ -289,7 +289,7 @@ test.describe( 'Pages interactions', () => {
 		// The new name waits in the canvas toolbar to be saved.
 		await expect( dialog ).toHaveCount( 0 );
 		await expect(
-			page.locator( '.cnl-editor-homepage-document__title' )
+			page.locator( '.easel-editor-homepage-document__title' )
 		).toHaveText( newTitle );
 		await expect( getSaveControls( page ) ).toContainText(
 			'1 unsaved change'
@@ -312,7 +312,7 @@ test.describe( 'Pages interactions', () => {
 			( await rest.fetch( `/wp/v2/pages/${ child.id }` ) ).parent;
 		const getRow = ( title ) =>
 			getStage( page )
-				.locator( '.cnl-pages-list-view [data-block]' )
+				.locator( '.easel-pages-list-view [data-block]' )
 				.filter( { hasText: title } );
 		// Rows move aside as a page is dragged, so where it goes is given as
 		// a row and a spot on it, measured once the drag has started.
@@ -443,7 +443,7 @@ test.describe( 'Pages interactions', () => {
 		await openPageLayouts( page );
 		// The advanced editor is at the end of the canvas's View menu.
 		await page
-			.locator( '.cnl-editor-homepage-toolbar' )
+			.locator( '.easel-editor-homepage-toolbar' )
 			.getByRole( 'button', { name: 'View', exact: true } )
 			.click();
 

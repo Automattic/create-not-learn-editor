@@ -9,7 +9,7 @@ export function ThumbnailSkeleton() {
 	return (
 		<svg
 			aria-hidden
-			className="cnl-site-overview-card__skeleton"
+			className="easel-site-overview-card__skeleton"
 			preserveAspectRatio="xMidYMin slice"
 			viewBox="0 0 240 150"
 		>

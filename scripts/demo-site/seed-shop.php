@@ -15,7 +15,7 @@
  * link to another shop, a draft, no photo or price, and a description with
  * formatting in it. Products already there, by name, are left alone.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -34,7 +34,7 @@ require_once ABSPATH . 'wp-admin/includes/image.php';
  * @param string $name Image name, without the extension.
  * @return int Attachment ID, or 0 on failure.
  */
-function cnl_demo_shop_photo( $name ) {
+function easel_demo_shop_photo( $name ) {
 	$existing = get_posts(
 		array(
 			'fields'      => 'ids',
@@ -87,7 +87,7 @@ function cnl_demo_shop_photo( $name ) {
  * @param string $name Product name.
  * @return bool Whether it exists.
  */
-function cnl_demo_shop_has_product( $name ) {
+function easel_demo_shop_has_product( $name ) {
 	return (bool) get_posts(
 		array(
 			'fields'      => 'ids',
@@ -107,19 +107,19 @@ function cnl_demo_shop_has_product( $name ) {
  *                            and `status`.
  * @return int Product ID.
  */
-function cnl_demo_shop_save( $product, $args ) {
+function easel_demo_shop_save( $product, $args ) {
 	$product->set_name( $args['name'] );
 	$product->set_short_description( $args['description'] ?? '' );
 	$product->set_status( $args['status'] ?? 'publish' );
 
 	if ( ! empty( $args['photo'] ) ) {
-		$product->set_image_id( cnl_demo_shop_photo( $args['photo'] ) );
+		$product->set_image_id( easel_demo_shop_photo( $args['photo'] ) );
 	}
 
 	return $product->save();
 }
 
-$cnl_demo_simple_products = array(
+$easel_demo_simple_products = array(
 	array(
 		'description' => 'Arching striped leaves that cope with almost any windowsill.',
 		'name'        => 'Spider plant',
@@ -166,42 +166,42 @@ $cnl_demo_simple_products = array(
 	),
 );
 
-foreach ( $cnl_demo_simple_products as $cnl_demo_args ) {
-	if ( cnl_demo_shop_has_product( $cnl_demo_args['name'] ) ) {
+foreach ( $easel_demo_simple_products as $easel_demo_args ) {
+	if ( easel_demo_shop_has_product( $easel_demo_args['name'] ) ) {
 		continue;
 	}
 
-	$cnl_demo_product = new WC_Product_Simple();
+	$easel_demo_product = new WC_Product_Simple();
 
-	if ( isset( $cnl_demo_args['price'] ) ) {
-		$cnl_demo_product->set_regular_price( $cnl_demo_args['price'] );
+	if ( isset( $easel_demo_args['price'] ) ) {
+		$easel_demo_product->set_regular_price( $easel_demo_args['price'] );
 	}
-	if ( isset( $cnl_demo_args['sale_price'] ) ) {
-		$cnl_demo_product->set_sale_price( $cnl_demo_args['sale_price'] );
+	if ( isset( $easel_demo_args['sale_price'] ) ) {
+		$easel_demo_product->set_sale_price( $easel_demo_args['sale_price'] );
 	}
-	if ( isset( $cnl_demo_args['stock'] ) ) {
-		$cnl_demo_product->set_manage_stock( true );
-		$cnl_demo_product->set_stock_quantity( $cnl_demo_args['stock'] );
+	if ( isset( $easel_demo_args['stock'] ) ) {
+		$easel_demo_product->set_manage_stock( true );
+		$easel_demo_product->set_stock_quantity( $easel_demo_args['stock'] );
 	}
-	if ( isset( $cnl_demo_args['stock_status'] ) ) {
-		$cnl_demo_product->set_stock_status( $cnl_demo_args['stock_status'] );
+	if ( isset( $easel_demo_args['stock_status'] ) ) {
+		$easel_demo_product->set_stock_status( $easel_demo_args['stock_status'] );
 	}
 
-	cnl_demo_shop_save( $cnl_demo_product, $cnl_demo_args );
+	easel_demo_shop_save( $easel_demo_product, $easel_demo_args );
 }
 
 // Options: a pot in three sizes, each with its own price.
-if ( ! cnl_demo_shop_has_product( 'Glazed pot' ) ) {
-	$cnl_demo_size = new WC_Product_Attribute();
-	$cnl_demo_size->set_name( 'Size' );
-	$cnl_demo_size->set_options( array( 'Small', 'Medium', 'Large' ) );
-	$cnl_demo_size->set_visible( true );
-	$cnl_demo_size->set_variation( true );
+if ( ! easel_demo_shop_has_product( 'Glazed pot' ) ) {
+	$easel_demo_size = new WC_Product_Attribute();
+	$easel_demo_size->set_name( 'Size' );
+	$easel_demo_size->set_options( array( 'Small', 'Medium', 'Large' ) );
+	$easel_demo_size->set_visible( true );
+	$easel_demo_size->set_variation( true );
 
-	$cnl_demo_pot = new WC_Product_Variable();
-	$cnl_demo_pot->set_attributes( array( $cnl_demo_size ) );
-	$cnl_demo_pot_id = cnl_demo_shop_save(
-		$cnl_demo_pot,
+	$easel_demo_pot = new WC_Product_Variable();
+	$easel_demo_pot->set_attributes( array( $easel_demo_size ) );
+	$easel_demo_pot_id = easel_demo_shop_save(
+		$easel_demo_pot,
 		array(
 			'description' => 'A hand-glazed pot, made down the road.',
 			'name'        => 'Glazed pot',
@@ -209,25 +209,25 @@ if ( ! cnl_demo_shop_has_product( 'Glazed pot' ) ) {
 		)
 	);
 
-	foreach ( array( 'Small' => '8', 'Medium' => '12', 'Large' => '18' ) as $cnl_demo_option => $cnl_demo_price ) {
-		$cnl_demo_variation = new WC_Product_Variation();
-		$cnl_demo_variation->set_parent_id( $cnl_demo_pot_id );
-		$cnl_demo_variation->set_attributes( array( 'size' => $cnl_demo_option ) );
-		$cnl_demo_variation->set_regular_price( $cnl_demo_price );
-		$cnl_demo_variation->save();
+	foreach ( array( 'Small' => '8', 'Medium' => '12', 'Large' => '18' ) as $easel_demo_option => $easel_demo_price ) {
+		$easel_demo_variation = new WC_Product_Variation();
+		$easel_demo_variation->set_parent_id( $easel_demo_pot_id );
+		$easel_demo_variation->set_attributes( array( 'size' => $easel_demo_option ) );
+		$easel_demo_variation->set_regular_price( $easel_demo_price );
+		$easel_demo_variation->save();
 	}
 
-	WC_Product_Variable::sync( $cnl_demo_pot_id );
+	WC_Product_Variable::sync( $easel_demo_pot_id );
 }
 
 // Sold somewhere else: the button takes visitors to another shop.
-if ( ! cnl_demo_shop_has_product( 'The Houseplant Handbook' ) ) {
-	$cnl_demo_book = new WC_Product_External();
-	$cnl_demo_book->set_regular_price( '20' );
-	$cnl_demo_book->set_product_url( 'https://example.com/houseplant-handbook' );
-	$cnl_demo_book->set_button_text( 'Buy from our local bookshop' );
-	cnl_demo_shop_save(
-		$cnl_demo_book,
+if ( ! easel_demo_shop_has_product( 'The Houseplant Handbook' ) ) {
+	$easel_demo_book = new WC_Product_External();
+	$easel_demo_book->set_regular_price( '20' );
+	$easel_demo_book->set_product_url( 'https://example.com/houseplant-handbook' );
+	$easel_demo_book->set_button_text( 'Buy from our local bookshop' );
+	easel_demo_shop_save(
+		$easel_demo_book,
 		array(
 			'description' => 'Our favourite guide to keeping plants happy indoors.',
 			'name'        => 'The Houseplant Handbook',

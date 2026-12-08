@@ -20,24 +20,24 @@ WP_ENV_PORT="<dev-port>" WP_ENV_TESTS_PORT="<test-port>" npm run wp-env start
 
 Use available non-default local ports for `WP_ENV_PORT` and `WP_ENV_TESTS_PORT`.
 
-The local environment uses WordPress 7.1 with the released Gutenberg 24.0.0 plugin. `npm run wp-env start` downloads these once into a cache that every checkout shares (`~/.cache/create-not-learn-editor/wp-env`), rather than once per checkout.
+The local environment uses WordPress 7.1 with the released Gutenberg 24.0.0 plugin. `npm run wp-env start` downloads these once into a cache that every checkout shares (`~/.cache/easel/wp-env`), rather than once per checkout.
 
 ### How the shared downloads work
 
 Always run wp-env through `npm run wp-env ...`, not the `wp-env` binary. `npm run wp-env` runs `scripts/wp-env.mjs`, which serves wp-env's downloads from the shared cache before passing the command on.
 
 - Every checkout gets its own wp-env work directory, so letting wp-env download for itself means WordPress, Gutenberg and two PHPUnit clones per checkout. That is enough traffic to get throttled by wordpress.org and GitHub. Don't point `.wp-env.json` back at download URLs.
-- On `start`, the script fills the cache (`~/.cache/create-not-learn-editor/wp-env`, or `CNL_WP_ENV_CACHE`) with anything missing, then sets up `.wp-env/sources/`, which `.wp-env.json` points at and git ignores. Gutenberg is a symlink into the cache. WordPress is copied into the checkout, because wp-env writes `wp-config.php` and uploads into it.
+- On `start`, the script fills the cache (`~/.cache/easel/wp-env`, or `EASEL_WP_ENV_CACHE`) with anything missing, then sets up `.wp-env/sources/`, which `.wp-env.json` points at and git ignores. Gutenberg is a symlink into the cache. WordPress is copied into the checkout, because wp-env writes `wp-config.php` and uploads into it.
 - Versions live in `scripts/wp-env.mjs`, not `.wp-env.json`. Each version downloads once. To change WordPress, update its `key` with its URL. To change the Gutenberg every checkout runs, the minimum the editor supports, change `GUTENBERG_PIN`, and keep the blueprints' Gutenberg version in step.
 - wp-env always runs `git fetch` in its PHPUnit clones. The script points them at a cached wordpress-develop clone, so that fetch stays local.
 - Keep the environment to what the editor needs, which is WordPress, Gutenberg, this plugin and the Mainstay theme. Optional plugins belong in a local `.wp-env.override.json`, as below, not in `.wp-env.json`.
 
 ### Trying another Gutenberg
 
-Set `CNL_GUTENBERG_VERSION` when starting wp-env to run another Gutenberg than the pin: a release such as `24.4.2`, a release candidate such as `24.5.0-rc.1`, `latest` for the newest release, or `trunk` for the newest build of Gutenberg's trunk.
+Set `EASEL_GUTENBERG_VERSION` when starting wp-env to run another Gutenberg than the pin: a release such as `24.4.2`, a release candidate such as `24.5.0-rc.1`, `latest` for the newest release, or `trunk` for the newest build of Gutenberg's trunk.
 
 ```sh
-CNL_GUTENBERG_VERSION=latest npm run wp-env start
+EASEL_GUTENBERG_VERSION=latest npm run wp-env start
 ```
 
 Each resolves to a version with a key of its own in the shared cache, so it downloads once and leaves the pin's in place. Trunk's builds are GitHub Actions artifacts, so `trunk` needs `GITHUB_TOKEN` or `GH_TOKEN`, or `gh` signed in, and is keyed by its commit. `trunk-<commit>` runs one build again. Start without the variable to go back to the pin. When the Gutenberg changes, the script stops wp-env before starting it, as Docker only follows the link into the cache when it makes the containers. The sites keep their data. `node scripts/wp-env.mjs --resolve-gutenberg` prints what a value resolves to without starting anything.
@@ -96,7 +96,7 @@ Generated `build/` assets and plugin zips are intentionally ignored by git. The 
 - `npm run lint:css` runs stylesheet linting.
 - `npm run lint:php-i18n` checks every PHP translation call uses the editor's text domain.
 - `npm run test:unit` runs the unit tests with Vitest. Its settings live in `vitest.config.mjs`.
-- `npm run test:php` runs the PHPUnit tests in `tests/phpunit/` inside wp-env's tests container, with WordPress and Gutenberg loaded. Start wp-env first. The first run installs Composer's dev packages into `vendor/`. Arguments go to PHPUnit, e.g. `npm run test:php -- --filter Setup_Defaults`. Test the PHP here, not through the browser, whenever an e2e test would only be checking what the server returns. PHPUnit can't set the query string the editor reads with `filter_input()`, so code that asks whether a request is a canvas preview or the full-page editor can be switched on with the `create-not-learn-editor_is_preview_frame_request` and `create-not-learn-editor_is_full_page_request` filters instead, as `tests/phpunit/request-detection-test.php` does.
+- `npm run test:php` runs the PHPUnit tests in `tests/phpunit/` inside wp-env's tests container, with WordPress and Gutenberg loaded. Start wp-env first. The first run installs Composer's dev packages into `vendor/`. Arguments go to PHPUnit, e.g. `npm run test:php -- --filter Setup_Defaults`. Test the PHP here, not through the browser, whenever an e2e test would only be checking what the server returns. PHPUnit can't set the query string the editor reads with `filter_input()`, so code that asks whether a request is a canvas preview or the full-page editor can be switched on with the `easel_is_preview_frame_request` and `easel_is_full_page_request` filters instead, as `tests/phpunit/request-detection-test.php` does.
 - `npm run perf:budget` checks the build against the performance budget. Run `npm run build` first. See [the performance budget](docs/performance-budget.md).
 - `npm run plugin-zip` creates an installable plugin zip.
 - `npm run test:e2e` runs every end-to-end test against the `wp-env` tests site. `test:e2e:smoke`, `test:e2e:views` and `test:e2e:interactions` run one group. See [the end-to-end tests guide](tests/e2e/README.md).
@@ -122,12 +122,12 @@ Then let CI run the rest. `gh pr checks --watch` waits for the results, and `gh 
 When checking runtime behavior, start `wp-env` with explicit local ports and visit:
 
 ```text
-http://localhost:<dev-port>/wp-admin/admin.php?page=create-not-learn-editor
+http://localhost:<dev-port>/wp-admin/admin.php?page=easel
 ```
 
 ## Translations
 
-Every string the editor adds is in the `create-not-learn-editor` text domain. In JavaScript that means passing it to `__()`, `_x()`, `_n()` and `_nx()`, which the `@wordpress/i18n-text-domain` lint rule checks for `src/`, `routes/` and `packages/*/src/`. `npm run lint:js -- --fix` adds a missing domain.
+Every string the editor adds is in the `easel` text domain. In JavaScript that means passing it to `__()`, `_x()`, `_n()` and `_nx()`, which the `@wordpress/i18n-text-domain` lint rule checks for `src/`, `routes/` and `packages/*/src/`. `npm run lint:js -- --fix` adds a missing domain.
 
 Lint stops strings slipping through untranslated:
 
@@ -140,13 +140,13 @@ A few strings are deliberately core's, in the default domain, because the editor
 How they load:
 
 - Each of the editor's script modules is registered with `wp_set_script_module_translations()` (WordPress 7.0) in `includes/translations.php`. `@wordpress/build` has no text domain option for plugin builds, so the editor sets it when it registers its modules itself.
-- WordPress finds a module's translations by the md5 of its unminified path in the plugin, as it does for scripts, such as `create-not-learn-editor-de_DE-<md5 of build/routes/home/content.js>.json` in `wp-content/languages/plugins`.
+- WordPress finds a module's translations by the md5 of its unminified path in the plugin, as it does for scripts, such as `easel-de_DE-<md5 of build/routes/home/content.js>.json` in `wp-content/languages/plugins`.
 - The full-page editor prints them itself, before the modules run, since it doesn't fire `admin_print_footer_scripts`, where core prints them.
 - A string with no translation in the editor's domain falls back to core's translation of the same words, so strings like "Save" stay translated while a language pack is missing or behind.
 
 #### The core translation fallback
 
-`cnl_editor_get_core_translation_fallback_script()` in `includes/translations.php` adds a 1 KB inline script after `wp-i18n`. It uses only `@wordpress/i18n`'s public API: the `i18n.gettext_create-not-learn-editor` filter (with its context and plural versions), plus `hasTranslation()` to check whether the editor's own pack has the string. It changes nothing for other domains, and the editor's own translation always wins.
+`easel_editor_get_core_translation_fallback_script()` in `includes/translations.php` adds a 1 KB inline script after `wp-i18n`. It uses only `@wordpress/i18n`'s public API: the `i18n.gettext_easel` filter (with its context and plural versions), plus `hasTranslation()` to check whether the editor's own pack has the string. It changes nothing for other domains, and the editor's own translation always wins.
 
 It costs about a microsecond for each string the editor's pack doesn't translate. Looking up all of the editor's 1,420 strings took 2.4 ms with it and 0.7 ms without. A screen draws far fewer than that.
 
@@ -156,7 +156,7 @@ To make the files, build, then run WP-CLI over the built plugin. `npm run i18n` 
 
 ```sh
 npm run build
-npm run i18n -- pot                     # languages/create-not-learn-editor.pot, from this checkout
+npm run i18n -- pot                     # languages/easel.pot, from this checkout
 npm run i18n -- pot path/to/unzipped    # the same, from an unzipped plugin-zip
 npm run i18n -- json languages          # a JSON file per module, beside each .po in languages/
 ```
@@ -167,7 +167,7 @@ The e2e spec `tests/e2e/views/translations.spec.js` checks this end to end with 
 
 ## Repository shape
 
-- `create-not-learn-editor.php` is the plugin entry point.
+- `easel.php` is the plugin entry point.
 - `includes/` contains PHP bootstrap, dependency checks, admin page rendering, REST endpoints, and setup behavior.
 - `src/` contains JavaScript route modules, content surfaces, settings helpers, and styles.
 - `routes/` contains thin `@wordpress/build` entry wrappers for the editor routes.

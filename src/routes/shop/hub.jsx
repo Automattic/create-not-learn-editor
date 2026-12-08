@@ -32,40 +32,28 @@ function getAdminLinks() {
 
 	return [
 		can.editOrders && {
-			description: __(
-				'See new orders and mark them as sent.',
-				'create-not-learn-editor'
-			),
+			description: __( 'See new orders and mark them as sent.', 'easel' ),
 			href: adminUrls.orders,
 			icon: receiptIcon,
-			title: __( 'Orders', 'create-not-learn-editor' ),
+			title: __( 'Orders', 'easel' ),
 		},
 		can.manageShop && {
-			description: __(
-				'Choose how customers pay you.',
-				'create-not-learn-editor'
-			),
+			description: __( 'Choose how customers pay you.', 'easel' ),
 			href: adminUrls.payments,
 			icon: paymentIcon,
-			title: __( 'Payments', 'create-not-learn-editor' ),
+			title: __( 'Payments', 'easel' ),
 		},
 		can.manageShop && {
-			description: __(
-				'Where you deliver, and what it costs.',
-				'create-not-learn-editor'
-			),
+			description: __( 'Where you deliver, and what it costs.', 'easel' ),
 			href: adminUrls.shipping,
 			icon: shippingIcon,
-			title: __( 'Shipping', 'create-not-learn-editor' ),
+			title: __( 'Shipping', 'easel' ),
 		},
 		can.manageShop && {
-			description: __(
-				'Whether to add tax to your prices.',
-				'create-not-learn-editor'
-			),
+			description: __( 'Whether to add tax to your prices.', 'easel' ),
 			href: adminUrls.tax,
 			icon: percentIcon,
-			title: __( 'Tax', 'create-not-learn-editor' ),
+			title: __( 'Tax', 'easel' ),
 		},
 	].filter( ( link ) => link?.href );
 }
@@ -78,37 +66,31 @@ export function ShopStage() {
 		<ShopPage
 			description={ __(
 				'What you sell, and how your shop looks.',
-				'create-not-learn-editor'
+				'easel'
 			) }
 			hasPadding={ false }
 		>
 			{ /* Laid out as Home is, as it too is a list of places to go. */ }
-			<div className="cnl-editor-stage cnl-site-hub">
+			<div className="easel-editor-stage easel-site-hub">
 				<ScreenLinks
-					label={ __(
-						'Your shop on your site',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Your shop on your site', 'easel' ) }
 					links={ [
 						can.editProducts && {
 							description: __(
 								'Add what you sell, with photos and prices.',
-								'create-not-learn-editor'
+								'easel'
 							),
 							icon: tagIcon,
-							title: __( 'Products', 'create-not-learn-editor' ),
+							title: __( 'Products', 'easel' ),
 							to: PRODUCTS_PATH,
 						},
 						{
 							description: __(
 								'How your shop, product, cart and checkout pages look.',
-								'create-not-learn-editor'
+								'easel'
 							),
 							icon: storeIcon,
-							title: __(
-								'Shop pages',
-								'create-not-learn-editor'
-							),
+							title: __( 'Shop pages', 'easel' ),
 							to: SHOP_PAGES_PATH,
 						},
 					].filter( Boolean ) }
@@ -117,10 +99,7 @@ export function ShopStage() {
 					<Stack direction="column" gap="sm">
 						<Stack direction="column" gap="xs">
 							<Text render={ <h2 /> } variant="heading-sm">
-								{ __(
-									'Run your shop',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Run your shop', 'easel' ) }
 							</Text>
 							<Text
 								className="routes-styles__muted"
@@ -128,24 +107,18 @@ export function ShopStage() {
 							>
 								{ __(
 									'Visitors never see these, so they open in WP Admin.',
-									'create-not-learn-editor'
+									'easel'
 								) }
 							</Text>
 						</Stack>
 						<ScreenLinks
-							label={ __(
-								'Run your shop in WP Admin',
-								'create-not-learn-editor'
-							) }
+							label={ __( 'Run your shop in WP Admin', 'easel' ) }
 							links={ adminLinks }
 						/>
 						{ can.manageShop && adminUrls.settings && (
 							<Text variant="body-sm">
 								<Link href={ adminUrls.settings } openInNewTab>
-									{ __(
-										'All shop settings',
-										'create-not-learn-editor'
-									) }
+									{ __( 'All shop settings', 'easel' ) }
 								</Link>
 							</Text>
 						) }

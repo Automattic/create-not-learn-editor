@@ -41,18 +41,18 @@ export function NavigationSitePreviewNotice( { onChooseLocation } ) {
 		<Notice
 			actions={ [
 				{
-					label: __( 'Choose location', 'create-not-learn-editor' ),
+					label: __( 'Choose location', 'easel' ),
 					onClick: onChooseLocation,
 					variant: 'link',
 				},
 			] }
-			className="cnl-editor-preview-canvas__notice"
+			className="easel-editor-preview-canvas__notice"
 			isDismissible={ false }
 			status="warning"
 		>
 			{ __(
 				'This menu is not shown anywhere on your site yet, so it does not appear in the preview.',
-				'create-not-learn-editor'
+				'easel'
 			) }
 		</Notice>
 	);

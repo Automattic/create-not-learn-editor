@@ -4,7 +4,7 @@ import { notFound, redirect } from '@wordpress/route';
  * Internal dependencies
  */
 import { getPostType, namespace } from '../../settings';
-import { cnlEditorStore } from '../../records';
+import { easelEditorStore } from '../../records';
 import { startPostFromKind } from '../../post-kinds';
 import { __, dispatch, sprintf } from '../../wordpress-packages';
 
@@ -16,7 +16,7 @@ export const route = {
 			throw notFound();
 		}
 
-		const post = await dispatch( cnlEditorStore ).createAutoDraft(
+		const post = await dispatch( easelEditorStore ).createAutoDraft(
 			type.name,
 			namespace
 		);
@@ -40,7 +40,7 @@ export const route = {
 		const type = getPostType( params.type );
 		return sprintf(
 			/* translators: %s: post type singular label. */
-			__( 'New %s', 'create-not-learn-editor' ),
+			__( 'New %s', 'easel' ),
 			( type?.singular || params.type ).toLowerCase()
 		);
 	},

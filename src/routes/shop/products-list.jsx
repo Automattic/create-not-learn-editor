@@ -42,10 +42,8 @@ const DEFAULT_LAYOUTS = { list: {} };
 
 function ProductsListLayout( { DataViews } ) {
 	return (
-		<div className="cnl-shop-list">
-			<DataViews.Search
-				label={ __( 'Search products', 'create-not-learn-editor' ) }
-			/>
+		<div className="easel-shop-list">
+			<DataViews.Search label={ __( 'Search products', 'easel' ) } />
 			<DataViews.Layout />
 			<DataViews.Pagination />
 		</div>

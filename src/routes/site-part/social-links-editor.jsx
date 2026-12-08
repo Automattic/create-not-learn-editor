@@ -47,7 +47,7 @@ function SocialLinkOptions( { index, isLast, onMove, onRemove, title } ) {
 			icon={ moreVerticalIcon }
 			label={ sprintf(
 				/* translators: %s: Social service, like Instagram. */
-				__( '%s options', 'create-not-learn-editor' ),
+				__( '%s options', 'easel' ),
 				title
 			) }
 			popoverProps={ { placement: 'bottom-end' } }
@@ -63,7 +63,7 @@ function SocialLinkOptions( { index, isLast, onMove, onRemove, title } ) {
 							onClose();
 						} }
 					>
-						{ __( 'Move up', 'create-not-learn-editor' ) }
+						{ __( 'Move up', 'easel' ) }
 					</MenuItem>
 					<MenuItem
 						accessibleWhenDisabled
@@ -74,7 +74,7 @@ function SocialLinkOptions( { index, isLast, onMove, onRemove, title } ) {
 							onClose();
 						} }
 					>
-						{ __( 'Move down', 'create-not-learn-editor' ) }
+						{ __( 'Move down', 'easel' ) }
 					</MenuItem>
 					<MenuItem
 						icon={ trashIcon }
@@ -83,7 +83,7 @@ function SocialLinkOptions( { index, isLast, onMove, onRemove, title } ) {
 							onClose();
 						} }
 					>
-						{ __( 'Remove', 'create-not-learn-editor' ) }
+						{ __( 'Remove', 'easel' ) }
 					</MenuItem>
 				</MenuGroup>
 			) }
@@ -114,25 +114,19 @@ function AddSocialLink( { onAdd, services } ) {
 
 	return (
 		<Dropdown
-			contentClassName="cnl-site-part__add-social"
+			contentClassName="easel-site-part__add-social"
 			onClose={ () => setSearch( '' ) }
 			popoverProps={ { placement: 'bottom-start' } }
 			renderContent={ ( { onClose } ) => (
-				<div className="cnl-site-part__add-social-content">
+				<div className="easel-site-part__add-social-content">
 					<InputControl
 						hideLabelFromVision
-						label={ __(
-							'Search services',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'Search services', 'easel' ) }
 						onValueChange={ setSearch }
-						placeholder={ __(
-							'Search',
-							'create-not-learn-editor'
-						) }
+						placeholder={ __( 'Search', 'easel' ) }
 						value={ search }
 					/>
-					<MenuGroup className="cnl-site-part__add-social-list">
+					<MenuGroup className="easel-site-part__add-social-list">
 						{ matches.map( ( service ) => (
 							<MenuItem
 								icon={ <BlockIcon icon={ service.icon } /> }
@@ -148,12 +142,7 @@ function AddSocialLink( { onAdd, services } ) {
 						) ) }
 					</MenuGroup>
 					{ ! matches.length && (
-						<Note>
-							{ __(
-								'No services match.',
-								'create-not-learn-editor'
-							) }
-						</Note>
+						<Note>{ __( 'No services match.', 'easel' ) }</Note>
 					) }
 				</div>
 			) }
@@ -165,7 +154,7 @@ function AddSocialLink( { onAdd, services } ) {
 					onClick={ onToggle }
 					variant="secondary"
 				>
-					{ __( 'Add social link', 'create-not-learn-editor' ) }
+					{ __( 'Add social link', 'easel' ) }
 				</Button>
 			) }
 		/>
@@ -205,10 +194,7 @@ export function SocialLinks( { area } ) {
 	if ( ! links ) {
 		return (
 			<Note>
-				{ __(
-					'Your site doesn’t show social links here.',
-					'create-not-learn-editor'
-				) }
+				{ __( 'Your site doesn’t show social links here.', 'easel' ) }
 			</Note>
 		);
 	}
@@ -226,26 +212,21 @@ export function SocialLinks( { area } ) {
 	};
 
 	return (
-		<div className="routes-styles__section cnl-site-part__social">
+		<div className="routes-styles__section easel-site-part__social">
 			{ ! links.length && (
-				<Note>
-					{ __( 'No social links yet.', 'create-not-learn-editor' ) }
-				</Note>
+				<Note>{ __( 'No social links yet.', 'easel' ) }</Note>
 			) }
 			{ links.length > 0 && (
 				<ul
-					aria-label={ __(
-						'Social links',
-						'create-not-learn-editor'
-					) }
-					className="cnl-site-part__social-links"
+					aria-label={ __( 'Social links', 'easel' ) }
+					className="easel-site-part__social-links"
 				>
 					{ links.map( ( link, index ) => {
 						const service = getService( services, link.service );
 
 						return (
 							<li
-								className="cnl-site-part__social-link"
+								className="easel-site-part__social-link"
 								key={ getLinkKey( links, index ) }
 							>
 								<InputControl
@@ -255,7 +236,7 @@ export function SocialLinks( { area } ) {
 									}
 									placeholder={ __(
 										'Add your address',
-										'create-not-learn-editor'
+										'easel'
 									) }
 									prefix={
 										service.icon && (

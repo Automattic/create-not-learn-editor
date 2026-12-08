@@ -68,8 +68,8 @@ export default function NavigationListViewAppender( {
 	const shouldShowEmptySubmenu =
 		isEmptyBranch || ( isSubmenuAppender && blockCount === 0 );
 	const appenderLabel = isSubmenuAppender
-		? __( 'Add to submenu', 'create-not-learn-editor' )
-		: __( 'Add menu item', 'create-not-learn-editor' );
+		? __( 'Add to submenu', 'easel' )
+		: __( 'Add menu item', 'easel' );
 	const toggleClassName = [
 		typeof props.className === 'string' ? props.className : '',
 		'block-editor-inserter__toggle',
@@ -118,7 +118,7 @@ export default function NavigationListViewAppender( {
 									setIsChoosingSubmenuType( false )
 								}
 							>
-								{ __( 'Back', 'create-not-learn-editor' ) }
+								{ __( 'Back', 'easel' ) }
 							</MenuItem>
 						</MenuGroup>
 						<MenuGroup>
@@ -134,10 +134,7 @@ export default function NavigationListViewAppender( {
 									);
 								} }
 							>
-								{ __(
-									'Existing page',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Existing page', 'easel' ) }
 							</MenuItem>
 							<MenuItem
 								icon={ linkIcon }
@@ -151,10 +148,7 @@ export default function NavigationListViewAppender( {
 									);
 								} }
 							>
-								{ __(
-									'Custom link',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Custom link', 'easel' ) }
 							</MenuItem>
 							<MenuItem
 								icon={ addSubmenuIcon }
@@ -172,10 +166,7 @@ export default function NavigationListViewAppender( {
 									} );
 								} }
 							>
-								{ __(
-									'Label only',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Label only', 'easel' ) }
 							</MenuItem>
 						</MenuGroup>
 					</div>
@@ -193,10 +184,7 @@ export default function NavigationListViewAppender( {
 									);
 								} }
 							>
-								{ __(
-									'Add existing page',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Add existing page', 'easel' ) }
 							</MenuItem>
 							<MenuItem
 								icon={ linkIcon }
@@ -209,10 +197,7 @@ export default function NavigationListViewAppender( {
 									);
 								} }
 							>
-								{ __(
-									'Custom link',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Custom link', 'easel' ) }
 							</MenuItem>
 							<MenuItem
 								icon={ addSubmenuIcon }
@@ -220,7 +205,7 @@ export default function NavigationListViewAppender( {
 									setIsChoosingSubmenuType( true )
 								}
 							>
-								{ __( 'Submenu', 'create-not-learn-editor' ) }
+								{ __( 'Submenu', 'easel' ) }
 							</MenuItem>
 						</MenuGroup>
 						<MenuGroup>
@@ -231,7 +216,7 @@ export default function NavigationListViewAppender( {
 									onClose();
 								} }
 							>
-								{ __( 'More…', 'create-not-learn-editor' ) }
+								{ __( 'More…', 'easel' ) }
 							</MenuItem>
 						</MenuGroup>
 					</div>
@@ -246,9 +231,7 @@ export default function NavigationListViewAppender( {
 
 	return (
 		<div className="routes-navigation-edit-list-view__empty-submenu">
-			<span>
-				{ __( 'This submenu is empty.', 'create-not-learn-editor' ) }
-			</span>
+			<span>{ __( 'This submenu is empty.', 'easel' ) }</span>
 			{ dropdown }
 		</div>
 	);

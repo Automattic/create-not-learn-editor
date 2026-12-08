@@ -29,8 +29,8 @@ import { countWords } from './word-count';
 import { isUntitledFormat, takePostKindFocus } from '../post-kinds-base';
 import { EDITOR_STORE } from './settings-guard';
 
-const NAMESPACE = 'create-not-learn-editor/writing-wording';
-const UNTITLED_NAMESPACE = 'create-not-learn-editor/untitled-wording';
+const NAMESPACE = 'easel/writing-wording';
+const UNTITLED_NAMESPACE = 'easel/untitled-wording';
 
 // Blocks that hold the writing rather than being it, like a quote.
 const CONTAINER_BLOCKS = [ 'core/quote', 'core/group', 'core/pullquote' ];
@@ -40,10 +40,7 @@ const WORDS_PER_MINUTE = 189;
 
 const WRITING_WORDING = {
 	'Type / to choose a block': () =>
-		__(
-			'Start writing, or type / for images and more',
-			'create-not-learn-editor'
-		),
+		__( 'Start writing, or type / for images and more', 'easel' ),
 };
 
 function filterGettext( translation, text ) {
@@ -54,7 +51,7 @@ function filterGettext( translation, text ) {
 
 function filterUntitledGettext( translation, text ) {
 	return text === 'Add title'
-		? __( 'Title (optional)', 'create-not-learn-editor' )
+		? __( 'Title (optional)', 'easel' )
 		: translation;
 }
 
@@ -156,7 +153,7 @@ export function usePostKindFocus( isEditCanvas ) {
 export function WritingStatus() {
 	const host = usePortalHost(
 		EDITOR_REGIONS.content,
-		'cnl-editor-layer__writing-status'
+		'easel-editor-layer__writing-status'
 	);
 	const words = useSelect(
 		( select ) =>
@@ -173,26 +170,16 @@ export function WritingStatus() {
 	const minutes = Math.max( 1, Math.round( words / WORDS_PER_MINUTE ) );
 
 	return createPortal(
-		<p className="cnl-writing-status" aria-live="off">
+		<p className="easel-writing-status" aria-live="off">
 			{ [
 				sprintf(
 					/* translators: %s: Number of words. */
-					_n(
-						'%s word',
-						'%s words',
-						words,
-						'create-not-learn-editor'
-					),
+					_n( '%s word', '%s words', words, 'easel' ),
 					words.toLocaleString()
 				),
 				sprintf(
 					/* translators: %d: Minutes it takes to read the post. */
-					_n(
-						'%d min read',
-						'%d min read',
-						minutes,
-						'create-not-learn-editor'
-					),
+					_n( '%d min read', '%d min read', minutes, 'easel' ),
 					minutes
 				),
 			].join( ' · ' ) }

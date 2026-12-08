@@ -38,13 +38,13 @@ const noop = () => {};
  */
 export function CoreMenuItemsHost( { clientId, hostRef } ) {
 	return createPortal(
-		<div hidden ref={ hostRef } className="cnl-block-toolbar-core-items">
-			<div data-cnl-core-items="first">
+		<div hidden ref={ hostRef } className="easel-block-toolbar-core-items">
+			<div data-easel-core-items="first">
 				<BlockSettingsMenuFirstItem.Slot
 					fillProps={ { onClose: noop } }
 				/>
 			</div>
-			<div data-cnl-core-items="controls">
+			<div data-easel-core-items="controls">
 				<BlockSettingsMenuControls.Slot
 					fillProps={ {
 						onClose: noop,
@@ -67,7 +67,7 @@ export function CoreMenuItemsHost( { clientId, hostRef } ) {
  * @return {Object[]} Items, `{ key, label, shortcut, disabled, click }`.
  */
 function readItems( host, which ) {
-	const slot = host?.querySelector( `[data-cnl-core-items="${ which }"]` );
+	const slot = host?.querySelector( `[data-easel-core-items="${ which }"]` );
 
 	if ( ! slot ) {
 		return [];

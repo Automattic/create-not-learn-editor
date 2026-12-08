@@ -81,7 +81,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Point wp-env at the cached downloads
-        run: echo "CNL_WP_ENV_CACHE=$RUNNER_TEMP/wp-env-cache" >> "$GITHUB_ENV"
+        run: echo "EASEL_WP_ENV_CACHE=$RUNNER_TEMP/wp-env-cache" >> "$GITHUB_ENV"
 
       - name: Checkout
         uses: actions/checkout@v5
@@ -210,7 +210,7 @@ jobs:
     steps:
       # Outside the checkout: actions/cache refuses paths with `..` in them.
       - name: Point wp-env at the cached downloads
-        run: echo "CNL_WP_ENV_CACHE=$RUNNER_TEMP/wp-env-cache" >> "$GITHUB_ENV"
+        run: echo "EASEL_WP_ENV_CACHE=$RUNNER_TEMP/wp-env-cache" >> "$GITHUB_ENV"
 
 
       - name: Checkout

@@ -31,7 +31,7 @@ vi.mock( '../../../wordpress-packages', async () => ( {
 vi.mock( '../../../settings', () => ( {
 	getPostType: ( name ) =>
 		[ 'page', 'post' ].includes( name ) ? { name } : undefined,
-	namespace: 'create-not-learn-editor/v1',
+	namespace: 'easel/v1',
 } ) );
 
 /**

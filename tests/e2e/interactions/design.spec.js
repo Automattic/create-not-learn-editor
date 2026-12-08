@@ -56,7 +56,7 @@ async function goBackToDesignBesideCanvas( page ) {
 		page.getByRole( 'heading', { name: 'Design', exact: true } )
 	).toBeVisible();
 	await expect( page.locator( 'body' ) ).not.toHaveClass(
-		/cnl-canvas-is-expanded/
+		/easel-canvas-is-expanded/
 	);
 }
 
@@ -159,11 +159,11 @@ test.describe( 'Design interactions', () => {
 		await page.getByRole( 'option', { name: target.title } ).click();
 
 		await expect(
-			page.locator( '.cnl-editor-homepage-document__title' )
+			page.locator( '.easel-editor-homepage-document__title' )
 		).toHaveText( target.title, { timeout: 15000 } );
 		await expectCanvasMode( page, 'Browse' );
 		await expect( page.locator( 'body' ) ).not.toHaveClass(
-			/cnl-canvas-is-expanded/
+			/easel-canvas-is-expanded/
 		);
 	} );
 
@@ -179,7 +179,7 @@ test.describe( 'Design interactions', () => {
 		);
 
 		const timestamp = Date.now();
-		const title = `Create Not Learn ${ timestamp }`;
+		const title = `Easel ${ timestamp }`;
 		const tagline = `Tagline ${ timestamp }`;
 
 		await visitEditor( page, '/design/identity' );
@@ -191,7 +191,9 @@ test.describe( 'Design interactions', () => {
 		// The preview reads unsaved edits, so the header updates before saving.
 		await expect(
 			page
-				.frameLocator( '.cnl-site-canvas iframe[name="editor-canvas"]' )
+				.frameLocator(
+					'.easel-site-canvas iframe[name="editor-canvas"]'
+				)
 				.getByText( title )
 				.first()
 		).toBeVisible( { timeout: 15000 } );

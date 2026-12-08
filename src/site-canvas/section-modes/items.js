@@ -207,13 +207,13 @@ export function followPath( section, path ) {
  */
 export function getAddableTypes() {
 	return [
-		{ label: __( 'Heading', 'create-not-learn-editor' ), type: 'heading' },
+		{ label: __( 'Heading', 'easel' ), type: 'heading' },
 		{
-			label: __( 'Paragraph', 'create-not-learn-editor' ),
+			label: __( 'Paragraph', 'easel' ),
 			type: 'paragraph',
 		},
-		{ label: __( 'Button', 'create-not-learn-editor' ), type: 'button' },
-		{ label: __( 'Image', 'create-not-learn-editor' ), type: 'image' },
+		{ label: __( 'Button', 'easel' ), type: 'button' },
+		{ label: __( 'Image', 'easel' ), type: 'image' },
 	];
 }
 

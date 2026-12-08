@@ -110,18 +110,18 @@ export function getSectionActions( {
 		registry.dispatch( noticesStore ).createSuccessNotice(
 			sprintf(
 				/* translators: %s: section name. */
-				__( '“%s” deleted.', 'create-not-learn-editor' ),
+				__( '“%s” deleted.', 'easel' ),
 				title
 			),
 			{
 				actions: [
 					{
-						label: __( 'Undo', 'create-not-learn-editor' ),
+						label: __( 'Undo', 'easel' ),
 						onClick: () =>
 							registry.dispatch( coreDataStore ).undo(),
 					},
 				],
-				id: 'cnl-section-modes-deleted',
+				id: 'easel-section-modes-deleted',
 				type: 'snackbar',
 			}
 		);

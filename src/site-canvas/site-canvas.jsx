@@ -173,7 +173,7 @@ export function SiteCanvas( {
 		}
 	}, [ isEditing, isComposing ] );
 
-	// Edit, and a double click on the page's words or pictures in Browse.
+	// Edit, and a double click anywhere on the page in Browse.
 	const startEditing = () => {
 		canvas.requestMode( MODE_EDIT );
 		expandCanvas( true );
@@ -239,12 +239,12 @@ export function SiteCanvas( {
 
 	return (
 		<section
-			className={ `cnl-site-canvas cnl-editor-canvas cnl-editor-preview-canvas is-${ mode } ${
+			className={ `easel-site-canvas easel-editor-canvas easel-editor-preview-canvas is-${ mode } ${
 				isPreviewing ? 'is-previewing ' : ''
 			}${ hasSections ? 'has-sections ' : '' }${ className }` }
 		>
-			<header className="cnl-editor-canvas__toolbar cnl-editor-homepage-toolbar">
-				<div className="cnl-editor-homepage-toolbar__left">
+			<header className="easel-editor-canvas__toolbar easel-editor-homepage-toolbar">
+				<div className="easel-editor-homepage-toolbar__left">
 					{ ! isPreviewing && <EditHistory /> }
 					{ isPreviewing && (
 						<PreviewHistory
@@ -254,23 +254,20 @@ export function SiteCanvas( {
 					) }
 					{ canvas.isAwaitingPreview && (
 						<span
-							className="cnl-site-canvas__awaiting"
+							className="easel-site-canvas__awaiting"
 							role="status"
 						>
 							<Spinner />
 							<span className="screen-reader-text">
-								{ __(
-									'Loading the preview',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Loading the preview', 'easel' ) }
 							</span>
 						</span>
 					) }
 				</div>
-				<div className="cnl-editor-homepage-toolbar__center">
+				<div className="easel-editor-homepage-toolbar__center">
 					{ document }
 				</div>
-				<div className="cnl-editor-homepage-toolbar__right">
+				<div className="easel-editor-homepage-toolbar__right">
 					<ViewMenu
 						device={ device }
 						isComposing={ isComposing }
@@ -303,14 +300,14 @@ export function SiteCanvas( {
 				</div>
 			</header>
 			<div
-				className={ `cnl-site-canvas__body${
+				className={ `easel-site-canvas__body${
 					hasDocumentRail ? ' has-document-rail' : ''
 				}` }
 				ref={ bodyRef }
 			>
 				{ hasDocumentRail && <DocumentRail /> }
 				<div
-					className="cnl-site-canvas__editor cnl-inline-editor"
+					className="easel-site-canvas__editor easel-inline-editor"
 					data-selected-block={ selectedBlockName || undefined }
 					ref={ editorRef }
 				>
@@ -365,11 +362,11 @@ export function SiteCanvas( {
 				 */ }
 				<div
 					aria-hidden={ ! isPreviewing }
-					className={ `cnl-site-canvas__preview is-${ device }` }
+					className={ `easel-site-canvas__preview is-${ device }` }
 				>
 					{ canvas.previewContextError && (
 						<Notice
-							className="cnl-editor-preview-canvas__notice"
+							className="easel-editor-preview-canvas__notice"
 							isDismissible={ false }
 							status="error"
 						>
@@ -377,18 +374,15 @@ export function SiteCanvas( {
 						</Notice>
 					) }
 					{ frame.isLoading && (
-						<div className="cnl-editor-preview-canvas__spinner">
+						<div className="easel-editor-preview-canvas__spinner">
 							<Spinner />
 						</div>
 					) }
 					{ frame.frameProps.src ? (
 						<iframe
 							{ ...frame.frameProps }
-							className="cnl-site-canvas__frame"
-							title={ __(
-								'Site preview',
-								'create-not-learn-editor'
-							) }
+							className="easel-site-canvas__frame"
+							title={ __( 'Site preview', 'easel' ) }
 						/>
 					) : (
 						emptyPreview

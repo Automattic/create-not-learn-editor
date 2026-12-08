@@ -16,7 +16,7 @@ test.describe( 'Add a page view', () => {
 		picker = page.getByRole( 'dialog', { name: 'Add a page' } );
 		await expect( picker ).toBeVisible();
 		await expect(
-			picker.locator( '.cnl-add-page-layout-card' ).first()
+			picker.locator( '.easel-add-page-layout-card' ).first()
 		).toBeVisible( { timeout: 15000 } );
 	} );
 
@@ -45,9 +45,9 @@ test.describe( 'Add a page view', () => {
 	} );
 
 	test( 'shows designs on the same cards as sections', async () => {
-		const card = picker.locator( '.cnl-add-page-layout-card' ).first();
+		const card = picker.locator( '.easel-add-page-layout-card' ).first();
 
-		await expect( card ).toHaveClass( /cnl-design-picker__card/ );
+		await expect( card ).toHaveClass( /easel-design-picker__card/ );
 		await expect(
 			card.getByRole( 'button', { name: 'Use design' } )
 		).toBeVisible();
@@ -70,7 +70,7 @@ test.describe( 'Add a page view', () => {
 
 	test( 'scrolls each design preview on its own', async () => {
 		const preview = picker
-			.locator( '.cnl-add-page-layout-preview-page' )
+			.locator( '.easel-add-page-layout-preview-page' )
 			.first();
 
 		await expect( preview ).toHaveCSS( 'overflow-y', 'auto' );
@@ -89,7 +89,7 @@ test.describe( 'Add a page view', () => {
 		const pickerWidth = ( await picker.boundingBox() )?.width;
 
 		await picker
-			.locator( '.cnl-add-page-layout-card' )
+			.locator( '.easel-add-page-layout-card' )
 			.first()
 			.getByRole( 'button', { name: 'Use design' } )
 			.click();

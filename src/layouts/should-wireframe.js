@@ -5,7 +5,10 @@
 /**
  * The class on every layout's root block. See `patterns/layouts/`.
  */
-export const LAYOUT_MARKER = 'cnl-layout';
+export const LAYOUT_MARKER = 'easel-layout';
+
+// Layouts inserted before the rename to Easel carry this marker instead.
+const LEGACY_LAYOUT_MARKER = 'cnl-layout';
 
 const TEXT_BLOCKS = [ 'core/heading', 'core/paragraph', 'core/button' ];
 const MEDIA_BLOCKS = [ 'core/image', 'core/cover' ];
@@ -45,7 +48,12 @@ export function isEmptyBlock( name, attributes = {} ) {
  * @return {boolean} Whether it is marked.
  */
 export function hasLayoutMarker( className ) {
-	return ( className ?? '' ).split( /\s+/ ).includes( LAYOUT_MARKER );
+	const classes = ( className ?? '' ).split( /\s+/ );
+
+	return (
+		classes.includes( LAYOUT_MARKER ) ||
+		classes.includes( LEGACY_LAYOUT_MARKER )
+	);
 }
 
 /**

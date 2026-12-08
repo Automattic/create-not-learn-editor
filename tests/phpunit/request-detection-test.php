@@ -2,10 +2,10 @@
 /**
  * Tests for telling preview frame and full-page editor requests apart.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
-class CNL_Editor_Request_Detection_Test extends WP_UnitTestCase {
+class Easel_Editor_Request_Detection_Test extends WP_UnitTestCase {
 	public function tear_down() {
 		unset( $GLOBALS['pagenow'] );
 		set_current_screen( 'front' );
@@ -13,41 +13,41 @@ class CNL_Editor_Request_Detection_Test extends WP_UnitTestCase {
 	}
 
 	private function as_preview() {
-		add_filter( CNL_EDITOR_SLUG . '_is_preview_frame_request', '__return_true' );
+		add_filter( EASEL_EDITOR_SLUG . '_is_preview_frame_request', '__return_true' );
 	}
 
 	public function test_preview_needs_the_query_arg() {
-		$this->assertFalse( cnl_editor_is_preview_frame_request() );
+		$this->assertFalse( easel_editor_is_preview_frame_request() );
 
 		$this->as_preview();
-		$this->assertTrue( cnl_editor_is_preview_frame_request() );
+		$this->assertTrue( easel_editor_is_preview_frame_request() );
 	}
 
 	public function test_admin_is_never_a_preview() {
 		$this->as_preview();
 		set_current_screen( 'dashboard' );
 
-		$this->assertFalse( cnl_editor_is_preview_frame_request() );
+		$this->assertFalse( easel_editor_is_preview_frame_request() );
 	}
 
 	public function test_preview_hides_the_admin_bar() {
-		$this->assertTrue( cnl_editor_hide_admin_bar_in_preview( true ) );
+		$this->assertTrue( easel_editor_hide_admin_bar_in_preview( true ) );
 
 		$this->as_preview();
-		$this->assertFalse( cnl_editor_hide_admin_bar_in_preview( true ) );
+		$this->assertFalse( easel_editor_hide_admin_bar_in_preview( true ) );
 	}
 
 	public function test_preview_frame_styles_only_in_previews() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 
 		ob_start();
-		cnl_editor_output_preview_frame_styles();
+		easel_editor_output_preview_frame_styles();
 		$this->assertSame( '', ob_get_clean() );
 
 		$this->as_preview();
 		ob_start();
-		cnl_editor_output_preview_frame_styles();
-		$this->assertStringContainsString( 'cnl-editor-preview-frame-styles', ob_get_clean() );
+		easel_editor_output_preview_frame_styles();
+		$this->assertStringContainsString( 'easel-editor-preview-frame-styles', ob_get_clean() );
 	}
 
 	public function test_preview_frame_is_plain_for_visitors() {
@@ -55,23 +55,23 @@ class CNL_Editor_Request_Detection_Test extends WP_UnitTestCase {
 		$this->as_preview();
 
 		ob_start();
-		cnl_editor_output_preview_frame_styles();
-		cnl_editor_output_preview_navigation_script();
+		easel_editor_output_preview_frame_styles();
+		easel_editor_output_preview_navigation_script();
 		$this->assertSame( '', ob_get_clean() );
 	}
 
 	public function test_full_page_needs_admin_php() {
 		$GLOBALS['pagenow'] = 'index.php';
-		add_filter( CNL_EDITOR_SLUG . '_is_full_page_request', '__return_true' );
+		add_filter( EASEL_EDITOR_SLUG . '_is_full_page_request', '__return_true' );
 
-		$this->assertFalse( cnl_editor_is_full_page_request() );
+		$this->assertFalse( easel_editor_is_full_page_request() );
 	}
 
 	public function test_full_page_is_filterable() {
 		$GLOBALS['pagenow'] = 'admin.php';
-		$this->assertFalse( cnl_editor_is_full_page_request() );
+		$this->assertFalse( easel_editor_is_full_page_request() );
 
-		add_filter( CNL_EDITOR_SLUG . '_is_full_page_request', '__return_true' );
-		$this->assertTrue( cnl_editor_is_full_page_request() );
+		add_filter( EASEL_EDITOR_SLUG . '_is_full_page_request', '__return_true' );
+		$this->assertTrue( easel_editor_is_full_page_request() );
 	}
 }

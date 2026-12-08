@@ -4,7 +4,7 @@
 import { __ } from '../../wordpress-packages';
 
 export const route = {
-	title: () => __( 'Menus', 'create-not-learn-editor' ),
+	title: () => __( 'Menus', 'easel' ),
 	async canvas() {
 		return null;
 	},

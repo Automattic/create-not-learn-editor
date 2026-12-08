@@ -21,7 +21,7 @@
  *   `/types/wp_template/edit/$id`, which the editor's post route sends on to
  *   its template editor.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -29,9 +29,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register Gutenberg route hooks.
  */
-function cnl_editor_register_gutenberg_route_hooks() {
-	add_action( CNL_EDITOR_SLUG . '_init', 'cnl_editor_register_gutenberg_routes' );
-	add_filter( CNL_EDITOR_SLUG . '_prerequisite_script_dependencies', 'cnl_editor_add_gutenberg_route_script_dependencies' );
+function easel_editor_register_gutenberg_route_hooks() {
+	add_action( EASEL_EDITOR_SLUG . '_init', 'easel_editor_register_gutenberg_routes' );
+	add_filter( EASEL_EDITOR_SLUG . '_prerequisite_script_dependencies', 'easel_editor_add_gutenberg_route_script_dependencies' );
 }
 
 /**
@@ -40,7 +40,7 @@ function cnl_editor_register_gutenberg_route_hooks() {
  *
  * @return array[] `name` and `path` for each route.
  */
-function cnl_editor_get_gutenberg_routes() {
+function easel_editor_get_gutenberg_routes() {
 	return array(
 		array(
 			'name' => 'styles',
@@ -68,8 +68,8 @@ function cnl_editor_get_gutenberg_routes() {
  * @param string $name  `route` or `content`.
  * @return array Asset metadata, or an empty array if Gutenberg doesn't have the file.
  */
-function cnl_editor_get_gutenberg_route_asset( $route, $name ) {
-	$asset_file = cnl_editor_get_gutenberg_path( 'build/routes/' . $route . '/' . $name . '.min.asset.php' );
+function easel_editor_get_gutenberg_route_asset( $route, $name ) {
+	$asset_file = easel_editor_get_gutenberg_path( 'build/routes/' . $route . '/' . $name . '.min.asset.php' );
 
 	return file_exists( $asset_file ) ? require $asset_file : array();
 }
@@ -81,14 +81,14 @@ function cnl_editor_get_gutenberg_route_asset( $route, $name ) {
  * they are registered here, under the IDs Gutenberg gives them, from its
  * build. A route the installed Gutenberg doesn't have is left out.
  */
-function cnl_editor_register_gutenberg_routes() {
+function easel_editor_register_gutenberg_routes() {
 	$extension = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '.js' : '.min.js';
 
-	foreach ( cnl_editor_get_gutenberg_routes() as $route ) {
+	foreach ( easel_editor_get_gutenberg_routes() as $route ) {
 		$modules = array();
 
 		foreach ( array( 'route', 'content' ) as $name ) {
-			$asset = cnl_editor_get_gutenberg_route_asset( $route['name'], $name );
+			$asset = easel_editor_get_gutenberg_route_asset( $route['name'], $name );
 
 			if ( ! $asset ) {
 				continue;
@@ -98,9 +98,9 @@ function cnl_editor_register_gutenberg_routes() {
 
 			wp_register_script_module(
 				$id,
-				cnl_editor_get_gutenberg_url( 'build/routes/' . $route['name'] . '/' . $name . $extension ),
+				easel_editor_get_gutenberg_url( 'build/routes/' . $route['name'] . '/' . $name . $extension ),
 				$asset['module_dependencies'] ?? array(),
-				$asset['version'] ?? CNL_EDITOR_VERSION
+				$asset['version'] ?? EASEL_EDITOR_VERSION
 			);
 
 			$modules[ $name ] = $id;
@@ -110,7 +110,7 @@ function cnl_editor_register_gutenberg_routes() {
 			continue;
 		}
 
-		cnl_editor_register_route( $route['path'], $modules['content'] ?? null, $modules['route'] );
+		easel_editor_register_route( $route['path'], $modules['content'] ?? null, $modules['route'] );
 	}
 }
 
@@ -120,10 +120,10 @@ function cnl_editor_register_gutenberg_routes() {
  * @param string[] $script_deps Script handles.
  * @return string[] Script handles.
  */
-function cnl_editor_add_gutenberg_route_script_dependencies( $script_deps ) {
-	foreach ( cnl_editor_get_gutenberg_routes() as $route ) {
+function easel_editor_add_gutenberg_route_script_dependencies( $script_deps ) {
+	foreach ( easel_editor_get_gutenberg_routes() as $route ) {
 		foreach ( array( 'route', 'content' ) as $name ) {
-			$asset       = cnl_editor_get_gutenberg_route_asset( $route['name'], $name );
+			$asset       = easel_editor_get_gutenberg_route_asset( $route['name'], $name );
 			$script_deps = array_merge( $script_deps, $asset['dependencies'] ?? array() );
 		}
 	}

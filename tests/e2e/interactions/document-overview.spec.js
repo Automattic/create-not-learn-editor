@@ -28,7 +28,7 @@ test.describe( 'Document Overview', () => {
 			`/types/page/list/all?previewId=${ testPage.id }`
 		);
 		await expect(
-			page.locator( '.cnl-editor-homepage-document__title' )
+			page.locator( '.easel-editor-homepage-document__title' )
 		).toHaveText( testPage.title, { timeout: 15000 } );
 
 		// The editor has the page before anything is opened over it.
@@ -36,7 +36,7 @@ test.describe( 'Document Overview', () => {
 			getCanvasEditor( page ).contentFrame().getByText( 'Second section' )
 		).toBeVisible( { timeout: 15000 } );
 
-		const canvas = page.locator( '.cnl-site-canvas' );
+		const canvas = page.locator( '.easel-site-canvas' );
 
 		// The rail is offered once the canvas is expanded.
 		await expect( getRail( page ) ).toBeHidden();
@@ -49,7 +49,7 @@ test.describe( 'Document Overview', () => {
 		await rail.getByRole( 'button', { name: 'Details' } ).click();
 
 		// Details is about the page.
-		const panel = page.locator( '.cnl-document-panel' );
+		const panel = page.locator( '.easel-document-panel' );
 
 		await expect(
 			panel.getByRole( 'heading', { name: 'Details' } )
@@ -62,8 +62,8 @@ test.describe( 'Document Overview', () => {
 
 		await rail.getByRole( 'button', { name: 'Layers' } ).click();
 
-		const overview = page.locator( '.cnl-canvas-overview' );
-		const content = overview.locator( '.cnl-canvas-overview__group', {
+		const overview = page.locator( '.easel-canvas-overview' );
+		const content = overview.locator( '.easel-canvas-overview__group', {
 			has: page.getByRole( 'heading', { name: 'Content' } ),
 		} );
 
@@ -75,12 +75,12 @@ test.describe( 'Document Overview', () => {
 			overview.getByRole( 'heading', { name: 'Footer' } )
 		).toBeVisible();
 		await expect(
-			content.locator( '.cnl-canvas-overview__title' )
+			content.locator( '.easel-canvas-overview__title' )
 		).toContainText( [ 'First section', 'Second section' ] );
 		// Core's own list of blocks is still mounted, but not shown.
 		await expect(
 			page.locator(
-				'.editor-list-view-sidebar .block-editor-list-view-tree:not(.cnl-canvas-overview__tree)'
+				'.editor-list-view-sidebar .block-editor-list-view-tree:not(.easel-canvas-overview__tree)'
 			)
 		).toBeHidden();
 
@@ -144,7 +144,7 @@ test.describe( 'Document Overview', () => {
 
 		// The header doesn't open until Edit header opens it.
 		const headerRow = overview
-			.locator( '.cnl-canvas-overview__group', {
+			.locator( '.easel-canvas-overview__group', {
 				has: page.getByRole( 'heading', { name: 'Header' } ),
 			} )
 			.locator( 'tr' )
@@ -168,11 +168,11 @@ test.describe( 'Document Overview', () => {
 		await rail.getByRole( 'button', { name: 'Details' } ).click();
 		await expect( overview ).toBeHidden();
 		await rail.getByRole( 'button', { name: 'Layers' } ).click();
-		await expect( page.locator( '.cnl-canvas-overview' ) ).toBeVisible();
+		await expect( page.locator( '.easel-canvas-overview' ) ).toBeVisible();
 
 		// Add section adds at the end of the page, in place.
 		await page
-			.locator( '.cnl-canvas-overview' )
+			.locator( '.easel-canvas-overview' )
 			.getByRole( 'button', { name: 'Add section' } )
 			.click();
 		await expect(
@@ -196,14 +196,14 @@ test.describe( 'Document Overview', () => {
 			getCanvasEditor( page ).contentFrame().getByText( 'Visit us' )
 		).toBeVisible( { timeout: 15000 } );
 		await page
-			.locator( '.cnl-site-canvas' )
+			.locator( '.easel-site-canvas' )
 			.getByRole( 'button', { name: 'Edit', exact: true } )
 			.click();
 
 		const rail = getRail( page );
 		const details = rail.getByRole( 'button', { name: 'Details' } );
 		const outline = rail.getByRole( 'button', { name: 'Outline' } );
-		const panel = page.locator( '.cnl-document-panel' );
+		const panel = page.locator( '.easel-document-panel' );
 
 		// The Document info button gave way to the rail.
 		await expect(
@@ -217,7 +217,7 @@ test.describe( 'Document Overview', () => {
 		);
 		await details.hover();
 		await expect(
-			page.locator( '.cnl-document-rail__tooltip' )
+			page.locator( '.easel-document-rail__tooltip' )
 		).toContainText(
 			'See and change this page’s title, status, address and layout.'
 		);

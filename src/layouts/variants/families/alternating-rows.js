@@ -65,25 +65,19 @@ export const ALTERNATING_ROWS = {
 	getOptions: () => [
 		{
 			name: 'alternate-left',
-			label: __(
-				'Alternating, starting on the left',
-				'create-not-learn-editor'
-			),
+			label: __( 'Alternating, starting on the left', 'easel' ),
 		},
 		{
 			name: 'alternate-right',
-			label: __(
-				'Alternating, starting on the right',
-				'create-not-learn-editor'
-			),
+			label: __( 'Alternating, starting on the right', 'easel' ),
 		},
 		{
 			name: 'images-left',
-			label: __( 'All images on the left', 'create-not-learn-editor' ),
+			label: __( 'All images on the left', 'easel' ),
 		},
 		{
 			name: 'images-right',
-			label: __( 'All images on the right', 'create-not-learn-editor' ),
+			label: __( 'All images on the right', 'easel' ),
 		},
 	],
 	getCurrent: ( items, options ) => {

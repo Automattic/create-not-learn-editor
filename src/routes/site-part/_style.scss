@@ -3,12 +3,12 @@
 
 // The rows are the screen, not a way on from its foot as on Design, so they
 // sit straight under the heading.
-.cnl-site-part .cnl-screen-links {
+.easel-site-part .easel-screen-links {
 	border-top: 0;
 	padding-top: 0;
 }
 
-.cnl-site-part__layouts {
+.easel-site-part__layouts {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-md);
@@ -17,7 +17,7 @@
 	list-style: none;
 }
 
-.cnl-site-part__layout {
+.easel-site-part__layout {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -53,7 +53,7 @@
 
 // Wide and short, as headers and footers are. The preview scales the part to
 // the card's width, and anything taller is cut off at the bottom.
-.cnl-site-part__layout-preview {
+.easel-site-part__layout-preview {
 	display: block;
 	max-height: 120px;
 	overflow: hidden;
@@ -61,7 +61,7 @@
 	pointer-events: none;
 }
 
-.cnl-site-part__layout-footer {
+.easel-site-part__layout-footer {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -69,14 +69,14 @@
 	padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-lg);
 }
 
-.cnl-site-part__layout-title {
+.easel-site-part__layout-title {
 	overflow: hidden;
 	font-size: var(--wpds-typography-font-size-sm);
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.cnl-site-part__layout-current {
+.easel-site-part__layout-current {
 	display: inline-flex;
 	flex: 0 0 auto;
 	align-items: center;
@@ -91,13 +91,13 @@
 }
 
 // The menu's items line up with the heading, as the stage has its own padding.
-.cnl-site-part__menu .routes-navigation-edit__body {
+.easel-site-part__menu .routes-navigation-edit__body {
 	padding: 0;
 }
 
 // A row for each social link: its address, and its options beside it, level
 // with the field rather than its label.
-.cnl-site-part__social-links {
+.easel-site-part__social-links {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-lg);
@@ -106,7 +106,7 @@
 	list-style: none;
 }
 
-.cnl-site-part__social-link {
+.easel-site-part__social-link {
 	display: flex;
 	align-items: flex-end;
 	gap: var(--wpds-dimension-gap-xs);
@@ -119,7 +119,7 @@
 
 // The popover opens outside the screen's theme, without its tokens. Core
 // takes the padding off a dropdown holding a menu, so it goes inside.
-.cnl-site-part__add-social-content {
+.easel-site-part__add-social-content {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
@@ -128,14 +128,14 @@
 }
 
 // Core has dozens of services, so the list scrolls under the search.
-.cnl-site-part__add-social-list {
+.easel-site-part__add-social-list {
 	max-height: 280px;
 	overflow-y: auto;
 }
 
 // The menu a Navigation block shows, named above its links, with a quiet
 // way to show another.
-.cnl-site-part__menu-in-use {
+.easel-site-part__menu-in-use {
 	display: flex;
 	gap: var(--wpds-dimension-gap-md);
 	align-items: flex-start;
@@ -146,7 +146,7 @@
 	background: var(--wpds-color-background-surface-neutral-strong);
 }
 
-.cnl-site-part__menu-in-use-text {
+.easel-site-part__menu-in-use-text {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-xs);
@@ -158,7 +158,7 @@
 }
 
 // Quiet, so the menu's name leads and switching is a step taken on purpose.
-.cnl-site-part__menu-switch.is-link {
+.easel-site-part__menu-switch.is-link {
 	flex-shrink: 0;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	text-decoration: underline;
@@ -168,11 +168,11 @@
 	}
 }
 
-.cnl-site-part__switch-menu p {
+.easel-site-part__switch-menu p {
 	margin: 0;
 }
 
-.cnl-site-part__switch-menu-actions {
+.easel-site-part__switch-menu-actions {
 	display: flex;
 	gap: var(--wpds-dimension-gap-md);
 	justify-content: flex-end;

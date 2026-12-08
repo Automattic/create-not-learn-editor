@@ -73,9 +73,9 @@ function TrashButton( { clientId } ) {
 
 	return (
 		<ToolbarButton
-			className="cnl-block-toolbar__trash"
+			className="easel-block-toolbar__trash"
 			icon={ trash }
-			label={ __( 'Delete', 'create-not-learn-editor' ) }
+			label={ __( 'Delete', 'easel' ) }
 			shortcut={ remove?.displayShortcut }
 			onClick={ () => removeBlocks( [ clientId ], true ) }
 		/>
@@ -102,8 +102,7 @@ function BlockToolbarFills( { clientId, name, attributes, setAttributes } ) {
 	useFloatingFormatToolbar( clientId );
 	// A section is called that, unless it has been given a name.
 	const sectionTitle = sectionViews
-		? attributes?.metadata?.name ||
-			__( 'Section', 'create-not-learn-editor' )
+		? attributes?.metadata?.name || __( 'Section', 'easel' )
 		: null;
 
 	useNameMenu( clientId, sectionTitle, isContainer );
@@ -139,7 +138,7 @@ function BlockToolbarFills( { clientId, name, attributes, setAttributes } ) {
 				</BlockControls>
 			) }
 			<BlockControls group="other">
-				<ToolbarGroup className="cnl-block-toolbar__end">
+				<ToolbarGroup className="easel-block-toolbar__end">
 					<OptionsMenu
 						clientId={ clientId }
 						name={ name }
@@ -147,10 +146,12 @@ function BlockToolbarFills( { clientId, name, attributes, setAttributes } ) {
 						setAttributes={ setAttributes }
 						isContainer={ isContainer }
 						title={ sectionTitle }
+						sectionViews={ sectionViews }
 						readCoreItems={ read }
 						observeCoreItems={ observe }
 					/>
-					<TrashButton clientId={ clientId } />
+					{ /* A section's Delete is in its options menu. */ }
+					{ ! sectionViews && <TrashButton clientId={ clientId } /> }
 				</ToolbarGroup>
 			</BlockControls>
 			<CoreMenuItemsHost clientId={ clientId } hostRef={ hostRef } />
@@ -180,13 +181,9 @@ function withBlockToolbar( BlockEdit ) {
  * Register the reworked block toolbar with the editor.
  */
 export function registerBlockToolbar() {
-	document.documentElement.classList.add( 'cnl-has-block-toolbar' );
+	document.documentElement.classList.add( 'easel-has-block-toolbar' );
 	registerToolbarKeyboard();
 	registerNameMenu();
 
-	addFilter(
-		'editor.BlockEdit',
-		'create-not-learn-editor/block-toolbar',
-		withBlockToolbar
-	);
+	addFilter( 'editor.BlockEdit', 'easel/block-toolbar', withBlockToolbar );
 }

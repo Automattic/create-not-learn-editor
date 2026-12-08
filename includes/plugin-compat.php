@@ -2,7 +2,7 @@
 /**
  * Compatibility with other plugins.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,10 +10,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Register plugin compatibility hooks.
  */
-function cnl_editor_register_plugin_compat_hooks() {
-	add_filter( 'rest_pre_dispatch', 'cnl_editor_prepare_block_editor_assets_request', 10, 3 );
-	add_action( CNL_EDITOR_SLUG . '_init', 'cnl_editor_enqueue_ai_webmcp' );
-	add_filter( 'wpai_webmcp_screens', 'cnl_editor_add_ai_webmcp_screen' );
+function easel_editor_register_plugin_compat_hooks() {
+	add_filter( 'rest_pre_dispatch', 'easel_editor_prepare_block_editor_assets_request', 10, 3 );
+	add_action( EASEL_EDITOR_SLUG . '_init', 'easel_editor_enqueue_ai_webmcp' );
+	add_filter( 'wpai_webmcp_screens', 'easel_editor_add_ai_webmcp_screen' );
 }
 
 /**
@@ -26,7 +26,7 @@ function cnl_editor_register_plugin_compat_hooks() {
  * isn't public, so this finds the experiment's own handler on that hook,
  * which is only there while the experiment is on, and runs it for this page.
  */
-function cnl_editor_enqueue_ai_webmcp() {
+function easel_editor_enqueue_ai_webmcp() {
 	global $wp_filter;
 
 	$class = 'WordPress\AI\Experiments\WebMCP\WebMCP';
@@ -43,8 +43,8 @@ function cnl_editor_enqueue_ai_webmcp() {
 				continue;
 			}
 
-			$handler[0]->enqueue_assets( CNL_EDITOR_SLUG );
-			wp_add_inline_script( 'ai_' . $class::SCRIPT_HANDLE, cnl_editor_get_ai_webmcp_setup_script(), 'before' );
+			$handler[0]->enqueue_assets( EASEL_EDITOR_SLUG );
+			wp_add_inline_script( 'ai_' . $class::SCRIPT_HANDLE, easel_editor_get_ai_webmcp_setup_script(), 'before' );
 			return;
 		}
 	}
@@ -71,13 +71,13 @@ function cnl_editor_enqueue_ai_webmcp() {
  *   would, rather than in the template, which takes nothing.
  * - Shows each block the tools change, scrolled into view and flashed, as
  *   the editor's own WebMCP tools do (`src/webmcp/flash.js`), by sending
- *   `cnl-editor-show-change` with its clientId.
+ *   `easel-editor-show-change` with its clientId.
  *
  * The other tools look blocks up by clientId, so they work as they are.
  *
  * @return string JavaScript.
  */
-function cnl_editor_get_ai_webmcp_setup_script() {
+function easel_editor_get_ai_webmcp_setup_script() {
 	return <<<'JS'
 ( function () {
 	document.body.classList.add( 'block-editor-page' );
@@ -129,7 +129,7 @@ function cnl_editor_get_ai_webmcp_setup_script() {
 				changed = JSON.parse( output.content[ 0 ].text ) || {};
 			} catch {}
 			document.dispatchEvent(
-				new CustomEvent( 'cnl-editor-show-change', {
+				new CustomEvent( 'easel-editor-show-change', {
 					detail: {
 						clientId:
 							changed.clientId ||
@@ -175,7 +175,7 @@ function cnl_editor_get_ai_webmcp_setup_script() {
 			),
 	};
 
-	wp.hooks.addFilter( 'wpai.webmcp.tools', 'create-not-learn-editor/fit', ( tools ) =>
+	wp.hooks.addFilter( 'wpai.webmcp.tools', 'easel/fit', ( tools ) =>
 		tools.map( ( tool ) => ( adapt[ tool.name ] ? adapt[ tool.name ]( tool ) : tool ) )
 	);
 } )();
@@ -188,8 +188,8 @@ JS;
  * @param string[] $screens Admin screens, by hook suffix, it loads on.
  * @return string[] The screens.
  */
-function cnl_editor_add_ai_webmcp_screen( $screens ) {
-	$screens[] = CNL_EDITOR_SLUG;
+function easel_editor_add_ai_webmcp_screen( $screens ) {
+	$screens[] = EASEL_EDITOR_SLUG;
 
 	return $screens;
 }
@@ -208,7 +208,7 @@ function cnl_editor_add_ai_webmcp_screen( $screens ) {
  * @param WP_REST_Request $request Request.
  * @return mixed The response, untouched.
  */
-function cnl_editor_prepare_block_editor_assets_request( $result, $server, $request ) {
+function easel_editor_prepare_block_editor_assets_request( $result, $server, $request ) {
 	if (
 		'/wp-block-editor/v1/assets' !== $request->get_route() ||
 		function_exists( 'wc_get_page_screen_id' ) ||

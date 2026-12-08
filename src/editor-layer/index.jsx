@@ -18,7 +18,7 @@ import { createRoot } from '@wordpress/element';
  */
 import { EditorLayer } from './editor-layer';
 
-const ROOT_ID = 'cnl-editor-layer';
+const ROOT_ID = 'easel-editor-layer';
 
 /**
  * Mount the editor layer at document level. Safe to call more than once.

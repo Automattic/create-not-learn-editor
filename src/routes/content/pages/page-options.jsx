@@ -71,11 +71,11 @@ export function RenamePageModal( { onClose, pageId } ) {
 		<Modal
 			className="routes-navigation-edit__item-modal"
 			onRequestClose={ onClose }
-			title={ __( 'Rename page', 'create-not-learn-editor' ) }
+			title={ __( 'Rename page', 'easel' ) }
 		>
 			<form onSubmit={ rename }>
 				<InputControl
-					label={ __( 'Page title', 'create-not-learn-editor' ) }
+					label={ __( 'Page title', 'easel' ) }
 					onValueChange={ ( next ) => setTyped( next ?? '' ) }
 					value={ value }
 				/>
@@ -85,14 +85,14 @@ export function RenamePageModal( { onClose, pageId } ) {
 						type="button"
 						variant="tertiary"
 					>
-						{ __( 'Cancel', 'create-not-learn-editor' ) }
+						{ __( 'Cancel', 'easel' ) }
 					</Button>
 					<Button
 						disabled={ ! value.trim() || value.trim() === title }
 						type="submit"
 						variant="primary"
 					>
-						{ __( 'Rename', 'create-not-learn-editor' ) }
+						{ __( 'Rename', 'easel' ) }
 					</Button>
 				</div>
 			</form>
@@ -140,10 +140,7 @@ export function PageOptions( { isHomepage, page, pageId, onEdit } ) {
 			createSuccessNotice(
 				sprintf(
 					/* translators: %s: page title. */
-					__(
-						'“%s” is now in your menu.',
-						'create-not-learn-editor'
-					),
+					__( '“%s” is now in your menu.', 'easel' ),
 					getPageTitle( page )
 				),
 				{ type: 'snackbar' }
@@ -159,7 +156,7 @@ export function PageOptions( { isHomepage, page, pageId, onEdit } ) {
 		<>
 			<DropdownMenu
 				icon={ moreVerticalIcon }
-				label={ __( 'Page options', 'create-not-learn-editor' ) }
+				label={ __( 'Page options', 'easel' ) }
 				popoverProps={ { placement: 'bottom-end' } }
 				toggleProps={ { size: 'compact' } }
 			>
@@ -172,7 +169,7 @@ export function PageOptions( { isHomepage, page, pageId, onEdit } ) {
 									setIsRenaming( true );
 								} }
 							>
-								{ __( 'Rename', 'create-not-learn-editor' ) }
+								{ __( 'Rename', 'easel' ) }
 							</MenuItem>
 							{ canAddToMenu && (
 								<MenuItem
@@ -181,10 +178,7 @@ export function PageOptions( { isHomepage, page, pageId, onEdit } ) {
 										addToMenu();
 									} }
 								>
-									{ __(
-										'Add to menu',
-										'create-not-learn-editor'
-									) }
+									{ __( 'Add to menu', 'easel' ) }
 								</MenuItem>
 							) }
 							{ canUseAsHomepage && (
@@ -197,10 +191,7 @@ export function PageOptions( { isHomepage, page, pageId, onEdit } ) {
 										} );
 									} }
 								>
-									{ __(
-										'Use as homepage',
-										'create-not-learn-editor'
-									) }
+									{ __( 'Use as homepage', 'easel' ) }
 								</MenuItem>
 							) }
 						</MenuGroup>
@@ -212,10 +203,7 @@ export function PageOptions( { isHomepage, page, pageId, onEdit } ) {
 									onEdit();
 								} }
 							>
-								{ __(
-									'Open in advanced editor',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Open in advanced editor', 'easel' ) }
 							</MenuItem>
 							{ page?.link && (
 								<MenuItem
@@ -229,10 +217,7 @@ export function PageOptions( { isHomepage, page, pageId, onEdit } ) {
 										);
 									} }
 								>
-									{ __(
-										'View on your site',
-										'create-not-learn-editor'
-									) }
+									{ __( 'View on your site', 'easel' ) }
 								</MenuItem>
 							) }
 						</MenuGroup>

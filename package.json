@@ -1,5 +1,5 @@
 {
-	"name": "create-not-learn-editor",
+	"name": "easel",
 	"version": "0.5.0",
 	"description": "A standalone experimental WordPress site editor plugin.",
 	"private": true,
@@ -7,7 +7,7 @@
 	"files": [
 		"assets",
 		"build",
-		"create-not-learn-editor.php",
+		"easel.php",
 		"includes",
 		"patterns",
 		"README.md"
@@ -35,15 +35,15 @@
 		"i18n": "node scripts/i18n.mjs"
 	},
 	"wpPlugin": {
-		"name": "cnl_editor",
+		"name": "easel_editor",
 		"scriptGlobal": false,
-		"packageNamespace": "create-not-learn-editor",
-		"handlePrefix": "create-not-learn-editor",
+		"packageNamespace": "easel",
+		"handlePrefix": "easel",
 		"pages": [
 			{
-				"id": "create-not-learn-editor",
+				"id": "easel",
 				"init": [
-					"@create-not-learn-editor/app-init"
+					"@easel/app-init"
 				]
 			}
 		]

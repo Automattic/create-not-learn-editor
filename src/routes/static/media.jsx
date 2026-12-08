@@ -45,12 +45,12 @@ import {
  * filters attachments by; documents are its `application` type.
  */
 const MEDIA_TABS = [
-	{ label: __( 'All media', 'create-not-learn-editor' ), value: 'all' },
-	{ label: __( 'Images', 'create-not-learn-editor' ), value: 'image' },
-	{ label: __( 'Videos', 'create-not-learn-editor' ), value: 'video' },
-	{ label: __( 'Audio', 'create-not-learn-editor' ), value: 'audio' },
+	{ label: __( 'All media', 'easel' ), value: 'all' },
+	{ label: __( 'Images', 'easel' ), value: 'image' },
+	{ label: __( 'Videos', 'easel' ), value: 'video' },
+	{ label: __( 'Audio', 'easel' ), value: 'audio' },
 	{
-		label: __( 'Documents', 'create-not-learn-editor' ),
+		label: __( 'Documents', 'easel' ),
 		value: 'application',
 	},
 ];
@@ -108,9 +108,9 @@ const MEDIA_FIELDS = [
 		enableHiding: false,
 		getValue: ( { item } ) =>
 			decodeEntities( item.title?.raw || item.title?.rendered || '' ) ||
-			__( '(no title)', 'create-not-learn-editor' ),
+			__( '(no title)', 'easel' ),
 		id: 'title',
-		label: __( 'Title', 'create-not-learn-editor' ),
+		label: __( 'Title', 'easel' ),
 		type: 'text',
 	},
 	{ ...dateAddedField, filterBy: false },
@@ -176,12 +176,7 @@ function MediaDataViewsLayout() {
 		<div className="routes-pattern-list__dataviews">
 			<div className="routes-pattern-list__dataviews-toolbar">
 				<div className="routes-pattern-list__dataviews-toolbar-start">
-					<DataViews.Search
-						label={ __(
-							'Search media',
-							'create-not-learn-editor'
-						) }
-					/>
+					<DataViews.Search label={ __( 'Search media', 'easel' ) } />
 				</div>
 				<div className="routes-pattern-list__dataviews-toolbar-end">
 					<DataViews.LayoutSwitcher />
@@ -249,7 +244,7 @@ export function MediaStage() {
 				callback: ( items ) => openMedia( items[ 0 ] ),
 				id: 'edit-media',
 				isPrimary: true,
-				label: __( 'Edit', 'create-not-learn-editor' ),
+				label: __( 'Edit', 'easel' ),
 				supportsBulk: false,
 			},
 		],
@@ -286,27 +281,27 @@ export function MediaStage() {
 			onClick={ () => setUploadFiles( [] ) }
 			variant="primary"
 		>
-			{ __( 'Upload', 'create-not-learn-editor' ) }
+			{ __( 'Upload', 'easel' ) }
 		</Button>
 	);
 	const empty = (
-		<div className="cnl-editor-empty-state">
+		<div className="easel-editor-empty-state">
 			<EmptyState.Root>
 				<EmptyState.Icon icon={ imageIcon } />
 				<EmptyState.Title>
 					{ view.search || activeTab !== 'all'
-						? __( 'Nothing found', 'create-not-learn-editor' )
-						: __( 'No media yet', 'create-not-learn-editor' ) }
+						? __( 'Nothing found', 'easel' )
+						: __( 'No media yet', 'easel' ) }
 				</EmptyState.Title>
 				<EmptyState.Description>
 					{ canAdd
 						? __(
 								'Upload photos, videos, or files, or drop them here.',
-								'create-not-learn-editor'
+								'easel'
 							)
 						: __(
 								'Photos, videos, and files will appear here once they are uploaded.',
-								'create-not-learn-editor'
+								'easel'
 							) }
 				</EmptyState.Description>
 			</EmptyState.Root>
@@ -318,7 +313,7 @@ export function MediaStage() {
 	return (
 		<Page
 			actions={ pageActions }
-			className="cnl-editor-stage routes-pattern-list routes-media-list"
+			className="easel-editor-stage routes-pattern-list routes-media-list"
 			hasPadding={ false }
 			headingLevel={ 2 }
 			subTitle={ screen.description }
@@ -326,10 +321,7 @@ export function MediaStage() {
 		>
 			{ canAdd && (
 				<DropZone
-					label={ __(
-						'Drop files to upload them',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Drop files to upload them', 'easel' ) }
 					onFilesDrop={ setUploadFiles }
 				/>
 			) }
@@ -350,7 +342,7 @@ export function MediaStage() {
 					</Tabs.List>
 				</Tabs.Root>
 			</div>
-			{ error && <div className="cnl-editor-empty">{ error }</div> }
+			{ error && <div className="easel-editor-empty">{ error }</div> }
 			{ DataViews ? (
 				<DataViews
 					actions={ actions }
@@ -371,7 +363,7 @@ export function MediaStage() {
 					<MediaDataViewsLayout />
 				</DataViews>
 			) : (
-				<div className="cnl-editor-spinner">
+				<div className="easel-editor-spinner">
 					<Spinner />
 				</div>
 			) }

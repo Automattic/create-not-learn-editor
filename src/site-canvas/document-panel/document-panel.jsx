@@ -49,7 +49,7 @@ import {
 
 const EDITOR_STORE = 'core/editor';
 const SIDEBAR = '.editor-list-view-sidebar';
-const HOST_CLASS = 'cnl-document-panel-host';
+const HOST_CLASS = 'easel-document-panel-host';
 
 /**
  * The layouts a page can use, in place of its details, with a way back.
@@ -72,17 +72,17 @@ function ChangeLayout( { page, isFrontPage, onBack } ) {
 	useEffect( () => backRef.current?.focus(), [] );
 
 	return (
-		<div className="cnl-document-panel__drilldown">
-			<div className="cnl-document-panel__drilldown-header">
+		<div className="easel-document-panel__drilldown">
+			<div className="easel-document-panel__drilldown-header">
 				<Button
 					icon={ isRTL() ? chevronRightIcon : chevronLeftIcon }
-					label={ __( 'Back to details', 'create-not-learn-editor' ) }
+					label={ __( 'Back to details', 'easel' ) }
 					onClick={ onBack }
 					ref={ backRef }
 					size="compact"
 				/>
 				<Text render={ <h3 /> } variant="heading-md">
-					{ __( 'Change layout', 'create-not-learn-editor' ) }
+					{ __( 'Change layout', 'easel' ) }
 				</Text>
 			</div>
 			<MemoizedPageLayouts
@@ -105,9 +105,8 @@ function ChangeLayout( { page, isFrontPage, onBack } ) {
  */
 function DocumentLength() {
 	return (
-		<Text className="cnl-document-panel__length" variant="body-sm">
-			<WordCount /> { __( 'words', 'create-not-learn-editor' ) } ·{ ' ' }
-			<TimeToRead />
+		<Text className="easel-document-panel__length" variant="body-sm">
+			<WordCount /> { __( 'words', 'easel' ) } · <TimeToRead />
 		</Text>
 	);
 }
@@ -160,28 +159,27 @@ function DocumentDetails() {
 	}
 
 	return (
-		<div className="cnl-document-panel__details">
+		<div className="easel-document-panel__details">
 			{ /* A page's title is the form's first field, to change in place. */ }
 			{ page ? (
 				hasLength && <DocumentLength />
 			) : (
-				<div className="cnl-document-panel__summary">
+				<div className="easel-document-panel__summary">
 					<Text
-						className="cnl-document-panel__type"
+						className="easel-document-panel__type"
 						render={ <p /> }
 						variant="body-sm"
 					>
 						{ isFrontPage
-							? __( 'Homepage', 'create-not-learn-editor' )
+							? __( 'Homepage', 'easel' )
 							: typeName || postType }
 					</Text>
 					<Text
-						className="cnl-document-panel__title"
+						className="easel-document-panel__title"
 						render={ <h2 /> }
 						variant="heading-xl"
 					>
-						{ title ||
-							__( '(no title)', 'create-not-learn-editor' ) }
+						{ title || __( '(no title)', 'easel' ) }
 					</Text>
 					{ hasLength && <DocumentLength /> }
 				</div>
@@ -227,27 +225,27 @@ function DocumentPanelContent( { tab } ) {
 		// Escape is handled for the keys pressed inside the panel.
 		// eslint-disable-next-line jsx-a11y/no-static-element-interactions
 		<div
-			className={ `cnl-document-panel is-${ tab }` }
+			className={ `easel-document-panel is-${ tab }` }
 			onKeyDown={ closeOnEscape }
 		>
-			<div className="cnl-document-panel__header">
+			<div className="easel-document-panel__header">
 				<Text render={ <h2 /> } variant="heading-md">
 					{ item?.label }
 				</Text>
 				<Button
 					icon={ closeSmallIcon }
-					label={ __( 'Close', 'create-not-learn-editor' ) }
+					label={ __( 'Close', 'easel' ) }
 					onClick={ closeDocumentPanel }
 					size="compact"
 				/>
 			</div>
 			{ tab === DETAILS_TAB && (
-				<div className="cnl-document-panel__panel">
+				<div className="easel-document-panel__panel">
 					<DocumentDetails />
 				</div>
 			) }
 			{ tab === OUTLINE_TAB && (
-				<div className="cnl-document-panel__panel cnl-document-panel__outline">
+				<div className="easel-document-panel__panel easel-document-panel__outline">
 					<DocumentOutline />
 				</div>
 			) }
@@ -282,7 +280,7 @@ export function DocumentPanel( { editorRef } ) {
 
 	// Core's sidebar shows its List View only while Layers is picked.
 	useEffect( () => {
-		host?.parentElement?.setAttribute( 'data-cnl-tab', tab );
+		host?.parentElement?.setAttribute( 'data-easel-tab', tab );
 	}, [ host, tab ] );
 
 	if ( ! host ) {

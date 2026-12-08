@@ -217,19 +217,19 @@ export function getLinkCount( menu ) {
 	const hasPages = content.includes( '<!-- wp:page-list' );
 
 	if ( hasPages && ! count ) {
-		return __( 'Lists your pages', 'create-not-learn-editor' );
+		return __( 'Lists your pages', 'easel' );
 	}
 
 	const links = sprintf(
 		/* translators: %d: Number of links in a menu. */
-		_n( '%d link', '%d links', count, 'create-not-learn-editor' ),
+		_n( '%d link', '%d links', count, 'easel' ),
 		count
 	);
 
 	return hasPages
 		? sprintf(
 				/* translators: %s: Number of links, like "2 links". */
-				__( '%s and your pages', 'create-not-learn-editor' ),
+				__( '%s and your pages', 'easel' ),
 				links
 			)
 		: links;

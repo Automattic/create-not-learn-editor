@@ -1,8 +1,8 @@
 // The shell shared by the "Add a page" and "Add a section" modals.
 
-$cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
+$easel-picker-accent: var(--wp-admin-theme-color, #3858e9);
 
-@keyframes cnl-design-picker-fade-up {
+@keyframes easel-design-picker-fade-up {
 
 	from {
 		opacity: 0;
@@ -10,7 +10,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-design-picker {
+.easel-design-picker {
 	// No fill of its own: it keeps the Modal's surface, like every other
 	// dialog, and the cards set themselves apart with their borders.
 
@@ -23,7 +23,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-design-picker__layout {
+.easel-design-picker__layout {
 	display: grid;
 	grid-template-columns: 200px minmax(0, 1fr);
 	grid-template-rows: auto minmax(0, 1fr) auto;
@@ -42,7 +42,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-design-picker__header {
+.easel-design-picker__header {
 	display: flex;
 	grid-column: 1 / -1;
 	flex-wrap: wrap;
@@ -52,17 +52,17 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	padding-bottom: var(--wpds-dimension-padding-2xl);
 }
 
-.cnl-design-picker__title,
-.cnl-design-picker__subtitle {
+.easel-design-picker__title,
+.easel-design-picker__subtitle {
 	margin: 0;
 }
 
-.cnl-design-picker__subtitle {
+.easel-design-picker__subtitle {
 	margin-top: var(--wpds-dimension-padding-xs);
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-design-picker__header-actions {
+.easel-design-picker__header-actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -74,7 +74,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 }
 
 // Along the bottom, edge to edge, while the designs scroll above it.
-.cnl-design-picker__footer {
+.easel-design-picker__footer {
 	display: flex;
 	grid-column: 1 / -1;
 	align-items: center;
@@ -97,7 +97,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 // The list of kinds.
 // ---------------------------------------------------------------------------
 
-.cnl-design-picker__nav {
+.easel-design-picker__nav {
 	overflow-y: auto;
 	padding-bottom: var(--wpds-dimension-padding-2xl);
 
@@ -108,7 +108,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 
 // A way to start that isn't a design, at the top of the kinds like one more
 // of them, but a button.
-.cnl-design-picker__nav-action {
+.easel-design-picker__nav-action {
 	margin-bottom: var(--wpds-dimension-gap-lg);
 
 	.components-button {
@@ -120,22 +120,22 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 // On narrow screens the kinds go, but the button stays, above the designs.
 @media (max-width: 781px) {
 
-	.cnl-design-picker__layout:has(> .cnl-design-picker__nav.has-action) {
+	.easel-design-picker__layout:has(> .easel-design-picker__nav.has-action) {
 		grid-template-rows: auto auto minmax(0, 1fr) auto;
 	}
 
-	.cnl-design-picker__nav.has-action {
+	.easel-design-picker__nav.has-action {
 		display: block;
 		overflow: visible;
 		padding-bottom: 0;
 
-		> :not(.cnl-design-picker__nav-action) {
+		> :not(.easel-design-picker__nav-action) {
 			display: none;
 		}
 	}
 }
 
-.cnl-design-picker__nav-list {
+.easel-design-picker__nav-list {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
@@ -144,7 +144,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	list-style: none;
 }
 
-.cnl-design-picker__nav-item {
+.easel-design-picker__nav-item {
 	width: 100%;
 	padding: var(--wpds-dimension-padding-sm) var(--wpds-dimension-padding-md);
 	border: 0;
@@ -185,7 +185,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 // The designs.
 // ---------------------------------------------------------------------------
 
-.cnl-design-picker__main {
+.easel-design-picker__main {
 	container-type: inline-size;
 	display: flex;
 	flex-direction: column;
@@ -197,14 +197,14 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	padding: 4px 4px var(--wpds-dimension-padding-2xl);
 }
 
-.cnl-design-picker__starts {
+.easel-design-picker__starts {
 	display: grid;
 	flex: 0 0 auto;
 	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 	gap: var(--wpds-dimension-padding-lg);
 }
 
-.cnl-design-picker__scratch {
+.easel-design-picker__scratch {
 	display: flex;
 	flex: 0 0 auto;
 	align-items: center;
@@ -232,7 +232,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-design-picker__scratch-icon {
+.easel-design-picker__scratch-icon {
 	display: inline-flex;
 	flex: 0 0 auto;
 	align-items: center;
@@ -240,36 +240,36 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	width: 48px;
 	height: 48px;
 	border-radius: 50%;
-	background: color-mix(in srgb, #{$cnl-picker-accent} 8%, var(--wpds-color-background-surface-neutral-strong));
-	color: $cnl-picker-accent;
+	background: color-mix(in srgb, #{$easel-picker-accent} 8%, var(--wpds-color-background-surface-neutral-strong));
+	color: $easel-picker-accent;
 
 	svg {
 		fill: currentcolor;
 	}
 }
 
-.cnl-design-picker__scratch-text {
+.easel-design-picker__scratch-text {
 	display: flex;
 	flex: 1 1 auto;
 	flex-direction: column;
 	gap: 2px;
 }
 
-.cnl-design-picker__scratch-title {
+.easel-design-picker__scratch-title {
 	font-size: var(--wpds-typography-font-size-lg);
 	font-weight: var(--wpds-typography-font-weight-emphasis);
 }
 
-.cnl-design-picker__scratch-description {
+.easel-design-picker__scratch-description {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-design-picker__scratch-chevron {
+.easel-design-picker__scratch-chevron {
 	flex: 0 0 auto;
 	fill: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-design-picker__group-header {
+.easel-design-picker__group-header {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -277,7 +277,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	gap: var(--wpds-dimension-padding-md);
 }
 
-.cnl-design-picker__group-heading {
+.easel-design-picker__group-heading {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
@@ -286,19 +286,19 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	scroll-margin-top: var(--wpds-dimension-padding-sm);
 }
 
-.cnl-design-picker__group-label {
+.easel-design-picker__group-label {
 	font-size: var(--wpds-typography-font-size-xl);
 	font-weight: var(--wpds-typography-font-weight-emphasis);
 }
 
-.cnl-design-picker__group-description {
+.easel-design-picker__group-description {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: var(--wpds-typography-font-size-md);
 	font-weight: var(--wpds-typography-font-weight-default);
 }
 
 // A design: its preview on top, its name underneath.
-.cnl-design-picker__card {
+.easel-design-picker__card {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -311,7 +311,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	color: inherit;
 	font: inherit;
 	text-align: start;
-	animation: cnl-design-picker-fade-up var(--wpds-motion-duration-md) var(--wpds-motion-easing-balanced) both;
+	animation: easel-design-picker-fade-up var(--wpds-motion-duration-md) var(--wpds-motion-easing-balanced) both;
 	transition:
 		border-color var(--wpds-motion-duration-sm) var(--wpds-motion-easing-subtle),
 		box-shadow var(--wpds-motion-duration-sm) var(--wpds-motion-easing-subtle),
@@ -332,7 +332,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-design-picker__preview {
+.easel-design-picker__preview {
 	display: block;
 	overflow: hidden;
 	border-bottom: 1px solid var(--wpds-color-stroke-surface-neutral-weak);
@@ -341,7 +341,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	background: var(--wpds-color-background-surface-neutral-strong);
 }
 
-.cnl-design-picker__card-footer {
+.easel-design-picker__card-footer {
 	display: flex;
 	flex: 0 0 auto;
 	align-items: center;
@@ -351,7 +351,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	padding: var(--wpds-dimension-padding-md) var(--wpds-dimension-padding-lg);
 }
 
-.cnl-design-picker__name {
+.easel-design-picker__name {
 	overflow: hidden;
 	font-weight: var(--wpds-typography-font-weight-emphasis);
 	text-overflow: ellipsis;
@@ -359,12 +359,12 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 }
 
 // What picking a design does, in the brand colour at the end of its footer.
-.cnl-design-picker__action {
+.easel-design-picker__action {
 	display: inline-flex;
 	flex: 0 0 auto;
 	align-items: center;
 	gap: 2px;
-	color: $cnl-picker-accent;
+	color: $easel-picker-accent;
 	font-size: var(--wpds-typography-font-size-sm);
 	font-weight: var(--wpds-typography-font-weight-emphasis);
 	white-space: nowrap;
@@ -383,7 +383,7 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 		font-family: inherit;
 
 		&:hover {
-			background: color-mix(in srgb, #{$cnl-picker-accent} 8%, transparent);
+			background: color-mix(in srgb, #{$easel-picker-accent} 8%, transparent);
 		}
 
 		&:focus-visible {
@@ -392,13 +392,13 @@ $cnl-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-design-picker__empty {
+.easel-design-picker__empty {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.cnl-design-picker__card {
+	.easel-design-picker__card {
 		animation: none;
 
 		&:hover {

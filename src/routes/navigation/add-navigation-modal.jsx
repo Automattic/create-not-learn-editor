@@ -6,7 +6,7 @@ import { useNavigate } from '@wordpress/route';
 /**
  * Internal dependencies
  */
-import { cnlEditorStore, getErrorMessage } from '../../records';
+import { easelEditorStore, getErrorMessage } from '../../records';
 import {
 	Button,
 	CheckboxControl,
@@ -33,7 +33,7 @@ export function AddNavigationModal( { onClose } ) {
 	const [ isBusy, setIsBusy ] = useState( false );
 	const [ menuTitle, setMenuTitle ] = useState( '' );
 	const { saveEntityRecord } = useDispatch( coreDataStore );
-	const { invalidateNavigationMenus } = useDispatch( cnlEditorStore );
+	const { invalidateNavigationMenus } = useDispatch( easelEditorStore );
 	const { createErrorNotice, createSuccessNotice } =
 		useDispatch( noticesStore );
 
@@ -72,10 +72,7 @@ export function AddNavigationModal( { onClose } ) {
 				new CustomEvent( NAVIGATION_MENUS_CHANGED_EVENT )
 			);
 			createSuccessNotice(
-				__(
-					'Navigation menu created successfully.',
-					'create-not-learn-editor'
-				),
+				__( 'Navigation menu created successfully.', 'easel' ),
 				{
 					type: 'snackbar',
 				}
@@ -92,10 +89,7 @@ export function AddNavigationModal( { onClose } ) {
 			createErrorNotice(
 				sprintf(
 					/* translators: %s: error message. */
-					__(
-						'Unable to create navigation menu: %s',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to create navigation menu: %s', 'easel' ),
 					getErrorMessage( error )
 				),
 				{ type: 'snackbar' }
@@ -110,36 +104,30 @@ export function AddNavigationModal( { onClose } ) {
 			focusOnMount="firstContentElement"
 			onRequestClose={ closeModal }
 			size="small"
-			title={ __( 'Add a menu', 'create-not-learn-editor' ) }
+			title={ __( 'Add a menu', 'easel' ) }
 		>
 			<form onSubmit={ submit }>
 				<Stack direction="column" gap="lg">
 					<InputControl
 						autoComplete="off"
 						disabled={ isBusy }
-						label={ __( 'Name', 'create-not-learn-editor' ) }
+						label={ __( 'Name', 'easel' ) }
 						onValueChange={ setMenuTitle }
-						placeholder={ __(
-							'Enter menu name',
-							'create-not-learn-editor'
-						) }
+						placeholder={ __( 'Enter menu name', 'easel' ) }
 						value={ menuTitle }
 					/>
 					<CheckboxControl
 						aria-label={ __(
 							'List every page automatically',
-							'create-not-learn-editor'
+							'easel'
 						) }
 						checked={ autoSyncWithPages }
 						disabled={ isBusy }
 						help={ __(
 							'This menu will update automatically when you add, rename, or remove pages, until you choose to customize it manually.',
-							'create-not-learn-editor'
+							'easel'
 						) }
-						label={ __(
-							'List every page automatically',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'List every page automatically', 'easel' ) }
 						onChange={ setAutoSyncWithPages }
 					/>
 					<Stack align="center" gap="sm" justify="flex-end">
@@ -151,7 +139,7 @@ export function AddNavigationModal( { onClose } ) {
 							type="button"
 							variant="tertiary"
 						>
-							{ __( 'Cancel', 'create-not-learn-editor' ) }
+							{ __( 'Cancel', 'easel' ) }
 						</Button>
 						<Button
 							__next40pxDefaultSize
@@ -161,7 +149,7 @@ export function AddNavigationModal( { onClose } ) {
 							type="submit"
 							variant="primary"
 						>
-							{ __( 'Create menu', 'create-not-learn-editor' ) }
+							{ __( 'Create menu', 'easel' ) }
 						</Button>
 					</Stack>
 				</Stack>

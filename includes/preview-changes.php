@@ -5,12 +5,12 @@
  * Browse shows the real site in an iframe. To show it as it would be once
  * saved, the editor sends its unsaved changes here, and the preview's
  * requests name the editor session they belong to with
- * `cnl-editor-changes`. On those requests, for the user who sent them, the
+ * `easel-editor-changes`. On those requests, for the user who sent them, the
  * changes are put in place of what is saved: posts' titles and content,
  * layouts and site parts, synced sections and menus, the site's look, and
  * its settings. Nothing is saved, and nothing is cached.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -18,36 +18,36 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The user option the changes are kept in, by session.
  */
-const CNL_EDITOR_PREVIEW_CHANGES_OPTION = 'cnl_editor_preview_changes';
+const EASEL_EDITOR_PREVIEW_CHANGES_OPTION = 'easel_editor_preview_changes';
 
 /**
  * The query arg that names the editor session on a preview request.
  */
-const CNL_EDITOR_PREVIEW_CHANGES_PARAM = 'cnl-editor-changes';
+const EASEL_EDITOR_PREVIEW_CHANGES_PARAM = 'easel-editor-changes';
 
 /**
  * How long a session's changes are kept after it last sent them. An open
  * editor sends them again whenever the preview is shown.
  */
-const CNL_EDITOR_PREVIEW_CHANGES_LIFETIME = HOUR_IN_SECONDS;
+const EASEL_EDITOR_PREVIEW_CHANGES_LIFETIME = HOUR_IN_SECONDS;
 
 /**
  * How many sessions' changes are kept for one user, the latest sent. Each
  * editor tab is a session, and the changes are read with the user on every
  * request they make.
  */
-const CNL_EDITOR_PREVIEW_CHANGES_MAX_SESSIONS = 5;
+const EASEL_EDITOR_PREVIEW_CHANGES_MAX_SESSIONS = 5;
 
 /**
  * The most one session's changes may take up, as JSON. More than that is
  * refused, and the editor asks for the changes to be saved first instead.
  */
-const CNL_EDITOR_PREVIEW_CHANGES_MAX_BYTES = 2 * MB_IN_BYTES;
+const EASEL_EDITOR_PREVIEW_CHANGES_MAX_BYTES = 2 * MB_IN_BYTES;
 
 /**
  * The site settings the preview can show unsaved.
  */
-const CNL_EDITOR_PREVIEW_SITE_SETTINGS = array(
+const EASEL_EDITOR_PREVIEW_SITE_SETTINGS = array(
 	'title'          => 'blogname',
 	'description'    => 'blogdescription',
 	'site_logo'      => 'site_logo',
@@ -61,15 +61,15 @@ const CNL_EDITOR_PREVIEW_SITE_SETTINGS = array(
 /**
  * Register the hooks for unsaved changes in the preview.
  */
-function cnl_editor_register_preview_changes_hooks() {
-	add_action( 'rest_api_init', 'cnl_editor_register_preview_changes_route' );
+function easel_editor_register_preview_changes_hooks() {
+	add_action( 'rest_api_init', 'easel_editor_register_preview_changes_route' );
 	// Once the request is known not to be for the REST API, and before the
 	// page is queried.
-	add_action( 'parse_request', 'cnl_editor_apply_preview_changes', 0 );
+	add_action( 'parse_request', 'easel_editor_apply_preview_changes', 0 );
 	// Unsaved work isn't left in the database once it can't be shown: it is
 	// tidied when the editor opens, and gone when its user logs out.
-	add_action( CNL_EDITOR_SLUG . '_init', 'cnl_editor_forget_expired_preview_changes' );
-	add_action( 'wp_logout', 'cnl_editor_forget_preview_changes' );
+	add_action( EASEL_EDITOR_SLUG . '_init', 'easel_editor_forget_expired_preview_changes' );
+	add_action( 'wp_logout', 'easel_editor_forget_preview_changes' );
 }
 
 /**
@@ -77,23 +77,23 @@ function cnl_editor_register_preview_changes_hooks() {
  *
  * @return bool Whether the current user can.
  */
-function cnl_editor_can_preview_changes() {
+function easel_editor_can_preview_changes() {
 	return current_user_can( 'edit_theme_options' );
 }
 
 /**
  * Register the route the editor sends its unsaved changes to.
  */
-function cnl_editor_register_preview_changes_route() {
+function easel_editor_register_preview_changes_route() {
 	$text = array( 'type' => 'string' );
 
 	register_rest_route(
-		CNL_EDITOR_REST_NAMESPACE,
+		EASEL_EDITOR_REST_NAMESPACE,
 		'/preview-changes',
 		array(
 			'methods'             => WP_REST_Server::CREATABLE,
-			'callback'            => 'cnl_editor_rest_keep_preview_changes',
-			'permission_callback' => 'cnl_editor_can_preview_changes',
+			'callback'            => 'easel_editor_rest_keep_preview_changes',
+			'permission_callback' => 'easel_editor_can_preview_changes',
 			'args'                => array(
 				'session'   => array(
 					'type'     => 'string',
@@ -174,7 +174,7 @@ function cnl_editor_register_preview_changes_route() {
  * @param string $value Markup.
  * @return string Markup.
  */
-function cnl_editor_preview_changes_markup( $value ) {
+function easel_editor_preview_changes_markup( $value ) {
 	return current_user_can( 'unfiltered_html' ) ? $value : wp_kses_post( $value );
 }
 
@@ -185,7 +185,7 @@ function cnl_editor_preview_changes_markup( $value ) {
  * @return array `posts`, `templates`, `styles` and `site`, each empty or
  *               null when nothing of that kind changed.
  */
-function cnl_editor_clean_preview_changes( $params ) {
+function easel_editor_clean_preview_changes( $params ) {
 	$changes = array(
 		'posts'     => array(),
 		'templates' => array(),
@@ -206,7 +206,7 @@ function cnl_editor_clean_preview_changes( $params ) {
 		}
 
 		if ( isset( $post['content'] ) ) {
-			$changes['posts'][ $id ]['content'] = cnl_editor_preview_changes_markup( $post['content'] );
+			$changes['posts'][ $id ]['content'] = easel_editor_preview_changes_markup( $post['content'] );
 		}
 
 		if ( isset( $post['template'] ) ) {
@@ -222,7 +222,7 @@ function cnl_editor_clean_preview_changes( $params ) {
 		}
 
 		if ( isset( $template['content'] ) ) {
-			$kept['content'] = cnl_editor_preview_changes_markup( $template['content'] );
+			$kept['content'] = easel_editor_preview_changes_markup( $template['content'] );
 		}
 
 		$changes['templates'][ sanitize_text_field( $id ) ] = $kept;
@@ -252,7 +252,7 @@ function cnl_editor_clean_preview_changes( $params ) {
 	}
 
 	if ( isset( $site['posts_per_page'] ) && $site['posts_per_page'] >= 1 ) {
-		$changes['site']['posts_per_page'] = min( absint( $site['posts_per_page'] ), CNL_EDITOR_PREVIEW_MAX_POSTS_PER_PAGE );
+		$changes['site']['posts_per_page'] = min( absint( $site['posts_per_page'] ), EASEL_EDITOR_PREVIEW_MAX_POSTS_PER_PAGE );
 	}
 
 	if ( isset( $site['show_on_front'] ) ) {
@@ -265,11 +265,11 @@ function cnl_editor_clean_preview_changes( $params ) {
 /**
  * Whether there is nothing to show.
  *
- * @param array $changes Changes, as `cnl_editor_clean_preview_changes()`
+ * @param array $changes Changes, as `easel_editor_clean_preview_changes()`
  *                       gives them.
  * @return bool Whether there are none.
  */
-function cnl_editor_preview_changes_are_empty( $changes ) {
+function easel_editor_preview_changes_are_empty( $changes ) {
 	return ! $changes['posts']
 		&& ! $changes['templates']
 		&& null === $changes['styles']
@@ -282,14 +282,14 @@ function cnl_editor_preview_changes_are_empty( $changes ) {
  * @param int $user_id User ID.
  * @return array `{ time, changes }` by session.
  */
-function cnl_editor_get_kept_preview_changes( $user_id ) {
-	$records = get_user_option( CNL_EDITOR_PREVIEW_CHANGES_OPTION, $user_id );
+function easel_editor_get_kept_preview_changes( $user_id ) {
+	$records = get_user_option( EASEL_EDITOR_PREVIEW_CHANGES_OPTION, $user_id );
 
 	if ( ! is_array( $records ) ) {
 		return array();
 	}
 
-	$oldest = time() - CNL_EDITOR_PREVIEW_CHANGES_LIFETIME;
+	$oldest = time() - EASEL_EDITOR_PREVIEW_CHANGES_LIFETIME;
 
 	return array_filter(
 		$records,
@@ -304,20 +304,20 @@ function cnl_editor_get_kept_preview_changes( $user_id ) {
  *
  * @param int $user_id User ID. Defaults to the current user.
  */
-function cnl_editor_forget_expired_preview_changes( $user_id = 0 ) {
+function easel_editor_forget_expired_preview_changes( $user_id = 0 ) {
 	$user_id = $user_id ? $user_id : get_current_user_id();
-	$saved   = get_user_option( CNL_EDITOR_PREVIEW_CHANGES_OPTION, $user_id );
+	$saved   = get_user_option( EASEL_EDITOR_PREVIEW_CHANGES_OPTION, $user_id );
 
 	if ( false === $saved ) {
 		return;
 	}
 
-	$records = cnl_editor_get_kept_preview_changes( $user_id );
+	$records = easel_editor_get_kept_preview_changes( $user_id );
 
 	if ( ! $records ) {
-		delete_user_option( $user_id, CNL_EDITOR_PREVIEW_CHANGES_OPTION );
+		delete_user_option( $user_id, EASEL_EDITOR_PREVIEW_CHANGES_OPTION );
 	} elseif ( ! is_array( $saved ) || count( $records ) < count( $saved ) ) {
-		update_user_option( $user_id, CNL_EDITOR_PREVIEW_CHANGES_OPTION, wp_slash( $records ) );
+		update_user_option( $user_id, EASEL_EDITOR_PREVIEW_CHANGES_OPTION, wp_slash( $records ) );
 	}
 }
 
@@ -326,8 +326,8 @@ function cnl_editor_forget_expired_preview_changes( $user_id = 0 ) {
  *
  * @param int $user_id User ID.
  */
-function cnl_editor_forget_preview_changes( $user_id ) {
-	delete_user_option( $user_id, CNL_EDITOR_PREVIEW_CHANGES_OPTION );
+function easel_editor_forget_preview_changes( $user_id ) {
+	delete_user_option( $user_id, EASEL_EDITOR_PREVIEW_CHANGES_OPTION );
 }
 
 /**
@@ -339,18 +339,18 @@ function cnl_editor_forget_preview_changes( $user_id ) {
  *                                   changed, or an error when there are too
  *                                   many to keep.
  */
-function cnl_editor_rest_keep_preview_changes( $request ) {
+function easel_editor_rest_keep_preview_changes( $request ) {
 	$user_id = get_current_user_id();
 	$session = $request['session'];
-	$changes = cnl_editor_clean_preview_changes( $request->get_params() );
-	$records = cnl_editor_get_kept_preview_changes( $user_id );
-	$is_kept = ! cnl_editor_preview_changes_are_empty( $changes );
+	$changes = easel_editor_clean_preview_changes( $request->get_params() );
+	$records = easel_editor_get_kept_preview_changes( $user_id );
+	$is_kept = ! easel_editor_preview_changes_are_empty( $changes );
 	$before  = $records[ $session ]['changes'] ?? null;
 
-	if ( $is_kept && strlen( (string) wp_json_encode( $changes ) ) > CNL_EDITOR_PREVIEW_CHANGES_MAX_BYTES ) {
+	if ( $is_kept && strlen( (string) wp_json_encode( $changes ) ) > EASEL_EDITOR_PREVIEW_CHANGES_MAX_BYTES ) {
 		return new WP_Error(
-			'cnl_editor_preview_changes_too_large',
-			__( 'There are too many unsaved changes to preview. Save them first.', 'create-not-learn-editor' ),
+			'easel_editor_preview_changes_too_large',
+			__( 'There are too many unsaved changes to preview. Save them first.', 'easel' ),
 			array( 'status' => 413 )
 		);
 	}
@@ -363,13 +363,13 @@ function cnl_editor_rest_keep_preview_changes( $request ) {
 			'time'    => time(),
 			'changes' => $changes,
 		);
-		$records             = array_slice( $records, -CNL_EDITOR_PREVIEW_CHANGES_MAX_SESSIONS, null, true );
+		$records             = array_slice( $records, -EASEL_EDITOR_PREVIEW_CHANGES_MAX_SESSIONS, null, true );
 	}
 
 	if ( $records ) {
-		update_user_option( $user_id, CNL_EDITOR_PREVIEW_CHANGES_OPTION, wp_slash( $records ) );
+		update_user_option( $user_id, EASEL_EDITOR_PREVIEW_CHANGES_OPTION, wp_slash( $records ) );
 	} else {
-		delete_user_option( $user_id, CNL_EDITOR_PREVIEW_CHANGES_OPTION );
+		delete_user_option( $user_id, EASEL_EDITOR_PREVIEW_CHANGES_OPTION );
 	}
 
 	return rest_ensure_response(
@@ -387,16 +387,16 @@ function cnl_editor_rest_keep_preview_changes( $request ) {
  *
  * @return string Session, or an empty string.
  */
-function cnl_editor_get_preview_changes_session() {
-	$session = filter_input( INPUT_GET, CNL_EDITOR_PREVIEW_CHANGES_PARAM, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
+function easel_editor_get_preview_changes_session() {
+	$session = filter_input( INPUT_GET, EASEL_EDITOR_PREVIEW_CHANGES_PARAM, FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 
 	/**
 	 * Filters the editor session a preview request names.
 	 *
-	 * @param string $session The `cnl-editor-changes` query arg, or an empty
+	 * @param string $session The `easel-editor-changes` query arg, or an empty
 	 *                        string.
 	 */
-	return (string) apply_filters( CNL_EDITOR_SLUG . '_preview_changes_session', is_string( $session ) ? $session : '' );
+	return (string) apply_filters( EASEL_EDITOR_SLUG . '_preview_changes_session', is_string( $session ) ? $session : '' );
 }
 
 /**
@@ -407,22 +407,22 @@ function cnl_editor_get_preview_changes_session() {
  * @param WP $wp The request, parsed.
  * @return array|null Changes, or null.
  */
-function cnl_editor_get_request_preview_changes( $wp ) {
+function easel_editor_get_request_preview_changes( $wp ) {
 	if (
 		! empty( $wp->query_vars['rest_route'] ) ||
-		! cnl_editor_is_preview_frame_request() ||
-		! cnl_editor_can_preview_changes()
+		! easel_editor_is_preview_frame_request() ||
+		! easel_editor_can_preview_changes()
 	) {
 		return null;
 	}
 
-	$session = cnl_editor_get_preview_changes_session();
+	$session = easel_editor_get_preview_changes_session();
 
 	if ( '' === $session ) {
 		return null;
 	}
 
-	$records = cnl_editor_get_kept_preview_changes( get_current_user_id() );
+	$records = easel_editor_get_kept_preview_changes( get_current_user_id() );
 
 	return $records[ $session ]['changes'] ?? null;
 }
@@ -436,7 +436,7 @@ function cnl_editor_get_request_preview_changes( $wp ) {
  * @param array  $attributes The block's attributes.
  * @return string HTML.
  */
-function cnl_editor_render_preview_pattern( $content, $attributes ) {
+function easel_editor_render_preview_pattern( $content, $attributes ) {
 	static $seen = array();
 	global $wp_embed;
 
@@ -469,8 +469,8 @@ function cnl_editor_render_preview_pattern( $content, $attributes ) {
  *
  * @param WP $wp The request, parsed.
  */
-function cnl_editor_apply_preview_changes( $wp ) {
-	$changes = cnl_editor_get_request_preview_changes( $wp );
+function easel_editor_apply_preview_changes( $wp ) {
+	$changes = easel_editor_get_request_preview_changes( $wp );
 
 	if ( null === $changes ) {
 		return;
@@ -583,7 +583,7 @@ function cnl_editor_apply_preview_changes( $wp ) {
 				return $pre;
 			}
 
-			return cnl_editor_render_preview_pattern( $posts[ $ref ]['content'], $parsed['attrs'] );
+			return easel_editor_render_preview_pattern( $posts[ $ref ]['content'], $parsed['attrs'] );
 		},
 		10,
 		2
@@ -616,17 +616,17 @@ function cnl_editor_apply_preview_changes( $wp ) {
 	);
 
 	if ( is_array( $changes['styles'] ?? null ) ) {
-		cnl_editor_apply_preview_styles( $changes['styles'] );
+		easel_editor_apply_preview_styles( $changes['styles'] );
 	}
 
 	foreach ( (array) ( $changes['site'] ?? array() ) as $field => $value ) {
-		if ( ! isset( CNL_EDITOR_PREVIEW_SITE_SETTINGS[ $field ] ) ) {
+		if ( ! isset( EASEL_EDITOR_PREVIEW_SITE_SETTINGS[ $field ] ) ) {
 			continue;
 		}
 
 		// Ahead of the canvas's own query args, which say the same thing.
 		add_filter(
-			'pre_option_' . CNL_EDITOR_PREVIEW_SITE_SETTINGS[ $field ],
+			'pre_option_' . EASEL_EDITOR_PREVIEW_SITE_SETTINGS[ $field ],
 			static function () use ( $value ) {
 				return $value;
 			},
@@ -640,7 +640,7 @@ function cnl_editor_apply_preview_changes( $wp ) {
  *
  * @param array $styles `styles` and `settings`, as the editor has them.
  */
-function cnl_editor_apply_preview_styles( $styles ) {
+function easel_editor_apply_preview_styles( $styles ) {
 	add_filter(
 		'wp_theme_json_data_user',
 		static function ( $saved ) use ( $styles ) {

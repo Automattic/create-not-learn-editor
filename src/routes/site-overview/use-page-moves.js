@@ -43,23 +43,23 @@ function getDropLabel( drop, nodesById ) {
 
 	switch ( drop?.position ) {
 		case 'top':
-			return __( 'Move to the top level', 'create-not-learn-editor' );
+			return __( 'Move to the top level', 'easel' );
 		case 'under':
 			return sprintf(
 				/* translators: %s: Page title. */
-				__( 'Put under “%s”', 'create-not-learn-editor' ),
+				__( 'Put under “%s”', 'easel' ),
 				title
 			);
 		case 'before':
 			return sprintf(
 				/* translators: %s: Page title. */
-				__( 'Move before “%s”', 'create-not-learn-editor' ),
+				__( 'Move before “%s”', 'easel' ),
 				title
 			);
 		case 'after':
 			return sprintf(
 				/* translators: %s: Page title. */
-				__( 'Move after “%s”', 'create-not-learn-editor' ),
+				__( 'Move after “%s”', 'easel' ),
 				title
 			);
 		default:

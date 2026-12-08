@@ -1,1 +1,1 @@
-{ "route": { "path": "/types/$type/new", "page": "create-not-learn-editor" } }
+{ "route": { "path": "/types/$type/new", "page": "easel" } }

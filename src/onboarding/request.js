@@ -12,7 +12,7 @@
  */
 import { applyFilters } from '@wordpress/hooks';
 
-export const REQUEST_TIP_FILTER = 'createNotLearnEditor.requestOnboardingTip';
+export const REQUEST_TIP_FILTER = 'easel.requestOnboardingTip';
 
 /**
  * Ask for a tip after an action, for tips that follow something done rather

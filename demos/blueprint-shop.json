@@ -1,11 +1,11 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Create Not Learn Editor with a shop",
+		"title": "Easel with a shop",
 		"author": "getdave",
-		"description": "The latest Create Not Learn Editor from trunk, with Gutenberg, WooCommerce, the Mainstay theme and the Fernhouse demo site and shop."
+		"description": "The latest Easel from trunk, with Gutenberg, WooCommerce, the Mainstay theme and the Fernhouse demo site and shop."
 	},
-	"landingPage": "/wp-admin/admin.php?page=create-not-learn-editor&p=%2Fshop",
+	"landingPage": "/wp-admin/admin.php?page=easel&p=%2Fshop",
 	"preferredVersions": {
 		"php": "8.3",
 		"wp": "latest"
@@ -19,10 +19,10 @@
 		},
 		{
 			"step": "writeFile",
-			"path": "/wordpress/wp-content/mu-plugins/cnl-playground-canvas-fix.php",
+			"path": "/wordpress/wp-content/mu-plugins/easel-playground-canvas-fix.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/Automattic/create-not-learn-editor/playground-build/playground-canvas-fix.php"
+				"url": "https://raw.githubusercontent.com/Automattic/easel/playground-build/playground-canvas-fix.php"
 			}
 		},
 		{
@@ -42,20 +42,20 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/Automattic/create-not-learn-editor/playground-build/create-not-learn-editor.zip"
+				"url": "https://raw.githubusercontent.com/Automattic/easel/playground-build/easel.zip"
 			},
 			"options": {
 				"activate": true
 			},
 			"progress": {
-				"caption": "Installing Create Not Learn Editor"
+				"caption": "Installing Easel"
 			}
 		},
 		{
 			"step": "installTheme",
 			"themeData": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/Automattic/create-not-learn-editor/playground-build/mainstay.zip"
+				"url": "https://raw.githubusercontent.com/Automattic/easel/playground-build/mainstay.zip"
 			},
 			"options": {
 				"activate": true
@@ -66,15 +66,15 @@
 		},
 		{
 			"step": "writeFile",
-			"path": "/tmp/cnl-demo-site-seed.php",
+			"path": "/tmp/easel-demo-site-seed.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/Automattic/create-not-learn-editor/playground-build/seed.php"
+				"url": "https://raw.githubusercontent.com/Automattic/easel/playground-build/seed.php"
 			}
 		},
 		{
 			"step": "wp-cli",
-			"command": "wp eval-file /tmp/cnl-demo-site-seed.php",
+			"command": "wp eval-file /tmp/easel-demo-site-seed.php",
 			"progress": {
 				"caption": "Setting up the Fernhouse demo site"
 			}
@@ -101,15 +101,15 @@
 		},
 		{
 			"step": "writeFile",
-			"path": "/tmp/cnl-demo-shop-seed.php",
+			"path": "/tmp/easel-demo-shop-seed.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/Automattic/create-not-learn-editor/playground-build/seed-shop.php"
+				"url": "https://raw.githubusercontent.com/Automattic/easel/playground-build/seed-shop.php"
 			}
 		},
 		{
 			"step": "wp-cli",
-			"command": "wp eval-file /tmp/cnl-demo-shop-seed.php",
+			"command": "wp eval-file /tmp/easel-demo-shop-seed.php",
 			"progress": {
 				"caption": "Stocking the Fernhouse shop"
 			}

@@ -38,7 +38,7 @@ const WIDENING_CLASS = 'is-compose-widening';
 // What sits beside the canvas in the editor, like the Document Overview, and
 // the property its width is handed to the widening in.
 const SECONDARY_SIDEBAR = '.interface-interface-skeleton__secondary-sidebar';
-const SIDEBAR_WIDTH_PROPERTY = '--cnl-compose-sidebar-width';
+const SIDEBAR_WIDTH_PROPERTY = '--easel-compose-sidebar-width';
 
 // Narrows the editor by a pixel, for core to measure it again once zoomed out.
 const REMEASURE_CLASS = 'is-compose-remeasuring';

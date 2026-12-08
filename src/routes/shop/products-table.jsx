@@ -50,17 +50,17 @@ export default function ProductsTable() {
 
 	return (
 		<ShopPage
-			className="cnl-shop-table"
+			className="easel-shop-table"
 			crumbs={ [
 				{
-					label: __( 'Products', 'create-not-learn-editor' ),
+					label: __( 'Products', 'easel' ),
 					to: PRODUCTS_PATH,
 				},
-				{ label: __( 'All products', 'create-not-learn-editor' ) },
+				{ label: __( 'All products', 'easel' ) },
 			] }
 			description={ __(
 				'Every product, to look through and change many at once. Changes wait for Save, like any other.',
-				'create-not-learn-editor'
+				'easel'
 			) }
 			hasPadding={ false }
 		>

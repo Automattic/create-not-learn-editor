@@ -33,7 +33,7 @@ import { hasSections } from '../sections';
 import { getWritingSections } from '../site-canvas/writing-mode';
 
 export const NO_PAGE_OPEN =
-	"No page is open in the editor's canvas. Open one with cnl-open-page first.";
+	"No page is open in the editor's canvas. Open one with easel-open-page first.";
 
 const WAIT_MS = 15000;
 
@@ -140,7 +140,7 @@ export function getSectionBlock( clientId ) {
  */
 export function getSectionName( section ) {
 	return section.isText
-		? __( 'Text', 'create-not-learn-editor' )
+		? __( 'Text', 'easel' )
 		: getSectionTitle( getSectionBlock( section.clientIds[ 0 ] ) );
 }
 

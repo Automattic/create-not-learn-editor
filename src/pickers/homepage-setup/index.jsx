@@ -70,7 +70,7 @@ function getTitle( page ) {
  * @return {string} Title.
  */
 function getLabel( page ) {
-	return getTitle( page ) || __( '(no title)', 'create-not-learn-editor' );
+	return getTitle( page ) || __( '(no title)', 'easel' );
 }
 
 /**
@@ -134,7 +134,7 @@ function StepHeading( { title, description } ) {
 			</Text>
 			{ description && (
 				<Text
-					className="cnl-homepage-setup__description"
+					className="easel-homepage-setup__description"
 					render={ <p /> }
 				>
 					{ description }
@@ -183,21 +183,21 @@ function RadioOption( {
 				type="radio"
 			/>
 			<label
-				className="components-radio-control__label cnl-homepage-setup__option-label"
+				className="components-radio-control__label easel-homepage-setup__option-label"
 				htmlFor={ id }
 			>
 				{ label }
 				{ isRecommended && (
 					<Badge intent="informational">
-						{ __( 'Recommended', 'create-not-learn-editor' ) }
+						{ __( 'Recommended', 'easel' ) }
 					</Badge>
 				) }
 			</label>
 			{ ( help || ( checked && children ) ) && (
-				<div className="cnl-homepage-setup__option-detail">
+				<div className="easel-homepage-setup__option-detail">
 					{ help && (
 						<Text
-							className="cnl-homepage-setup__option-help"
+							className="easel-homepage-setup__option-help"
 							id={ `${ id }-help` }
 							variant="body-sm"
 						>
@@ -221,7 +221,7 @@ function RadioOption( {
  */
 function Choices( { legend, children } ) {
 	return (
-		<fieldset className="components-radio-control cnl-homepage-setup__choices">
+		<fieldset className="components-radio-control easel-homepage-setup__choices">
 			<VisuallyHidden as="legend">{ legend }</VisuallyHidden>
 			{ children }
 		</fieldset>
@@ -240,13 +240,13 @@ function getPageOptionLabel( page ) {
 		? getLabel( page )
 		: sprintf(
 				/* translators: %s: page title. */
-				__( '%s (not published yet)', 'create-not-learn-editor' ),
+				__( '%s (not published yet)', 'easel' ),
 				getLabel( page )
 			);
 }
 
 function HomepageStep( { defaults, plan, pages, choices, setChoices } ) {
-	const id = `cnl-homepage-setup-homepage-${ useId() }`;
+	const id = `easel-homepage-setup-homepage-${ useId() }`;
 	const offered = defaults.homepage.page;
 	const others = getOtherPages( defaults, pages );
 	const chosen = plan.homepage.page;
@@ -255,22 +255,19 @@ function HomepageStep( { defaults, plan, pages, choices, setChoices } ) {
 	const isNowPosts = defaults.site?.show_on_front !== 'page';
 	const publishHelp = __(
 		'Not published yet. It will be published.',
-		'create-not-learn-editor'
+		'easel'
 	);
 	let offeredHelp = null;
 
 	if ( ! offered ) {
-		offeredHelp = __(
-			'A blank page, ready for you to fill in.',
-			'create-not-learn-editor'
-		);
+		offeredHelp = __( 'A blank page, ready for you to fill in.', 'easel' );
 	} else if ( offered.status !== 'publish' ) {
 		offeredHelp = publishHelp;
 	} else if (
 		! isNowPosts &&
 		Number( offered.id ) === Number( defaults.site?.page_on_front )
 	) {
-		offeredHelp = __( 'Your homepage now.', 'create-not-learn-editor' );
+		offeredHelp = __( 'Your homepage now.', 'easel' );
 	}
 
 	return (
@@ -280,21 +277,13 @@ function HomepageStep( { defaults, plan, pages, choices, setChoices } ) {
 					isNowPosts
 						? __(
 								'Visitors will land on this page instead of a list of your posts.',
-								'create-not-learn-editor'
+								'easel'
 							)
-						: __(
-								'It’s the first page visitors see.',
-								'create-not-learn-editor'
-							)
+						: __( 'It’s the first page visitors see.', 'easel' )
 				}
-				title={ __(
-					'Which page should be your homepage?',
-					'create-not-learn-editor'
-				) }
+				title={ __( 'Which page should be your homepage?', 'easel' ) }
 			/>
-			<Choices
-				legend={ __( 'Your homepage', 'create-not-learn-editor' ) }
-			>
+			<Choices legend={ __( 'Your homepage', 'easel' ) }>
 				<RadioOption
 					checked={ ! isOther }
 					help={ offeredHelp }
@@ -304,15 +293,12 @@ function HomepageStep( { defaults, plan, pages, choices, setChoices } ) {
 						offered
 							? sprintf(
 									/* translators: %s: page title, like Home. */
-									__( '“%s”', 'create-not-learn-editor' ),
+									__( '“%s”', 'easel' ),
 									getLabel( offered )
 								)
 							: sprintf(
 									/* translators: %s: page title, like Home. */
-									__(
-										'A new page called “%s”',
-										'create-not-learn-editor'
-									),
+									__( 'A new page called “%s”', 'easel' ),
 									defaults.homepage.newTitle
 								)
 					}
@@ -325,14 +311,8 @@ function HomepageStep( { defaults, plan, pages, choices, setChoices } ) {
 						id={ `${ id }-other` }
 						label={
 							offered
-								? __(
-										'Another page',
-										'create-not-learn-editor'
-									)
-								: __(
-										'A page you already have',
-										'create-not-learn-editor'
-									)
+								? __( 'Another page', 'easel' )
+								: __( 'A page you already have', 'easel' )
 						}
 						name={ id }
 						onChange={ () => choose( { isOtherHomepage: true } ) }
@@ -346,10 +326,7 @@ function HomepageStep( { defaults, plan, pages, choices, setChoices } ) {
 									: undefined
 							}
 							hideLabelFromVision
-							label={ __(
-								'Page for your homepage',
-								'create-not-learn-editor'
-							) }
+							label={ __( 'Page for your homepage', 'easel' ) }
 							onChange={ ( value ) =>
 								choose( { homepageId: value } )
 							}
@@ -362,12 +339,9 @@ function HomepageStep( { defaults, plan, pages, choices, setChoices } ) {
 					</RadioOption>
 				) }
 			</Choices>
-			<Text className="cnl-homepage-setup__doc" variant="body-sm">
+			<Text className="easel-homepage-setup__doc" variant="body-sm">
 				<ExternalLink href={ HOMEPAGE_DOCS }>
-					{ __(
-						'Learn more about homepages',
-						'create-not-learn-editor'
-					) }
+					{ __( 'Learn more about homepages', 'easel' ) }
 				</ExternalLink>
 			</Text>
 		</>
@@ -376,7 +350,7 @@ function HomepageStep( { defaults, plan, pages, choices, setChoices } ) {
 
 function PostsPageStep( { plan, choices, setChoices } ) {
 	const { isOn, page, newTitle } = plan.posts;
-	const id = `cnl-homepage-setup-posts-${ useId() }`;
+	const id = `easel-homepage-setup-posts-${ useId() }`;
 	const choose = ( value ) => setChoices( { ...choices, postsOn: value } );
 
 	return (
@@ -384,26 +358,17 @@ function PostsPageStep( { plan, choices, setChoices } ) {
 			<StepHeading
 				description={ __(
 					'Give them a page of their own, so visitors can still find them.',
-					'create-not-learn-editor'
+					'easel'
 				) }
-				title={ __(
-					'Where should your posts go?',
-					'create-not-learn-editor'
-				) }
+				title={ __( 'Where should your posts go?', 'easel' ) }
 			/>
-			<Choices legend={ __( 'Your posts', 'create-not-learn-editor' ) }>
+			<Choices legend={ __( 'Your posts', 'easel' ) }>
 				<RadioOption
 					checked={ isOn }
 					help={
 						page
-							? __(
-									'Where they are now.',
-									'create-not-learn-editor'
-								)
-							: __(
-									'What most websites do.',
-									'create-not-learn-editor'
-								)
+							? __( 'Where they are now.', 'easel' )
+							: __( 'What most websites do.', 'easel' )
 					}
 					id={ `${ id }-page` }
 					isRecommended
@@ -411,10 +376,10 @@ function PostsPageStep( { plan, choices, setChoices } ) {
 						page
 							? sprintf(
 									/* translators: %s: page title. */
-									__( 'On “%s”', 'create-not-learn-editor' ),
+									__( 'On “%s”', 'easel' ),
 									getLabel( page )
 								)
-							: __( 'On a new page', 'create-not-learn-editor' )
+							: __( 'On a new page', 'easel' )
 					}
 					name={ id }
 					onChange={ () => choose( true ) }
@@ -424,10 +389,7 @@ function PostsPageStep( { plan, choices, setChoices } ) {
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 							hideLabelFromVision
-							label={ __(
-								'Page name',
-								'create-not-learn-editor'
-							) }
+							label={ __( 'Page name', 'easel' ) }
 							onChange={ ( value ) =>
 								setChoices( { ...choices, postsTitle: value } )
 							}
@@ -437,15 +399,9 @@ function PostsPageStep( { plan, choices, setChoices } ) {
 				</RadioOption>
 				<RadioOption
 					checked={ ! isOn }
-					help={ __(
-						'You can add a page for them later.',
-						'create-not-learn-editor'
-					) }
+					help={ __( 'You can add a page for them later.', 'easel' ) }
 					id={ `${ id }-none` }
-					label={ __(
-						'I don’t want a blog',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'I don’t want a blog', 'easel' ) }
 					name={ id }
 					onChange={ () => choose( false ) }
 				/>
@@ -469,7 +425,7 @@ function getMenuAdditions( plan ) {
 	const postsPage = plan.posts.page;
 
 	return [
-		! plan.menu.hasHomeLink && __( 'Home', 'create-not-learn-editor' ),
+		! plan.menu.hasHomeLink && __( 'Home', 'easel' ),
 		plan.posts.isOn &&
 			! ( postsPage && isPageInMenu( plan.menu, postsPage.id ) ) &&
 			( postsPage ? getLabel( postsPage ) : plan.posts.newTitle ),
@@ -477,30 +433,24 @@ function getMenuAdditions( plan ) {
 }
 
 function MenuStep( { plan, menuTitle, choices, setChoices } ) {
-	const id = `cnl-homepage-setup-menu-${ useId() }`;
+	const id = `easel-homepage-setup-menu-${ useId() }`;
 	const additions = getMenuAdditions( plan );
 	const choose = ( value ) => setChoices( { ...choices, useMenu: value } );
-	const menuName = menuTitle || __( 'your menu', 'create-not-learn-editor' );
+	const menuName = menuTitle || __( 'your menu', 'easel' );
 
 	return (
 		<>
 			<StepHeading
 				description={ __(
 					'Your menu doesn’t pick up new pages by itself.',
-					'create-not-learn-editor'
+					'easel'
 				) }
-				title={ __(
-					'Add them to your menu?',
-					'create-not-learn-editor'
-				) }
+				title={ __( 'Add them to your menu?', 'easel' ) }
 			/>
-			<Choices legend={ __( 'Your menu', 'create-not-learn-editor' ) }>
+			<Choices legend={ __( 'Your menu', 'easel' ) }>
 				<RadioOption
 					checked={ plan.useMenu }
-					help={ __(
-						'So visitors can find them.',
-						'create-not-learn-editor'
-					) }
+					help={ __( 'So visitors can find them.', 'easel' ) }
 					id={ `${ id }-add` }
 					isRecommended
 					label={
@@ -509,7 +459,7 @@ function MenuStep( { plan, menuTitle, choices, setChoices } ) {
 									/* translators: 1: page title, like Home. 2: page title, like Blog. 3: menu name. */
 									__(
 										'Add “%1$s” and “%2$s” to “%3$s”',
-										'create-not-learn-editor'
+										'easel'
 									),
 									additions[ 0 ],
 									additions[ 1 ],
@@ -517,10 +467,7 @@ function MenuStep( { plan, menuTitle, choices, setChoices } ) {
 								)
 							: sprintf(
 									/* translators: 1: page title. 2: menu name. */
-									__(
-										'Add “%1$s” to “%2$s”',
-										'create-not-learn-editor'
-									),
+									__( 'Add “%1$s” to “%2$s”', 'easel' ),
 									additions[ 0 ],
 									menuName
 								)
@@ -530,15 +477,9 @@ function MenuStep( { plan, menuTitle, choices, setChoices } ) {
 				/>
 				<RadioOption
 					checked={ ! plan.useMenu }
-					help={ __(
-						'You can add them from Menus later.',
-						'create-not-learn-editor'
-					) }
+					help={ __( 'You can add them from Menus later.', 'easel' ) }
 					id={ `${ id }-leave` }
-					label={ __(
-						'Leave my menu as it is',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Leave my menu as it is', 'easel' ) }
 					name={ id }
 					onChange={ () => choose( false ) }
 				/>
@@ -552,12 +493,9 @@ function LatestPostsStep() {
 		<StepHeading
 			description={ __(
 				'Your homepage will list your newest posts, so visitors see what you’ve just written as soon as they arrive.',
-				'create-not-learn-editor'
+				'easel'
 			) }
-			title={ __(
-				'Show your latest posts first',
-				'create-not-learn-editor'
-			) }
+			title={ __( 'Show your latest posts first', 'easel' ) }
 		/>
 	);
 }
@@ -573,7 +511,7 @@ function LatestPostsStep() {
  * @return {Element} The step.
  */
 function OldPagesStep( { plan, choices, setChoices } ) {
-	const id = `cnl-homepage-setup-old-pages-${ useId() }`;
+	const id = `easel-homepage-setup-old-pages-${ useId() }`;
 	const olds = [ plan.oldHomepage, plan.oldPostsPage ].filter( Boolean );
 	const titles = olds.map( ( old ) => getLabel( old.page ) );
 	const toTrash = olds.some( ( old ) => old.toTrash );
@@ -595,7 +533,7 @@ function OldPagesStep( { plan, choices, setChoices } ) {
 								/* translators: %s: page title. */
 								__(
 									'Your homepage will list your latest posts, so “%s” isn’t needed for that any more.',
-									'create-not-learn-editor'
+									'easel'
 								),
 								titles[ 0 ]
 							)
@@ -603,7 +541,7 @@ function OldPagesStep( { plan, choices, setChoices } ) {
 								/* translators: 1: page title. 2: page title. */
 								__(
 									'Your homepage will list your latest posts, so “%1$s” and “%2$s” aren’t needed for that any more.',
-									'create-not-learn-editor'
+									'easel'
 								),
 								titles[ 0 ],
 								titles[ 1 ]
@@ -611,27 +549,22 @@ function OldPagesStep( { plan, choices, setChoices } ) {
 				}
 				title={
 					isOne
-						? __( 'Keep your old page?', 'create-not-learn-editor' )
-						: __(
-								'Keep your old pages?',
-								'create-not-learn-editor'
-							)
+						? __( 'Keep your old page?', 'easel' )
+						: __( 'Keep your old pages?', 'easel' )
 				}
 			/>
-			<Choices
-				legend={ __( 'Your old pages', 'create-not-learn-editor' ) }
-			>
+			<Choices legend={ __( 'Your old pages', 'easel' ) }>
 				<RadioOption
 					checked={ ! toTrash }
 					help={
 						isAnyInMenu
 							? __(
 									'Nothing is lost. You’ll find them under Pages, out of your menu.',
-									'create-not-learn-editor'
+									'easel'
 								)
 							: __(
 									'Nothing is lost. You’ll find them under Pages.',
-									'create-not-learn-editor'
+									'easel'
 								)
 					}
 					id={ `${ id }-keep` }
@@ -640,13 +573,10 @@ function OldPagesStep( { plan, choices, setChoices } ) {
 						isOne
 							? sprintf(
 									/* translators: %s: page title. */
-									__(
-										'Keep “%s”',
-										'create-not-learn-editor'
-									),
+									__( 'Keep “%s”', 'easel' ),
 									titles[ 0 ]
 								)
-							: __( 'Keep them', 'create-not-learn-editor' )
+							: __( 'Keep them', 'easel' )
 					}
 					name={ id }
 					onChange={ () => choose( false ) }
@@ -655,20 +585,17 @@ function OldPagesStep( { plan, choices, setChoices } ) {
 					checked={ toTrash }
 					help={ __(
 						'They go to the trash, where you can restore them.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 					id={ `${ id }-trash` }
 					label={
 						isOne
 							? sprintf(
 									/* translators: %s: page title. */
-									__(
-										'Delete “%s”',
-										'create-not-learn-editor'
-									),
+									__( 'Delete “%s”', 'easel' ),
 									titles[ 0 ]
 								)
-							: __( 'Delete them', 'create-not-learn-editor' )
+							: __( 'Delete them', 'easel' )
 					}
 					name={ id }
 					onChange={ () => choose( true ) }
@@ -690,35 +617,24 @@ function OldPagesStep( { plan, choices, setChoices } ) {
  * @return {Element} The step.
  */
 function ShowsStep( { direction, recommends, setDirection } ) {
-	const id = `cnl-homepage-setup-shows-${ useId() }`;
+	const id = `easel-homepage-setup-shows-${ useId() }`;
 
 	return (
 		<>
 			<StepHeading
-				description={ __(
-					'It’s the first thing they see.',
-					'create-not-learn-editor'
-				) }
-				title={ __(
-					'What should visitors see first?',
-					'create-not-learn-editor'
-				) }
+				description={ __( 'It’s the first thing they see.', 'easel' ) }
+				title={ __( 'What should visitors see first?', 'easel' ) }
 			/>
-			<Choices
-				legend={ __(
-					'Your homepage shows',
-					'create-not-learn-editor'
-				) }
-			>
+			<Choices legend={ __( 'Your homepage shows', 'easel' ) }>
 				<RadioOption
 					checked={ direction === 'page' }
 					help={ __(
 						'Most websites open on a page that says who they are. Posts go on a page of their own.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 					id={ `${ id }-page` }
 					isRecommended={ recommends === 'page' }
-					label={ __( 'A page', 'create-not-learn-editor' ) }
+					label={ __( 'A page', 'easel' ) }
 					name={ id }
 					onChange={ () => setDirection( 'page' ) }
 				/>
@@ -726,14 +642,11 @@ function ShowsStep( { direction, recommends, setDirection } ) {
 					checked={ direction === 'posts' }
 					help={ __(
 						'Most blogs open on their newest posts, newest first.',
-						'create-not-learn-editor'
+						'easel'
 					) }
 					id={ `${ id }-posts` }
 					isRecommended={ recommends === 'posts' }
-					label={ __(
-						'Your latest posts',
-						'create-not-learn-editor'
-					) }
+					label={ __( 'Your latest posts', 'easel' ) }
 					name={ id }
 					onChange={ () => setDirection( 'posts' ) }
 				/>
@@ -819,8 +732,8 @@ export default function HomepageSetup( {
 				getTitle,
 				homeUrl: settings.homeUrl,
 				labels: {
-					home: __( 'Home', 'create-not-learn-editor' ),
-					posts: __( 'Blog', 'create-not-learn-editor' ),
+					home: __( 'Home', 'easel' ),
+					posts: __( 'Blog', 'easel' ),
 				},
 				menu: siteNow.menu,
 				pages,
@@ -844,18 +757,18 @@ export default function HomepageSetup( {
 	const basePlan = planRef.current?.[ to ];
 	const plan = basePlan && withChoices( basePlan, choices, pages );
 	// The same wherever it's opened from, whichever way it's going.
-	const title = __( 'Configure site homepage', 'create-not-learn-editor' );
+	const title = __( 'Configure site homepage', 'easel' );
 
 	if ( ! plan ) {
 		return (
 			<Modal
-				className="cnl-homepage-setup"
+				className="easel-homepage-setup"
 				onRequestClose={ onClose }
 				size="medium"
 				title={ title }
 			>
 				<Text render={ <p /> }>
-					{ __( 'Looking at your site…', 'create-not-learn-editor' ) }
+					{ __( 'Looking at your site…', 'easel' ) }
 				</Text>
 			</Modal>
 		);
@@ -872,7 +785,7 @@ export default function HomepageSetup( {
 
 		try {
 			const result = await applyHomepageSetup( plan, {
-				homeLabel: __( 'Home', 'create-not-learn-editor' ),
+				homeLabel: __( 'Home', 'easel' ),
 			} );
 
 			onDone( { plan, ...result } );
@@ -881,7 +794,7 @@ export default function HomepageSetup( {
 				failure?.message ||
 					__(
 						'Your homepage couldn’t be changed, so it’s as it was. Check your connection, then try again.',
-						'create-not-learn-editor'
+						'easel'
 					)
 			);
 			setIsSaving( false );
@@ -890,7 +803,7 @@ export default function HomepageSetup( {
 
 	return (
 		<Modal
-			className="cnl-homepage-setup"
+			className="easel-homepage-setup"
 			focusOnMount="firstContentElement"
 			onRequestClose={ isSaving ? () => {} : onClose }
 			size="medium"
@@ -914,24 +827,21 @@ export default function HomepageSetup( {
 					</Notice.Root>
 				) }
 			</Stack>
-			<div className="cnl-homepage-setup__footer">
+			<div className="easel-homepage-setup__footer">
 				{ steps.length > 1 && (
 					<Text
-						className="cnl-homepage-setup__count"
+						className="easel-homepage-setup__count"
 						variant="body-sm"
 					>
 						{ sprintf(
 							/* translators: 1: this step's number. 2: how many steps. */
-							__(
-								'Step %1$d of %2$d',
-								'create-not-learn-editor'
-							),
+							__( 'Step %1$d of %2$d', 'easel' ),
 							stepIndex + 1,
 							steps.length
 						) }
 					</Text>
 				) }
-				<div className="cnl-homepage-setup__actions">
+				<div className="easel-homepage-setup__actions">
 					{ stepIndex > 0 && (
 						<Button
 							__next40pxDefaultSize
@@ -939,7 +849,7 @@ export default function HomepageSetup( {
 							onClick={ () => setStepIndex( stepIndex - 1 ) }
 							variant="tertiary"
 						>
-							{ __( 'Back', 'create-not-learn-editor' ) }
+							{ __( 'Back', 'easel' ) }
 						</Button>
 					) }
 					<Button
@@ -955,15 +865,11 @@ export default function HomepageSetup( {
 						{ /* Saves straight away, so it says what it does. */ }
 						{ isLast &&
 							plan.to === 'posts' &&
-							__(
-								'Show latest posts',
-								'create-not-learn-editor'
-							) }
+							__( 'Show latest posts', 'easel' ) }
 						{ isLast &&
 							plan.to === 'page' &&
-							__( 'Set homepage', 'create-not-learn-editor' ) }
-						{ ! isLast &&
-							__( 'Continue', 'create-not-learn-editor' ) }
+							__( 'Set homepage', 'easel' ) }
+						{ ! isLast && __( 'Continue', 'easel' ) }
 					</Button>
 				</div>
 			</div>

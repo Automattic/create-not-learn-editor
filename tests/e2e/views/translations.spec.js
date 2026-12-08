@@ -2,7 +2,7 @@
  * The editor's strings are translated from its own text domain, for its app
  * init module and its route modules alike.
  *
- * The tests site's `cnl-e2e-locale` mu-plugin (tests/e2e/fixtures/mu-plugins)
+ * The tests site's `easel-e2e-locale` mu-plugin (tests/e2e/fixtures/mu-plugins)
  * switches a request to German when it has the cookie set here, and reads the
  * editor's translations from the fixture beside it, with the file names a
  * language pack would have.
@@ -12,7 +12,7 @@ const { expect, test, visitEditor } = require( '../utils' );
 test.describe( 'Translations', () => {
 	test.beforeEach( async ( { context, baseURL } ) => {
 		await context.addCookies( [
-			{ name: 'cnl_e2e_locale', url: baseURL, value: 'de_DE' },
+			{ name: 'easel_e2e_locale', url: baseURL, value: 'de_DE' },
 		] );
 	} );
 
@@ -60,7 +60,7 @@ test.describe( 'Translations', () => {
 				_x: translateWithContext,
 				setLocaleData,
 			} = window.wp.i18n;
-			const domain = 'create-not-learn-editor';
+			const domain = 'easel';
 
 			// As core's language pack would have it.
 			setLocaleData( {

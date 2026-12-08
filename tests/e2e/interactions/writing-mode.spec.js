@@ -26,14 +26,14 @@ function paragraph( words ) {
  */
 async function openPost( page, rest, content ) {
 	const post = await rest.createPost( { content } );
-	const title = page.locator( '.cnl-editor-homepage-document__title' );
+	const title = page.locator( '.easel-editor-homepage-document__title' );
 
 	await visitEditor( page );
 	// Posts are reached by following a link in Browse.
 	await pickCanvasMode( page, 'Browse' );
 	await expect( getSitePreview( page ) ).toBeVisible( { timeout: 15000 } );
 	await expect(
-		page.locator( '.cnl-editor-preview-canvas__spinner' )
+		page.locator( '.easel-editor-preview-canvas__spinner' )
 	).toHaveCount( 0, { timeout: 15000 } );
 
 	const preview = await (
@@ -92,7 +92,7 @@ test.describe( 'Writing mode', () => {
 
 		await expect( getZoomOutToggle( page ) ).toHaveCount( 0 );
 		await expect(
-			page.locator( '.cnl-site-canvas__zoom-controls' )
+			page.locator( '.easel-site-canvas__zoom-controls' )
 		).toHaveCount( 0 );
 
 		// The first click reaches the words, with all their tools, tried

@@ -6,7 +6,7 @@ import { useSearch } from '@wordpress/route';
 /**
  * Internal dependencies
  */
-import { cnlEditorStore, getErrorMessage } from '../../records';
+import { easelEditorStore, getErrorMessage } from '../../records';
 import {
 	coreDataStore,
 	useDispatch,
@@ -71,9 +71,9 @@ function useNavigationLocations( menus ) {
 
 export function useNavigationMenus() {
 	const searchParams = useSearch( { strict: false } );
-	const { invalidateNavigationMenus } = useDispatch( cnlEditorStore );
+	const { invalidateNavigationMenus } = useDispatch( easelEditorStore );
 	const { error, isLoading, menus } = useSelect( ( select ) => {
-		const store = select( cnlEditorStore );
+		const store = select( easelEditorStore );
 
 		return {
 			error: store.getNavigationMenusError(),

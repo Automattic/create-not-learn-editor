@@ -7,7 +7,7 @@ import { useNavigate } from '@wordpress/route';
  * Internal dependencies
  */
 import { namespace } from '../../settings';
-import { cnlEditorStore, getErrorMessage } from '../../records';
+import { easelEditorStore, getErrorMessage } from '../../records';
 import { MODE_EDIT, setCanvasMode } from '../../site-canvas/mode';
 import {
 	getEditDestination,
@@ -78,17 +78,12 @@ function getSummary( nodes ) {
 	return [
 		sprintf(
 			/* translators: %d: Number of pages. */
-			_n( '%d page', '%d pages', pageCount, 'create-not-learn-editor' ),
+			_n( '%d page', '%d pages', pageCount, 'easel' ),
 			pageCount
 		),
 		sprintf(
 			/* translators: %d: Number of dynamic pages. */
-			_n(
-				'%d dynamic page',
-				'%d dynamic pages',
-				dynamicCount,
-				'create-not-learn-editor'
-			),
+			_n( '%d dynamic page', '%d dynamic pages', dynamicCount, 'easel' ),
 			dynamicCount
 		),
 	].join( ' · ' );
@@ -96,7 +91,7 @@ function getSummary( nodes ) {
 
 export default function Canvas() {
 	const navigate = useNavigate();
-	const { invalidateSiteOverview } = useDispatch( cnlEditorStore );
+	const { invalidateSiteOverview } = useDispatch( easelEditorStore );
 	const { error, isLoading, siteOverview } = useSiteOverview();
 	const [ selectedId, setSelectedId ] = useSelectedNode();
 	const [ hoveredId, setHoveredId ] = useState( '' );
@@ -177,9 +172,10 @@ export default function Canvas() {
 	 */
 	useEffect( () => {
 		if (
-			select( cnlEditorStore ).hasFinishedResolution( 'getSiteOverview', [
-				namespace,
-			] )
+			select( easelEditorStore ).hasFinishedResolution(
+				'getSiteOverview',
+				[ namespace ]
+			)
 		) {
 			invalidateSiteOverview( namespace );
 		}
@@ -509,7 +505,7 @@ export default function Canvas() {
 	const onBackgroundClick = ( event ) => {
 		if (
 			! event.target.closest?.(
-				'.cnl-site-overview-card, .cnl-site-overview__lane-header'
+				'.easel-site-overview-card, .easel-site-overview__lane-header'
 			)
 		) {
 			setSelectedId( '' );
@@ -593,30 +589,24 @@ export default function Canvas() {
 					zoom={ zoomLevel }
 				/>
 			}
-			className="cnl-editor-stage cnl-editor-content-page cnl-site-overview-page"
+			className="easel-editor-stage easel-editor-content-page easel-site-overview-page"
 			hasPadding={ false }
 			headingLevel={ 2 }
 			subTitle={ [
-				__(
-					'Every page on your site, at a glance',
-					'create-not-learn-editor'
-				),
+				__( 'Every page on your site, at a glance', 'easel' ),
 				layout && getSummary( layout.nodes ),
 			]
 				.filter( Boolean )
 				.join( ' · ' ) }
-			title={ __( 'Site overview', 'create-not-learn-editor' ) }
+			title={ __( 'Site overview', 'easel' ) }
 		>
-			<div className="cnl-site-overview__body">
+			<div className="easel-site-overview__body">
 				{ /* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- The canvas pans and zooms from the pointer and keyboard. */ }
 				<div
-					aria-describedby="cnl-site-overview-help"
-					aria-label={ __(
-						'Site overview canvas',
-						'create-not-learn-editor'
-					) }
+					aria-describedby="easel-site-overview-help"
+					aria-label={ __( 'Site overview canvas', 'easel' ) }
 					className={ [
-						'cnl-site-overview__viewport',
+						'easel-site-overview__viewport',
 						isPanning && 'is-panning',
 						pageMoves.drag && 'is-dragging-page',
 					]
@@ -636,13 +626,13 @@ export default function Canvas() {
 					{ layout && (
 						<div
 							className={ [
-								'cnl-site-overview__world',
+								'easel-site-overview__world',
 								isAnimating && 'is-animating',
 							]
 								.filter( Boolean )
 								.join( ' ' ) }
 							style={ {
-								'--cnl-site-overview-scale': lineScale,
+								'--easel-site-overview-scale': lineScale,
 								height: layout.bounds.height,
 								transform: `translate(${ view.x }px, ${ view.y }px) scale(${ view.k })`,
 								width: layout.bounds.width,
@@ -695,7 +685,7 @@ export default function Canvas() {
 					) }
 					{ layout && (
 						<div
-							className={ `cnl-site-overview__lane-labels${
+							className={ `easel-site-overview__lane-labels${
 								isAnimating ? ' is-animating' : ''
 							}` }
 						>
@@ -715,43 +705,43 @@ export default function Canvas() {
 						</div>
 					) }
 					{ ! layout && isLoading && (
-						<div className="cnl-site-overview__status">
+						<div className="easel-site-overview__status">
 							<Spinner />
 						</div>
 					) }
 					{ ! layout && error && (
-						<div className="cnl-site-overview__status">
+						<div className="easel-site-overview__status">
 							<Notice isDismissible={ false } status="error">
 								{ getErrorMessage( error ) }
 							</Notice>
 						</div>
 					) }
 					<p
-						className={ `cnl-site-overview__help${
+						className={ `easel-site-overview__help${
 							hasMoved ? ' is-dismissed' : ''
 						}` }
-						id="cnl-site-overview-help"
+						id="easel-site-overview-help"
 					>
 						{ __(
 							'Drag the background or scroll to move around. Pinch, or hold Ctrl or ⌘ and scroll, to zoom. Click a page for details, or double-click it to edit it. Drag a page onto another to put it under it, or onto its edge to put it beside it.',
-							'create-not-learn-editor'
+							'easel'
 						) }
 					</p>
 				</div>
 				{ pageMoves.drag && (
 					<div
 						aria-hidden
-						className="cnl-site-overview__drag-label"
+						className="easel-site-overview__drag-label"
 						style={ {
 							left: pageMoves.drag.x,
 							top: pageMoves.drag.y,
 						} }
 					>
-						<span className="cnl-site-overview__drag-title">
+						<span className="easel-site-overview__drag-title">
 							{ pageMoves.drag.title }
 						</span>
 						{ pageMoves.drag.label && (
-							<span className="cnl-site-overview__drag-action">
+							<span className="easel-site-overview__drag-action">
 								{ pageMoves.drag.label }
 							</span>
 						) }

@@ -1,10 +1,10 @@
 // The "Add a section" modal, on the Pages screen and in the editor. The shell
 // it shares with "Add a page" is in `src/design-picker/style.scss`.
 
-$cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
+$easel-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 
 // Designs, Templates and Start blank, above the designs.
-.cnl-section-picker__starts {
+.easel-section-picker__starts {
 	display: grid;
 	flex: 0 0 auto;
 	grid-auto-columns: minmax(0, 1fr);
@@ -17,12 +17,12 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 
 @container (max-width: 640px) {
 
-	.cnl-section-picker__starts {
+	.easel-section-picker__starts {
 		grid-auto-flow: row;
 	}
 }
 
-.cnl-section-picker__start {
+.easel-section-picker__start {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-padding-lg);
@@ -46,8 +46,8 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 
 	&.is-pressed {
-		border-color: $cnl-section-picker-accent;
-		box-shadow: inset 0 0 0 1px $cnl-section-picker-accent;
+		border-color: $easel-section-picker-accent;
+		box-shadow: inset 0 0 0 1px $easel-section-picker-accent;
 	}
 
 	&:focus-visible {
@@ -56,7 +56,7 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-section-picker__start-icon {
+.easel-section-picker__start-icon {
 	display: inline-flex;
 	flex: 0 0 auto;
 	align-items: center;
@@ -64,40 +64,40 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	width: 40px;
 	height: 40px;
 	border-radius: var(--wpds-border-radius-md);
-	background: color-mix(in srgb, #{$cnl-section-picker-accent} 10%, var(--wpds-color-background-surface-neutral-strong));
-	color: $cnl-section-picker-accent;
+	background: color-mix(in srgb, #{$easel-section-picker-accent} 10%, var(--wpds-color-background-surface-neutral-strong));
+	color: $easel-section-picker-accent;
 
 	svg {
 		fill: currentcolor;
 	}
 }
 
-.cnl-section-picker__start-text {
+.easel-section-picker__start-text {
 	display: flex;
 	flex-direction: column;
 	gap: 2px;
 	min-width: 0;
 }
 
-.cnl-section-picker__start-label {
+.easel-section-picker__start-label {
 	font-weight: var(--wpds-typography-font-weight-emphasis);
 }
 
-.cnl-section-picker__start-description {
+.easel-section-picker__start-description {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: var(--wpds-typography-font-size-sm);
 }
 
-.cnl-section-picker__other-mode {
+.easel-section-picker__other-mode {
 	align-self: flex-start;
 }
 
-.cnl-section-picker__search {
+.easel-section-picker__search {
 	width: 280px;
 	max-width: 100%;
 }
 
-.cnl-section-picker__group {
+.easel-section-picker__group {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-padding-lg);
@@ -105,7 +105,7 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	scroll-margin-top: var(--wpds-dimension-padding-sm);
 }
 
-.cnl-section-picker__grid {
+.easel-section-picker__grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: var(--wpds-dimension-padding-xl);
@@ -115,33 +115,33 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 }
 
 // Fewer designs to a row as the space narrows, whichever was picked.
-.is-2-per-row .cnl-section-picker__grid {
+.is-2-per-row .easel-section-picker__grid {
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 @container (max-width: 840px) {
 
-	.is-3-per-row .cnl-section-picker__grid {
+	.is-3-per-row .easel-section-picker__grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
 @container (max-width: 520px) {
 
-	.cnl-design-picker__main .cnl-section-picker__grid {
+	.easel-design-picker__main .easel-section-picker__grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
-.cnl-section-picker__item {
+.easel-section-picker__item {
 	min-width: 0;
 }
 
-.cnl-section-picker__card {
+.easel-section-picker__card {
 	cursor: var(--wpds-cursor-control);
 }
 
-.cnl-section-picker__preview {
+.easel-section-picker__preview {
 	position: relative;
 	aspect-ratio: 16 / 10;
 	pointer-events: none;
@@ -154,7 +154,7 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 
 // Over the preview until it has drawn, a few lines standing in for the
 // design, so the card reads as loading rather than empty.
-.cnl-section-picker__preview-loading {
+.easel-section-picker__preview-loading {
 	position: absolute;
 	inset: 0;
 	display: flex;
@@ -165,7 +165,7 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	background: var(--wpds-color-background-surface-neutral-weak);
 }
 
-.cnl-section-picker__preview-line {
+.easel-section-picker__preview-line {
 	width: 60%;
 	height: 6px;
 	border-radius: var(--wpds-border-radius-xs);
@@ -182,18 +182,18 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-section-picker__skeleton {
+.easel-section-picker__skeleton {
 	aspect-ratio: 16 / 13;
 	height: auto;
 }
 
 // The whole card adds the design, so "Add" only shows on the card in hand.
-.cnl-section-picker__add {
+.easel-section-picker__add {
 	opacity: 0;
 	transition: opacity var(--wpds-motion-duration-sm) var(--wpds-motion-easing-subtle);
 
-	.cnl-section-picker__card:hover &,
-	.cnl-section-picker__card:focus-visible & {
+	.easel-section-picker__card:hover &,
+	.easel-section-picker__card:focus-visible & {
 		opacity: 1;
 	}
 }
@@ -202,7 +202,7 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 // The picker that opens in place on the canvas: the designs and the
 // templates, each a row of the modal's cards that scrolls sideways, then a
 // blank section.
-.cnl-inline-section-picker {
+.easel-inline-section-picker {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-padding-lg);
@@ -214,42 +214,42 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 		outline: none;
 	}
 
-	.cnl-design-picker__group-label {
+	.easel-design-picker__group-label {
 		font-size: var(--wpds-typography-font-size-lg);
 	}
 
-	.cnl-design-picker__group-description {
+	.easel-design-picker__group-description {
 		font-size: var(--wpds-typography-font-size-sm);
 	}
 
 	// The cards are narrow here, so their names get the whole footer. The
 	// card's hover outline says it can be picked.
-	.cnl-section-picker__add {
+	.easel-section-picker__add {
 		display: none;
 	}
 }
 
-.cnl-inline-section-picker__header {
+.easel-inline-section-picker__header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--wpds-dimension-padding-md);
 }
 
-.cnl-inline-section-picker__title {
+.easel-inline-section-picker__title {
 	font-size: var(--wpds-typography-font-size-xl);
 	font-weight: var(--wpds-typography-font-weight-emphasis);
 }
 
-.cnl-inline-section-picker__actions,
-.cnl-inline-section-picker__arrows {
+.easel-inline-section-picker__actions,
+.easel-inline-section-picker__arrows {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-xs);
 }
 
 // Start blank: a line of text rather than a card, under the templates.
-.cnl-inline-section-picker__blank {
+.easel-inline-section-picker__blank {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -267,11 +267,11 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	transition: background-color var(--wpds-motion-duration-sm) var(--wpds-motion-easing-subtle);
 
 	svg {
-		fill: $cnl-section-picker-accent;
+		fill: $easel-section-picker-accent;
 	}
 
 	&:hover {
-		background: color-mix(in srgb, #{$cnl-section-picker-accent} 8%, transparent);
+		background: color-mix(in srgb, #{$easel-section-picker-accent} 8%, transparent);
 	}
 
 	&:focus-visible {
@@ -280,23 +280,23 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
-.cnl-inline-section-picker__blank-label {
-	color: $cnl-section-picker-accent;
+.easel-inline-section-picker__blank-label {
+	color: $easel-section-picker-accent;
 	font-weight: var(--wpds-typography-font-weight-emphasis);
 }
 
-.cnl-inline-section-picker__blank-description {
+.easel-inline-section-picker__blank-description {
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	font-size: var(--wpds-typography-font-size-sm);
 }
 
-.cnl-inline-section-picker__row {
+.easel-inline-section-picker__row {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-padding-md);
 	min-width: 0;
 
-	.cnl-design-picker__group-header {
+	.easel-design-picker__group-header {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -305,14 +305,14 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 }
 
 // Four cards to a row, fewer as the space narrows, the rest a scroll away.
-.cnl-inline-section-picker__track {
-	--cnl-inline-per-row: 4;
-	--cnl-inline-gap: var(--wpds-dimension-padding-lg);
+.easel-inline-section-picker__track {
+	--easel-inline-per-row: 4;
+	--easel-inline-gap: var(--wpds-dimension-padding-lg);
 
 	display: grid;
-	grid-auto-columns: calc((100% - (var(--cnl-inline-per-row) - 1) * var(--cnl-inline-gap)) / var(--cnl-inline-per-row));
+	grid-auto-columns: calc((100% - (var(--easel-inline-per-row) - 1) * var(--easel-inline-gap)) / var(--easel-inline-per-row));
 	grid-auto-flow: column;
-	gap: var(--cnl-inline-gap);
+	gap: var(--easel-inline-gap);
 	margin: 0;
 	// Room for the cards' lift on hover, which the scroll would clip.
 	padding: 4px 0 8px;
@@ -333,14 +333,14 @@ $cnl-section-picker-accent: var(--wp-admin-theme-color, #3858e9);
 
 @container (max-width: 720px) {
 
-	.cnl-inline-section-picker__track {
-		--cnl-inline-per-row: 3;
+	.easel-inline-section-picker__track {
+		--easel-inline-per-row: 3;
 	}
 }
 
 @container (max-width: 480px) {
 
-	.cnl-inline-section-picker__track {
-		--cnl-inline-per-row: 2;
+	.easel-inline-section-picker__track {
+		--easel-inline-per-row: 2;
 	}
 }

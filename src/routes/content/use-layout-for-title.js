@@ -15,9 +15,7 @@ export function useLayoutForTitle( layoutFor ) {
 	return useSelect(
 		( select ) => {
 			if ( ! layoutFor || layoutFor === HOMEPAGE ) {
-				return layoutFor
-					? __( 'Homepage', 'create-not-learn-editor' )
-					: '';
+				return layoutFor ? __( 'Homepage', 'easel' ) : '';
 			}
 
 			return getPageTitle(

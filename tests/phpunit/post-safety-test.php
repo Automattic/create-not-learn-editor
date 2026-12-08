@@ -2,10 +2,10 @@
 /**
  * Tests for autosaves and post locks (`includes/post-safety.php`).
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
-class CNL_Editor_Post_Safety_Test extends WP_UnitTestCase {
+class Easel_Editor_Post_Safety_Test extends WP_UnitTestCase {
 	private static $admin_id;
 	private static $other_admin_id;
 	private static $subscriber_id;
@@ -31,12 +31,12 @@ class CNL_Editor_Post_Safety_Test extends WP_UnitTestCase {
 	public function tear_down() {
 		unset( $_GET['get-post-lock'], $_SERVER['HTTP_REFERER'] );
 		remove_all_filters( 'get_edit_post_link' );
-		remove_all_filters( CNL_EDITOR_SLUG . '_has_post_safety' );
+		remove_all_filters( EASEL_EDITOR_SLUG . '_has_post_safety' );
 		parent::tear_down();
 	}
 
 	private function open_post( $post_id ) {
-		$request = new WP_REST_Request( 'POST', '/' . CNL_EDITOR_REST_NAMESPACE . '/post-lock/' . $post_id );
+		$request = new WP_REST_Request( 'POST', '/' . EASEL_EDITOR_REST_NAMESPACE . '/post-lock/' . $post_id );
 		return rest_get_server()->dispatch( $request );
 	}
 
@@ -114,7 +114,7 @@ class CNL_Editor_Post_Safety_Test extends WP_UnitTestCase {
 
 	public function test_which_posts_are_kept_safe_is_filterable() {
 		$post_id = $this->make_post();
-		add_filter( CNL_EDITOR_SLUG . '_has_post_safety', '__return_false' );
+		add_filter( EASEL_EDITOR_SLUG . '_has_post_safety', '__return_false' );
 
 		$this->assertFalse( $this->open_post( $post_id )->get_data()['supported'] );
 	}
@@ -164,7 +164,7 @@ class CNL_Editor_Post_Safety_Test extends WP_UnitTestCase {
 		$post_id     = $this->make_post();
 		$autosave_id = _wp_put_post_revision( array( 'ID' => $post_id ), true );
 
-		$request = new WP_REST_Request( 'DELETE', '/' . CNL_EDITOR_REST_NAMESPACE . '/autosave/' . $post_id );
+		$request = new WP_REST_Request( 'DELETE', '/' . EASEL_EDITOR_REST_NAMESPACE . '/autosave/' . $post_id );
 		$data    = rest_get_server()->dispatch( $request )->get_data();
 
 		$this->assertTrue( $data['deleted'] );
@@ -177,18 +177,18 @@ class CNL_Editor_Post_Safety_Test extends WP_UnitTestCase {
 		wp_set_current_user( self::$subscriber_id );
 
 		$this->assertSame( 403, $this->open_post( $post_id )->get_status() );
-		$request = new WP_REST_Request( 'DELETE', '/' . CNL_EDITOR_REST_NAMESPACE . '/autosave/' . $post_id );
+		$request = new WP_REST_Request( 'DELETE', '/' . EASEL_EDITOR_REST_NAMESPACE . '/autosave/' . $post_id );
 		$this->assertSame( 403, rest_get_server()->dispatch( $request )->get_status() );
 		$this->assertFalse( wp_check_post_lock( $post_id ) );
 	}
 
 	public function test_taking_over_from_the_editor_comes_back_to_it() {
 		$post_id                 = $this->make_post();
-		$referer                 = admin_url( 'admin.php?page=' . CNL_EDITOR_SLUG . '&p=%2Ftypes%2Fpage%2Fedit%2F' . $post_id );
+		$referer                 = admin_url( 'admin.php?page=' . EASEL_EDITOR_SLUG . '&p=%2Ftypes%2Fpage%2Fedit%2F' . $post_id );
 		$_GET['get-post-lock']   = '1';
 		$_SERVER['HTTP_REFERER'] = $referer;
 
-		cnl_editor_return_after_post_lock_takeover();
+		easel_editor_return_after_post_lock_takeover();
 
 		$this->assertSame( $referer, get_edit_post_link( $post_id, 'url' ) );
 	}
@@ -198,7 +198,7 @@ class CNL_Editor_Post_Safety_Test extends WP_UnitTestCase {
 		$_GET['get-post-lock']   = '1';
 		$_SERVER['HTTP_REFERER'] = admin_url( 'edit.php?post_type=page' );
 
-		cnl_editor_return_after_post_lock_takeover();
+		easel_editor_return_after_post_lock_takeover();
 
 		$this->assertStringContainsString( 'post.php?post=' . $post_id, get_edit_post_link( $post_id, 'url' ) );
 	}

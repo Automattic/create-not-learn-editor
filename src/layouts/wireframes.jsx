@@ -51,7 +51,7 @@ function getCssSize( value ) {
 function ImageIcon( { corner = false } ) {
 	return (
 		<svg
-			className="cnl-layout-wireframe__icon"
+			className="easel-layout-wireframe__icon"
 			overflow="visible"
 			x={ corner ? '100%' : '50%' }
 			y={ corner ? 0 : '50%' }
@@ -76,7 +76,7 @@ function HeadingWireframe( { attributes } ) {
 	const isCentred = getTextAlign( attributes ) === 'center';
 	const blockProps = useBlockProps( {
 		'aria-hidden': true,
-		className: 'cnl-layout-wireframe cnl-layout-wireframe--heading',
+		className: 'easel-layout-wireframe easel-layout-wireframe--heading',
 	} );
 
 	return (
@@ -97,7 +97,7 @@ function ParagraphWireframe( { attributes } ) {
 	const isCentred = getTextAlign( attributes ) === 'center';
 	const blockProps = useBlockProps( {
 		'aria-hidden': true,
-		className: 'cnl-layout-wireframe cnl-layout-wireframe--paragraph',
+		className: 'easel-layout-wireframe easel-layout-wireframe--paragraph',
 	} );
 
 	return (
@@ -124,14 +124,14 @@ function ParagraphWireframe( { attributes } ) {
 function ButtonWireframe() {
 	const blockProps = useBlockProps( {
 		'aria-hidden': true,
-		className: 'cnl-layout-wireframe cnl-layout-wireframe--button',
+		className: 'easel-layout-wireframe easel-layout-wireframe--button',
 	} );
 
 	return (
 		<div { ...blockProps }>
 			<svg height={ 40 } viewBox="0 0 120 40" width={ 120 }>
 				<rect
-					className="cnl-layout-wireframe__outline"
+					className="easel-layout-wireframe__outline"
 					height={ 38 }
 					rx={ 19 }
 					width={ 118 }
@@ -151,7 +151,7 @@ function ImageWireframe( { attributes } ) {
 		.includes( 'is-style-rounded' );
 	const blockProps = useBlockProps( {
 		'aria-hidden': true,
-		className: `cnl-layout-wireframe cnl-layout-wireframe--image${
+		className: `easel-layout-wireframe easel-layout-wireframe--image${
 			isRound ? ' is-round' : ''
 		}`,
 		// Mirror the image's own size so small images (a quote's 80px
@@ -182,7 +182,7 @@ function ImageWireframe( { attributes } ) {
 function CoverWireframe( { attributes } ) {
 	const { minHeight, minHeightUnit } = attributes;
 	const blockProps = useBlockProps( {
-		className: 'cnl-layout-wireframe cnl-layout-wireframe--cover',
+		className: 'easel-layout-wireframe easel-layout-wireframe--cover',
 		// Unset falls back to the stylesheet's min-height.
 		style: minHeight
 			? { minHeight: `${ minHeight }${ minHeightUnit || 'px' }` }
@@ -190,14 +190,14 @@ function CoverWireframe( { attributes } ) {
 	} );
 	// The cover's heading and button draw as wireframes on top.
 	const innerBlocksProps = useInnerBlocksProps( {
-		className: 'cnl-layout-wireframe__cover-inner',
+		className: 'easel-layout-wireframe__cover-inner',
 	} );
 
 	return (
 		<div { ...blockProps }>
 			<svg
 				aria-hidden
-				className="cnl-layout-wireframe__cover-bg"
+				className="easel-layout-wireframe__cover-bg"
 				height="100%"
 				width="100%"
 			>

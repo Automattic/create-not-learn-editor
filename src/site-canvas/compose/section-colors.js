@@ -359,7 +359,7 @@ function makeThemeOption( page, colors, styles ) {
 			? resolveColor( toPreset( page.background ), colors )
 			: null,
 		colors: getSectionStyleColors( styles, colors ),
-		label: __( 'Default', 'create-not-learn-editor' ),
+		label: __( 'Default', 'easel' ),
 		matches: ( attributes ) => remove( attributes ) !== attributes,
 		name: null,
 		remove,

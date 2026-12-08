@@ -50,16 +50,16 @@ function PageStatus( { item, frontPageId, postsPageId } ) {
 	if ( id && id === frontPageId ) {
 		text = sprintf(
 			/* translators: %s: page status, like Published. */
-			__( '%s · Homepage', 'create-not-learn-editor' ),
+			__( '%s · Homepage', 'easel' ),
 			text
 		);
 	} else if ( id && id === postsPageId ) {
 		/* translators: %s: page status, like Published. */
-		text = sprintf( __( '%s · Blog', 'create-not-learn-editor' ), text );
+		text = sprintf( __( '%s · Blog', 'easel' ), text );
 	}
 
 	return (
-		<span className="cnl-pages-data-view__status">
+		<span className="easel-pages-data-view__status">
 			{ POST_STATUS_ICONS[ item.status ] && (
 				<Icon icon={ POST_STATUS_ICONS[ item.status ] } size={ 16 } />
 			) }
@@ -111,7 +111,7 @@ export default function PagesDataView( {
 				filterBy: { operators: [ 'isAny' ] },
 				getValue: ( { item } ) => item.status,
 				id: 'status',
-				label: __( 'Status', 'create-not-learn-editor' ),
+				label: __( 'Status', 'easel' ),
 				render: ( { item } ) => (
 					<PageStatus
 						frontPageId={ frontPageId }
@@ -132,7 +132,7 @@ export default function PagesDataView( {
 				isDestructive: true,
 				// The homepage needs another before it can go.
 				isEligible: ( item ) => Number( item.id ) !== frontPageId,
-				label: __( 'Move to Trash', 'create-not-learn-editor' ),
+				label: __( 'Move to Trash', 'easel' ),
 				supportsBulk: false,
 			},
 		],
@@ -154,7 +154,7 @@ export default function PagesDataView( {
 
 	if ( ! dataViews ) {
 		return (
-			<div className="cnl-editor-spinner">
+			<div className="easel-editor-spinner">
 				<Spinner />
 			</div>
 		);
@@ -163,7 +163,7 @@ export default function PagesDataView( {
 	const { DataViews } = dataViews;
 
 	return (
-		<div className="cnl-pages-data-view">
+		<div className="easel-pages-data-view">
 			<DataViews
 				actions={ actions }
 				data={ data }

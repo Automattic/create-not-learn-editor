@@ -24,25 +24,16 @@ import { TOOLS } from './declarations';
  * the `tool` that changed it. The AI plugin's WebMCP tools send it, from
  * `includes/plugin-compat.php`.
  */
-export const SHOW_CHANGE_EVENT = 'cnl-editor-show-change';
+export const SHOW_CHANGE_EVENT = 'easel-editor-show-change';
 
 // What the AI plugin's block tools change, in the person's words.
 const AI_TOOL_CHANGES = {
-	'editor-insert-block': __( 'Added a block', 'create-not-learn-editor' ),
-	'editor-update-block-text': __(
-		'Changed some words',
-		'create-not-learn-editor'
-	),
-	'editor-update-block-attributes': __(
-		'Changed a block',
-		'create-not-learn-editor'
-	),
-	'editor-move-block': __( 'Moved a block', 'create-not-learn-editor' ),
-	'editor-duplicate-block': __( 'Copied a block', 'create-not-learn-editor' ),
-	'editor-transform-block': __(
-		'Changed a block',
-		'create-not-learn-editor'
-	),
+	'editor-insert-block': __( 'Added a block', 'easel' ),
+	'editor-update-block-text': __( 'Changed some words', 'easel' ),
+	'editor-update-block-attributes': __( 'Changed a block', 'easel' ),
+	'editor-move-block': __( 'Moved a block', 'easel' ),
+	'editor-duplicate-block': __( 'Copied a block', 'easel' ),
+	'editor-transform-block': __( 'Changed a block', 'easel' ),
 };
 
 function getModelContext() {
@@ -95,8 +86,7 @@ export function registerWebMcpTools() {
 
 		noteToolCall();
 		recordChange(
-			AI_TOOL_CHANGES[ tool ] ||
-				__( 'Changed a block', 'create-not-learn-editor' ),
+			AI_TOOL_CHANGES[ tool ] || __( 'Changed a block', 'easel' ),
 			clientId
 		);
 		loadDeferred().then( ( { showWebMcpChange } ) =>

@@ -1,8 +1,8 @@
 /**
  * A section's design choices, Layout, Colour and Width. In Edit each opens
  * by itself in a popover under the section's toolbar
- * (`SectionDesignOptions`, in `section-tool-popover.jsx`). Zoomed out in
- * Compose, and on a header or footer, they are in a bar over it: the bar
+ * (`SectionDesignOptions`, in `section-tool-popover.jsx`). On a header or
+ * footer, they are in a bar over it: the bar
  * lists the choices first, with More control on a header or footer, and
  * picking one drills into its options in the same bar, Back leading out
  * again. Colours and widths
@@ -117,9 +117,9 @@ export function getParentView( view ) {
  */
 function getViewLabels() {
 	return {
-		[ VIEW_LAYOUT ]: __( 'Layout', 'create-not-learn-editor' ),
-		[ VIEW_COLOR ]: __( 'Colour', 'create-not-learn-editor' ),
-		[ VIEW_WIDTH ]: __( 'Width', 'create-not-learn-editor' ),
+		[ VIEW_LAYOUT ]: __( 'Layout', 'easel' ),
+		[ VIEW_COLOR ]: __( 'Colour', 'easel' ),
+		[ VIEW_WIDTH ]: __( 'Width', 'easel' ),
 	};
 }
 
@@ -131,7 +131,7 @@ const VIEW_ICONS = {
 
 function Preview( { blocks } ) {
 	return (
-		<span aria-hidden className="cnl-section-modes__preview" inert="">
+		<span aria-hidden className="easel-section-modes__preview" inert="">
 			<BlockPreview.Async>
 				<BlockPreview blocks={ blocks } viewportWidth={ 1200 } />
 			</BlockPreview.Async>
@@ -227,8 +227,8 @@ function LayoutOptions( {
 	return (
 		<>
 			<div
-				aria-label={ __( 'Layouts', 'create-not-learn-editor' ) }
-				className="cnl-section-modes__options"
+				aria-label={ __( 'Layouts', 'easel' ) }
+				className="easel-section-modes__options"
 				data-peeking={ isPeeking || undefined }
 				onBlur={ ( event ) => {
 					if (
@@ -240,12 +240,12 @@ function LayoutOptions( {
 				onMouseLeave={ () => preview( null ) }
 				ref={ group }
 				role="group"
-				style={ { '--cnl-layout-columns': columns } }
+				style={ { '--easel-layout-columns': columns } }
 			>
 				{ options.map( ( option ) => (
 					<button
 						aria-pressed={ option.name === current }
-						className="cnl-section-modes__option"
+						className="easel-section-modes__option"
 						key={ option.name ?? 'none' }
 						onClick={ () => {
 							window.clearTimeout( timer.current );
@@ -277,8 +277,8 @@ function LayoutOptions( {
 						type="button"
 					>
 						{ option.name === original && original !== current && (
-							<span className="cnl-section-modes__option-tag">
-								{ __( 'Original', 'create-not-learn-editor' ) }
+							<span className="easel-section-modes__option-tag">
+								{ __( 'Original', 'easel' ) }
 							</span>
 						) }
 						<Preview blocks={ option.blocks } />
@@ -288,7 +288,7 @@ function LayoutOptions( {
 			</div>
 			{ canPeek && onPreview && (
 				<UiNotice.Root
-					className="cnl-section-modes__layouts-hint"
+					className="easel-section-modes__layouts-hint"
 					icon={ tipIcon }
 					intent="info"
 				>
@@ -296,7 +296,7 @@ function LayoutOptions( {
 						{ createInterpolateElement(
 							__(
 								'Hold <kbd>Shift</kbd> to fade this panel and see the whole section.',
-								'create-not-learn-editor'
+								'easel'
 							),
 							{ kbd: <kbd /> }
 						) }
@@ -313,9 +313,9 @@ function LayoutOptions( {
  */
 function getWidthLabel( width ) {
 	return {
-		[ WIDTH_NARROW ]: __( 'Narrow', 'create-not-learn-editor' ),
-		[ WIDTH_WIDE ]: __( 'Wide', 'create-not-learn-editor' ),
-		[ WIDTH_FULL ]: __( 'Full width', 'create-not-learn-editor' ),
+		[ WIDTH_NARROW ]: __( 'Narrow', 'easel' ),
+		[ WIDTH_WIDE ]: __( 'Wide', 'easel' ),
+		[ WIDTH_FULL ]: __( 'Full width', 'easel' ),
 	}[ width ];
 }
 
@@ -335,14 +335,14 @@ const WIDTH_ICONS = {
 function WidthOptions( { width } ) {
 	return (
 		<div
-			aria-label={ __( 'Width', 'create-not-learn-editor' ) }
-			className="cnl-section-modes__swatches"
+			aria-label={ __( 'Width', 'easel' ) }
+			className="easel-section-modes__swatches"
 			role="group"
 		>
 			{ width.options.map( ( option ) => (
 				<Button
 					aria-pressed={ option === width.current }
-					className="cnl-section-modes__swatch cnl-section-modes__width"
+					className="easel-section-modes__swatch easel-section-modes__width"
 					icon={ WIDTH_ICONS[ option ] }
 					key={ option }
 					onClick={ () =>
@@ -382,8 +382,8 @@ function ColorOptions( { colors, isCustomOpen, onCustom } ) {
 
 	return (
 		<div
-			aria-label={ __( 'Colour', 'create-not-learn-editor' ) }
-			className="cnl-section-modes__swatches"
+			aria-label={ __( 'Colour', 'easel' ) }
+			className="easel-section-modes__swatches"
 			role="group"
 		>
 			{ colors.options.map( ( option ) => {
@@ -392,7 +392,7 @@ function ColorOptions( { colors, isCustomOpen, onCustom } ) {
 				return (
 					<Button
 						aria-pressed={ option.name === colors.current }
-						className={ `cnl-section-modes__swatch${
+						className={ `easel-section-modes__swatch${
 							isDefault ? ' is-default' : ''
 						}` }
 						key={ option.name ?? 'none' }
@@ -407,7 +407,7 @@ function ColorOptions( { colors, isCustomOpen, onCustom } ) {
 						{ option.swatch?.length > 0 && (
 							<span
 								aria-hidden
-								className="cnl-section-modes__swatch-colors"
+								className="easel-section-modes__swatch-colors"
 							>
 								{ option.swatch.map( ( color, index ) => (
 									<ColorIndicator
@@ -420,7 +420,7 @@ function ColorOptions( { colors, isCustomOpen, onCustom } ) {
 						{ isDefault && (
 							<span
 								aria-hidden
-								className="cnl-section-modes__swatch-default"
+								className="easel-section-modes__swatch-default"
 							>
 								{ option.label }
 							</span>
@@ -432,8 +432,8 @@ function ColorOptions( { colors, isCustomOpen, onCustom } ) {
 				<Button
 					aria-expanded={ isCustomOpen }
 					aria-pressed={ isCustom }
-					className="cnl-section-modes__swatch cnl-section-modes__custom"
-					label={ __( 'Custom', 'create-not-learn-editor' ) }
+					className="easel-section-modes__swatch easel-section-modes__custom"
+					label={ __( 'Custom', 'easel' ) }
 					onClick={ onCustom }
 					// No tooltip to repeat the name while it is on the button.
 					showTooltip={ isCustom }
@@ -441,7 +441,7 @@ function ColorOptions( { colors, isCustomOpen, onCustom } ) {
 				>
 					<span
 						aria-hidden
-						className="cnl-section-modes__swatch-colors"
+						className="easel-section-modes__swatch-colors"
 					>
 						{ isCustom ? (
 							colors.swatch.map( ( color, index ) => (
@@ -452,12 +452,9 @@ function ColorOptions( { colors, isCustomOpen, onCustom } ) {
 							) )
 						) : (
 							<>
-								<span className="cnl-section-modes__swatch-wheel" />
-								<span className="cnl-section-modes__swatch-custom-label">
-									{ __(
-										'Custom',
-										'create-not-learn-editor'
-									) }
+								<span className="easel-section-modes__swatch-wheel" />
+								<span className="easel-section-modes__swatch-custom-label">
+									{ __( 'Custom', 'easel' ) }
 								</span>
 							</>
 						) }
@@ -513,20 +510,14 @@ function CustomColors( { colors, isList = false } ) {
 	);
 	const textNote =
 		! isTextReadable &&
-		__(
-			'Text may be hard to read on this background.',
-			'create-not-learn-editor'
-		);
+		__( 'Text may be hard to read on this background.', 'easel' );
 	const buttonNote =
 		( ! hasContrast(
 			resolved.button,
 			resolved.background,
 			MIN_BUTTON_CONTRAST
 		) &&
-			__(
-				'Buttons may not stand out from the background.',
-				'create-not-learn-editor'
-			) ) ||
+			__( 'Buttons may not stand out from the background.', 'easel' ) ) ||
 		( ! hasContrast(
 			resolved.button,
 			resolveColor( getButtonTextValue( values, palette ), palette ),
@@ -534,33 +525,33 @@ function CustomColors( { colors, isList = false } ) {
 		) &&
 			__(
 				'Words on buttons may be hard to read in this colour.',
-				'create-not-learn-editor'
+				'easel'
 			) );
 	const wells = [
 		{
 			key: 'background',
-			label: __( 'Background', 'create-not-learn-editor' ),
+			label: __( 'Background', 'easel' ),
 			note: textNote,
 		},
 		{
 			key: 'text',
-			label: __( 'Text', 'create-not-learn-editor' ),
+			label: __( 'Text', 'easel' ),
 			note: textNote,
 		},
 		{
 			key: 'button',
-			label: __( 'Button', 'create-not-learn-editor' ),
+			label: __( 'Button', 'easel' ),
 			note: buttonNote,
 		},
 	];
 
 	return (
 		<div
-			aria-label={ __( 'Custom colours', 'create-not-learn-editor' ) }
+			aria-label={ __( 'Custom colours', 'easel' ) }
 			className={
 				isList
-					? 'cnl-section-modes__custom-rows'
-					: 'cnl-section-modes__swatches'
+					? 'easel-section-modes__custom-rows'
+					: 'easel-section-modes__swatches'
 			}
 			role="group"
 		>
@@ -568,8 +559,8 @@ function CustomColors( { colors, isList = false } ) {
 				<ColorWell
 					className={
 						isList
-							? 'cnl-section-modes__custom-row'
-							: 'cnl-section-modes__swatch cnl-section-modes__well'
+							? 'easel-section-modes__custom-row'
+							: 'easel-section-modes__swatch easel-section-modes__well'
 					}
 					key={ key }
 					label={ label }
@@ -583,7 +574,7 @@ function CustomColors( { colors, isList = false } ) {
 				>
 					{ note && (
 						<Icon
-							className="cnl-section-modes__well-alert"
+							className="easel-section-modes__well-alert"
 							icon={ cautionIcon }
 							size={ 16 }
 						/>
@@ -743,42 +734,36 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 		<div
 			aria-label={ sprintf(
 				/* translators: %s: section name. */
-				__( '%s design', 'create-not-learn-editor' ),
+				__( '%s design', 'easel' ),
 				title
 			) }
-			className="cnl-section-modes__design"
+			className="easel-section-modes__design"
 			ref={ ref }
 			role="group"
 			style={ style }
 		>
-			<div className="cnl-section-modes__design-row">
+			<div className="easel-section-modes__design-row">
 				{ view ? (
 					<Button
-						className="cnl-section-modes__bar-button"
+						className="easel-section-modes__bar-button"
 						icon={ isRTL() ? chevronRightIcon : chevronLeftIcon }
-						label={ __(
-							'Back to Edit design',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'Back to Edit design', 'easel' ) }
 						onClick={ () => onView( null ) }
 						showTooltip
 						size="compact"
 						tooltipPosition="bottom"
 					>
-						{ __( 'Back', 'create-not-learn-editor' ) }
+						{ __( 'Back', 'easel' ) }
 					</Button>
 				) : (
 					<>
 						{ onClose && (
 							<Button
-								className="cnl-section-modes__bar-button"
+								className="easel-section-modes__bar-button"
 								icon={
 									isRTL() ? chevronRightIcon : chevronLeftIcon
 								}
-								label={ __(
-									'Back',
-									'create-not-learn-editor'
-								) }
+								label={ __( 'Back', 'easel' ) }
 								onClick={ onClose }
 								showTooltip
 								size="compact"
@@ -787,7 +772,7 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 						) }
 						{ views.map( ( name ) => (
 							<Button
-								className="cnl-section-modes__bar-button"
+								className="easel-section-modes__bar-button"
 								icon={ VIEW_ICONS[ name ] }
 								key={ name }
 								onClick={ () => onView( name ) }
@@ -798,19 +783,16 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 						) ) }
 						{ onFreeform && (
 							<Button
-								className="cnl-section-modes__bar-button"
+								className="easel-section-modes__bar-button"
 								description={ __(
 									'Move, resize and restyle its blocks',
-									'create-not-learn-editor'
+									'easel'
 								) }
 								icon={ moreControlIcon }
 								onClick={ onFreeform }
 								size="compact"
 							>
-								{ __(
-									'More control',
-									'create-not-learn-editor'
-								) }
+								{ __( 'More control', 'easel' ) }
 							</Button>
 						) }
 					</>
@@ -841,16 +823,18 @@ const DesignBarView = forwardRef( function UnforwardedDesignBarView(
 					<WidthOptions width={ choices.width } />
 				) }
 				{ end && ! view && (
-					<div className="cnl-section-modes__design-end">{ end }</div>
+					<div className="easel-section-modes__design-end">
+						{ end }
+					</div>
 				) }
 			</div>
 			{ view === VIEW_LAYOUT && choices.layouts && (
-				<div className="cnl-section-modes__design-tray">
+				<div className="easel-section-modes__design-tray">
 					<LayoutOptions { ...choices.layouts } />
 				</div>
 			) }
 			{ view === VIEW_CUSTOM_COLOR && choices.colors?.custom && (
-				<div className="cnl-section-modes__design-tray">
+				<div className="easel-section-modes__design-tray">
 					<CustomColors colors={ choices.colors.custom } />
 				</div>
 			) }

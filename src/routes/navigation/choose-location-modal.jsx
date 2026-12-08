@@ -32,12 +32,12 @@ function NavigationLocationsUnavailableEmptyState() {
 		<EmptyState.Root className="routes-navigation-choose-location-modal__empty-state">
 			<EmptyState.Icon icon={ layoutIcon } />
 			<EmptyState.Title>
-				{ __( 'No menu locations found', 'create-not-learn-editor' ) }
+				{ __( 'No menu locations found', 'easel' ) }
 			</EmptyState.Title>
 			<EmptyState.Description>
 				{ __(
 					'Add a menu space to a header, footer, or other site area before choosing a location here.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</EmptyState.Description>
 		</EmptyState.Root>
@@ -64,34 +64,31 @@ function getLocationSelectionSummary( count, mode ) {
 				'%d location selected',
 				'%d locations selected',
 				count,
-				'create-not-learn-editor'
+				'easel'
 			),
 			count
 		);
 	}
 
 	if ( mode === 'update' ) {
-		return __( 'No locations selected.', 'create-not-learn-editor' );
+		return __( 'No locations selected.', 'easel' );
 	}
 
-	return __(
-		'Select one or more locations for this menu.',
-		'create-not-learn-editor'
-	);
+	return __( 'Select one or more locations for this menu.', 'easel' );
 }
 
 function getLocationActionLabel( count, mode ) {
 	if ( mode === 'update' ) {
-		return __( 'Update locations', 'create-not-learn-editor' );
+		return __( 'Update locations', 'easel' );
 	}
 
 	if ( count === 1 ) {
-		return __( 'Add to location', 'create-not-learn-editor' );
+		return __( 'Add to location', 'easel' );
 	}
 
 	return sprintf(
 		/* translators: %d: Number of selected locations. */
-		__( 'Add to %d locations', 'create-not-learn-editor' ),
+		__( 'Add to %d locations', 'easel' ),
 		count
 	);
 }
@@ -130,7 +127,7 @@ export function ChooseLocationModal( {
 			setError(
 				__(
 					'Select at least one location before applying this menu.',
-					'create-not-learn-editor'
+					'easel'
 				)
 			);
 			return;
@@ -145,14 +142,14 @@ export function ChooseLocationModal( {
 			onRequestClose={ onClose }
 			title={
 				mode === 'update'
-					? __( 'Update locations', 'create-not-learn-editor' )
-					: __( 'Choose location', 'create-not-learn-editor' )
+					? __( 'Update locations', 'easel' )
+					: __( 'Choose location', 'easel' )
 			}
 		>
 			<p className="routes-navigation-choose-location-modal__intro">
 				{ __(
 					'Choose where this navigation menu should be shown on your site.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</p>
 			{ !! error && (
@@ -214,7 +211,7 @@ export function ChooseLocationModal( {
 							onClick={ onClose }
 							variant="tertiary"
 						>
-							{ __( 'Cancel', 'create-not-learn-editor' ) }
+							{ __( 'Cancel', 'easel' ) }
 						</Button>
 						<Button
 							disabled={

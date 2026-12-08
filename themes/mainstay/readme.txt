@@ -1,12 +1,12 @@
 === Mainstay ===
-Contributors: Create Not Learn
+Contributors: Easel
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A flexible block theme for any small website, built alongside the Create Not Learn editor.
+A flexible block theme for any small website, built alongside the Easel editor.
 
 == Description ==
 
@@ -24,7 +24,7 @@ The demo copy describes Fernhouse, a made-up plant shop and café.
 
 == Copyright ==
 
-Mainstay WordPress Theme, (C) 2026 Create Not Learn.
+Mainstay WordPress Theme, (C) 2026 Easel.
 Mainstay is distributed under the terms of the GNU GPL.
 
 This program is free software: you can redistribute it and/or modify

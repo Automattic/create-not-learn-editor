@@ -14,7 +14,7 @@
  * that lists media is the editor's own (`src/routes/static/media.jsx`), as
  * Gutenberg's media list is part of its Site Editor's post lists.
  *
- * @package CreateNotLearnEditor
+ * @package Easel
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -22,15 +22,15 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The path of Gutenberg's media editor route, relative to its build.
  */
-const CNL_EDITOR_MEDIA_EDITOR_ROUTE_PATH = 'build/routes/media-editor/';
+const EASEL_EDITOR_MEDIA_EDITOR_ROUTE_PATH = 'build/routes/media-editor/';
 
 /**
  * Register media hooks.
  */
-function cnl_editor_register_media_hooks() {
-	add_action( CNL_EDITOR_SLUG . '_init', 'cnl_editor_register_media_editor_route' );
-	add_action( CNL_EDITOR_SLUG . '_init', 'cnl_editor_enable_media_experiments' );
-	add_filter( CNL_EDITOR_SLUG . '_prerequisite_script_dependencies', 'cnl_editor_add_media_editor_script_dependencies' );
+function easel_editor_register_media_hooks() {
+	add_action( EASEL_EDITOR_SLUG . '_init', 'easel_editor_register_media_editor_route' );
+	add_action( EASEL_EDITOR_SLUG . '_init', 'easel_editor_enable_media_experiments' );
+	add_filter( EASEL_EDITOR_SLUG . '_prerequisite_script_dependencies', 'easel_editor_add_media_editor_script_dependencies' );
 }
 
 /**
@@ -38,14 +38,14 @@ function cnl_editor_register_media_hooks() {
  *
  * @return bool Whether the media experiments are on.
  */
-function cnl_editor_media_experiments_enabled() {
+function easel_editor_media_experiments_enabled() {
 	/**
 	 * Filters whether the editor turns on Gutenberg's media experiments, the
 	 * DataViews media modal and the media editor, on its own page.
 	 *
 	 * @param bool $enabled Whether the media experiments are on. Default true.
 	 */
-	return (bool) apply_filters( CNL_EDITOR_SLUG . '_media_experiments', true );
+	return (bool) apply_filters( EASEL_EDITOR_SLUG . '_media_experiments', true );
 }
 
 /**
@@ -54,10 +54,10 @@ function cnl_editor_media_experiments_enabled() {
  *
  * @return bool Whether the media editor can be opened.
  */
-function cnl_editor_has_media_editor() {
-	return cnl_editor_media_experiments_enabled()
-		&& file_exists( cnl_editor_get_gutenberg_path( CNL_EDITOR_MEDIA_EDITOR_ROUTE_PATH . 'route.min.asset.php' ) )
-		&& file_exists( cnl_editor_get_gutenberg_path( CNL_EDITOR_MEDIA_EDITOR_ROUTE_PATH . 'content.min.asset.php' ) );
+function easel_editor_has_media_editor() {
+	return easel_editor_media_experiments_enabled()
+		&& file_exists( easel_editor_get_gutenberg_path( EASEL_EDITOR_MEDIA_EDITOR_ROUTE_PATH . 'route.min.asset.php' ) )
+		&& file_exists( easel_editor_get_gutenberg_path( EASEL_EDITOR_MEDIA_EDITOR_ROUTE_PATH . 'content.min.asset.php' ) );
 }
 
 /**
@@ -66,8 +66,8 @@ function cnl_editor_has_media_editor() {
  * @param string $name `route` or `content`.
  * @return array Asset metadata.
  */
-function cnl_editor_get_media_editor_asset( $name ) {
-	$asset_file = cnl_editor_get_gutenberg_path( CNL_EDITOR_MEDIA_EDITOR_ROUTE_PATH . $name . '.min.asset.php' );
+function easel_editor_get_media_editor_asset( $name ) {
+	$asset_file = easel_editor_get_gutenberg_path( EASEL_EDITOR_MEDIA_EDITOR_ROUTE_PATH . $name . '.min.asset.php' );
 
 	return file_exists( $asset_file ) ? require $asset_file : array();
 }
@@ -79,8 +79,8 @@ function cnl_editor_get_media_editor_asset( $name ) {
  * they are registered here, under the IDs Gutenberg gives them, from its
  * build.
  */
-function cnl_editor_register_media_editor_route() {
-	if ( ! cnl_editor_has_media_editor() ) {
+function easel_editor_register_media_editor_route() {
+	if ( ! easel_editor_has_media_editor() ) {
 		return;
 	}
 
@@ -89,19 +89,19 @@ function cnl_editor_register_media_editor_route() {
 
 	foreach ( array( 'route', 'content' ) as $name ) {
 		$id    = 'wp/routes/media-editor/' . $name;
-		$asset = cnl_editor_get_media_editor_asset( $name );
+		$asset = easel_editor_get_media_editor_asset( $name );
 
 		wp_register_script_module(
 			$id,
-			cnl_editor_get_gutenberg_url( CNL_EDITOR_MEDIA_EDITOR_ROUTE_PATH . $name . $extension ),
+			easel_editor_get_gutenberg_url( EASEL_EDITOR_MEDIA_EDITOR_ROUTE_PATH . $name . $extension ),
 			$asset['module_dependencies'] ?? array(),
-			$asset['version'] ?? CNL_EDITOR_VERSION
+			$asset['version'] ?? EASEL_EDITOR_VERSION
 		);
 
 		$modules[ $name ] = $id;
 	}
 
-	cnl_editor_register_route( '/media-editor/$id', $modules['content'], $modules['route'] );
+	easel_editor_register_route( '/media-editor/$id', $modules['content'], $modules['route'] );
 }
 
 /**
@@ -110,20 +110,20 @@ function cnl_editor_register_media_editor_route() {
  * Gutenberg reads these flags as its scripts load, so they're printed in
  * the head, before any of them.
  */
-function cnl_editor_enable_media_experiments() {
-	if ( ! cnl_editor_media_experiments_enabled() ) {
+function easel_editor_enable_media_experiments() {
+	if ( ! easel_editor_media_experiments_enabled() ) {
 		return;
 	}
 
 	$flags = array( 'window.__experimentalDataViewsMediaModal = true;' );
 
-	if ( cnl_editor_has_media_editor() ) {
+	if ( easel_editor_has_media_editor() ) {
 		$flags[] = 'window.__experimentalMediaEditor = true;';
 	}
 
-	wp_register_script( 'cnl-editor-media-experiments', false, array(), CNL_EDITOR_VERSION, false );
-	wp_add_inline_script( 'cnl-editor-media-experiments', implode( "\n", $flags ) );
-	wp_enqueue_script( 'cnl-editor-media-experiments' );
+	wp_register_script( 'easel-editor-media-experiments', false, array(), EASEL_EDITOR_VERSION, false );
+	wp_add_inline_script( 'easel-editor-media-experiments', implode( "\n", $flags ) );
+	wp_enqueue_script( 'easel-editor-media-experiments' );
 }
 
 /**
@@ -133,13 +133,13 @@ function cnl_editor_enable_media_experiments() {
  * @param string[] $script_deps Script handles.
  * @return string[] Script handles.
  */
-function cnl_editor_add_media_editor_script_dependencies( $script_deps ) {
-	if ( ! cnl_editor_has_media_editor() ) {
+function easel_editor_add_media_editor_script_dependencies( $script_deps ) {
+	if ( ! easel_editor_has_media_editor() ) {
 		return $script_deps;
 	}
 
 	foreach ( array( 'route', 'content' ) as $name ) {
-		$asset       = cnl_editor_get_media_editor_asset( $name );
+		$asset       = easel_editor_get_media_editor_asset( $name );
 		$script_deps = array_merge( $script_deps, $asset['dependencies'] ?? array() );
 	}
 

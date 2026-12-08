@@ -77,14 +77,14 @@ function Bar( { x, y, width, height = 14 } ) {
  */
 export function PagePreviewLoading() {
 	return (
-		<span aria-hidden className="cnl-page-preview-loading">
+		<span aria-hidden className="easel-page-preview-loading">
 			<svg
 				focusable={ false }
 				preserveAspectRatio="xMidYMin slice"
 				viewBox="0 0 1200 1600"
 				xmlns="http://www.w3.org/2000/svg"
 			>
-				<g className="cnl-page-preview-loading__shapes">
+				<g className="easel-page-preview-loading__shapes">
 					{ /* Header: logo, site name, menu and a button. */ }
 					<rect height="40" rx="10" width="40" x="64" y="28" />
 					<Bar width={ 150 } x={ 120 } y={ 41 } />
@@ -131,7 +131,7 @@ export function PagePreviewLoading() {
 
 					{ /* Footer. */ }
 					<rect
-						className="cnl-page-preview-loading__footer"
+						className="easel-page-preview-loading__footer"
 						height="100"
 						width="1200"
 						x="0"

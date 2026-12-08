@@ -1,7 +1,7 @@
 /*
  * Page finder: a search field and the list that opens out of it. The list is
  * in the field's own wrapper, and the field and the list read as one box. In
- * the canvas toolbar (`.cnl-page-switcher__finder`, below) it takes the
+ * the canvas toolbar (`.easel-page-switcher__finder`, below) it takes the
  * canvas's light colours.
  */
 
@@ -17,7 +17,7 @@ $divider: var(--wpds-color-stroke-surface-neutral);
 // The field's own faint fill: the frame's tokens are too close to the panel.
 $row-hover: rgba(255, 255, 255, 0.08);
 
-.cnl-page-finder {
+.easel-page-finder {
 	position: relative;
 	// The browser's own bits, like the field's clear button, drawn for dark.
 	color-scheme: dark;
@@ -25,12 +25,12 @@ $row-hover: rgba(255, 255, 255, 0.08);
 	font-size: var(--wpds-typography-font-size-md);
 }
 
-.cnl-page-finder__field {
+.easel-page-finder__field {
 	position: relative;
 	z-index: 1;
 }
 
-.cnl-page-finder__search-icon {
+.easel-page-finder__search-icon {
 	position: absolute;
 	inset-block-start: 50%;
 	inset-inline-start: var(--wpds-dimension-padding-sm);
@@ -39,12 +39,12 @@ $row-hover: rgba(255, 255, 255, 0.08);
 	color: var(--wpds-color-foreground-content-neutral-weak);
 	pointer-events: none;
 
-	.cnl-page-finder.is-open & {
+	.easel-page-finder.is-open & {
 		color: var(--wpds-color-foreground-content-neutral);
 	}
 }
 
-.cnl-page-finder__input[type="search"] {
+.easel-page-finder__input[type="search"] {
 	box-sizing: border-box;
 	width: 100%;
 	height: $field-height;
@@ -66,7 +66,7 @@ $row-hover: rgba(255, 255, 255, 0.08);
 	}
 
 	&:hover,
-	.cnl-page-finder.is-open & {
+	.easel-page-finder.is-open & {
 		background: rgba(255, 255, 255, 0.12);
 
 		&::placeholder {
@@ -80,12 +80,12 @@ $row-hover: rgba(255, 255, 255, 0.08);
 	}
 
 	// Focus that hasn't opened the list, after Escape.
-	.cnl-page-finder:not(.is-open) &:focus {
+	.easel-page-finder:not(.is-open) &:focus {
 		outline: var(--wpds-border-width-focus) solid var(--wp-admin-theme-color);
 		outline-offset: 1px;
 	}
 
-	.cnl-page-finder.is-open & {
+	.easel-page-finder.is-open & {
 		cursor: text;
 
 		&::placeholder {
@@ -106,7 +106,7 @@ $row-hover: rgba(255, 255, 255, 0.08);
  * The list's box starts behind the field and runs on below it, so the field
  * sits in the top of it, as the box's own search.
  */
-.cnl-page-finder__panel {
+.easel-page-finder__panel {
 	position: absolute;
 	inset-block-start: -$panel-gap;
 	inset-inline: -$panel-gap;
@@ -121,12 +121,12 @@ $row-hover: rgba(255, 255, 255, 0.08);
 	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 
 	@media not (prefers-reduced-motion) {
-		animation: cnl-page-finder-open var(--wpds-motion-duration-md) var(--wpds-motion-easing-subtle);
+		animation: easel-page-finder-open var(--wpds-motion-duration-md) var(--wpds-motion-easing-subtle);
 	}
 }
 
 // Grows down out of the field.
-@keyframes cnl-page-finder-open {
+@keyframes easel-page-finder-open {
 
 	from {
 		clip-path: inset(0 0 calc(100% - #{$field-height + $panel-gap * 2}) 0 round calc(var(--wpds-border-radius-md) + #{$panel-gap}));
@@ -137,7 +137,7 @@ $row-hover: rgba(255, 255, 255, 0.08);
 	}
 }
 
-.cnl-page-finder__group {
+.easel-page-finder__group {
 	overflow-y: auto;
 	margin-block-start: $panel-gap;
 	border-block-start: 1px solid $divider;
@@ -147,7 +147,7 @@ $row-hover: rgba(255, 255, 255, 0.08);
 }
 
 // Stays at the top of a long list as it scrolls.
-.cnl-page-finder__heading {
+.easel-page-finder__heading {
 	position: sticky;
 	inset-block-start: 0;
 	z-index: 1;
@@ -174,7 +174,7 @@ $row-hover: rgba(255, 255, 255, 0.08);
  * Show all, below the main pages, and Show fewer, beside the heading once
  * they all show.
  */
-.cnl-page-finder__more {
+.easel-page-finder__more {
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -195,7 +195,7 @@ $row-hover: rgba(255, 255, 255, 0.08);
 	}
 }
 
-.cnl-page-finder__more--row {
+.easel-page-finder__more--row {
 	display: block;
 	box-sizing: border-box;
 	width: 100%;
@@ -209,46 +209,46 @@ $row-hover: rgba(255, 255, 255, 0.08);
 	}
 }
 
-.cnl-page-finder__list {
+.easel-page-finder__list {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.cnl-page-finder__option {
+.easel-page-finder__option {
 	display: flex;
 	align-items: center;
 	gap: var(--wpds-dimension-gap-sm);
 	min-height: 32px;
 	margin: 0;
 	padding-block: 0;
-	padding-inline: calc(var(--wpds-dimension-padding-lg) + 16px * var(--cnl-page-finder-depth, 0)) var(--wpds-dimension-padding-lg);
+	padding-inline: calc(var(--wpds-dimension-padding-lg) + 16px * var(--easel-page-finder-depth, 0)) var(--wpds-dimension-padding-lg);
 	cursor: pointer;
 
 	&.is-active {
 		background: $row-hover;
 	}
 
-	&.is-current .cnl-page-finder__title {
+	&.is-current .easel-page-finder__title {
 		font-weight: var(--wpds-typography-font-weight-emphasis);
 	}
 }
 
-.cnl-page-finder__title {
+.easel-page-finder__title {
 	overflow: hidden;
 	white-space: nowrap;
 	text-overflow: ellipsis;
 }
 
 // What the page is, after its name: "(Homepage)" or "(Latest posts)".
-.cnl-page-finder__role {
+.easel-page-finder__role {
 	flex-shrink: 0;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 
 }
 
 // The parent's name, beside a page found by searching. Gives way first.
-.cnl-page-finder__parent {
+.easel-page-finder__parent {
 	flex-shrink: 1000;
 	min-width: 0;
 	overflow: hidden;
@@ -258,24 +258,24 @@ $row-hover: rgba(255, 255, 255, 0.08);
 
 }
 
-.cnl-page-finder__status {
+.easel-page-finder__status {
 	flex-shrink: 0;
 }
 
-.cnl-page-finder__empty {
+.easel-page-finder__empty {
 	margin: 0;
 	padding-block: var(--wpds-dimension-padding-xs);
 	padding-inline: var(--wpds-dimension-padding-lg);
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
 
-.cnl-page-finder__footer {
+.easel-page-finder__footer {
 	flex-shrink: 0;
 	padding-block: var(--wpds-dimension-padding-xs);
 	border-block-start: 1px solid $divider;
 }
 
-.cnl-page-finder__action {
+.easel-page-finder__action {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -314,19 +314,19 @@ $row-hover: rgba(255, 255, 255, 0.08);
 $light-fill: rgba(0, 0, 0, 0.05);
 $light-fill-strong: rgba(0, 0, 0, 0.08);
 
-.cnl-page-switcher__finder {
+.easel-page-switcher__finder {
 	color-scheme: light;
 
-	.cnl-page-finder__input[type="search"] {
+	.easel-page-finder__input[type="search"] {
 		background: $light-fill;
 
 		&:hover,
-		.cnl-page-finder.is-open & {
+		.easel-page-finder.is-open & {
 			background: $light-fill-strong;
 		}
 	}
 
-	.cnl-page-finder__panel {
+	.easel-page-finder__panel {
 		min-width: 0;
 		max-height: min(480px, 60vh);
 		border-color: var(--wpds-color-stroke-surface-neutral-weak);
@@ -334,17 +334,17 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
 		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
 	}
 
-	.cnl-page-finder__group,
-	.cnl-page-finder__footer {
+	.easel-page-finder__group,
+	.easel-page-finder__footer {
 		border-color: var(--wpds-color-stroke-surface-neutral-weak);
 	}
 
-	.cnl-page-finder__heading {
+	.easel-page-finder__heading {
 		background: var(--wpds-color-background-surface-neutral-strong);
 	}
 
-	.cnl-page-finder__option.is-active,
-	.cnl-page-finder__action:hover {
+	.easel-page-finder__option.is-active,
+	.easel-page-finder__action:hover {
 		background: $light-fill;
 	}
 }
@@ -354,7 +354,7 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
  * field, a search icon at its end, so it reads as somewhere to go from. It
  * keeps one width, so the finder takes its place without the toolbar moving.
  */
-.cnl-page-switcher {
+.easel-page-switcher {
 	position: relative;
 	z-index: 2;
 	flex: 0 1 auto;
@@ -363,18 +363,18 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
 }
 
 // Searching, the finder's list runs down over the canvas, so it goes above
-// the site preview there (`.cnl-site-canvas__preview`) as well as the editor.
-.cnl-page-switcher.is-finding {
+// the site preview there (`.easel-site-canvas__preview`) as well as the editor.
+.easel-page-switcher.is-finding {
 	z-index: 51;
 }
 
-.cnl-page-switcher__heading {
+.easel-page-switcher__heading {
 	position: relative;
 	margin: 0;
 	font: inherit;
 }
 
-.cnl-page-switcher__toggle {
+.easel-page-switcher__toggle {
 	display: grid;
 	// The search icon where the open field has it, and the page's status at
 	// the other end, so the name sits in the middle.
@@ -398,7 +398,7 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
 	&:hover {
 		background: $light-fill-strong;
 
-		.cnl-page-switcher__search {
+		.easel-page-switcher__search {
 			color: var(--wpds-color-foreground-content-neutral);
 		}
 	}
@@ -413,7 +413,7 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
 	}
 }
 
-.cnl-page-switcher__search {
+.easel-page-switcher__search {
 	fill: currentcolor;
 	color: var(--wpds-color-foreground-content-neutral-weak);
 }
@@ -422,7 +422,7 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
  * Over the bar's last column, which is kept clear for it. Full strength
  * while the page isn't simply live, so that stands out.
  */
-.cnl-page-switcher__status {
+.easel-page-switcher__status {
 	position: absolute;
 	inset-block-start: 50%;
 	inset-inline-end: var(--wpds-dimension-padding-sm);
@@ -441,26 +441,26 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
 
 	// What every page shares, in its purple. See `src/global-scope`.
 	&.is-shared {
-		color: $cnl-global;
+		color: $easel-global;
 	}
 }
 
 // A layout or template part's name and what it is, in the purple of what
 // every page shares. See `src/global-scope`.
-.cnl-page-switcher.is-shared .cnl-page-switcher__label > * {
-	color: $cnl-global;
+.easel-page-switcher.is-shared .easel-page-switcher__label > * {
+	color: $easel-global;
 }
 
 // Names what is open without going anywhere, so it doesn't act like a field.
-.cnl-page-switcher.is-static {
+.easel-page-switcher.is-static {
 
-	.cnl-page-switcher__toggle,
-	.cnl-page-switcher__toggle:hover {
+	.easel-page-switcher__toggle,
+	.easel-page-switcher__toggle:hover {
 		background: $light-fill;
 		cursor: default;
 	}
 
-	.cnl-page-switcher__status {
+	.easel-page-switcher__status {
 		cursor: default;
 	}
 }
@@ -469,11 +469,11 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
  * A page's status opens its settings (`src/site-canvas/page-settings.jsx`),
  * so it is a button, a little bigger than its icon to be easy to hit.
  */
-.cnl-page-switcher__status.is-settings {
+.easel-page-switcher__status.is-settings {
 	inset-inline-end: calc(var(--wpds-dimension-padding-sm) - 4px);
 }
 
-.cnl-page-switcher__settings-toggle {
+.easel-page-switcher__settings-toggle {
 	display: flex;
 	margin: 0;
 	padding: 4px;
@@ -494,7 +494,7 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
 	}
 }
 
-.cnl-page-settings__content {
+.easel-page-settings__content {
 	display: flex;
 	flex-direction: column;
 	gap: var(--wpds-dimension-gap-md);
@@ -504,7 +504,7 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
 	padding: var(--wpds-dimension-padding-lg);
 }
 
-.cnl-page-settings__heading {
+.easel-page-settings__heading {
 	margin: 0;
 	font-size: var(--wpds-typography-font-size-md);
 	font-weight: 600;
@@ -512,7 +512,7 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
 
 
 // The name, then what it is.
-.cnl-page-switcher__label {
+.easel-page-switcher__label {
 	display: flex;
 	gap: var(--wpds-dimension-gap-sm);
 	align-items: baseline;
@@ -523,14 +523,14 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
 }
 
 /*
- * The spans also carry `.cnl-editor-homepage-document__title` and `__meta`,
+ * The spans also carry `.easel-editor-homepage-document__title` and `__meta`,
  * the names every canvas gives its document title, so these are nested to
  * win over those wherever the stylesheets load.
  */
-.cnl-page-switcher__label {
+.easel-page-switcher__label {
 
-	.cnl-page-switcher__title,
-	.cnl-page-switcher__meta {
+	.easel-page-switcher__title,
+	.easel-page-switcher__meta {
 		min-width: 0;
 		max-width: none;
 		overflow: hidden;
@@ -541,12 +541,12 @@ $light-fill-strong: rgba(0, 0, 0, 0.08);
 
 	// A long name gives way, not what the page is, so a draft still says so.
 	// That takes half the bar at most, so the name always has room.
-	.cnl-page-switcher__title {
+	.easel-page-switcher__title {
 		flex: 0 1 auto;
 		font-weight: var(--wpds-typography-font-weight-emphasis);
 	}
 
-	.cnl-page-switcher__meta {
+	.easel-page-switcher__meta {
 		flex: 0 0 auto;
 		max-width: 50%;
 		color: var(--wpds-color-foreground-content-neutral-weak);

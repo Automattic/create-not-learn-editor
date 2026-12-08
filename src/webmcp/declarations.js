@@ -10,7 +10,7 @@ const SECTION = {
 	type: 'integer',
 	minimum: 1,
 	description:
-		'The section, by its number in the outline from cnl-get-page, counting from 1 at the top of the page.',
+		'The section, by its number in the outline from easel-get-page, counting from 1 at the top of the page.',
 };
 
 const READ_ONLY = { readOnlyHint: true };
@@ -18,7 +18,7 @@ const CHANGES = { readOnlyHint: false };
 
 export const TOOLS = [
 	{
-		name: 'cnl-connect',
+		name: 'easel-connect',
 		description:
 			'Say which agent you are, so the editor\'s canvas toolbar can show the person "Connected to" your name while you work. Call this once, first, with your product\'s name. Changes nothing on the site.',
 		inputSchema: {
@@ -34,7 +34,7 @@ export const TOOLS = [
 		annotations: READ_ONLY,
 	},
 	{
-		name: 'cnl-start-task',
+		name: 'easel-start-task',
 		description:
 			'Name what you\'re about to work on, in a few words the person would use, such as "Autumn homepage". The editor groups the changes you make after it under that name, in the canvas toolbar, so the person can see your work as a few pieces rather than every step. Call it each time you start on something new the person asked for. Changes nothing on the site.',
 		inputSchema: {
@@ -50,7 +50,7 @@ export const TOOLS = [
 		annotations: READ_ONLY,
 	},
 	{
-		name: 'cnl-set-workspace',
+		name: 'easel-set-workspace',
 		description:
 			"Switch the editor to one of its workspaces, as the person can from the sidebar. Switch to the Agent workspace before making changes on your own: the canvas takes the whole screen, so the person can watch each change as it happens. Switch back to the workspace they were in when you're done. The page open in the canvas stays open. Returns the workspace in use, the one before, and the others there are.",
 		inputSchema: {
@@ -67,7 +67,7 @@ export const TOOLS = [
 		annotations: { readOnlyHint: false, idempotentHint: true },
 	},
 	{
-		name: 'cnl-set-canvas',
+		name: 'easel-set-canvas',
 		description:
 			"Change how the editor's canvas shows the page open in it, as the canvas's own toolbar does: its mode, its device, or both. Browse shows the saved site as visitors see it, with links that can be followed; it only shows what is saved, so with unsaved changes the editor asks the person to save or discard them first, and the canvas moves to Browse only once they have. Edit is where the page is changed. Compose zooms out, to see the page's sections as a whole, and always shows it on a desktop. The tools that change the page move the canvas to Edit themselves. Returns the mode and device the canvas is on.",
 		inputSchema: {
@@ -88,16 +88,16 @@ export const TOOLS = [
 		annotations: { readOnlyHint: false, idempotentHint: true },
 	},
 	{
-		name: 'cnl-list-pages',
+		name: 'easel-list-pages',
 		description:
 			"List the site's pages: each one's ID, title and status, which one is the homepage, and which one is open in the editor's canvas. Changes nothing.",
 		inputSchema: { type: 'object', properties: {} },
 		annotations: READ_ONLY,
 	},
 	{
-		name: 'cnl-open-page',
+		name: 'easel-open-page',
 		description:
-			"Open a page in the editor's canvas, ready to change, as the person would by picking it from the page's name in the toolbar. Returns the page's outline, as cnl-get-page does.",
+			"Open a page in the editor's canvas, ready to change, as the person would by picking it from the page's name in the toolbar. Returns the page's outline, as easel-get-page does.",
 		inputSchema: {
 			type: 'object',
 			properties: {
@@ -112,16 +112,16 @@ export const TOOLS = [
 		annotations: READ_ONLY,
 	},
 	{
-		name: 'cnl-get-page',
+		name: 'easel-get-page',
 		description:
-			"Read the page open in the editor's canvas as the editor shows it: a numbered list of its sections, top to bottom, each with its name and what is in it. Each section also lists the colours, layouts and widths it can take, and which it has now, for cnl-style-section. Runs of plain text between sections count as one Text section, as on the canvas. Call this before changing a section, as section numbers change when sections are added, moved or removed. Changes nothing.",
+			"Read the page open in the editor's canvas as the editor shows it: a numbered list of its sections, top to bottom, each with its name and what is in it. Each section also lists the colours, layouts and widths it can take, and which it has now, for easel-style-section. Runs of plain text between sections count as one Text section, as on the canvas. Call this before changing a section, as section numbers change when sections are added, moved or removed. Changes nothing.",
 		inputSchema: { type: 'object', properties: {} },
 		annotations: READ_ONLY,
 	},
 	{
-		name: 'cnl-get-designs',
+		name: 'easel-get-designs',
 		description:
-			"List the section designs that can be added to a page with cnl-add-section, the site's theme's own first. Changes nothing.",
+			"List the section designs that can be added to a page with easel-add-section, the site's theme's own first. Changes nothing.",
 		inputSchema: {
 			type: 'object',
 			properties: {
@@ -135,30 +135,30 @@ export const TOOLS = [
 		annotations: READ_ONLY,
 	},
 	{
-		name: 'cnl-get-site-style',
+		name: 'easel-get-site-style',
 		description:
 			"Read the site's look: the looks, colour palettes and font pairings its theme offers, which ones are in use, and the site's title and tagline. Changes nothing.",
 		inputSchema: { type: 'object', properties: {} },
 		annotations: READ_ONLY,
 	},
 	{
-		name: 'cnl-get-changes',
+		name: 'easel-get-changes',
 		description:
 			"List the changes waiting to be saved, as the editor's Review changes lists them. Each says whether it shows on every page of the site or only on one. Changes nothing.",
 		inputSchema: { type: 'object', properties: {} },
 		annotations: READ_ONLY,
 	},
 	{
-		name: 'cnl-add-section',
+		name: 'easel-add-section',
 		description:
-			"Add a section to the page open in the canvas: one of the designs from cnl-get-designs, or a blank section to fill in. The section shows on the canvas at once, picked, as an unsaved change. Returns the page's new outline.",
+			"Add a section to the page open in the canvas: one of the designs from easel-get-designs, or a blank section to fill in. The section shows on the canvas at once, picked, as an unsaved change. Returns the page's new outline.",
 		inputSchema: {
 			type: 'object',
 			properties: {
 				design: {
 					type: 'string',
 					description:
-						'The design, by its name or title from cnl-get-designs. Leave out for a blank section.',
+						'The design, by its name or title from easel-get-designs. Leave out for a blank section.',
 				},
 				after: {
 					type: 'integer',
@@ -171,7 +171,7 @@ export const TOOLS = [
 		annotations: CHANGES,
 	},
 	{
-		name: 'cnl-move-section',
+		name: 'easel-move-section',
 		description:
 			'Move a section of the page open in the canvas to another place on it. Returns the new outline.',
 		inputSchema: {
@@ -190,7 +190,7 @@ export const TOOLS = [
 		annotations: CHANGES,
 	},
 	{
-		name: 'cnl-duplicate-section',
+		name: 'easel-duplicate-section',
 		description:
 			'Copy a section of the page open in the canvas. The copy goes just below it. Returns the new outline.',
 		inputSchema: {
@@ -201,7 +201,7 @@ export const TOOLS = [
 		annotations: CHANGES,
 	},
 	{
-		name: 'cnl-remove-section',
+		name: 'easel-remove-section',
 		description:
 			'Remove a section from the page open in the canvas. It can be got back with Undo in the editor until the page is saved. Returns the new outline.',
 		inputSchema: {
@@ -212,9 +212,9 @@ export const TOOLS = [
 		annotations: { readOnlyHint: false, destructiveHint: true },
 	},
 	{
-		name: 'cnl-style-section',
+		name: 'easel-style-section',
 		description:
-			"Change how a section of the page open in the canvas looks, with the choices the editor's Edit design offers it: its colour, its layout and how wide it runs. Give any of them. The choices each section takes are in cnl-get-page. A layout rearranges the section's own content, so nothing is lost. Returns the new outline.",
+			"Change how a section of the page open in the canvas looks, with the choices the editor's Edit design offers it: its colour, its layout and how wide it runs. Give any of them. The choices each section takes are in easel-get-page. A layout rearranges the section's own content, so nothing is lost. Returns the new outline.",
 		inputSchema: {
 			type: 'object',
 			properties: {
@@ -239,9 +239,9 @@ export const TOOLS = [
 		annotations: CHANGES,
 	},
 	{
-		name: 'cnl-set-site-style',
+		name: 'easel-set-site-style',
 		description:
-			"Change the look of the whole site, on every page: a look from its theme, a colour palette, a font pairing, or any of them together, by name from cnl-get-site-style. A look sets colours and fonts too, so a palette or fonts given with it go on top. Returns the site's look as it is now.",
+			"Change the look of the whole site, on every page: a look from its theme, a colour palette, a font pairing, or any of them together, by name from easel-get-site-style. A look sets colours and fonts too, so a palette or fonts given with it go on top. Returns the site's look as it is now.",
 		inputSchema: {
 			type: 'object',
 			properties: {
@@ -265,7 +265,7 @@ export const TOOLS = [
 		annotations: CHANGES,
 	},
 	{
-		name: 'cnl-set-site-title',
+		name: 'easel-set-site-title',
 		description:
 			"Change the site's title, its name on every page, and its tagline, the short line some themes show with it.",
 		inputSchema: {

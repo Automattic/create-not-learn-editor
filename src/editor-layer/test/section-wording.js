@@ -62,15 +62,12 @@ describe( 'enableSectionWording', () => {
 	} );
 
 	it( "says the replacement in the editor's own language pack", () => {
-		setLocaleData(
-			{ Sections: [ 'Abschnitte' ] },
-			'create-not-learn-editor'
-		);
+		setLocaleData( { Sections: [ 'Abschnitte' ] }, 'easel' );
 		const stop = enableSectionWording();
 
 		expect( __( 'Patterns' ) ).toBe( 'Abschnitte' );
 
 		stop();
-		resetLocaleData( undefined, 'create-not-learn-editor' );
+		resetLocaleData( undefined, 'easel' );
 	} );
 } );

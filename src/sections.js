@@ -5,8 +5,8 @@
  *
  * The site answers for each post, on its REST record (`includes/sections.php`):
  * a post type is built from sections when it supports
- * `create-not-learn-editor-sections`, as pages do, and the
- * `create-not-learn-editor_has_sections` filter changes the answer for one
+ * `easel-sections`, as pages do, and the
+ * `easel_has_sections` filter changes the answer for one
  * post. Everything in the editor that offers section editing asks here,
  * rather than checking for pages itself. Layouts (templates) and template
  * parts answer the same way, and by default don't have sections. See
@@ -20,7 +20,7 @@
 /**
  * The REST field with each post's answer.
  */
-export const HAS_SECTIONS_FIELD = 'cnl_has_sections';
+export const HAS_SECTIONS_FIELD = 'easel_has_sections';
 
 /**
  * @param {(store: string) => Object} select   Data registry `select`.

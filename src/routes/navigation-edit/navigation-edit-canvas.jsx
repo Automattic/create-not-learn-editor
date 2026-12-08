@@ -84,17 +84,17 @@ function getCanvasViewDeviceOptions() {
 	return [
 		{
 			icon: desktopIcon,
-			label: __( 'Desktop view', 'create-not-learn-editor' ),
+			label: __( 'Desktop view', 'easel' ),
 			value: 'Desktop',
 		},
 		{
 			icon: tabletIcon,
-			label: __( 'Tablet view', 'create-not-learn-editor' ),
+			label: __( 'Tablet view', 'easel' ),
 			value: 'Tablet',
 		},
 		{
 			icon: mobileIcon,
-			label: __( 'Mobile view', 'create-not-learn-editor' ),
+			label: __( 'Mobile view', 'easel' ),
 			value: 'Mobile',
 		},
 	];
@@ -107,7 +107,7 @@ function CanvasDeviceSwitcher( { device, onChange } ) {
 			__nextHasNoMarginBottom
 			className="routes-navigation-canvas-toolbar__devices"
 			hideLabelFromVision
-			label={ __( 'Preview device', 'create-not-learn-editor' ) }
+			label={ __( 'Preview device', 'easel' ) }
 			onChange={ onChange }
 			value={ device }
 		>
@@ -141,37 +141,31 @@ function CanvasViewToggle( { isPreviewVisible, onChange } ) {
 	return (
 		<ToggleGroupControl
 			__nextHasNoMarginBottom
-			className="cnl-site-canvas__mode-toggle"
+			className="easel-site-canvas__mode-toggle"
 			hideLabelFromVision
 			// Each option as wide as its own label, so Locations isn't squeezed
 			// to Preview's width.
 			isAdaptiveWidth
-			label={ __( 'View', 'create-not-learn-editor' ) }
+			label={ __( 'View', 'easel' ) }
 			onChange={ ( value ) => onChange( value === VIEW_PREVIEW ) }
 			value={ isPreviewVisible ? VIEW_PREVIEW : VIEW_LOCATIONS }
 		>
 			{ /* A word or two on what each shows, beyond its name. */ }
 			<ComponentsTooltip
 				placement="bottom"
-				text={ __(
-					'See your site with this menu',
-					'create-not-learn-editor'
-				) }
+				text={ __( 'See your site with this menu', 'easel' ) }
 			>
 				<ToggleGroupControlOption
-					label={ __( 'Preview', 'create-not-learn-editor' ) }
+					label={ __( 'Preview', 'easel' ) }
 					value={ VIEW_PREVIEW }
 				/>
 			</ComponentsTooltip>
 			<ComponentsTooltip
 				placement="bottom"
-				text={ __(
-					'See each place this menu is shown',
-					'create-not-learn-editor'
-				) }
+				text={ __( 'See each place this menu is shown', 'easel' ) }
 			>
 				<ToggleGroupControlOption
-					label={ __( 'Locations', 'create-not-learn-editor' ) }
+					label={ __( 'Locations', 'easel' ) }
 					value={ VIEW_LOCATIONS }
 				/>
 			</ComponentsTooltip>
@@ -200,25 +194,25 @@ function NavigationDocument( {
 	onEditMobileMenu,
 } ) {
 	return (
-		<div className="cnl-editor-homepage-document">
-			<div className="cnl-editor-homepage-document__text">
-				<div className="cnl-editor-homepage-document__heading">
+		<div className="easel-editor-homepage-document">
+			<div className="easel-editor-homepage-document__text">
+				<div className="easel-editor-homepage-document__heading">
 					<Icon
-						className="cnl-editor-homepage-document__icon"
+						className="easel-editor-homepage-document__icon"
 						icon={ compassIcon }
 					/>
 					<DocumentTitle title={ menuTitle } />
 				</div>
-				<p className="cnl-editor-homepage-document__meta">
+				<p className="easel-editor-homepage-document__meta">
 					{ locationsSummary }
 				</p>
 			</div>
 			<Dropdown
-				className="cnl-editor-homepage-options"
-				contentClassName="cnl-editor-homepage-options__content"
+				className="easel-editor-homepage-options"
+				contentClassName="easel-editor-homepage-options__content"
 				popoverProps={ { placement: 'bottom' } }
 				renderContent={ ( { onClose } ) => (
-					<MenuGroup className="cnl-editor-homepage-options__menu">
+					<MenuGroup className="easel-editor-homepage-options__menu">
 						<MenuItem
 							icon={ layoutIcon }
 							onClick={ () => {
@@ -227,14 +221,8 @@ function NavigationDocument( {
 							} }
 						>
 							{ hasLocations
-								? __(
-										'Update locations',
-										'create-not-learn-editor'
-									)
-								: __(
-										'Choose location',
-										'create-not-learn-editor'
-									) }
+								? __( 'Update locations', 'easel' )
+								: __( 'Choose location', 'easel' ) }
 						</MenuItem>
 						{ onEditMobileMenu && (
 							<MenuItem
@@ -244,10 +232,7 @@ function NavigationDocument( {
 									onEditMobileMenu();
 								} }
 							>
-								{ __(
-									'Edit mobile menu',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Edit mobile menu', 'easel' ) }
 							</MenuItem>
 						) }
 					</MenuGroup>
@@ -255,12 +240,9 @@ function NavigationDocument( {
 				renderToggle={ ( { isOpen, onToggle } ) => (
 					<Button
 						aria-expanded={ isOpen }
-						className="cnl-editor-homepage-options__toggle"
+						className="easel-editor-homepage-options__toggle"
 						icon={ chevronDownIcon }
-						label={ __(
-							'Menu options',
-							'create-not-learn-editor'
-						) }
+						label={ __( 'Menu options', 'easel' ) }
 						onClick={ onToggle }
 						showTooltip
 						size="compact"
@@ -282,23 +264,23 @@ function NavigationCanvasHeader( {
 	onTogglePreview,
 } ) {
 	return (
-		<header className="cnl-editor-canvas__toolbar cnl-editor-homepage-toolbar">
-			<div className="cnl-editor-homepage-toolbar__left">
+		<header className="easel-editor-canvas__toolbar easel-editor-homepage-toolbar">
+			<div className="easel-editor-homepage-toolbar__left">
 				<CanvasViewToggle
 					isPreviewVisible={ isPreviewVisible }
 					onChange={ onTogglePreview }
 				/>
 			</div>
-			<div className="cnl-editor-homepage-toolbar__center">
+			<div className="easel-editor-homepage-toolbar__center">
 				{ document }
 			</div>
-			<div className="cnl-editor-homepage-toolbar__right">
+			<div className="easel-editor-homepage-toolbar__right">
 				{ isPreviewVisible && canOpenMenu && (
 					<ToggleControl
 						__nextHasNoMarginBottom
 						checked={ isMenuOpen }
 						className="routes-navigation-canvas-toolbar__menu-toggle"
-						label={ __( 'Menu open', 'create-not-learn-editor' ) }
+						label={ __( 'Menu open', 'easel' ) }
 						onChange={ onToggleMenu }
 					/>
 				) }
@@ -335,7 +317,7 @@ function LocationCard( { blocks, icon = layoutIcon, label, onEdit } ) {
 					<span>{ label }</span>
 				</div>
 				<Button onClick={ onEdit } variant="link">
-					{ __( 'Edit', 'create-not-learn-editor' ) }
+					{ __( 'Edit', 'easel' ) }
 				</Button>
 			</div>
 			<div className="routes-navigation-locations-canvas__preview">
@@ -370,9 +352,7 @@ export default function NavigationEditCanvas() {
 		() => locations.map( ( location ) => location.id ),
 		[ locations ]
 	);
-	const menuTitle = menu
-		? getMenuTitle( menu )
-		: __( 'Navigation', 'create-not-learn-editor' );
+	const menuTitle = menu ? getMenuTitle( menu ) : __( 'Navigation', 'easel' );
 	const mobileMenu = usePreviewMobileMenu( {
 		bodyRef,
 		device,
@@ -483,10 +463,7 @@ export default function NavigationEditCanvas() {
 					throw new Error(
 						sprintf(
 							/* translators: %s: location label. */
-							__(
-								'Could not update %s.',
-								'create-not-learn-editor'
-							),
+							__( 'Could not update %s.', 'easel' ),
 							candidate.label
 						)
 					);
@@ -513,10 +490,7 @@ export default function NavigationEditCanvas() {
 						throw new Error(
 							sprintf(
 								/* translators: %s: location label. */
-								__(
-									'Could not update %s.',
-									'create-not-learn-editor'
-								),
+								__( 'Could not update %s.', 'easel' ),
 								candidate.label
 							)
 						);
@@ -530,7 +504,7 @@ export default function NavigationEditCanvas() {
 			createSuccessNotice(
 				__(
 					'Menu locations updated. Review and save changes when you are ready.',
-					'create-not-learn-editor'
+					'easel'
 				),
 				{ type: 'snackbar' }
 			);
@@ -538,10 +512,7 @@ export default function NavigationEditCanvas() {
 			createErrorNotice(
 				sprintf(
 					/* translators: %s: error message. */
-					__(
-						'Unable to update menu locations (%s).',
-						'create-not-learn-editor'
-					),
+					__( 'Unable to update menu locations (%s).', 'easel' ),
 					getErrorMessage( error )
 				),
 				{ type: 'snackbar' }
@@ -552,7 +523,7 @@ export default function NavigationEditCanvas() {
 	};
 	if ( ! navigationId ) {
 		return (
-			<section className="cnl-editor-canvas routes-navigation-locations-canvas-shell">
+			<section className="easel-editor-canvas routes-navigation-locations-canvas-shell">
 				<div className="routes-navigation-locations-canvas is-top-centered">
 					<NavigationNoMenuSelectedEmptyState />
 				</div>
@@ -588,7 +559,7 @@ export default function NavigationEditCanvas() {
 	const locationsView = ! isPreviewVisible && (
 		<div className="routes-navigation-locations-canvas__content">
 			{ isResolvingTemplateParts && (
-				<div className="cnl-editor-spinner">
+				<div className="easel-editor-spinner">
 					<Spinner />
 				</div>
 			) }
@@ -632,7 +603,7 @@ export default function NavigationEditCanvas() {
 	);
 
 	return (
-		<section className="cnl-editor-canvas routes-navigation-canvas">
+		<section className="easel-editor-canvas routes-navigation-canvas">
 			<NavigationCanvasHeader
 				canOpenMenu={ mobileMenu.canOpen }
 				device={ device }

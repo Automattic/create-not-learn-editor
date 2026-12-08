@@ -11,7 +11,7 @@
  *
  * Editor state the stylesheet needs beyond that, such as which block is
  * selected, is published by `EditorLayer` as data attributes on
- * `.cnl-editor-layer`, and read here through `:has()`.
+ * `.easel-editor-layer`, and read here through `:has()`.
  */
 
 @use "./edit-original";
@@ -28,7 +28,7 @@ $edit-canvas: '[class*="__has-full-canvas"]';
  * Outside the edit canvas scope on purpose, as the site canvas mounts core's
  * editor too.
  */
-body:not(:has(.cnl-editor-layer[data-start-patterns="allowed"]))
+body:not(:has(.easel-editor-layer[data-start-patterns="allowed"]))
 .components-modal__screen-overlay.is-animating-out:has(.editor-start-page-options__modal) {
 	display: none;
 }
@@ -40,7 +40,7 @@ body:has(#{$edit-canvas}) {
 	 * button, so core's "Edit original" is hidden while one is selected.
 	 * Keyed on the selected block's name, so synced patterns keep theirs.
 	 */
-	&:has(.cnl-editor-layer[data-selected-block="core/template-part"]) {
+	&:has(.easel-editor-layer[data-selected-block="core/template-part"]) {
 
 		@include edit-original.hide-edit-original;
 	}
@@ -55,7 +55,7 @@ body:has(#{$edit-canvas}) {
 	 * right before it, which is where core always renders it. Synced patterns
 	 * keep both, since they have no replacements.
 	 */
-	&:has(.cnl-editor-layer[data-has-sections]:not([data-selected-block="core/block"]))
+	&:has(.easel-editor-layer[data-has-sections]:not([data-selected-block="core/block"]))
 	.block-editor-block-settings-menu__popover {
 
 		$manage-patterns: 'a.components-menu-item__button:is([href*="p=%2Fpattern"], [href*="post_type=wp_block"])';
@@ -72,7 +72,7 @@ body:has(#{$edit-canvas}) {
  * writers (`writing-aids.jsx`). Pinned to the corner of the canvas region,
  * quiet enough not to pull the eye off the words.
  */
-.cnl-editor-layer__writing-status {
+.easel-editor-layer__writing-status {
 	position: absolute;
 	inset-block-end: var(--wpds-dimension-padding-md);
 	inset-inline-end: var(--wpds-dimension-padding-lg);
@@ -80,7 +80,7 @@ body:has(#{$edit-canvas}) {
 	pointer-events: none;
 }
 
-.cnl-writing-status {
+.easel-writing-status {
 	margin: 0;
 	padding: var(--wpds-dimension-padding-xs) var(--wpds-dimension-padding-sm);
 	border-radius: var(--wpds-border-radius-sm);

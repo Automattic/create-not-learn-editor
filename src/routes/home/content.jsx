@@ -41,13 +41,13 @@ function PageOptionsDropdown( {
 
 	return (
 		<Dropdown
-			className="cnl-editor-homepage-options"
-			contentClassName="cnl-editor-homepage-options__content"
+			className="easel-editor-homepage-options"
+			contentClassName="easel-editor-homepage-options__content"
 			popoverProps={ {
 				placement: 'bottom',
 			} }
 			renderContent={ ( { onClose } ) => (
-				<MenuGroup className="cnl-editor-homepage-options__menu">
+				<MenuGroup className="easel-editor-homepage-options__menu">
 					<MenuItem
 						disabled={ isBusy }
 						icon={ settingsIcon }
@@ -56,16 +56,16 @@ function PageOptionsDropdown( {
 							onConfigureHomepage();
 						} }
 					>
-						{ __( 'Manage homepage', 'create-not-learn-editor' ) }
+						{ __( 'Manage homepage', 'easel' ) }
 					</MenuItem>
 				</MenuGroup>
 			) }
 			renderToggle={ ( { isOpen, onToggle } ) => (
 				<Button
 					aria-expanded={ isOpen }
-					className="cnl-editor-homepage-options__toggle"
+					className="easel-editor-homepage-options__toggle"
 					icon={ moreHorizontalIcon }
-					label={ __( 'Page options', 'create-not-learn-editor' ) }
+					label={ __( 'Page options', 'easel' ) }
 					onClick={ onToggle }
 					showTooltip
 					size="compact"
@@ -77,21 +77,18 @@ function PageOptionsDropdown( {
 
 function EmptyPreview() {
 	return (
-		<div className="cnl-editor-canvas-placeholder">
+		<div className="easel-editor-canvas-placeholder">
 			<span
 				aria-hidden
-				className="cnl-editor-canvas-placeholder__icon dashicons dashicons-admin-home"
+				className="easel-editor-canvas-placeholder__icon dashicons dashicons-admin-home"
 			/>
-			<div className="cnl-editor-canvas-placeholder__title">
-				{ __(
-					'Homepage preview unavailable',
-					'create-not-learn-editor'
-				) }
+			<div className="easel-editor-canvas-placeholder__title">
+				{ __( 'Homepage preview unavailable', 'easel' ) }
 			</div>
-			<p className="cnl-editor-canvas-placeholder__description">
+			<p className="easel-editor-canvas-placeholder__description">
 				{ __(
 					'Configure the site URL before previewing the homepage.',
-					'create-not-learn-editor'
+					'easel'
 				) }
 			</p>
 		</div>
@@ -103,7 +100,7 @@ function PreviewDocument( { canvas } ) {
 	const { previewContext } = canvas;
 
 	return (
-		<div className="cnl-editor-homepage-document">
+		<div className="easel-editor-homepage-document">
 			<PageSwitcher { ...getPreviewSwitcherProps( canvas ) } />
 			<PageOptionsDropdown
 				hasHomepageOptions={
@@ -170,7 +167,7 @@ function Canvas() {
 	return (
 		<SiteCanvas
 			canvas={ canvas }
-			className="cnl-editor-homepage-preview"
+			className="easel-editor-homepage-preview"
 			document={ <PreviewDocument canvas={ canvas } /> }
 			emptyPreview={ <EmptyPreview /> }
 		/>

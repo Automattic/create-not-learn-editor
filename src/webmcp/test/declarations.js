@@ -9,11 +9,13 @@ import { describe, expect, it } from 'vitest';
 import { TOOLS } from '../declarations';
 
 describe( 'TOOLS', () => {
-	it( 'names every tool once, each starting cnl-', () => {
+	it( 'names every tool once, each starting easel-', () => {
 		const names = TOOLS.map( ( tool ) => tool.name );
 
 		expect( new Set( names ).size ).toBe( names.length );
-		names.forEach( ( name ) => expect( name ).toMatch( /^cnl-[a-z-]+$/ ) );
+		names.forEach( ( name ) =>
+			expect( name ).toMatch( /^easel-[a-z-]+$/ )
+		);
 	} );
 
 	it( 'describes each tool and its input as WebMCP expects', () => {
@@ -33,14 +35,14 @@ describe( 'TOOLS', () => {
 		).map( ( tool ) => tool.name );
 
 		expect( readOnly ).toEqual( [
-			'cnl-connect',
-			'cnl-start-task',
-			'cnl-list-pages',
-			'cnl-open-page',
-			'cnl-get-page',
-			'cnl-get-designs',
-			'cnl-get-site-style',
-			'cnl-get-changes',
+			'easel-connect',
+			'easel-start-task',
+			'easel-list-pages',
+			'easel-open-page',
+			'easel-get-page',
+			'easel-get-designs',
+			'easel-get-site-style',
+			'easel-get-changes',
 		] );
 	} );
 } );

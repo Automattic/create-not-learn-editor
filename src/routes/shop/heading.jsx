@@ -31,7 +31,7 @@ export function ShopPage( {
 	hasPadding = true,
 } ) {
 	const shopCrumb = {
-		label: __( 'Shop', 'create-not-learn-editor' ),
+		label: __( 'Shop', 'easel' ),
 		to: SHOP_PATH,
 	};
 	const items = [ shopCrumb, ...crumbs ];
@@ -51,14 +51,14 @@ export function ShopPage( {
 					/>
 				)
 			}
-			className={ `cnl-editor-stage cnl-editor-content-page cnl-shop-page ${ className }` }
+			className={ `easel-editor-stage easel-editor-content-page easel-shop-page ${ className }` }
 			hasPadding={ false }
 			headingLevel={ isTitled ? 1 : 2 }
 			subTitle={ description }
 			title={ isTitled ? shopCrumb.label : undefined }
 		>
 			{ hasPadding ? (
-				<div className="cnl-shop-page__body">{ children }</div>
+				<div className="easel-shop-page__body">{ children }</div>
 			) : (
 				children
 			) }

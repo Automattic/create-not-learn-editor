@@ -39,27 +39,18 @@ const DEVICE_ICONS = {
 function getDeviceOptions() {
 	return [
 		{
-			description: __(
-				'How it looks on a computer.',
-				'create-not-learn-editor'
-			),
-			label: __( 'Desktop', 'create-not-learn-editor' ),
+			description: __( 'How it looks on a computer.', 'easel' ),
+			label: __( 'Desktop', 'easel' ),
 			value: 'desktop',
 		},
 		{
-			description: __(
-				'How it looks on a tablet.',
-				'create-not-learn-editor'
-			),
-			label: __( 'Tablet', 'create-not-learn-editor' ),
+			description: __( 'How it looks on a tablet.', 'easel' ),
+			label: __( 'Tablet', 'easel' ),
 			value: 'tablet',
 		},
 		{
-			description: __(
-				'How it looks on a phone.',
-				'create-not-learn-editor'
-			),
-			label: __( 'Mobile', 'create-not-learn-editor' ),
+			description: __( 'How it looks on a phone.', 'easel' ),
+			label: __( 'Mobile', 'easel' ),
 			value: 'mobile',
 		},
 	];
@@ -78,14 +69,14 @@ export function EditButton( { onEdit, buttonRef } ) {
 	return (
 		<Button
 			__next40pxDefaultSize
-			className="cnl-site-canvas__edit"
+			className="easel-site-canvas__edit"
 			ref={ buttonRef }
-			description={ __( 'Change this page', 'create-not-learn-editor' ) }
+			description={ __( 'Change this page', 'easel' ) }
 			icon={ pencilIcon }
 			onClick={ onEdit }
 			variant="primary"
 		>
-			{ __( 'Edit', 'create-not-learn-editor' ) }
+			{ __( 'Edit', 'easel' ) }
 		</Button>
 	);
 }
@@ -102,15 +93,12 @@ export function ExitButton( { onExit } ) {
 	return (
 		<Button
 			__next40pxDefaultSize
-			className="cnl-site-canvas__exit"
-			description={ __(
-				'Stop editing without saving',
-				'create-not-learn-editor'
-			) }
+			className="easel-site-canvas__exit"
+			description={ __( 'Stop editing without saving', 'easel' ) }
 			onClick={ onExit }
 			variant="secondary"
 		>
-			{ __( 'Exit', 'create-not-learn-editor' ) }
+			{ __( 'Exit', 'easel' ) }
 		</Button>
 	);
 }
@@ -133,18 +121,18 @@ export function EditHistory() {
 
 	return (
 		<HistoryGroup
-			label={ __( 'Edit history', 'create-not-learn-editor' ) }
+			label={ __( 'Edit history', 'easel' ) }
 			back={ {
 				disabled: ! hasUndo,
 				icon: isRTL() ? redoIcon : undoIcon,
-				label: __( 'Undo', 'create-not-learn-editor' ),
+				label: __( 'Undo', 'easel' ),
 				onClick: undo,
 				shortcut: displayShortcut.primary( 'z' ),
 			} }
 			forward={ {
 				disabled: ! hasRedo,
 				icon: isRTL() ? undoIcon : redoIcon,
-				label: __( 'Redo', 'create-not-learn-editor' ),
+				label: __( 'Redo', 'easel' ),
 				onClick: redo,
 				shortcut: displayShortcut.primaryShift( 'z' ),
 			} }
@@ -189,9 +177,9 @@ export function ViewMenu( {
 				render={
 					<Button
 						__next40pxDefaultSize
-						className="cnl-site-canvas__view-menu-toggle"
+						className="easel-site-canvas__view-menu-toggle"
 						icon={ DEVICE_ICONS[ shown ] }
-						label={ __( 'View', 'create-not-learn-editor' ) }
+						label={ __( 'View', 'easel' ) }
 						showTooltip
 					/>
 				}
@@ -232,10 +220,7 @@ export function ViewMenu( {
 						}
 					>
 						<Menu.ItemLabel>
-							{ __(
-								'Open in a new tab',
-								'create-not-learn-editor'
-							) }
+							{ __( 'Open in a new tab', 'easel' ) }
 						</Menu.ItemLabel>
 					</Menu.Item>
 					{ editRoute && (
@@ -245,10 +230,7 @@ export function ViewMenu( {
 							}
 						>
 							<Menu.ItemLabel>
-								{ __(
-									'Open in advanced editor',
-									'create-not-learn-editor'
-								) }
+								{ __( 'Open in advanced editor', 'easel' ) }
 							</Menu.ItemLabel>
 						</Menu.Item>
 					) }
@@ -271,10 +253,10 @@ export function ZoomOutToggle( { isComposing, onToggle } ) {
 	return (
 		<Button
 			__next40pxDefaultSize
-			className="cnl-site-canvas__zoom-out-toggle"
+			className="easel-site-canvas__zoom-out-toggle"
 			icon={ squareIcon }
 			isPressed={ isComposing }
-			label={ __( 'Zoom out', 'create-not-learn-editor' ) }
+			label={ __( 'Zoom out', 'easel' ) }
 			onClick={ onToggle }
 			showTooltip
 		/>
@@ -285,13 +267,13 @@ function HistoryGroup( { label, back, forward } ) {
 	return (
 		<div
 			aria-label={ label }
-			className="cnl-editor-homepage-toolbar__history"
+			className="easel-editor-homepage-toolbar__history"
 			role="group"
 		>
 			{ [ back, forward ].map( ( button ) => (
 				<Button
 					accessibleWhenDisabled
-					className="cnl-editor-homepage-toolbar__history-button"
+					className="easel-editor-homepage-toolbar__history-button"
 					disabled={ button.disabled }
 					icon={ button.icon }
 					key={ button.label }
@@ -317,17 +299,17 @@ function HistoryGroup( { label, back, forward } ) {
 export function PreviewHistory( { history, onMove } ) {
 	return (
 		<HistoryGroup
-			label={ __( 'Preview history', 'create-not-learn-editor' ) }
+			label={ __( 'Preview history', 'easel' ) }
 			back={ {
 				disabled: ! history.canGoBack,
 				icon: chevronLeftIcon,
-				label: __( 'Back in preview', 'create-not-learn-editor' ),
+				label: __( 'Back in preview', 'easel' ),
 				onClick: () => onMove( 'back' ),
 			} }
 			forward={ {
 				disabled: ! history.canGoForward,
 				icon: chevronRightIcon,
-				label: __( 'Forward in preview', 'create-not-learn-editor' ),
+				label: __( 'Forward in preview', 'easel' ),
 				onClick: () => onMove( 'forward' ),
 			} }
 		/>
