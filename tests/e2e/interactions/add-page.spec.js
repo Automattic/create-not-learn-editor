@@ -149,6 +149,14 @@ test.describe( 'Add a page interactions', () => {
 		)[ 1 ];
 		rest.deleteLater( `/wp/v2/pages/${ pageId }` );
 
+		// The editor marks its requests as Easel's, so the page gets the Blank
+		// template. The REST helper sends the same header, so this test, not
+		// a page the helper makes, is what shows the editor still does.
+		const saved = await rest.fetch(
+			`/wp/v2/pages/${ pageId }?context=edit`
+		);
+		expect( saved.template ).toBe( 'blank-page' );
+
 		// The list stays put, with the new page in it and in the canvas.
 		await expect( page ).not.toHaveURL( /postId%3D/ );
 		await expect( getPageItem( page, title ) ).toBeVisible( {

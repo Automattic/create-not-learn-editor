@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function easel_editor_register_editor_asset_hooks() {
 	add_action( EASEL_EDITOR_SLUG . '_init', 'easel_editor_enqueue_latex_to_mathml_loader' );
+	add_filter( 'rest_allowed_cors_headers', 'easel_editor_allow_editor_request_header' );
 }
 
 /**
@@ -58,6 +59,37 @@ function easel_editor_preload_data() {
 		),
 		'after'
 	);
+}
+
+/**
+ * Mark the editor's REST requests as Easel's.
+ *
+ * Changes meant only for pages made in Easel, such as the Blank page default
+ * in `includes/block-templates.php`, look for this header, so they leave the
+ * rest of the site alone.
+ */
+function easel_editor_mark_editor_requests() {
+	wp_add_inline_script(
+		'wp-api-fetch',
+		'wp.apiFetch.use( function ( options, next ) { return next( Object.assign( {}, options, { headers: Object.assign( {}, options.headers, { "X-Easel-Editor": "1" } ) } ) ); } );',
+		'after'
+	);
+}
+
+/**
+ * Let the editor's header through where the admin and the REST API are on
+ * different origins.
+ *
+ * Browsers preflight cross-origin requests that carry a custom header and
+ * drop them unless the server allows it. Core allows only its own headers.
+ *
+ * @param string[] $headers Request headers the REST API allows.
+ * @return string[] Headers, with Easel's.
+ */
+function easel_editor_allow_editor_request_header( $headers ) {
+	$headers[] = 'X-Easel-Editor';
+
+	return $headers;
 }
 
 /**
@@ -121,6 +153,7 @@ function easel_editor_enqueue_full_page_assets( $routes, $menu_items ) {
 	wp_add_inline_script( 'wp-i18n', easel_editor_get_core_translation_fallback_script() );
 
 	easel_editor_preload_data();
+	easel_editor_mark_editor_requests();
 	easel_editor_register_boot_modules( $routes );
 	easel_editor_enqueue_built_styles();
 	easel_editor_enqueue_ui_theme_fonts();

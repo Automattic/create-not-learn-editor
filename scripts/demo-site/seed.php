@@ -144,6 +144,9 @@ function easel_demo_page( $slug, $title, $content, $menu_order ) {
 		return (int) $page->ID;
 	}
 
+	// The Blank template, as pages made in Easel get. The editor only sets
+	// it during its own REST requests (`includes/block-templates.php`), so the
+	// seed, which runs with WP-CLI, sets it itself.
 	$page_id = wp_insert_post(
 		array(
 			'post_type'    => 'page',
@@ -152,6 +155,7 @@ function easel_demo_page( $slug, $title, $content, $menu_order ) {
 			'post_title'   => $title,
 			'post_content' => $content,
 			'menu_order'   => $menu_order,
+			'meta_input'   => array( '_wp_page_template' => 'blank-page' ),
 		),
 		true
 	);

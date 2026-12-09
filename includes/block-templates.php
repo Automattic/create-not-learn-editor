@@ -13,7 +13,28 @@ defined( 'ABSPATH' ) || exit;
  */
 function easel_editor_register_block_template_hooks() {
 	add_action( 'init', 'easel_editor_register_block_templates' );
-	add_action( 'wp_insert_post', 'easel_editor_set_default_page_template', 10, 3 );
+	add_filter( 'rest_pre_dispatch', 'easel_editor_default_page_template_in_editor_requests', 10, 3 );
+}
+
+/**
+ * Give new Pages the "Blank page" template only in requests from Easel.
+ *
+ * Easel's editor marks its REST requests with an `X-Easel-Editor` header
+ * (`includes/editor-assets.php`), so Pages made anywhere else, in the block
+ * editor, over REST, with WP-CLI or by another plugin, keep the theme's
+ * default.
+ *
+ * @param mixed           $result  Response to replace the requested one with.
+ * @param WP_REST_Server  $server  Server instance.
+ * @param WP_REST_Request $request Request.
+ * @return mixed The response, unchanged.
+ */
+function easel_editor_default_page_template_in_editor_requests( $result, $server, $request ) {
+	if ( $request->get_header( 'X-Easel-Editor' ) && ! has_action( 'wp_insert_post', 'easel_editor_set_default_page_template' ) ) {
+		add_action( 'wp_insert_post', 'easel_editor_set_default_page_template', 10, 3 );
+	}
+
+	return $result;
 }
 
 /**
@@ -68,7 +89,9 @@ HTML;
  * Default new Pages to the "Blank page" template.
  *
  * Only applies on creation, and only when nothing has assigned a template
- * yet, so existing Pages and any explicit choice are left alone.
+ * yet, so existing Pages and any explicit choice are left alone. Hooked only
+ * while Easel's own requests run; see
+ * `easel_editor_default_page_template_in_editor_requests()`.
  *
  * @param int     $post_id Post ID.
  * @param WP_Post $post    Post object.

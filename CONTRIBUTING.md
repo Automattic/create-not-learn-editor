@@ -179,6 +179,8 @@ The e2e spec `tests/e2e/views/translations.spec.js` checks this end to end with 
 
 - `easel.php` is the plugin entry point.
 - `includes/` contains PHP bootstrap, dependency checks, admin page rendering, REST endpoints, and setup behavior.
+- `uninstall.php` removes Easel's per-user data when the plugin is deleted.
+- `assets/` contains scripts served as they are, without a build, such as the preview frame's link script.
 - `src/` contains JavaScript route modules, content surfaces, settings helpers, and styles.
 - `routes/` contains thin `@wordpress/build` entry wrappers for the editor routes.
 - `src/list-view.js` is the stable internal wrapper around the temporary vendored ListView bridge.

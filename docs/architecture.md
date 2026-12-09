@@ -127,6 +127,10 @@ POST /wp-json/easel/v1/setup-defaults
 
 That action reuses a published Home page or creates one, never publishing a draft or private page, sets it as the static homepage, and ensures a basic Navigation menu exists. It is intended to be idempotent.
 
+Pages made in Easel get the plugin's Blank template (header, content, footer) unless they ask for another one. Pages made anywhere else, in the block editor, over REST, with WP-CLI or by another plugin, keep the theme's default. The editor marks its REST requests with an `X-Easel-Editor` header (`easel_editor_mark_editor_requests()` in `includes/editor-assets.php`), and `includes/block-templates.php` only sets the default during those requests. The header is added to the REST API's allowed CORS headers, so it also gets through where the admin and the API are on different origins. Anything else meant only for Easel's own changes should check the same header.
+
+Deleting the plugin runs `uninstall.php`, which removes the unsaved changes kept for the preview and Easel's scope in each person's editor preferences. Pages, menus, templates and settings people made or changed with Easel are the site's and stay.
+
 ## Unsaved changes in the preview
 
 Browse shows the real front end in an iframe. To show it as it would be once saved, the canvas sends the editor's unsaved changes to `POST /wp-json/easel/v1/preview-changes` before the preview loads (`src/site-canvas/preview-changes.js`). Each editor page load is its own session (`previewSession` in `window.easel`), and the preview's addresses carry it as `easel-editor-changes`.

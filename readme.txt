@@ -66,6 +66,8 @@ No. Easel doesn't contact any external services.
 * Keep the page being edited in its own edit session, and save or discard only that session from the unsaved-changes dialog.
 * Send preview changes again when the site may have forgotten them.
 * Ready for WordPress.org: a readme, the GPLv2 licence, a smaller plugin zip and fixes for what Plugin Check flags.
+* Only pages made in Easel get its Blank layout. Pages made in the block editor or anywhere else keep the theme's default.
+* Deleting Easel removes the unsaved preview changes and editor preferences it kept for each person.
 
 = 0.8.0 =
 * Renamed from Create Not Learn to Easel.

@@ -41,7 +41,14 @@ class RestClient {
 	async fetch( path, { method = 'GET', data, params } = {} ) {
 		const response = await this.request.fetch( `/wp-json${ path }`, {
 			data,
-			headers: { 'X-WP-Nonce': await this.getNonce() },
+			headers: {
+				'X-WP-Nonce': await this.getNonce(),
+				// What the tests make stands in for what's made in Easel, so
+				// it's marked as Easel's editor marks its requests, and new
+				// pages get the Blank template. See
+				// `easel_editor_mark_editor_requests()`.
+				'X-Easel-Editor': '1',
+			},
 			method,
 			params,
 		} );

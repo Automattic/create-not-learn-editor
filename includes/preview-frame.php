@@ -24,8 +24,8 @@ const EASEL_EDITOR_PREVIEW_MAX_POSTS_PER_PAGE = 100;
  * Register preview frame hooks.
  */
 function easel_editor_register_preview_frame_hooks() {
-	add_action( 'wp_head', 'easel_editor_output_preview_frame_styles', 999 );
-	add_action( 'wp_footer', 'easel_editor_output_preview_navigation_script', 999 );
+	add_action( 'wp_enqueue_scripts', 'easel_editor_enqueue_preview_frame_styles' );
+	add_action( 'wp_enqueue_scripts', 'easel_editor_enqueue_preview_navigation_script' );
 	add_filter( 'page_template_hierarchy', 'easel_editor_preview_page_template' );
 
 	foreach ( easel_editor_get_template_hierarchy_types() as $type ) {
@@ -270,7 +270,9 @@ function easel_editor_preview_posts_per_page( $value ) {
  * Hide the admin chrome inside the preview.
  *
  * The admin bar is already filtered off for previews, but some environments
- * still render its markup, so it is hidden here too.
+ * still render its markup, so it is hidden here too. `html:root` outranks the
+ * `html` rule the admin bar's own styles use to make room for it, so this
+ * wins whichever prints last.
  *
  * Unlike Easy Mode, the preview does not opt into cross-document view
  * transitions (`@view-transition { navigation: auto; }`). On the Pages canvas,
@@ -278,21 +280,16 @@ function easel_editor_preview_posts_per_page( $value ) {
  * editor, and that work landing while the iframe's transition runs crashes
  * Chrome's renderer outright (seen in Chrome and Chromium, headed only).
  */
-function easel_editor_output_preview_frame_styles() {
+function easel_editor_enqueue_preview_frame_styles() {
 	if ( ! easel_editor_is_preview_frame_request() || ! is_user_logged_in() ) {
 		return;
 	}
-	?>
-	<style id="easel-editor-preview-frame-styles">
-		html {
-			margin-top: 0 !important;
-		}
 
-		html #wpadminbar {
-			display: none !important;
-		}
-	</style>
-	<?php
+	$handle = EASEL_EDITOR_SLUG . '-editor-preview-frame';
+
+	wp_register_style( $handle, false, array(), EASEL_EDITOR_VERSION );
+	wp_add_inline_style( $handle, 'html:root { margin-top: 0 !important; } html #wpadminbar { display: none !important; }' );
+	wp_enqueue_style( $handle );
 }
 
 /**
@@ -303,185 +300,16 @@ function easel_editor_output_preview_frame_styles() {
  * new tab, because other sites often refuse to be framed, and the preview
  * would be left on a page the canvas cannot read.
  */
-function easel_editor_output_preview_navigation_script() {
+function easel_editor_enqueue_preview_navigation_script() {
 	if ( ! easel_editor_is_preview_frame_request() || ! is_user_logged_in() ) {
 		return;
 	}
-	?>
-	<script id="easel-editor-preview-navigation">
-		( function () {
-			var previewParam = 'easel-editor-preview';
-			// The editor session whose unsaved changes the preview shows,
-			// carried from page to page. See `includes/preview-changes.php`.
-			var changesParam = 'easel-editor-changes';
-			var changesSession = new URL( window.location.href ).searchParams.get(
-				changesParam
-			);
-			var externalLinkOriginalAttributes = new WeakMap();
 
-			function getUrl( value ) {
-				if ( ! value || value.charAt( 0 ) === '#' ) {
-					return null;
-				}
-
-				try {
-					return new URL( value, window.location.href );
-				} catch ( error ) {
-					return null;
-				}
-			}
-
-			function isHttpUrl( url ) {
-				return /^https?:$/.test( url.protocol );
-			}
-
-			function getPreviewUrl( value ) {
-				var nextUrl = getUrl( value );
-
-				if (
-					! nextUrl ||
-					! isHttpUrl( nextUrl ) ||
-					nextUrl.origin !== window.location.origin
-				) {
-					return null;
-				}
-
-				nextUrl.searchParams.set( previewParam, '1' );
-
-				if ( changesSession ) {
-					nextUrl.searchParams.set( changesParam, changesSession );
-				}
-
-				return nextUrl.toString();
-			}
-
-			function setExternalLinkRel( link ) {
-				var relTokens = new Set(
-					( link.getAttribute( 'rel' ) || '' )
-						.split( /\s+/ )
-						.filter( Boolean )
-				);
-
-				relTokens.delete( 'opener' );
-				relTokens.add( 'noopener' );
-				relTokens.add( 'noreferrer' );
-				link.setAttribute( 'rel', Array.from( relTokens ).join( ' ' ) );
-			}
-
-			function rewriteExternalLink( link ) {
-				var nextUrl = getUrl( link.getAttribute( 'href' ) );
-
-				if (
-					! nextUrl ||
-					! isHttpUrl( nextUrl ) ||
-					nextUrl.origin === window.location.origin
-				) {
-					return false;
-				}
-
-				if ( ! externalLinkOriginalAttributes.has( link ) ) {
-					externalLinkOriginalAttributes.set( link, {
-						target: link.getAttribute( 'target' ),
-						rel: link.getAttribute( 'rel' ),
-					} );
-				}
-
-				link.setAttribute( 'target', '_blank' );
-				setExternalLinkRel( link );
-
-				return true;
-			}
-
-			function restoreLinkAttributes( link ) {
-				var original = externalLinkOriginalAttributes.get( link );
-
-				if ( ! original ) {
-					return;
-				}
-
-				if ( original.target === null ) {
-					link.removeAttribute( 'target' );
-				} else {
-					link.setAttribute( 'target', original.target );
-				}
-
-				if ( original.rel === null ) {
-					link.removeAttribute( 'rel' );
-				} else {
-					link.setAttribute( 'rel', original.rel );
-				}
-
-				externalLinkOriginalAttributes.delete( link );
-			}
-
-			function rewriteLink( link ) {
-				if ( rewriteExternalLink( link ) ) {
-					return;
-				}
-
-				restoreLinkAttributes( link );
-
-				var previewUrl = getPreviewUrl( link.getAttribute( 'href' ) );
-
-				if ( previewUrl ) {
-					link.setAttribute( 'href', previewUrl );
-				}
-			}
-
-			function rewriteForm( form ) {
-				var previewUrl = getPreviewUrl(
-					form.getAttribute( 'action' ) || window.location.href
-				);
-
-				if ( previewUrl ) {
-					form.setAttribute( 'action', previewUrl );
-				}
-			}
-
-			function processNode( root ) {
-				if ( ! ( root instanceof Element || root instanceof Document ) ) {
-					return;
-				}
-
-				if ( root instanceof Element ) {
-					if ( root.matches( 'a[href]' ) ) {
-						rewriteLink( root );
-					}
-
-					if ( root.matches( 'form' ) ) {
-						rewriteForm( root );
-					}
-				}
-
-				root.querySelectorAll( 'a[href]' ).forEach( rewriteLink );
-				root.querySelectorAll( 'form' ).forEach( rewriteForm );
-			}
-
-			processNode( document );
-
-			document.addEventListener( 'click', function ( event ) {
-				var link = event.target.closest && event.target.closest( 'a[href]' );
-
-				if ( link ) {
-					rewriteLink( link );
-				}
-			}, true );
-
-			document.addEventListener( 'submit', function ( event ) {
-				if ( event.target instanceof HTMLFormElement ) {
-					rewriteForm( event.target );
-				}
-			}, true );
-
-			new MutationObserver( function ( mutations ) {
-				mutations.forEach( function ( mutation ) {
-					mutation.addedNodes.forEach( processNode );
-				} );
-			} ).observe( document.documentElement, {
-				childList: true,
-				subtree: true,
-			} );
-		} )();
-	</script>
-	<?php
+	wp_enqueue_script(
+		EASEL_EDITOR_SLUG . '-editor-preview-navigation',
+		EASEL_EDITOR_URL . 'assets/preview-navigation.js',
+		array(),
+		EASEL_EDITOR_VERSION,
+		array( 'in_footer' => true )
+	);
 }

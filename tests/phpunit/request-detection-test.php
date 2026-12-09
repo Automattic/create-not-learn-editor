@@ -9,6 +9,8 @@ class Easel_Editor_Request_Detection_Test extends WP_UnitTestCase {
 	public function tear_down() {
 		unset( $GLOBALS['pagenow'] );
 		set_current_screen( 'front' );
+		wp_dequeue_style( 'easel-editor-preview-frame' );
+		wp_dequeue_script( 'easel-editor-preview-navigation' );
 		parent::tear_down();
 	}
 
@@ -37,27 +39,29 @@ class Easel_Editor_Request_Detection_Test extends WP_UnitTestCase {
 		$this->assertFalse( easel_editor_hide_admin_bar_in_preview( true ) );
 	}
 
-	public function test_preview_frame_styles_only_in_previews() {
+	public function test_preview_frame_assets_only_in_previews() {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 
-		ob_start();
-		easel_editor_output_preview_frame_styles();
-		$this->assertSame( '', ob_get_clean() );
+		easel_editor_enqueue_preview_frame_styles();
+		easel_editor_enqueue_preview_navigation_script();
+		$this->assertFalse( wp_style_is( 'easel-editor-preview-frame' ) );
+		$this->assertFalse( wp_script_is( 'easel-editor-preview-navigation' ) );
 
 		$this->as_preview();
-		ob_start();
-		easel_editor_output_preview_frame_styles();
-		$this->assertStringContainsString( 'easel-editor-preview-frame-styles', ob_get_clean() );
+		easel_editor_enqueue_preview_frame_styles();
+		easel_editor_enqueue_preview_navigation_script();
+		$this->assertTrue( wp_style_is( 'easel-editor-preview-frame' ) );
+		$this->assertTrue( wp_script_is( 'easel-editor-preview-navigation' ) );
 	}
 
 	public function test_preview_frame_is_plain_for_visitors() {
 		wp_set_current_user( 0 );
 		$this->as_preview();
 
-		ob_start();
-		easel_editor_output_preview_frame_styles();
-		easel_editor_output_preview_navigation_script();
-		$this->assertSame( '', ob_get_clean() );
+		easel_editor_enqueue_preview_frame_styles();
+		easel_editor_enqueue_preview_navigation_script();
+		$this->assertFalse( wp_style_is( 'easel-editor-preview-frame' ) );
+		$this->assertFalse( wp_script_is( 'easel-editor-preview-navigation' ) );
 	}
 
 	public function test_full_page_needs_admin_php() {
