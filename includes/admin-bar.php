@@ -49,7 +49,7 @@ function easel_editor_enable_admin_bar() {
 	wp_enqueue_style( 'admin-bar' );
 	wp_enqueue_style( 'colors' );
 
-	$css = <<<CSS
+	$css = '
 body.admin-bar #easel-app {
 	position: fixed;
 	inset: var(--wp-admin--admin-bar--height, 0) 0 0;
@@ -65,7 +65,7 @@ body.admin-bar #easel-app {
 		display: none;
 	}
 }
-CSS;
+';
 
 	wp_add_inline_style( 'admin-bar', $css );
 

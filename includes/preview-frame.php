@@ -46,7 +46,7 @@ function easel_editor_register_preview_frame_hooks() {
  */
 function easel_editor_keep_preview_out_of_page_caches() {
 	if ( easel_editor_is_preview_frame_request() && is_user_logged_in() && ! defined( 'DONOTCACHEPAGE' ) ) {
-		define( 'DONOTCACHEPAGE', true );
+		define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- The constant caching plugins look for.
 	}
 }
 

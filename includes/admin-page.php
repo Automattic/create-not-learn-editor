@@ -155,10 +155,10 @@ function easel_editor_render_full_page() {
 	print_head_scripts();
 
 	/** This action is documented in wp-admin/admin-header.php */
-	do_action( "admin_head-{$hook_suffix}" );
+	do_action( "admin_head-{$hook_suffix}" ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook, fired as wp-admin does.
 
 	/** This action is documented in wp-admin/admin-header.php */
-	do_action( 'admin_head' );
+	do_action( 'admin_head' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook, fired as wp-admin does.
 	?>
 	</head>
 	<body class="<?php echo esc_attr( 'easel easel-ui-theme-' . easel_editor_get_ui_theme() . ( $has_admin_bar ? ' admin-bar ' . easel_editor_get_admin_color_class() : '' ) ); ?>"<?php echo 'modern' === easel_editor_get_ui_theme() ? ' data-wpds-corner-radius="moderate"' : ''; ?>>
@@ -175,7 +175,7 @@ function easel_editor_render_full_page() {
 	}
 
 	/** This action is documented in wp-admin/admin-footer.php */
-	do_action( 'admin_footer', '' );
+	do_action( 'admin_footer', '' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook, fired as wp-admin does.
 
 	easel_editor_register_lazy_editor_compat_module();
 	wp_script_modules()->print_import_map();
@@ -186,7 +186,7 @@ function easel_editor_render_full_page() {
 	wp_script_modules()->print_script_module_data();
 
 	/** This action is documented in wp-admin/admin-footer.php */
-	do_action( "admin_footer-{$hook_suffix}" );
+	do_action( "admin_footer-{$hook_suffix}" ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress's own hook, fired as wp-admin does.
 	?>
 	</body>
 	</html>

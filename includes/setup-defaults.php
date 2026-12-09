@@ -51,7 +51,7 @@ function easel_editor_name_fallback_navigation_menu( $data, $postarr, $unsanitiz
 		'wp_navigation' !== $data['post_type'] ||
 		// The slug WordPress asks for, before it is made unique.
 		'navigation' !== ( $unsanitized_postarr['post_name'] ?? '' ) ||
-		wp_slash( _x( 'Navigation', 'Title of a Navigation menu' ) ) !== $data['post_title'] // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch -- WordPress's own title, to match it.
+		wp_slash( _x( 'Navigation', 'Title of a Navigation menu', 'default' ) ) !== $data['post_title'] // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch -- WordPress's own title, to match it.
 	) {
 		return $data;
 	}
