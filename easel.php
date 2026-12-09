@@ -3,7 +3,7 @@
  * Plugin Name: Easel
  * Plugin URI: https://github.com/Automattic/easel
  * Description: Create, not learn. A standalone experimental site editor built on released WordPress and Gutenberg editor packages.
- * Version: 0.8.0
+ * Version: 0.10.0
  * Requires at least: 7.0
  * Requires PHP: 7.4
  * Requires Plugins: gutenberg
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'EASEL_EDITOR_VERSION', '0.8.0' );
+define( 'EASEL_EDITOR_VERSION', '0.10.0' );
 define( 'EASEL_EDITOR_MIN_GUTENBERG_VERSION', '24.0.0' );
 define( 'EASEL_EDITOR_FILE', __FILE__ );
 define( 'EASEL_EDITOR_PATH', plugin_dir_path( __FILE__ ) );
