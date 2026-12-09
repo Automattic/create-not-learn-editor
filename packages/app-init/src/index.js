@@ -24,6 +24,7 @@ import {
  */
 import { mountAdminBar } from '../../../src/admin-bar';
 import { preloadDeferredWhenIdle } from '../../../src/app-init-deferred';
+import { registerBlockSettings } from '../../../src/block-settings';
 import { registerBlockToolbar } from '../../../src/block-toolbar';
 import { mountCommands } from '../../../src/commands';
 import { registerBlockBindings } from '../../../src/editor-extensions/block-bindings';
@@ -52,6 +53,7 @@ export async function init() {
 	registerSectionPatterns();
 	registerSectionMenu();
 	registerBlockToolbar();
+	registerBlockSettings();
 	registerProductBlocks();
 	registerTemplatePartEditing();
 	registerLayoutWireframes();

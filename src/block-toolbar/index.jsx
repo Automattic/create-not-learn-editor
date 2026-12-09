@@ -12,8 +12,9 @@
  * - Full-size movers.
  * - A Layout menu and "+" for containers, in the block group. A section of
  *   the page has "+", its design choices and Layers instead.
- * - An options menu standing in for core's "⋮", with the style controls the
- *   toolbar used to show, and a trash button, at the end.
+ * - Settings, which opens the block's settings beside it in the site
+ *   canvas, an options menu standing in for core's "⋮", with the style
+ *   controls the toolbar used to show, and a trash button, at the end.
  * - Every block it sits in, beside core's select-parent button.
  * - Formatting with a text selection, next to it.
  *
@@ -38,6 +39,7 @@ import { trash } from '@wordpress/icons';
 /**
  * Internal dependencies
  */
+import { BlockSettingsButton } from '../block-settings/button';
 import { useSectionTools } from '../site-canvas/mode';
 import { CoreMenuItemsHost, useCoreMenuItems } from './core-menu-items';
 import { ContainerControls, isContainerBlock } from './layout-menu';
@@ -139,6 +141,9 @@ function BlockToolbarFills( { clientId, name, attributes, setAttributes } ) {
 			) }
 			<BlockControls group="other">
 				<ToolbarGroup className="easel-block-toolbar__end">
+					{ /* The block's settings, beside it, where the editor has
+					     no sidebar for them (`src/block-settings/`). */ }
+					<BlockSettingsButton />
 					<OptionsMenu
 						clientId={ clientId }
 						name={ name }
