@@ -3,15 +3,18 @@
  * `easel_editor_enqueue_preview_navigation_script()` in
  * `includes/preview-frame.php`.
  */
+
+/* global Document, Element, HTMLFormElement, MutationObserver */
+
 ( function () {
-	var previewParam = 'easel-editor-preview';
+	const previewParam = 'easel-editor-preview';
 	// The editor session whose unsaved changes the preview shows,
 	// carried from page to page. See `includes/preview-changes.php`.
-	var changesParam = 'easel-editor-changes';
-	var changesSession = new URL( window.location.href ).searchParams.get(
+	const changesParam = 'easel-editor-changes';
+	const changesSession = new URL( window.location.href ).searchParams.get(
 		changesParam
 	);
-	var externalLinkOriginalAttributes = new WeakMap();
+	const externalLinkOriginalAttributes = new WeakMap();
 
 	function getUrl( value ) {
 		if ( ! value || value.charAt( 0 ) === '#' ) {
@@ -20,7 +23,7 @@
 
 		try {
 			return new URL( value, window.location.href );
-		} catch ( error ) {
+		} catch {
 			return null;
 		}
 	}
@@ -30,7 +33,7 @@
 	}
 
 	function getPreviewUrl( value ) {
-		var nextUrl = getUrl( value );
+		const nextUrl = getUrl( value );
 
 		if (
 			! nextUrl ||
@@ -50,7 +53,7 @@
 	}
 
 	function setExternalLinkRel( link ) {
-		var relTokens = new Set(
+		const relTokens = new Set(
 			( link.getAttribute( 'rel' ) || '' )
 				.split( /\s+/ )
 				.filter( Boolean )
@@ -63,7 +66,7 @@
 	}
 
 	function rewriteExternalLink( link ) {
-		var nextUrl = getUrl( link.getAttribute( 'href' ) );
+		const nextUrl = getUrl( link.getAttribute( 'href' ) );
 
 		if (
 			! nextUrl ||
@@ -87,7 +90,7 @@
 	}
 
 	function restoreLinkAttributes( link ) {
-		var original = externalLinkOriginalAttributes.get( link );
+		const original = externalLinkOriginalAttributes.get( link );
 
 		if ( ! original ) {
 			return;
@@ -115,7 +118,7 @@
 
 		restoreLinkAttributes( link );
 
-		var previewUrl = getPreviewUrl( link.getAttribute( 'href' ) );
+		const previewUrl = getPreviewUrl( link.getAttribute( 'href' ) );
 
 		if ( previewUrl ) {
 			link.setAttribute( 'href', previewUrl );
@@ -123,7 +126,7 @@
 	}
 
 	function rewriteForm( form ) {
-		var previewUrl = getPreviewUrl(
+		const previewUrl = getPreviewUrl(
 			form.getAttribute( 'action' ) || window.location.href
 		);
 
@@ -153,19 +156,28 @@
 
 	processNode( document );
 
-	document.addEventListener( 'click', function ( event ) {
-		var link = event.target.closest && event.target.closest( 'a[href]' );
+	document.addEventListener(
+		'click',
+		function ( event ) {
+			const link =
+				event.target.closest && event.target.closest( 'a[href]' );
 
-		if ( link ) {
-			rewriteLink( link );
-		}
-	}, true );
+			if ( link ) {
+				rewriteLink( link );
+			}
+		},
+		true
+	);
 
-	document.addEventListener( 'submit', function ( event ) {
-		if ( event.target instanceof HTMLFormElement ) {
-			rewriteForm( event.target );
-		}
-	}, true );
+	document.addEventListener(
+		'submit',
+		function ( event ) {
+			if ( event.target instanceof HTMLFormElement ) {
+				rewriteForm( event.target );
+			}
+		},
+		true
+	);
 
 	new MutationObserver( function ( mutations ) {
 		mutations.forEach( function ( mutation ) {
