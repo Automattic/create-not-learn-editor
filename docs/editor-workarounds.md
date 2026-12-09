@@ -139,3 +139,7 @@ The site canvas's editor hides core's sidebar, so `src/block-settings/` renders 
 - **The inspector's markup.** The block card is hidden by `.block-editor-block-card`, and the tabs' names are read from their `aria-label`s.
 
 Remove it if the site canvas gets a sidebar for the block, or if core offers its inspector in a popover.
+
+## Core's "Always open List View" preference
+
+Core's `EditorInterface` opens its Document Overview whenever an editor enters edit mode, if the `core`/`showListViewByDefault` preference is on. The site canvas mounts core's editor in edit mode on every visit, so the document panel popped open on load for anyone who had turned the preference on in wp-admin. Turning it off would save it for wp-admin's editors too, so the editor layer closes an open nobody asked for in the same dispatch, before it paints (`src/editor-layer/list-view-default.js`). Opens from the document rail are marked with `requestDocumentPanelOpen()`, and opens during a key press, core's shortcut, are left alone. Remove it if core lets an editor opt out of the preference.
