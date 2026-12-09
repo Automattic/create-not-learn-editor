@@ -70,7 +70,7 @@ describe( 'guardDirectory', () => {
 		fs.rmSync( dir, { recursive: true, force: true } );
 	} );
 
-	it( 'guards every PHP file, and changes nothing the second time', () => {
+	it( 'guards every asset file once, and leaves other PHP alone', () => {
 		dir = fs.mkdtempSync( path.join( os.tmpdir(), 'easel-guard-' ) );
 		fs.mkdirSync( path.join( dir, 'routes/home' ), { recursive: true } );
 		fs.writeFileSync(
@@ -83,10 +83,16 @@ describe( 'guardDirectory', () => {
 		);
 		fs.writeFileSync( path.join( dir, 'route.min.js' ), 'x' );
 
-		expect( guardDirectory( dir ) ).toEqual( { checked: 2, changed: 2 } );
-		expect( guardDirectory( dir ) ).toEqual( { checked: 2, changed: 0 } );
+		expect( guardDirectory( dir ) ).toEqual( { checked: 1, changed: 1 } );
+		expect( guardDirectory( dir ) ).toEqual( { checked: 1, changed: 0 } );
 		expect(
-			fs.readFileSync( path.join( dir, 'build.php' ), 'utf8' )
+			fs.readFileSync(
+				path.join( dir, 'routes/home/route.min.asset.php' ),
+				'utf8'
+			)
 		).toContain( GUARD );
+		expect( fs.readFileSync( path.join( dir, 'build.php' ), 'utf8' ) ).toBe(
+			'<?php\n/** Doc. */\n'
+		);
 	} );
 } );

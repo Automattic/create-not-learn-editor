@@ -88,10 +88,15 @@ jobs:
           unzip -l "$ZIP_NAME" > zip-contents.txt
           for path in \
             easel/easel.php \
-            easel/build/pages.php \
-            easel/build/routes.php; do
+            easel/build/pages/easel/loader.js \
+            easel/build/routes/home/route.min.asset.php; do
             grep -q " $path$" zip-contents.txt || { echo "::error::Missing $path in $ZIP_NAME"; exit 1; }
           done
+          # wp-build's own PHP entry files are left out by `files` in
+          # package.json, since the plugin registers its page and routes itself.
+          if grep " easel/build/[^ ]*\.php$" zip-contents.txt | grep -v '\.asset\.php$'; then
+            echo "::error::$ZIP_NAME ships generated PHP other than *.asset.php"; exit 1
+          fi
 
       # Uploaded as-is rather than wrapped in a second zip, so the download
       # installs directly via Plugins > Add New > Upload Plugin.

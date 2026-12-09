@@ -7,6 +7,9 @@
 	"files": [
 		"assets",
 		"build",
+		"!build/*.php",
+		"!build/*/registry.php",
+		"!build/pages/**/*.php",
 		"easel.php",
 		"includes",
 		"patterns",

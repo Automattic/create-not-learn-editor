@@ -1,14 +1,16 @@
 /* eslint no-console: [ 'error', { allow: [ 'error', 'log' ] } ] */
 /**
- * Adds `defined( 'ABSPATH' ) || exit;` to the PHP files `@wordpress/build`
- * generates under `build/`, which it writes without one, so WordPress.org's
- * Plugin Check doesn't flag them. Remove this once `@wordpress/build` adds the
- * guard to every file it writes; see "The direct-access guard in `build/`" in
- * CONTRIBUTING.md.
+ * Adds `defined( 'ABSPATH' ) || exit;` to the `*.asset.php` files
+ * `@wordpress/build` writes under `build/`, which it writes without one, so
+ * WordPress.org's Plugin Check doesn't flag them. They are the only generated
+ * PHP the plugin zip ships; the rest is left out by `files` in package.json.
+ * Remove this once `@wordpress/build` guards them itself; see "Generated PHP
+ * in the plugin zip" in CONTRIBUTING.md.
  *
- * `node scripts/guard-build-php.mjs` guards every file once, after `wp-build`.
- * `node scripts/guard-build-php.mjs --watch` runs `wp-build --watch` and
- * guards each PHP file it writes, since its rebuilds rewrite `*.asset.php`.
+ * `node scripts/guard-build-php.mjs` guards every asset file once, after
+ * `wp-build`. `node scripts/guard-build-php.mjs --watch` runs
+ * `wp-build --watch` and guards each asset file it writes, since its rebuilds
+ * rewrite them.
  * `wp-build` never watches `build/`, so the guard's own writes can't start a
  * rebuild.
  */
@@ -89,7 +91,7 @@ export function guardFile( file ) {
 }
 
 /**
- * Lists every `.php` file under a directory.
+ * Lists every `*.asset.php` file under a directory.
  *
  * @param {string} dir Directory.
  * @return {string[]} File paths.
@@ -100,12 +102,14 @@ function findPhpFiles( dir ) {
 	}
 	return fs
 		.readdirSync( dir, { recursive: true, withFileTypes: true } )
-		.filter( ( entry ) => entry.isFile() && entry.name.endsWith( '.php' ) )
+		.filter(
+			( entry ) => entry.isFile() && entry.name.endsWith( '.asset.php' )
+		)
 		.map( ( entry ) => path.join( entry.parentPath, entry.name ) );
 }
 
 /**
- * Guards every `.php` file under a directory.
+ * Guards every `*.asset.php` file under a directory.
  *
  * @param {string} dir Directory.
  * @return {{ checked: number, changed: number }} Counts.
@@ -122,7 +126,7 @@ export function guardDirectory( dir ) {
 }
 
 /**
- * Runs `wp-build --watch` and guards each PHP file it writes into `build/`.
+ * Runs `wp-build --watch` and guards each asset file it writes into `build/`.
  */
 function watch() {
 	const require = createRequire( import.meta.url );
@@ -186,7 +190,7 @@ if ( process.argv[ 1 ] === fileURLToPath( import.meta.url ) ) {
 	} else {
 		const { checked, changed } = guardDirectory( BUILD_DIR );
 		console.log(
-			`🔒 Added the ABSPATH guard to ${ changed } of ${ checked } PHP files in build/.`
+			`🔒 Added the ABSPATH guard to ${ changed } of ${ checked } asset files in build/.`
 		);
 	}
 }
