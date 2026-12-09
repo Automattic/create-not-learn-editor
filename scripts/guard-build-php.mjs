@@ -4,7 +4,8 @@
  * `@wordpress/build` writes under `build/`, which it writes without one, so
  * WordPress.org's Plugin Check doesn't flag them. They are the only generated
  * PHP the plugin zip ships; the rest is left out by `files` in package.json.
- * Remove this once `@wordpress/build` guards them itself; see "Generated PHP
+ * Remove this once `@wordpress/build` guards them itself
+ * (https://github.com/WordPress/gutenberg/issues/88344); see "Generated PHP
  * in the plugin zip" in CONTRIBUTING.md.
  *
  * `node scripts/guard-build-php.mjs` guards every asset file once, after
