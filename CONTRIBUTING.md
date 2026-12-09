@@ -20,7 +20,7 @@ WP_ENV_PORT="<dev-port>" WP_ENV_TESTS_PORT="<test-port>" npm run wp-env start
 
 Use available non-default local ports for `WP_ENV_PORT` and `WP_ENV_TESTS_PORT`.
 
-The local environment uses WordPress 7.1 with the released Gutenberg 24.0.0 plugin. `npm run wp-env start` downloads these once into a cache that every checkout shares (`~/.cache/easel/wp-env`), rather than once per checkout.
+The local environment uses WordPress 7.2 with the released Gutenberg 24.0.0 plugin. `npm run wp-env start` downloads these once into a cache that every checkout shares (`~/.cache/easel/wp-env`), rather than once per checkout.
 
 ### How the shared downloads work
 

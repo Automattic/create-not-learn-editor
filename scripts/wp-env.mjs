@@ -53,9 +53,9 @@ const cacheDir = process.env.EASEL_WP_ENV_CACHE
  * with the version so the new one downloads.
  */
 const WORDPRESS = {
-	name: 'WordPress 7.1',
-	key: 'wordpress-7.1',
-	url: 'https://wordpress.org/wordpress-7.1.zip',
+	name: 'WordPress 7.2',
+	key: 'wordpress-7.2',
+	url: 'https://wordpress.org/wordpress-7.2.zip',
 	link: 'wordpress',
 };
 // The minimum Gutenberg the editor supports, and the one every checkout and
