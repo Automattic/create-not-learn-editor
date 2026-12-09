@@ -6,8 +6,11 @@
  * active, plus pages, posts and a menu built from its patterns.
  *
  * The work happens in `scripts/demo-site/seed.php`, which runs once per site
- * and then leaves it alone. Only the development environment is touched, so
- * the tests site keeps its default theme.
+ * and then leaves it alone.
+ *
+ * The tests site gets Twenty Twenty-Five, whose templates and patterns the
+ * e2e tests were written against. It was WordPress's default theme until 7.2
+ * made Ipsum the default, so it's activated here rather than left to chance.
  *
  * Set WP_ENV_LIFECYCLE_SCRIPT_AFTER_START to an empty command (for example
  * `true`) to skip it.
@@ -44,5 +47,16 @@ try {
 } catch ( error ) {
 	// A demo site that failed to set up shouldn't stop wp-env from starting.
 	console.warn( 'Could not set up the demo site:' );
+	console.warn( error.stderr || error.message );
+}
+
+try {
+	await execFileAsync(
+		wpEnvBin,
+		[ 'run', 'tests-cli', 'wp', 'theme', 'activate', 'twentytwentyfive' ],
+		{ cwd: repoRoot }
+	);
+} catch ( error ) {
+	console.warn( 'Could not activate Twenty Twenty-Five on the tests site:' );
 	console.warn( error.stderr || error.message );
 }
