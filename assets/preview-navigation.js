@@ -125,14 +125,41 @@
 		}
 	}
 
+	function setHiddenField( form, name, value ) {
+		let field = form.querySelector( 'input[name="' + name + '"]' );
+
+		if ( ! field ) {
+			field = document.createElement( 'input' );
+			field.type = 'hidden';
+			field.name = name;
+			form.appendChild( field );
+		}
+
+		field.value = value;
+	}
+
 	function rewriteForm( form ) {
 		const previewUrl = getPreviewUrl(
 			form.getAttribute( 'action' ) || window.location.href
 		);
 
-		if ( previewUrl ) {
-			form.setAttribute( 'action', previewUrl );
+		if ( ! previewUrl ) {
+			return;
 		}
+
+		// A GET form, such as the Search block's, replaces its action's query
+		// string with its fields, so the parameters go in as fields.
+		if ( form.method === 'get' ) {
+			setHiddenField( form, previewParam, '1' );
+
+			if ( changesSession ) {
+				setHiddenField( form, changesParam, changesSession );
+			}
+
+			return;
+		}
+
+		form.setAttribute( 'action', previewUrl );
 	}
 
 	function processNode( root ) {

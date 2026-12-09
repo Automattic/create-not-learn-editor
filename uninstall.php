@@ -20,29 +20,31 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  *
  * @param int $site_id Site ID.
  */
-function easel_editor_uninstall_site( $site_id ) {
-	global $wpdb;
+if ( ! function_exists( 'easel_editor_uninstall_site' ) ) {
+	function easel_editor_uninstall_site( $site_id ) {
+		global $wpdb;
 
-	$prefix = $wpdb->get_blog_prefix( $site_id );
+		$prefix = $wpdb->get_blog_prefix( $site_id );
 
-	delete_metadata( 'user', 0, $prefix . 'easel_editor_preview_changes', '', true );
+		delete_metadata( 'user', 0, $prefix . 'easel_editor_preview_changes', '', true );
 
-	$preferences_key = $prefix . 'persisted_preferences';
-	$user_ids        = get_users(
-		array(
-			'blog_id'      => 0,
-			'fields'       => 'ids',
-			'meta_key'     => $preferences_key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Runs once, on uninstall.
-			'meta_compare' => 'EXISTS',
-		)
-	);
+		$preferences_key = $prefix . 'persisted_preferences';
+		$user_ids        = get_users(
+			array(
+				'blog_id'      => 0,
+				'fields'       => 'ids',
+				'meta_key'     => $preferences_key, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Runs once, on uninstall.
+				'meta_compare' => 'EXISTS',
+			)
+		);
 
-	foreach ( $user_ids as $user_id ) {
-		$preferences = get_user_meta( $user_id, $preferences_key, true );
+		foreach ( $user_ids as $user_id ) {
+			$preferences = get_user_meta( $user_id, $preferences_key, true );
 
-		if ( is_array( $preferences ) && isset( $preferences['easel'] ) ) {
-			unset( $preferences['easel'] );
-			update_user_meta( $user_id, $preferences_key, $preferences );
+			if ( is_array( $preferences ) && isset( $preferences['easel'] ) ) {
+				unset( $preferences['easel'] );
+				update_user_meta( $user_id, $preferences_key, $preferences );
+			}
 		}
 	}
 }

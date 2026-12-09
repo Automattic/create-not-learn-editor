@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function easel_editor_register_editor_asset_hooks() {
 	add_action( EASEL_EDITOR_SLUG . '_init', 'easel_editor_enqueue_latex_to_mathml_loader' );
+	add_filter( 'rest_allowed_cors_headers', 'easel_editor_allow_editor_request_header' );
 }
 
 /**
@@ -73,6 +74,22 @@ function easel_editor_mark_editor_requests() {
 		'wp.apiFetch.use( function ( options, next ) { return next( Object.assign( {}, options, { headers: Object.assign( {}, options.headers, { "X-Easel-Editor": "1" } ) } ) ); } );',
 		'after'
 	);
+}
+
+/**
+ * Let the editor's header through where the admin and the REST API are on
+ * different origins.
+ *
+ * Browsers preflight cross-origin requests that carry a custom header and
+ * drop them unless the server allows it. Core allows only its own headers.
+ *
+ * @param string[] $headers Request headers the REST API allows.
+ * @return string[] Headers, with Easel's.
+ */
+function easel_editor_allow_editor_request_header( $headers ) {
+	$headers[] = 'X-Easel-Editor';
+
+	return $headers;
 }
 
 /**

@@ -270,7 +270,9 @@ function easel_editor_preview_posts_per_page( $value ) {
  * Hide the admin chrome inside the preview.
  *
  * The admin bar is already filtered off for previews, but some environments
- * still render its markup, so it is hidden here too.
+ * still render its markup, so it is hidden here too. `html:root` outranks the
+ * `html` rule the admin bar's own styles use to make room for it, so this
+ * wins whichever prints last.
  *
  * Unlike Easy Mode, the preview does not opt into cross-document view
  * transitions (`@view-transition { navigation: auto; }`). On the Pages canvas,
@@ -286,7 +288,7 @@ function easel_editor_enqueue_preview_frame_styles() {
 	$handle = EASEL_EDITOR_SLUG . '-editor-preview-frame';
 
 	wp_register_style( $handle, false, array(), EASEL_EDITOR_VERSION );
-	wp_add_inline_style( $handle, 'html { margin-top: 0 !important; } html #wpadminbar { display: none !important; }' );
+	wp_add_inline_style( $handle, 'html:root { margin-top: 0 !important; } html #wpadminbar { display: none !important; }' );
 	wp_enqueue_style( $handle );
 }
 

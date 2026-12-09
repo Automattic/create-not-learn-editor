@@ -17,8 +17,22 @@ class Easel_Editor_Content_Test extends WP_UnitTestCase {
 	}
 
 	public function test_an_explicit_layout_in_easel_is_left_alone() {
-		$page_id = $this->create_page_over_rest( true, array( 'template' => '' ) );
-		$this->assertSame( '', get_post_meta( $page_id, '_wp_page_template', true ) );
+		// REST writes a requested template after `wp_insert_post` has fired,
+		// so the hook's own guard is only reached with a template already set.
+		add_action( 'wp_insert_post', 'easel_editor_set_default_page_template', 10, 3 );
+		$page_id = self::factory()->post->create(
+			array(
+				'post_type'  => 'page',
+				'meta_input' => array( '_wp_page_template' => 'page-no-title' ),
+			)
+		);
+		remove_action( 'wp_insert_post', 'easel_editor_set_default_page_template', 10 );
+
+		$this->assertSame( 'page-no-title', get_post_meta( $page_id, '_wp_page_template', true ) );
+	}
+
+	public function test_the_editor_header_is_allowed_across_origins() {
+		$this->assertContains( 'X-Easel-Editor', apply_filters( 'rest_allowed_cors_headers', array( 'X-WP-Nonce' ) ) );
 	}
 
 	/**
