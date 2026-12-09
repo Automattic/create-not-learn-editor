@@ -1,0 +1,83 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Easel demo (fix/plugin-check-includes)",
+		"author": "getdave",
+		"description": "Easel from the fix/plugin-check-includes branch, with Gutenberg, the Mainstay theme and the Fernhouse demo site."
+	},
+	"landingPage": "/wp-admin/admin.php?page=easel",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "login"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/mu-plugins/easel-playground-canvas-fix.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/Automattic/easel/refs/playground/fix/plugin-check-includes/playground-canvas-fix.php"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://downloads.wordpress.org/plugin/gutenberg.24.0.0.zip"
+			},
+			"options": {
+				"activate": true
+			},
+			"progress": {
+				"caption": "Installing Gutenberg"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/Automattic/easel/refs/playground/fix/plugin-check-includes/easel.zip"
+			},
+			"options": {
+				"activate": true
+			},
+			"progress": {
+				"caption": "Installing Easel"
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/Automattic/easel/refs/playground/fix/plugin-check-includes/mainstay.zip"
+			},
+			"options": {
+				"activate": true
+			},
+			"progress": {
+				"caption": "Installing the Mainstay theme"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/tmp/easel-demo-site-seed.php",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/Automattic/easel/refs/playground/fix/plugin-check-includes/seed.php"
+			}
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp eval-file /tmp/easel-demo-site-seed.php",
+			"progress": {
+				"caption": "Setting up the Fernhouse demo site"
+			}
+		}
+	]
+}
