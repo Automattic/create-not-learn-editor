@@ -61,6 +61,21 @@ function easel_editor_preload_data() {
 }
 
 /**
+ * Mark the editor's REST requests as Easel's.
+ *
+ * Changes meant only for pages made in Easel, such as the Blank page default
+ * in `includes/block-templates.php`, look for this header, so they leave the
+ * rest of the site alone.
+ */
+function easel_editor_mark_editor_requests() {
+	wp_add_inline_script(
+		'wp-api-fetch',
+		'wp.apiFetch.use( function ( options, next ) { return next( Object.assign( {}, options, { headers: Object.assign( {}, options.headers, { "X-Easel-Editor": "1" } ) } ) ); } );',
+		'after'
+	);
+}
+
+/**
  * Get classic script dependencies required before script modules execute.
  *
  * @param array $boot_asset Gutenberg boot module asset metadata.
@@ -121,6 +136,7 @@ function easel_editor_enqueue_full_page_assets( $routes, $menu_items ) {
 	wp_add_inline_script( 'wp-i18n', easel_editor_get_core_translation_fallback_script() );
 
 	easel_editor_preload_data();
+	easel_editor_mark_editor_requests();
 	easel_editor_register_boot_modules( $routes );
 	easel_editor_enqueue_built_styles();
 	easel_editor_enqueue_ui_theme_fonts();

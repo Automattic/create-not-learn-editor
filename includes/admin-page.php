@@ -124,23 +124,7 @@ function easel_editor_render_full_page() {
 		<meta charset="<?php bloginfo( 'charset' ); ?>">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title><?php echo esc_html( get_admin_page_title() ); ?></title>
-		<style>
-			html {
-				background: #f1f1f1;
-				color: #444;
-				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-				font-size: 13px;
-				line-height: 1.4em;
-			}
-			body {
-				margin: 0;
-			}
-			<?php if ( ! $has_admin_bar ) : ?>
-			#wpadminbar {
-				display: none;
-			}
-			<?php endif; ?>
-		</style>
+		<?php easel_editor_print_shell_styles( $has_admin_bar ); ?>
 	<?php
 	global $hook_suffix;
 	// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
@@ -192,4 +176,25 @@ function easel_editor_render_full_page() {
 	</html>
 	<?php
 	exit;
+}
+
+/**
+ * Print the base styles of the full-page shell.
+ *
+ * They're printed on their own, ahead of the editor's stylesheets, so those
+ * still win over these defaults.
+ *
+ * @param bool $has_admin_bar Whether the page shows the admin bar.
+ */
+function easel_editor_print_shell_styles( $has_admin_bar ) {
+	$handle = EASEL_EDITOR_SLUG . '-editor-shell';
+	$css    = 'html { background: #f1f1f1; color: #444; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; font-size: 13px; line-height: 1.4em; } body { margin: 0; }';
+
+	if ( ! $has_admin_bar ) {
+		$css .= ' #wpadminbar { display: none; }';
+	}
+
+	wp_register_style( $handle, false, array(), EASEL_EDITOR_VERSION );
+	wp_add_inline_style( $handle, $css );
+	wp_print_styles( array( $handle ) );
 }

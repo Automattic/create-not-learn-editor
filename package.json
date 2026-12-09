@@ -16,6 +16,7 @@
 		"patterns",
 		"LICENSE",
 		"readme.txt",
+		"uninstall.php",
 		"README.md"
 	],
 	"scripts": {
