@@ -14,6 +14,7 @@ import { useSyncExternalStore } from '@wordpress/element';
  * Internal dependencies
  */
 import { unlock } from '../../lock-unlock';
+import { requestDocumentPanelOpen } from '../../editor-layer/list-view-default';
 
 export const DETAILS_TAB = 'details';
 export const LAYERS_TAB = 'layers';
@@ -57,6 +58,7 @@ export function toggleDocumentPanel( next = tab ) {
 
 	setDocumentTab( next );
 	if ( ! isOpen ) {
+		requestDocumentPanelOpen();
 		dispatch( EDITOR_STORE ).setIsListViewOpened( true );
 	}
 }

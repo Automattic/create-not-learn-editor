@@ -17,6 +17,7 @@ import { useRequestedBlockSelection } from './block-request';
 import { useIsEditCanvas } from './canvas-mode';
 import { useDistractionFreeEntry } from './distraction-free';
 import { useDragFromAnywhere } from './drag-from-anywhere';
+import { useListViewOpenGuard } from './list-view-default';
 import {
 	closeSectionPicker,
 	useSectionPickerRequest,
@@ -125,6 +126,7 @@ export function EditorLayer() {
 		isEditCanvas ? FORCED_BLOCK_EDITOR_SETTINGS : null
 	);
 	useDistractionFreeEntry( isEditCanvas );
+	useListViewOpenGuard();
 	const canvasMode = useCanvasMode();
 	// A page is edited in place, without the full-screen canvas.
 	useDragFromAnywhere( isEditCanvas || canvasMode === MODE_EDIT );
