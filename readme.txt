@@ -4,7 +4,7 @@ Tags: site editor, full site editing, block editor, editor, gutenberg
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.8.0
+Stable tag: 0.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,14 +60,17 @@ No. Easel doesn't contact any external services.
 
 == Changelog ==
 
+= 0.10.0 =
+* Only pages made in Easel get its Blank layout. Pages made in the block editor or anywhere else keep the theme's default.
+* Deleting Easel removes the unsaved preview changes and editor preferences it kept for each person.
+* Opening the editor with core's "Always open List View" preference no longer opens the document panel too.
+
 = 0.9.0 =
 * Tested with WordPress 7.2.
 * Open block settings beside the block in the site canvas.
 * Keep the page being edited in its own edit session, and save or discard only that session from the unsaved-changes dialog.
 * Send preview changes again when the site may have forgotten them.
 * Ready for WordPress.org: a readme, the GPLv2 licence, a smaller plugin zip and fixes for what Plugin Check flags.
-* Only pages made in Easel get its Blank layout. Pages made in the block editor or anywhere else keep the theme's default.
-* Deleting Easel removes the unsaved preview changes and editor preferences it kept for each person.
 
 = 0.8.0 =
 * Renamed from Create Not Learn to Easel.
