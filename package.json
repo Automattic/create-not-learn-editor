@@ -8,6 +8,9 @@
 		"assets",
 		"build",
 		"!build/**/*.map",
+		"!build/*.php",
+		"!build/*/registry.php",
+		"!build/pages/**/*.php",
 		"easel.php",
 		"includes",
 		"patterns",
@@ -16,9 +19,9 @@
 		"README.md"
 	],
 	"scripts": {
-		"build": "wp-build",
-		"dev": "wp-build --watch",
-		"start": "wp-build --watch",
+		"build": "wp-build && node scripts/guard-build-php.mjs",
+		"dev": "node scripts/guard-build-php.mjs --watch",
+		"start": "node scripts/guard-build-php.mjs --watch",
 		"test:e2e": "playwright test",
 		"test:e2e:smoke": "playwright test tests/e2e/smoke.spec.js",
 		"test:e2e:views": "playwright test tests/e2e/views",

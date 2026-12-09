@@ -85,6 +85,16 @@ npm run plugin-zip
 
 Generated `build/` assets and plugin zips are intentionally ignored by git. The source repo is the canonical state; build artifacts are generated when needed.
 
+### Generated PHP in the plugin zip
+
+WordPress.org's Plugin Check flags generated PHP that `@wordpress/build` 0.25 writes: files without `defined( 'ABSPATH' ) || exit;`, unprefixed globals in `build/build.php` and `build/routes.php`, and strings with no text domain in `build/pages/easel/page.php`. Two things deal with it.
+
+Most of that PHP never runs. The plugin registers its own page, routes and assets in `includes/`, and from `build/` it only reads the JavaScript, CSS, `pages/easel/loader.js` and the `*.asset.php` files. So `files` in package.json leaves the rest out of the zip: `build/*.php`, `build/*/registry.php` and `build/pages/**/*.php`. The zip workflow fails if any other generated PHP gets in. If the plugin starts loading one of those files, remove its pattern from `files`, and check Plugin Check again.
+
+The `*.asset.php` files do ship, and are written as a bare `<?php return array(...);`. `scripts/guard-build-php.mjs` adds the guard to each one after every build, straight after `<?php`. Running it twice changes nothing, and the files still return their array. `npm run build` runs it once after `wp-build`. `npm run dev` and `npm run start` run it with `--watch`, which starts `wp-build --watch` itself and polls `build/` for asset files that change, since each rebuild writes them again. `wp-build` never watches `build/`, so the guard's writes don't start a rebuild. Run `wp-build` through these scripts rather than directly, or the asset files go out unguarded.
+
+`@wordpress/build` 0.28.0 guards the files it makes from templates ([WordPress/gutenberg#86699](https://github.com/WordPress/gutenberg/pull/86699)), but still writes `*.asset.php` without the guard. That, the globals and the missing text domain are reported in [WordPress/gutenberg#88344](https://github.com/WordPress/gutenberg/issues/88344). Once it's fixed and Easel is on a version with the fix, delete the script and put `build`, `dev` and `start` back to plain `wp-build`. The script leaves alone a file that has the guard in either usual form, so upgrading first does no harm.
+
 ## Scripts
 
 - `npm run dev` watches and rebuilds development assets.
