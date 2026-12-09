@@ -101,4 +101,44 @@ class Easel_Editor_Setup_Defaults_Test extends WP_UnitTestCase {
 	public function test_loading_the_plugin_does_not_change_the_front_page() {
 		$this->assertSame( 'posts', get_option( 'show_on_front' ) );
 	}
+
+	/**
+	 * @dataProvider data_fallback_menu_titles
+	 */
+	public function test_names_wordpress_fallback_menu_main_menu( $title ) {
+		easel_editor_watch_for_fallback_navigation_menu( true );
+		$menu_id = wp_insert_post(
+			array(
+				'post_title'   => $title,
+				'post_name'    => 'navigation',
+				'post_status'  => 'publish',
+				'post_type'    => 'wp_navigation',
+				'post_content' => '<!-- wp:page-list /-->',
+			)
+		);
+
+		$this->assertSame( 'Main menu', get_the_title( $menu_id ) );
+	}
+
+	public static function data_fallback_menu_titles() {
+		return array(
+			'WordPress 7.2 and later' => array( 'Main' ),
+			'before WordPress 7.2'    => array( 'Navigation' ),
+		);
+	}
+
+	public function test_leaves_other_menus_named_as_they_are() {
+		easel_editor_watch_for_fallback_navigation_menu( true );
+		$menu_id = wp_insert_post(
+			array(
+				'post_title'  => 'Footer',
+				'post_name'   => 'footer',
+				'post_status' => 'publish',
+				'post_type'   => 'wp_navigation',
+			)
+		);
+		remove_filter( 'wp_insert_post_data', 'easel_editor_name_fallback_navigation_menu', 10 );
+
+		$this->assertSame( 'Footer', get_the_title( $menu_id ) );
+	}
 }

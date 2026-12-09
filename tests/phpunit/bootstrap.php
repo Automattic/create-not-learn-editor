@@ -30,4 +30,12 @@ tests_add_filter(
 	}
 );
 
+// The tests use Twenty Twenty-Five's templates. It was the default theme until
+// WordPress 7.2 made Ipsum the default. The suite's bootstrap applies these
+// options for the whole run.
+$GLOBALS['wp_tests_options'] = array(
+	'template'   => 'twentytwentyfive',
+	'stylesheet' => 'twentytwentyfive',
+);
+
 require $easel_tests_dir . '/includes/bootstrap.php';
