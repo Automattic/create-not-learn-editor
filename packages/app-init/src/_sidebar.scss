@@ -3,8 +3,6 @@
 // expands the sidebar, the strip of icons it folds to and the transition
 // between the two.
 
-@use "../../../src/fonts" as *;
-
 /*
  * Sidebar heading slot.
  *
@@ -31,27 +29,6 @@ $sidebar-menu-inset: var(--wpds-dimension-gap-lg);
 
 [class*="__sidebar"] [class*="__scrollable"] > [class*="__content"]:not(:has([class*="__title-icon"] .components-button)) {
 	padding-block-start: $sidebar-menu-inset;
-}
-
-/*
- * The black sidebar's headings, each section's title
- * (Content, Design, Advanced), in WordPress.org's EB Garamond, larger than
- * the interface font, whatever the visual theme: one deliberate exception to
- * stock WPDS. Every other heading follows the design system's defaults.
- */
-@mixin easel-sidebar-heading {
-	font-family: $easel-heading-font-family;
-	font-size: 28px;
-	font-weight: 400;
-	letter-spacing: normal;
-	line-height: 1.2;
-	text-transform: none;
-}
-
-[class*="__sidebar"] [class*="__title-icon"] h1 {
-
-	@include easel-sidebar-heading;
-	text-wrap: balance;
 }
 
 /*

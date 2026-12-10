@@ -130,7 +130,6 @@ function easel_editor_render_full_page() {
 	// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 	$hook_suffix = EASEL_EDITOR_SLUG;
 
-	easel_editor_print_ui_theme_font_preload();
 	print_admin_styles();
 	// Core prints these on `admin_print_styles`, which this page doesn't fire.
 	// The font pickers show the theme's fonts, so they need them loaded.
