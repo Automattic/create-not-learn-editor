@@ -1,5 +1,5 @@
 === Easel ===
-Contributors: automattic, get_dave, scruffian
+Contributors: get_dave, scruffian, automattic
 Tags: site editor, full site editing, block editor, editor, gutenberg
 Requires at least: 7.0
 Tested up to: 7.2
