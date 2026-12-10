@@ -36,7 +36,6 @@ The plugin ships built JavaScript and CSS. The source, and how to build it, is o
 
 = Third-party resources =
 
-* [EB Garamond](https://github.com/octaviopardo/EBGaramond12), by the EB Garamond Project Authors, is bundled in `assets/fonts/` under the [SIL Open Font License 1.1](https://openfontlicense.org/). The licence is in `assets/fonts/eb-garamond/OFL.txt`.
 * Part of the block editor's List View is adapted from the [Gutenberg plugin](https://github.com/WordPress/gutenberg), GPLv2 or later.
 
 == Installation ==
