@@ -206,7 +206,7 @@ The e2e spec `tests/e2e/views/translations.spec.js` checks this end to end with 
 - [Architecture](docs/architecture.md) covers how the editor is built from released packages, its shell and routes, the visual theme, site changes, the Gutenberg version check and opening in a workspace.
 - [Driving the editor with WebMCP](docs/webmcp.md) covers the editor's WebMCP tools, the official AI plugin's tools alongside them, and how an agent connects.
 - [Performance budget](docs/performance-budget.md) covers what the budget measures, how CI checks it and when to raise a number.
-- [Demo site and Playground](docs/demo-site-and-playground.md) covers the Fernhouse seed, the shop, the Playground demos for trunk, branches and releases, how to cut a release, and the plugin directory images.
+- [Demo site and Playground](docs/demo-site-and-playground.md) covers the Fernhouse seed, the shop, the Playground demos for trunk, branches and releases, how to cut a release, the WordPress.org deploy and the plugin directory images.
 - [Editor workarounds](docs/editor-workarounds.md) lists every place the editor leans on private APIs or core internals, and what would let each one go.
 - [Vendored ListView bridge](docs/vendored-list-view.md) explains the one piece of copied Gutenberg source and how to regenerate it.
 

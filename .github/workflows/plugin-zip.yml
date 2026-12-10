@@ -28,6 +28,9 @@ name: Plugin zip
 #   `playground-latest` tag to the same build, for links that always run the
 #   latest release.
 #
+# A stable `vX.Y.Z` tag also deploys the zip to WordPress.org, through the
+# `wordpress-org` job below.
+#
 # `scripts/playground-build.sh` puts the files together.
 
 on:
@@ -225,4 +228,92 @@ jobs:
               --title "$GITHUB_REF_NAME" \
               --notes "$link" \
               --generate-notes
+          fi
+
+  # Deploys a stable release to the WordPress.org plugin directory's SVN, with
+  # the same zip the GitHub release gets, so what ships there is exactly what
+  # `files` in package.json puts in the zip. Pre-release tags, such as
+  # `v0.7.0-beta.1`, stay on GitHub, as the directory has no pre-releases.
+  #
+  # Off until the repository variable `WPORG_SLUG` names the plugin's slug on
+  # WordPress.org. `WPORG_DRY_RUN` set to `true` does everything but the SVN
+  # commit. The SVN credentials are secrets of the `wordpress-org`
+  # environment, which can require a reviewer before the job runs. Like the
+  # publish job, it never installs or runs npm packages.
+  # See docs/demo-site-and-playground.md.
+  wordpress-org:
+    name: Deploy to WordPress.org
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') && vars.WPORG_SLUG != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: wordpress-org
+      url: https://wordpress.org/plugins/${{ vars.WPORG_SLUG }}/
+    steps:
+      - name: Check the tag is a stable release
+        id: tag
+        run: |
+          if [[ "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::$GITHUB_REF_NAME is a pre-release, so it isn't deployed to WordPress.org."
+          fi
+
+      # For `.wordpress-org/`, the listing's icon, banners and screenshots.
+      - name: Checkout
+        if: steps.tag.outputs.version
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Download plugin zip
+        if: steps.tag.outputs.version
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.ZIP_NAME }}
+          skip-decompress: true
+
+      # The directory reads the version from the files it gets, not the tag,
+      # so a release whose bump was missed would go out under the wrong one.
+      - name: Unpack and check the release
+        if: steps.tag.outputs.version
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          unzip -q "$ZIP_NAME" -d "$RUNNER_TEMP/dist"
+          plugin="$RUNNER_TEMP/dist/easel"
+          echo "BUILD_DIR=$plugin" >> "$GITHUB_ENV"
+          fail=0
+          check() {
+            grep -qE "$2" "$plugin/$1" || { echo "::error file=$1::$1 doesn't $3 $VERSION. Run npm run version:bump -- $VERSION before tagging."; fail=1; }
+          }
+          v="${VERSION//./\\.}"
+          check easel.php "^ \* Version: ${v}\$" "have the Version header"
+          check easel.php "^define\( 'EASEL_EDITOR_VERSION', '${v}' \);\$" "define EASEL_EDITOR_VERSION as"
+          check readme.txt "^Stable tag: ${v}\$" "have the Stable tag"
+          check readme.txt "^= ${v} =\$" "have a changelog entry for"
+          exit "$fail"
+
+      - name: Deploy to WordPress.org
+        if: steps.tag.outputs.version
+        uses: 10up/action-wordpress-plugin-deploy@2.3.0
+        with:
+          dry-run: ${{ vars.WPORG_DRY_RUN == 'true' }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ vars.WPORG_SLUG }}
+          VERSION: ${{ steps.tag.outputs.version }}
+
+      - name: Add WordPress.org link to summary
+        if: steps.tag.outputs.version
+        env:
+          DRY_RUN: ${{ vars.WPORG_DRY_RUN == 'true' }}
+          SLUG: ${{ vars.WPORG_SLUG }}
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          if [ "$DRY_RUN" = true ]; then
+            echo "Dry run: ${VERSION} was checked against WordPress.org's SVN but not committed." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Deployed ${VERSION} to [WordPress.org](https://wordpress.org/plugins/${SLUG}/). The directory can take a few minutes to update." >> "$GITHUB_STEP_SUMMARY"
           fi

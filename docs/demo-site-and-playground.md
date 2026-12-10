@@ -90,6 +90,8 @@ https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.co
 https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/easel/refs/tags/playground-v0.2.0/blueprint-ipsum.json
 ```
 
+A stable release also deploys to WordPress.org once that's set up (see [WordPress.org](#wordpressorg)).
+
 Every release keeps its own links, so testers can stay on one while trunk moves on. Pushing the same tag to a new commit rebuilds that release in place.
 
 ### Latest release links
@@ -103,6 +105,22 @@ https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.co
 The workflow moves `playground-latest` to a release's build when that release is the highest stable `vX.Y.Z` tag. Rebuilding an older release, or tagging a pre-release such as `v0.7.0-beta.1`, leaves it where it is. The README's main demo links use it, so they follow each release without a pull request. raw.githubusercontent.com caches files for a few minutes, so the links can take that long to catch up.
 
 `scripts/playground-build.sh` puts the files for each kind of demo together.
+
+### WordPress.org
+
+A stable release tag, such as `v0.11.0`, also goes to the [WordPress.org plugin directory](https://developer.wordpress.org/plugins/wordpress-org/). The `wordpress-org` job in `plugin-zip.yml` unpacks the same zip the GitHub release gets and commits it to the plugin's SVN trunk and to `tags/0.11.0`, with `.wordpress-org/` as the listing's assets. It uses [10up's deploy action](https://github.com/10up/action-wordpress-plugin-deploy). Pre-release tags such as `v0.7.0-beta.1` stay on GitHub.
+
+Before it deploys, the job checks the files in the zip against the tag: the `Version` header and `EASEL_EDITOR_VERSION` in `easel.php`, the `Stable tag` in `readme.txt` and a changelog entry for the version. If `npm run version:bump` was missed, the job fails and nothing reaches SVN. Fix the bump and push the tag to the new commit, which rebuilds the release in place. A version already in SVN is never deployed again, so a rebuilt release after a successful deploy leaves WordPress.org alone.
+
+Between releases, `wordpress-org-assets.yml` copies `readme.txt` and `.wordpress-org/` to SVN whenever trunk changes them, without releasing code. That's how to update the listing's screenshots, banners or "Tested up to". It waits while the readme's `Stable tag` has no matching `v*` tag yet, since a version bump reaches trunk before its release and the directory reads the stable version from the readme in SVN trunk.
+
+Both are off until they are set up in the repository's settings.
+
+1. Add the plugin's SVN credentials, the WordPress.org username and its [SVN password](https://profiles.wordpress.org/me/profile/edit/group/3/?screen=svn-password), as `SVN_USERNAME` and `SVN_PASSWORD` secrets of a `wordpress-org` environment. Add required reviewers to the environment for a manual approval before each deploy.
+2. Set the repository variable `WPORG_SLUG` to the slug WordPress.org gave the plugin. Both workflows skip while it's unset.
+3. For a first trial, set the variable `WPORG_DRY_RUN` to `true`. The deploy then checks out SVN and stages the release without committing it. Remove the variable for real deploys. The listing workflow has no dry run.
+
+Never commit to the plugin's SVN by hand. The workflows own it.
 
 ## Rules for changing the demos
 
@@ -125,7 +143,7 @@ The workflow moves `playground-latest` to a release's build when that release is
 
 ## Plugin directory images
 
-`.wordpress-org/` holds the images for a WordPress.org plugin directory listing: the icon, the banner and screenshots, named the way the directory expects. They are not part of the plugin zip.
+`.wordpress-org/` holds the images for a WordPress.org plugin directory listing: the icon, the banner and screenshots, named the way the directory expects. They are not part of the plugin zip. A release takes them to WordPress.org, and so does any change to them on trunk (see [WordPress.org](#wordpressorg)).
 
 The icon is drawn in `.wordpress-org/icon.svg` and the banner in `scripts/wordpress-org-assets/banner.html`. Both use the Mainstay theme's colours, and the banner borrows its fonts and photos, so the listing looks like the sites the editor makes. After changing either, run `npm run wporg-assets` to render the PNG sizes the directory asks for.
 
