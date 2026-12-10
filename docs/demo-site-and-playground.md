@@ -126,7 +126,7 @@ Never commit to the plugin's SVN by hand. The workflows own it.
 
 ### Mainstay and the seed
 
-- Mainstay is the only theme `.wp-env.json` adds, and the default theme on the development site. The tests site runs WordPress's bundled default theme, because wp-env doesn't activate themes. Mainstay is not part of the plugin and is not in the plugin zip.
+- Mainstay is the only theme `.wp-env.json` and `.wp-env.tests.json` add, and the default theme on the development site. The tests site runs Twenty Twenty-Five, which `scripts/setup-demo-site.mjs --tests` activates after it starts. Mainstay is not part of the plugin and is not in the plugin zip.
 - Keep `scripts/demo-site/seed.php` additive and idempotent. It must never overwrite content someone has changed, and it only touches the development site, not the tests site.
 - Section colours in Compose come from the theme's `styles/sections/*.json` block style variations, which must set colours. Header and footer layouts are patterns with `Block Types: core/template-part/header` or `core/template-part/footer`.
 - Bundled photos are CC0 (StockSnap) and fonts are OFL. Credit new ones in `themes/mainstay/readme.txt`.

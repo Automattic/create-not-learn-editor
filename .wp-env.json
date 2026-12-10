@@ -9,13 +9,7 @@
 		"WP_DEBUG": true,
 		"SCRIPT_DEBUG": true
 	},
-	"env": {
-		"tests": {
-			"mappings": {
-				"wp-content/mu-plugins": "./tests/e2e/fixtures/mu-plugins"
-			}
-		}
-	},
+	"testsEnvironment": false,
 	"lifecycleScripts": {
 		"afterStart": "node scripts/setup-demo-site.mjs"
 	}

@@ -19,12 +19,14 @@ function getBaseURL() {
 			'.bin',
 			'wp-env'
 		);
-		const output = execFileSync( wpEnvBin, [ 'status', '--json' ], {
-			cwd: __dirname,
-			encoding: 'utf8',
-		} );
+		// The tests site has its own config, so its port is its development one.
+		const output = execFileSync(
+			wpEnvBin,
+			[ 'status', '--json', '--config', '.wp-env.tests.json' ],
+			{ cwd: __dirname, encoding: 'utf8' }
+		);
 		const status = JSON.parse( output );
-		const port = status?.ports?.tests;
+		const port = status?.ports?.development;
 
 		if ( port ) {
 			return `http://localhost:${ port }`;

@@ -1,0 +1,20 @@
+{
+	"core": "./.wp-env/sources/wordpress",
+	"plugins": [
+		"./.wp-env/sources/plugins/gutenberg",
+		"."
+	],
+	"themes": [ "./themes/mainstay" ],
+	"port": 8889,
+	"config": {
+		"WP_DEBUG": false,
+		"SCRIPT_DEBUG": false
+	},
+	"mappings": {
+		"wp-content/mu-plugins": "./tests/e2e/fixtures/mu-plugins"
+	},
+	"testsEnvironment": false,
+	"lifecycleScripts": {
+		"afterStart": "node scripts/setup-demo-site.mjs --tests"
+	}
+}

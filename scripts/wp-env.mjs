@@ -16,6 +16,14 @@
  *
  * Set EASEL_WP_ENV_CACHE to move the cache.
  *
+ * The tests site has its own config, `.wp-env.tests.json`, as wp-env no
+ * longer wants a tests environment inside `.wp-env.json`. This script still
+ * treats the two as one: `start`, `stop`, `status` and the rest act on both
+ * sites, `reset`, `clean` and `logs` take `tests` or `all` as before, and the
+ * `tests-cli`, `tests-wordpress` and `tests-mysql` containers still run. The
+ * tests site takes its port from WP_ENV_TESTS_PORT, and WP_ENV_PORT is left
+ * to the development site. Pass `--config` to talk to one site directly.
+ *
  * Set EASEL_GUTENBERG_VERSION to try another Gutenberg: a release such as
  * `24.4.2`, a release candidate such as `24.5.0-rc.1`, `latest` for the
  * newest release, or `trunk` for the newest build of Gutenberg's trunk
@@ -42,6 +50,7 @@ const repoRoot = path.resolve(
 	fileURLToPath( new URL( '..', import.meta.url ) )
 );
 const sourcesDir = path.join( repoRoot, '.wp-env', 'sources' );
+const TESTS_CONFIG = '.wp-env.tests.json';
 const cacheDir = process.env.EASEL_WP_ENV_CACHE
 	? path.resolve( process.env.EASEL_WP_ENV_CACHE )
 	: path.join( os.homedir(), '.cache', 'easel', 'wp-env' );
@@ -483,35 +492,34 @@ async function ensurePHPUnitCache( tag ) {
  */
 async function preparePHPUnit( tag ) {
 	const { loadConfig } = require( '@wordpress/env/lib/config' );
-	const config = await loadConfig( repoRoot );
 	const cachedRepo = await ensurePHPUnitCache( tag );
-
-	const directories = [ 'WordPress-PHPUnit' ];
-	if ( config.testsEnvironment !== false ) {
-		directories.push( 'tests-WordPress-PHPUnit' );
+	for ( const configPath of [ null, TESTS_CONFIG ] ) {
+		await preparePHPUnitClone(
+			await loadConfig( repoRoot, configPath ),
+			cachedRepo
+		);
 	}
+}
 
+/**
+ * @param {Object} config     A loaded wp-env config.
+ * @param {string} cachedRepo The cached wordpress-develop clone.
+ */
+async function preparePHPUnitClone( config, cachedRepo ) {
 	await fs.mkdir( config.workDirectoryPath, { recursive: true } );
-	for ( const directory of directories ) {
-		const clone = path.join( config.workDirectoryPath, directory );
-		if ( ! existsSync( path.join( clone, '.git' ) ) ) {
-			await fs.rm( clone, { recursive: true, force: true } );
-			await git( [
-				'clone',
-				'--quiet',
-				'--no-checkout',
-				cachedRepo,
-				clone,
-			] );
-			await git(
-				[ 'sparse-checkout', 'set', '--cone', 'tests/phpunit' ],
-				clone
-			);
-		} else {
-			// Clones wp-env made itself are partial, so anything missing is now
-			// fetched from the cached clone too.
-			await git( [ 'remote', 'set-url', 'origin', cachedRepo ], clone );
-		}
+	// Neither config has a tests environment, so each has the one clone.
+	const clone = path.join( config.workDirectoryPath, 'WordPress-PHPUnit' );
+	if ( ! existsSync( path.join( clone, '.git' ) ) ) {
+		await fs.rm( clone, { recursive: true, force: true } );
+		await git( [ 'clone', '--quiet', '--no-checkout', cachedRepo, clone ] );
+		await git(
+			[ 'sparse-checkout', 'set', '--cone', 'tests/phpunit' ],
+			clone
+		);
+	} else {
+		// Clones wp-env made itself are partial, so anything missing is now
+		// fetched from the cached clone too.
+		await git( [ 'remote', 'set-url', 'origin', cachedRepo ], clone );
 	}
 }
 
@@ -538,13 +546,15 @@ async function prepareSources() {
 /**
  * Runs wp-env and waits for it.
  *
- * @param {string[]} args wp-env's arguments.
+ * @param {string[]} args  wp-env's arguments.
+ * @param {Object}   [env] The environment to run it with.
  * @return {Promise<number>} Its exit code.
  */
-function runWpEnvAndWait( args ) {
+function runWpEnvAndWait( args, env = process.env ) {
 	return new Promise( ( resolve ) => {
 		spawn( process.execPath, [ getWpEnvBin(), ...args ], {
 			stdio: 'inherit',
+			env,
 		} ).on( 'exit', ( code ) => resolve( code ?? 1 ) );
 	} );
 }
@@ -557,16 +567,133 @@ function getWpEnvBin() {
 	);
 }
 
-function runWpEnv( args ) {
-	const child = spawn( process.execPath, [ getWpEnvBin(), ...args ], {
-		stdio: 'inherit',
-	} );
-	child.on( 'exit', ( code, signal ) => {
-		if ( signal ) {
-			process.kill( process.pid, signal );
+/**
+ * The environment to run the tests site's wp-env with. WP_ENV_PORT would
+ * otherwise put it on the development site's port.
+ *
+ * @return {Object} Environment variables.
+ */
+function getTestsEnv() {
+	const env = { ...process.env };
+	delete env.WP_ENV_PORT;
+	if ( env.WP_ENV_TESTS_PORT ) {
+		env.WP_ENV_PORT = env.WP_ENV_TESTS_PORT;
+	}
+	return env;
+}
+
+const ENVIRONMENTS = [ 'development', 'tests', 'all' ];
+
+/**
+ * Works out which sites a command is for, and the arguments it takes for
+ * each, given wp-env's arguments as they were before the tests site had its
+ * own config.
+ *
+ * @param {string[]} args wp-env's arguments.
+ * @return {{development?: string[], tests?: string[]}} Arguments per site.
+ */
+function splitBySite( args ) {
+	const [ command, ...rest ] = args;
+	if (
+		rest.some(
+			( arg ) => arg === '--config' || arg.startsWith( '--config=' )
+		)
+	) {
+		return { development: args };
+	}
+
+	if ( command === 'run' ) {
+		const index = rest.findIndex( ( arg ) => ! arg.startsWith( '-' ) );
+		const container = rest[ index ];
+		if ( container?.startsWith( 'tests-' ) ) {
+			const testsArgs = [ ...rest ];
+			testsArgs[ index ] = container.slice( 'tests-'.length );
+			return {
+				tests: [ 'run', '--config', TESTS_CONFIG, ...testsArgs ],
+			};
 		}
-		process.exit( code ?? 1 );
-	} );
+		return { development: args };
+	}
+
+	if ( [ 'reset', 'clean', 'logs' ].includes( command ) ) {
+		const index = rest.findIndex( ( arg ) => ENVIRONMENTS.includes( arg ) );
+		const flag = rest.findIndex( ( arg ) =>
+			arg.startsWith( '--environment' )
+		);
+		let environment = 'development';
+		const others = [ ...rest ];
+		if ( index !== -1 ) {
+			environment = rest[ index ];
+			others.splice( index, 1 );
+		} else if ( flag !== -1 ) {
+			const [ , value ] = rest[ flag ].split( '=' );
+			const count = value === undefined ? 2 : 1;
+			environment = value ?? rest[ flag + 1 ];
+			others.splice( flag, count );
+		}
+		const sites = {};
+		if ( environment !== 'tests' ) {
+			sites.development = [ command, ...others ];
+		}
+		if ( environment !== 'development' ) {
+			sites.tests = [ command, '--config', TESTS_CONFIG, ...others ];
+		}
+		return sites;
+	}
+
+	if ( [ 'start', 'stop', 'destroy', 'cleanup' ].includes( command ) ) {
+		return {
+			development: args,
+			tests: [ command, '--config', TESTS_CONFIG, ...rest ],
+		};
+	}
+
+	if ( command === 'status' && ! rest.includes( '--json' ) ) {
+		return {
+			development: args,
+			tests: [ command, '--config', TESTS_CONFIG, ...rest ],
+		};
+	}
+
+	return { development: args };
+}
+
+/**
+ * Runs a command on each site it is for, one after the other, or side by
+ * side for `logs`, which keeps watching. Exits with the first failure.
+ *
+ * @param {string[]} args wp-env's arguments.
+ */
+async function runOnSites( args ) {
+	const sites = splitBySite( args );
+	const runs = [];
+	if ( sites.development ) {
+		runs.push( () => runWpEnvAndWait( sites.development ) );
+	}
+	if ( sites.tests ) {
+		runs.push( () => {
+			if ( sites.development ) {
+				// Both sites call themselves the development site.
+				console.log( 'Now the tests site...' );
+			}
+			return runWpEnvAndWait( sites.tests, getTestsEnv() );
+		} );
+	}
+
+	let codes;
+	if ( args[ 0 ] === 'logs' ) {
+		codes = await Promise.all( runs.map( ( run ) => run() ) );
+	} else {
+		codes = [];
+		for ( const run of runs ) {
+			const code = await run();
+			codes.push( code );
+			if ( code !== 0 ) {
+				break;
+			}
+		}
+	}
+	process.exit( codes.find( ( code ) => code !== 0 ) ?? 0 );
 }
 
 async function main() {
@@ -584,9 +711,13 @@ async function main() {
 		if ( gutenbergMoved ) {
 			console.log( 'Gutenberg changed, so stopping wp-env first...' );
 			await runWpEnvAndWait( [ 'stop' ] );
+			await runWpEnvAndWait(
+				[ 'stop', '--config', TESTS_CONFIG ],
+				getTestsEnv()
+			);
 		}
 	}
-	runWpEnv( args );
+	await runOnSites( args );
 }
 
 main().catch( ( error ) => {
