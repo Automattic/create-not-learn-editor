@@ -10,8 +10,8 @@ Easel (previously Create Not Learn) is an experimental WordPress plugin that rei
 
 It looks like WordPress and behaves like WordPress, because it's built from the same packages and APIs as the editor in Core. It's a place to try bigger ideas than Core can take on today and test them with real people, so the ones that work can be proposed back to Core.
 
-> [!WARNING]
-> Easel is experimental software. Don't install it on a production website. It changes often, may break without notice and hasn't been through the reviews a released plugin would get. Try it in the Playground demos below, or on a local or staging site you don't mind losing.
+> [!NOTE]
+> Easel is largely safe to use. It's built on the Gutenberg plugin and uses some of its private APIs, so a Gutenberg release can occasionally break it until Easel catches up. If that happens you won't lose anything. Your content is saved by WordPress as usual, and you can deactivate or uninstall Easel safely at any time.
 
 ## Try it yourself
 
