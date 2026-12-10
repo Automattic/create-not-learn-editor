@@ -114,6 +114,36 @@ jobs:
         run: |
           echo "Download [${ZIP_NAME}](${ARTIFACT_URL}) built from \`${GITHUB_SHA::7}\`." >> "$GITHUB_STEP_SUMMARY"
 
+  # Runs WordPress.org's Plugin Check on the zip the build job made, the same
+  # file that gets uploaded to the plugin directory, rather than on the repo,
+  # which has dev files the zip leaves out. The action installs the plugins
+  # `Requires Plugins` names, so Gutenberg, and runs the runtime checks too.
+  # Strict, so a warning fails the job as well as an error: the zip is clean
+  # today and should stay that way.
+  plugin-check:
+    name: Plugin Check
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download plugin zip
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ env.ZIP_NAME }}
+          skip-decompress: true
+
+      # Unzipped to `easel/`, as the action takes the slug from the folder.
+      - name: Unzip plugin
+        run: unzip -q "$ZIP_NAME"
+
+      - name: Run Plugin Check
+        uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: ./easel
+          include-experimental: true
+          include-low-severity-errors: true
+          include-low-severity-warnings: true
+          strict: true
+
   # Publishes the zip the build job made. It never installs or runs npm
   # packages, so nothing from node_modules runs while it holds write access.
   publish:

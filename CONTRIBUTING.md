@@ -85,6 +85,22 @@ npm run plugin-zip
 
 Generated `build/` assets and plugin zips are intentionally ignored by git. The source repo is the canonical state; build artifacts are generated when needed.
 
+### Plugin Check
+
+The [Plugin zip workflow](.github/workflows/plugin-zip.yml) runs WordPress.org's [Plugin Check](https://wordpress.org/plugins/plugin-check/) on the zip every push builds, with Gutenberg installed and the experimental, low-severity and runtime checks on. Any finding, warnings included, fails the job, so fix it before it reaches the plugin directory. The results are attached to the run as `plugin-check-results`.
+
+To run it locally, install the zip on the wp-env site, as the repo checkout has dev files the zip leaves out:
+
+```sh
+npm run plugin-zip
+npm run wp-env run cli -- wp plugin install plugin-check --activate
+npm run wp-env run cli -- wp plugin deactivate <checkout-folder>
+npm run wp-env run cli -- wp plugin install /var/www/html/wp-content/plugins/<checkout-folder>/easel.zip --activate
+npm run wp-env run cli -- wp plugin check easel --require=./wp-content/plugins/plugin-check/cli.php --include-experimental --include-low-severity-errors --include-low-severity-warnings
+```
+
+Afterwards, delete `easel` and activate the checkout again.
+
 ### Generated PHP in the plugin zip
 
 WordPress.org's Plugin Check flags generated PHP that `@wordpress/build` 0.25 writes: files without `defined( 'ABSPATH' ) || exit;`, unprefixed globals in `build/build.php` and `build/routes.php`, and strings with no text domain in `build/pages/easel/page.php`. Two things deal with it.
