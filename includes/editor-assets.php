@@ -156,7 +156,6 @@ function easel_editor_enqueue_full_page_assets( $routes, $menu_items ) {
 	easel_editor_mark_editor_requests();
 	easel_editor_register_boot_modules( $routes );
 	easel_editor_enqueue_built_styles();
-	easel_editor_enqueue_ui_theme_fonts();
 
 	$boot_asset  = easel_editor_get_gutenberg_boot_asset();
 	$script_deps = easel_editor_get_prerequisite_script_dependencies( $boot_asset );
@@ -363,33 +362,6 @@ function easel_editor_register_script_module_from_build( $id, $path ) {
 		$asset['version'] ?? EASEL_EDITOR_VERSION
 	);
 	easel_editor_set_script_module_translations( $id );
-}
-
-/**
- * Enqueue the editor's web fonts.
- *
- * The black sidebar's headings are set in EB Garamond, the heading face on
- * WordPress.org, whatever the visual theme. The font ships with the plugin
- * rather than loading from a third-party CDN.
- */
-function easel_editor_enqueue_ui_theme_fonts() {
-	wp_enqueue_style(
-		'easel-editor-font-eb-garamond',
-		EASEL_EDITOR_URL . 'assets/fonts/eb-garamond/style.css',
-		array(),
-		EASEL_EDITOR_VERSION
-	);
-}
-
-/**
- * Preload the heading font so the sidebar's headings do not flash in a
- * fallback face.
- */
-function easel_editor_print_ui_theme_font_preload() {
-	printf(
-		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-		esc_url( EASEL_EDITOR_URL . 'assets/fonts/eb-garamond/EBGaramond-latin.woff2' )
-	);
 }
 
 /**
