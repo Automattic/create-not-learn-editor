@@ -1,0 +1,67 @@
+name: WordPress.org listing
+
+# Keeps the WordPress.org plugin directory listing up to date between
+# releases: when trunk changes `readme.txt` or `.wordpress-org/`, it copies the
+# readme and the icon, banners and screenshots to the plugin's SVN, without
+# releasing any code. Code only reaches WordPress.org from a release tag,
+# through the `wordpress-org` job in `plugin-zip.yml`.
+#
+# Off until the repository variable `WPORG_SLUG` names the plugin's slug on
+# WordPress.org, like that job. See docs/demo-site-and-playground.md.
+
+on:
+  push:
+    branches:
+      - trunk
+    paths:
+      - readme.txt
+      - '.wordpress-org/**'
+  workflow_dispatch:
+
+# Its own group, not the release deploy's: a queued run replaces the one
+# pending in its group, and that must never be a release.
+concurrency:
+  group: wordpress-org-listing
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Update the readme and assets
+    if: vars.WPORG_SLUG != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: wordpress-org
+      url: https://wordpress.org/plugins/${{ vars.WPORG_SLUG }}/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      # A version bump reaches trunk before its tag. The directory takes the
+      # Stable tag from the readme in SVN trunk, so copying a bumped readme
+      # before the release deploys would point the listing at a version SVN
+      # doesn't have yet. The release deploy brings that readme with it.
+      - name: Check the Stable tag is released
+        id: stable
+        run: |
+          stable=$(grep -m 1 -E '^Stable tag:' readme.txt | awk '{print $NF}' | tr -d '\r')
+          if git rev-parse -q --verify "refs/tags/v${stable}" > /dev/null; then
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::readme.txt's Stable tag ${stable} has no v${stable} tag yet, so the listing waits for that release to deploy."
+          fi
+
+      - name: Update the WordPress.org listing
+        if: steps.stable.outputs.released
+        uses: 10up/action-wordpress-plugin-asset-update@2.2.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ vars.WPORG_SLUG }}
+          README_NAME: readme.txt
+          IGNORE_OTHER_FILES: true
