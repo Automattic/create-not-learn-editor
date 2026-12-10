@@ -1,5 +1,5 @@
 === Easel ===
-Contributors: automattic
+Contributors: get_dave, scruffian, automattic
 Tags: site editor, full site editing, block editor, editor, gutenberg
 Requires at least: 7.0
 Tested up to: 7.2
@@ -33,6 +33,10 @@ Easel changes often. It is built on the Gutenberg plugin and uses some of its pr
 = Source code and contributing =
 
 The plugin ships built JavaScript and CSS. The source, and how to build it, is on GitHub at [github.com/Automattic/easel](https://github.com/Automattic/easel). Issues and pull requests are welcome there.
+
+= Third-party resources =
+
+* Part of the block editor's List View is adapted from the [Gutenberg plugin](https://github.com/WordPress/gutenberg), GPLv2 or later.
 
 == Installation ==
 
