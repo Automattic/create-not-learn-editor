@@ -4,6 +4,7 @@ node_modules/
 
 # Local environment overrides and generated state.
 .wp-env.override.json
+.wp-env.tests.override.json
 .wp-env/
 .tmp-list-view-*/
 docs/plans/

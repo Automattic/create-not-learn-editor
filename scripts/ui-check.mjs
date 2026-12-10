@@ -126,11 +126,15 @@ function getBaseURL( { base, tests } ) {
 	}
 	const output = execFileSync(
 		path.join( ROOT, 'node_modules', '.bin', 'wp-env' ),
-		[ 'status', '--json' ],
+		[
+			'status',
+			'--json',
+			...( tests ? [ '--config', '.wp-env.tests.json' ] : [] ),
+		],
 		{ cwd: ROOT, encoding: 'utf8' }
 	);
-	const port =
-		JSON.parse( output )?.ports?.[ tests ? 'tests' : 'development' ];
+	// The tests site has its own config, where its port is the development one.
+	const port = JSON.parse( output )?.ports?.development;
 	if ( ! port ) {
 		throw new Error(
 			'No running wp-env found. Run `npm run wp-env start -- --auto-port` or pass --base.'

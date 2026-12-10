@@ -20,6 +20,8 @@ WP_ENV_PORT="<dev-port>" WP_ENV_TESTS_PORT="<test-port>" npm run wp-env start
 
 Use available non-default local ports for `WP_ENV_PORT` and `WP_ENV_TESTS_PORT`.
 
+This starts two sites. The development site is set up by `.wp-env.json` and the tests site, which the e2e and PHPUnit tests run against, by `.wp-env.tests.json`. wp-env now wants a tests site in a config of its own, started with `--config`, but `npm run wp-env` still treats the pair as one. `start`, `stop`, `status`, `destroy` and `cleanup` act on both, `reset`, `clean` and `logs` take `tests` or `all` as before, and `run tests-cli ...` runs on the tests site. Pass `--config .wp-env.tests.json` to talk to the tests site on its own.
+
 The local environment uses WordPress 7.2 with the released Gutenberg 24.0.0 plugin. `npm run wp-env start` downloads these once into a cache that every checkout shares (`~/.cache/easel/wp-env`), rather than once per checkout.
 
 ### How the shared downloads work
@@ -30,7 +32,7 @@ Always run wp-env through `npm run wp-env ...`, not the `wp-env` binary. `npm ru
 - On `start`, the script fills the cache (`~/.cache/easel/wp-env`, or `EASEL_WP_ENV_CACHE`) with anything missing, then sets up `.wp-env/sources/`, which `.wp-env.json` points at and git ignores. Gutenberg is a symlink into the cache. WordPress is copied into the checkout, because wp-env writes `wp-config.php` and uploads into it.
 - Versions live in `scripts/wp-env.mjs`, not `.wp-env.json`. Each version downloads once. To change WordPress, update its `key` with its URL. To change the Gutenberg every checkout runs, the minimum the editor supports, change `GUTENBERG_PIN`, and keep the blueprints' Gutenberg version in step.
 - wp-env always runs `git fetch` in its PHPUnit clones. The script points them at a cached wordpress-develop clone, so that fetch stays local.
-- Keep the environment to what the editor needs, which is WordPress, Gutenberg, this plugin and the Mainstay theme. Optional plugins belong in a local `.wp-env.override.json`, as below, not in `.wp-env.json`.
+- Keep the environment to what the editor needs, which is WordPress, Gutenberg, this plugin and the Mainstay theme. Optional plugins belong in a local `.wp-env.override.json`, as below, not in `.wp-env.json`. Change `.wp-env.tests.json` alongside `.wp-env.json` where the tests site needs the same.
 
 ### Trying another Gutenberg
 
@@ -202,7 +204,7 @@ The e2e spec `tests/e2e/views/translations.spec.js` checks this end to end with 
 - `src/list-view.js` is the stable internal wrapper around the temporary vendored ListView bridge.
 - `src/editor-extensions/` contains block editor filters registered at app init, such as template part editing.
 - `@wordpress/build` creates the browser bundles and asset metadata under `build/`.
-- `.wp-env.json` defines the local WordPress and Gutenberg plugin environment.
+- `.wp-env.json` defines the local WordPress and Gutenberg plugin environment, and `.wp-env.tests.json` the tests site beside it.
 - `themes/mainstay/` is the demo block theme the development site uses. `scripts/demo-site/` seeds its content.
 - `demos/` holds the WordPress Playground blueprints for the demo links. Branch and release demos are generated from them.
 - `.wordpress-org/` holds the plugin directory icon, banner and screenshots.
