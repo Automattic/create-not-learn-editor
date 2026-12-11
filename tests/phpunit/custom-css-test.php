@@ -124,10 +124,34 @@ class Easel_Editor_Custom_CSS_Test extends WP_UnitTestCase {
 		$this->assertSame( admin_url( 'admin.php?page=easel&p=%2Fstyles' ), $url );
 	}
 
+	public function test_css_section_inside_the_route_goes_back_to_styles() {
+		// How Easel itself writes it: `p=%2Fstyles%3Fsection%3D%252Fcss`.
+		$url = easel_editor_get_css_section_redirect(
+			array(
+				'page' => 'easel',
+				'p'    => '/styles?section=%2Fcss',
+			)
+		);
+
+		$this->assertSame( admin_url( 'admin.php?page=easel&p=%2Fstyles' ), $url );
+
+		// Anything else in the route's query stays.
+		$url = easel_editor_get_css_section_redirect(
+			array(
+				'page' => 'easel',
+				'p'    => '/styles?section=%2Fcss&preview=stylebook',
+			)
+		);
+
+		$this->assertSame( admin_url( 'admin.php?page=easel&p=%2Fstyles%3Fpreview%3Dstylebook' ), $url );
+	}
+
 	public function test_other_addresses_are_left_alone() {
 		$queries = array(
 			array( 'page' => 'easel', 'p' => '/styles' ),
 			array( 'page' => 'easel', 'p' => '/styles', 'section' => '/typography' ),
+			array( 'page' => 'easel', 'p' => '/styles?section=%2Ftypography' ),
+			array( 'page' => 'easel', 'p' => '/templates?section=%2Fcss' ),
 			array( 'page' => 'easel', 'p' => '/styles', 'section' => '/csstricks' ),
 			array( 'page' => 'easel', 'p' => '/templates', 'section' => '/css' ),
 			array( 'page' => 'easel', 'p' => array( '/styles' ), 'section' => '/css' ),

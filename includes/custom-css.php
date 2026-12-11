@@ -57,18 +57,45 @@ function easel_editor_leave_css_section() {
 /**
  * Where an editor address that opens the CSS editor should go instead.
  *
+ * Easel keeps a route's own query inside `p`, as in
+ * `p=/styles?section=%2Fcss`, so `section` is looked for there, and in the
+ * address's own query too.
+ *
  * @param array $query The address's query arguments.
  * @return string|null The same address without its `section`, or null if it doesn't open the CSS editor.
  */
 function easel_editor_get_css_section_redirect( $query ) {
-	$route   = isset( $query['p'] ) && is_string( $query['p'] ) ? untrailingslashit( $query['p'] ) : '';
-	$section = isset( $query['section'] ) && is_string( $query['section'] ) ? $query['section'] : '';
-
-	if ( '/styles' !== $route || ! preg_match( '#^/css(/|$)#', $section ) ) {
+	if ( ! isset( $query['p'] ) || ! is_string( $query['p'] ) ) {
 		return null;
 	}
 
-	unset( $query['section'] );
+	$parts = explode( '?', $query['p'], 2 );
+	$route = untrailingslashit( $parts[0] );
+	$inner = array();
+
+	if ( isset( $parts[1] ) ) {
+		parse_str( $parts[1], $inner );
+	}
+
+	if ( '/styles' !== $route ) {
+		return null;
+	}
+
+	$sections = array( $inner['section'] ?? '', $query['section'] ?? '' );
+	$opens    = false;
+
+	foreach ( $sections as $section ) {
+		if ( is_string( $section ) && preg_match( '#^/css(/|$)#', $section ) ) {
+			$opens = true;
+		}
+	}
+
+	if ( ! $opens ) {
+		return null;
+	}
+
+	unset( $inner['section'], $query['section'] );
+	$query['p'] = $parts[0] . ( $inner ? '?' . http_build_query( $inner, '', '&', PHP_QUERY_RFC3986 ) : '' );
 
 	return add_query_arg( urlencode_deep( $query ), admin_url( 'admin.php' ) );
 }
