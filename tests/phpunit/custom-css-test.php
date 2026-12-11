@@ -124,13 +124,6 @@ class Easel_Editor_Custom_CSS_Test extends WP_UnitTestCase {
 		$this->assertArrayHasKey( 'self', $links );
 	}
 
-	public function test_easel_gets_no_block_css_panel() {
-		$response = $this->serve( $this->request( 'GET', '/wp-block-editor/v1/settings', true ) );
-
-		$this->assertSame( 200, $response->get_status() );
-		$this->assertFalse( $response->get_data()['canEditCSS'] );
-	}
-
 	public function test_easel_cannot_change_css_but_saves_everything_else() {
 		$id = $this->create_global_styles( $this->stored_css() );
 
@@ -194,10 +187,13 @@ class Easel_Editor_Custom_CSS_Test extends WP_UnitTestCase {
 		$this->assertArrayHasKey( EASEL_EDITOR_EDIT_CSS_LINK, $links );
 	}
 
-	public function test_site_editor_keeps_its_block_css_panel() {
-		$response = $this->serve( $this->request( 'GET', '/wp-block-editor/v1/settings', false ) );
-
-		$this->assertTrue( $response->get_data()['canEditCSS'] );
+	public function test_block_inspector_css_panel_is_left_alone() {
+		// Only the global styles CSS editor goes, so every editor, Easel
+		// included, keeps the block inspector's Additional CSS panel.
+		foreach ( array( true, false ) as $from_easel ) {
+			$response = $this->serve( $this->request( 'GET', '/wp-block-editor/v1/settings', $from_easel ) );
+			$this->assertTrue( $response->get_data()['canEditCSS'] );
+		}
 
 		// Settings printed into the page by the Site Editor and post editor.
 		foreach ( array( 'core/edit-site', 'core/edit-post' ) as $name ) {

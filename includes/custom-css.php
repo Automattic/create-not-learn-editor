@@ -1,14 +1,14 @@
 <?php
 /**
- * No custom CSS editing in Easel.
+ * No global styles CSS editing in Easel.
  *
- * WordPress.org's plugin guidelines don't let a plugin offer arbitrary CSS,
+ * WordPress.org's plugin review asked that Easel not offer arbitrary CSS,
  * and Gutenberg's styles editor, which Easel mounts at `/styles`
  * (`includes/gutenberg-routes.php`), has a CSS editor. So in Easel's own
  * requests, marked with the `X-Easel-Editor` header
- * (`includes/editor-assets.php`), the CSS editor is hidden and a save can't
- * change the site's custom CSS. The Site Editor and the Customizer, and the
- * `edit_css` capability, are left as they are.
+ * (`includes/editor-assets.php`), that CSS editor is hidden and a global
+ * styles save can't change the site's custom CSS. The Site Editor, the
+ * Customizer and the `edit_css` capability are left as they are.
  *
  * @package Easel
  */
@@ -29,12 +29,12 @@ function easel_editor_register_custom_css_hooks() {
 }
 
 /**
- * Hide the CSS editors from Easel.
+ * Hide the global styles CSS editor from Easel.
  *
- * Every way into the global styles CSS editor, the styles menu and the
- * panels for each block and element, asks whether the global styles record
- * has the `action-edit-css` link. The block inspector's Additional CSS panel
- * asks the block editor setting `canEditCSS` instead.
+ * Every way into it, the styles menu and the panels for each block and
+ * element, asks whether the global styles record has the `action-edit-css`
+ * link. The block inspector's Additional CSS panel, which asks the block
+ * editor setting `canEditCSS`, is left alone.
  *
  * @param WP_HTTP_Response|mixed $result  Response.
  * @param WP_REST_Server         $server  Server instance.
@@ -46,17 +46,8 @@ function easel_editor_hide_custom_css_editing( $result, $server, $request ) {
 		return $result;
 	}
 
-	$route = $request->get_route();
-
-	if ( 0 === strpos( $route, '/wp/v2/global-styles/' ) ) {
+	if ( 0 === strpos( $request->get_route(), '/wp/v2/global-styles/' ) ) {
 		$result->remove_link( EASEL_EDITOR_EDIT_CSS_LINK );
-	} elseif ( '/wp-block-editor/v1/settings' === $route ) {
-		$data = $result->get_data();
-
-		if ( is_array( $data ) && array_key_exists( 'canEditCSS', $data ) ) {
-			$data['canEditCSS'] = false;
-			$result->set_data( $data );
-		}
 	}
 
 	return $result;
