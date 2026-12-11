@@ -59,14 +59,18 @@ class Easel_Editor_Sections_Test extends WP_UnitTestCase {
 
 		$request = new WP_REST_Request( 'GET', '/wp/v2/pages/' . $page_id );
 		$request->set_param( '_fields', 'easel_has_sections,title' );
-		$page = rest_get_server()->dispatch( $request )->get_data();
-
+		$page = rest_do_request( $request )->get_data();
+		$this->assertEqualsCanonicalizing( array( 'easel_has_sections', 'title' ), array_keys( $page ) );
 		$this->assertTrue( $page['easel_has_sections'] );
-		$this->assertArrayNotHasKey( 'id', $page );
+
+		// The response data the field is added to may have no `id` at all.
+		$response = new WP_REST_Response( array( 'title' => array( 'rendered' => '' ) ) );
+		$data     = easel_editor_add_has_sections_to_response( $response, get_post( $page_id ), $request )->get_data();
+		$this->assertTrue( $data['easel_has_sections'] );
 
 		$request = new WP_REST_Request( 'GET', '/wp/v2/pages/' . $page_id );
 		$request->set_param( '_fields', 'id,title' );
-		$this->assertArrayNotHasKey( 'easel_has_sections', rest_get_server()->dispatch( $request )->get_data() );
+		$this->assertArrayNotHasKey( 'easel_has_sections', rest_do_request( $request )->get_data() );
 	}
 
 	public function test_rest_field_for_layouts_from_the_theme() {
