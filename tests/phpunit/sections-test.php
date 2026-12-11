@@ -51,4 +51,36 @@ class Easel_Editor_Sections_Test extends WP_UnitTestCase {
 		$this->assertTrue( $page['easel_has_sections'] );
 		$this->assertFalse( $post['easel_has_sections'] );
 	}
+
+	public function test_rest_field_without_id_in_fields() {
+		do_action( 'rest_api_init', rest_get_server() );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$page_id = self::factory()->post->create( array( 'post_type' => 'page' ) );
+
+		$request = new WP_REST_Request( 'GET', '/wp/v2/pages/' . $page_id );
+		$request->set_param( '_fields', 'easel_has_sections,title' );
+		$page = rest_get_server()->dispatch( $request )->get_data();
+
+		$this->assertTrue( $page['easel_has_sections'] );
+		$this->assertArrayNotHasKey( 'id', $page );
+
+		$request = new WP_REST_Request( 'GET', '/wp/v2/pages/' . $page_id );
+		$request->set_param( '_fields', 'id,title' );
+		$this->assertArrayNotHasKey( 'easel_has_sections', rest_get_server()->dispatch( $request )->get_data() );
+	}
+
+	public function test_rest_field_for_layouts_from_the_theme() {
+		$template       = new WP_Block_Template();
+		$template->type = 'wp_template';
+		$response       = new WP_REST_Response( array( 'title' => 'Index' ) );
+		$request        = new WP_REST_Request( 'GET', '/wp/v2/templates/theme//index' );
+
+		$data = easel_editor_add_has_sections_to_response( $response, $template, $request )->get_data();
+		$this->assertFalse( $data['easel_has_sections'] );
+
+		add_post_type_support( 'wp_template', EASEL_EDITOR_SECTIONS_FEATURE );
+		$data = easel_editor_add_has_sections_to_response( $response, $template, $request )->get_data();
+		remove_post_type_support( 'wp_template', EASEL_EDITOR_SECTIONS_FEATURE );
+		$this->assertTrue( $data['easel_has_sections'] );
+	}
 }
