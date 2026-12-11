@@ -101,23 +101,20 @@ function easel_editor_post_has_sections( $post ) {
 /**
  * Put each post's answer on its REST record, so the editor reads it with the
  * post it edits.
+ *
+ * The field is registered for its schema only, and filled in from
+ * `rest_prepare_{$post_type}`. A `get_callback` is handed the response data
+ * already narrowed by `_fields`, so a request for this field without `id` gave
+ * it nothing to look the post up by. The filter gets the `WP_Post`, or for
+ * layouts and template parts the `WP_Block_Template`, itself.
  */
 function easel_editor_register_has_sections_field() {
 	foreach ( get_post_types( array( 'show_in_rest' => true ) ) as $post_type ) {
-		$is_template = in_array( $post_type, array( 'wp_template', 'wp_template_part' ), true );
-
 		register_rest_field(
 			$post_type,
 			EASEL_EDITOR_SECTIONS_REST_FIELD,
 			array(
-				'get_callback' => static function ( $post ) use ( $is_template, $post_type ) {
-					// A layout's REST ID is `theme//slug`, and it may only be
-					// in the theme's files.
-					return easel_editor_post_has_sections(
-						$is_template ? get_block_template( $post['id'], $post_type ) : $post['id']
-					);
-				},
-				'schema'       => array(
+				'schema' => array(
 					'type'        => 'boolean',
 					'description' => __( 'Whether the post is built from sections in Easel.', 'easel' ),
 					'context'     => array( 'view', 'edit' ),
@@ -125,5 +122,40 @@ function easel_editor_register_has_sections_field() {
 				),
 			)
 		);
+
+		if ( ! has_filter( "rest_prepare_{$post_type}", 'easel_editor_add_has_sections_to_response' ) ) {
+			add_filter( "rest_prepare_{$post_type}", 'easel_editor_add_has_sections_to_response', 10, 3 );
+		}
 	}
+}
+
+/**
+ * Add a post's answer to its REST response.
+ *
+ * @param WP_REST_Response|mixed    $response The response.
+ * @param WP_Post|WP_Block_Template $item     The post, layout or template part.
+ * @param WP_REST_Request           $request  The request.
+ * @return WP_REST_Response|mixed The response, with the answer when asked for.
+ */
+function easel_editor_add_has_sections_to_response( $response, $item, $request ) {
+	if ( ! $response instanceof WP_REST_Response ) {
+		return $response;
+	}
+
+	$context = $request['context'] ? $request['context'] : 'view';
+	if ( ! in_array( $context, array( 'view', 'edit' ), true ) ) {
+		return $response;
+	}
+
+	if ( ! empty( $request['_fields'] ) && ! rest_is_field_included( EASEL_EDITOR_SECTIONS_REST_FIELD, wp_parse_list( $request['_fields'] ) ) ) {
+		return $response;
+	}
+
+	$data = $response->get_data();
+	if ( is_array( $data ) ) {
+		$data[ EASEL_EDITOR_SECTIONS_REST_FIELD ] = easel_editor_post_has_sections( $item );
+		$response->set_data( $data );
+	}
+
+	return $response;
 }
