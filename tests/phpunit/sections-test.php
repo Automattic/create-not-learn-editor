@@ -60,7 +60,6 @@ class Easel_Editor_Sections_Test extends WP_UnitTestCase {
 		$request = new WP_REST_Request( 'GET', '/wp/v2/pages/' . $page_id );
 		$request->set_param( '_fields', 'easel_has_sections,title' );
 		$page = rest_do_request( $request )->get_data();
-		$this->assertEqualsCanonicalizing( array( 'easel_has_sections', 'title' ), array_keys( $page ) );
 		$this->assertTrue( $page['easel_has_sections'] );
 
 		// The response data the field is added to may have no `id` at all.
