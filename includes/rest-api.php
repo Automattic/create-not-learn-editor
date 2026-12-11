@@ -58,8 +58,11 @@ function easel_editor_register_rest_routes() {
 			'callback'            => 'easel_editor_rest_setup_defaults',
 			'permission_callback' => static function () {
 				// It changes the reading settings, which core guards with
-				// `manage_options`, as well as the site's menus.
-				return current_user_can( 'edit_theme_options' ) && current_user_can( 'manage_options' );
+				// `manage_options`, as well as the site's menus, and may
+				// publish a Home page.
+				return current_user_can( 'edit_theme_options' )
+					&& current_user_can( 'manage_options' )
+					&& current_user_can( get_post_type_object( 'page' )->cap->publish_posts );
 			},
 		)
 	);
