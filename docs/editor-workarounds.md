@@ -143,3 +143,15 @@ Remove it if the site canvas gets a sidebar for the block, or if core offers its
 ## Core's "Always open List View" preference
 
 Core's `EditorInterface` opens its Document Overview whenever an editor enters edit mode, if the `core`/`showListViewByDefault` preference is on. The site canvas mounts core's editor in edit mode on every visit, so the document panel popped open on load for anyone who had turned the preference on in wp-admin. Turning it off would save it for wp-admin's editors too, so the editor layer closes an open nobody asked for in the same dispatch, before it paints (`src/editor-layer/list-view-default.js`). Opens from the document rail are marked with `requestDocumentPanelOpen()`, and opens during a key press, core's shortcut, are left alone. Remove it if core lets an editor opt out of the preference.
+
+## No global styles CSS editor in Easel
+
+WordPress.org's plugin review asked that Easel not offer arbitrary CSS, and Gutenberg's Styles screen, which Easel mounts at `/styles`, has a CSS editor. Gutenberg has no setting to turn that editor off for one screen, so `includes/custom-css.php` does it from outside, in Easel's own requests (those carrying the `X-Easel-Editor` header). It leans on three things:
+
+- **The `action-edit-css` link.** Every way into the CSS editor, the Styles screen's More menu (`editor`'s `global-styles/menu.jsx`) and the CSS panels for each block and element (`useCanEditCSS()` in `global-styles-ui`), asks whether the global styles record has the `wp:action-edit-css` link. The REST response drops that link for Easel. If a way in stops asking for it, the editor comes back.
+- **The Styles route's `section`.** The route keeps the screen it's on in a `section` search parameter, and the CSS editor's screen is `/css`. Easel writes the route's own query inside `p`, as in `p=%2Fstyles%3Fsection%3D%252Fcss`, so an address could still open the screen. Loading the editor on such an address redirects to `/styles` before it renders. If the parameter or the path is renamed, the screen can be opened again.
+- **No `rest_pre_insert_*` filter on global styles.** Gutenberg's global styles controller doesn't fire one, so CSS in a save from Easel is replaced with the CSS already stored in `rest_request_before_callbacks`, before the callback runs. This is the backstop: even if the editor shows up again, a save from Easel can't change the site's CSS. Restoring an old global styles revision in Easel therefore keeps the site's current CSS, not the revision's.
+
+The block inspector's Additional CSS panel, which asks the block editor setting `canEditCSS`, is left alone, as the review named only the global styles editor.
+
+Remove this if Gutenberg lets an editor turn the global styles CSS editor off, or if WordPress.org no longer asks for it.

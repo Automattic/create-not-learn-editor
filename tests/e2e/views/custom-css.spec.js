@@ -1,6 +1,6 @@
 /**
- * Easel offers no custom CSS editing, as WordPress.org's plugin guidelines
- * ask, while the Site Editor keeps its own. See `includes/custom-css.php`.
+ * Easel offers no global styles CSS editing, as WordPress.org's plugin review
+ * asked, while the Site Editor keeps its own. See `includes/custom-css.php`.
  */
 const { expect, test, visitEditor } = require( '../utils' );
 

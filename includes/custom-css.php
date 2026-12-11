@@ -2,13 +2,15 @@
 /**
  * No global styles CSS editing in Easel.
  *
- * WordPress.org's plugin review asked that Easel not offer arbitrary CSS,
- * and Gutenberg's styles editor, which Easel mounts at `/styles`
+ * WordPress.org's plugin review asked that Easel not offer CSS editing in
+ * global styles: Gutenberg's styles editor, which Easel mounts at `/styles`
  * (`includes/gutenberg-routes.php`), has a CSS editor. So in Easel's own
  * requests, marked with the `X-Easel-Editor` header
  * (`includes/editor-assets.php`), that CSS editor is hidden and a global
  * styles save can't change the site's custom CSS. The Site Editor, the
- * Customizer and the `edit_css` capability are left as they are.
+ * Customizer, the block inspector's Additional CSS panel and the `edit_css`
+ * capability are left as they are. What this leans on in Gutenberg is in
+ * `docs/editor-workarounds.md`.
  *
  * @package Easel
  */
