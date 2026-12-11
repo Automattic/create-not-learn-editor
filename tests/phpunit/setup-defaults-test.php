@@ -127,6 +127,27 @@ class Easel_Editor_Setup_Defaults_Test extends WP_UnitTestCase {
 		);
 	}
 
+	public function test_does_not_rename_a_menu_while_the_site_has_one() {
+		self::factory()->post->create(
+			array(
+				'post_status' => 'publish',
+				'post_type'   => 'wp_navigation',
+			)
+		);
+
+		easel_editor_watch_for_fallback_navigation_menu( true );
+		$menu_id = wp_insert_post(
+			array(
+				'post_title'  => 'My menu',
+				'post_name'   => 'navigation',
+				'post_status' => 'publish',
+				'post_type'   => 'wp_navigation',
+			)
+		);
+
+		$this->assertSame( 'My menu', get_the_title( $menu_id ) );
+	}
+
 	public function test_leaves_other_menus_named_as_they_are() {
 		easel_editor_watch_for_fallback_navigation_menu( true );
 		$menu_id = wp_insert_post(

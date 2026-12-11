@@ -70,6 +70,14 @@ class Easel_Editor_REST_API_Test extends WP_UnitTestCase {
 		);
 	}
 
+	public function test_setup_defaults_needs_to_publish_pages() {
+		$user = self::factory()->user->create_and_get( array( 'role' => 'administrator' ) );
+		$user->add_cap( 'publish_pages', false );
+		wp_set_current_user( $user->ID );
+
+		$this->assertSame( 403, $this->dispatch( 'POST', '/setup-defaults' )->get_status() );
+	}
+
 	public function test_auto_draft_is_created_for_the_current_user() {
 		wp_set_current_user( self::$editor_id );
 

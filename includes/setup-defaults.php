@@ -20,15 +20,17 @@ function easel_editor_register_setup_default_hooks() {
  * When a Navigation block has no menu and the site has none, WordPress makes
  * one listing the pages, titled "Navigation" ("Main" since WordPress 7.2). The
  * old title reads as the block's name, not a menu's, so it is named as the
- * setup action and the demo site name theirs, whichever title WordPress gave. WordPress asks this filter just before it decides whether to make
- * the menu, and has no hook after, so the rename waits for the next menu
- * inserted with the title and slug WordPress gives it.
+ * setup action and the demo site name theirs, whichever title WordPress gave.
+ * WordPress asks this filter just before it decides whether to make the menu,
+ * and has no hook after, so the rename waits for the next menu inserted with
+ * the slug WordPress gives it. It only waits when the site has no menu, the
+ * one case WordPress makes one, so no other menu is renamed.
  *
  * @param bool $should_create Whether WordPress may make a menu.
  * @return bool Whether WordPress may make a menu, untouched.
  */
 function easel_editor_watch_for_fallback_navigation_menu( $should_create ) {
-	if ( $should_create ) {
+	if ( $should_create && ! easel_editor_has_navigation_menu() ) {
 		add_filter( 'wp_insert_post_data', 'easel_editor_name_fallback_navigation_menu', 10, 4 );
 	}
 
@@ -50,16 +52,7 @@ function easel_editor_name_fallback_navigation_menu( $data, $postarr, $unsanitiz
 		$update ||
 		'wp_navigation' !== $data['post_type'] ||
 		// The slug WordPress asks for, before it is made unique.
-		'navigation' !== ( $unsanitized_postarr['post_name'] ?? '' ) ||
-		! in_array(
-			$data['post_title'],
-			array(
-				// WordPress's own titles, to match them: "Main" from 7.2, "Navigation" before.
-				wp_slash( _x( 'Main', 'Title of a Navigation menu', 'default' ) ), // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch
-				wp_slash( _x( 'Navigation', 'Title of a Navigation menu', 'default' ) ), // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch
-			),
-			true
-		)
+		'navigation' !== ( $unsanitized_postarr['post_name'] ?? '' )
 	) {
 		return $data;
 	}
