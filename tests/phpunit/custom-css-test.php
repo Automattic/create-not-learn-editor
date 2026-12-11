@@ -108,6 +108,34 @@ class Easel_Editor_Custom_CSS_Test extends WP_UnitTestCase {
 	public function test_hooks_are_registered() {
 		$this->assertSame( 10, has_filter( 'rest_request_before_callbacks', 'easel_editor_keep_stored_custom_css' ) );
 		$this->assertSame( 10, has_filter( 'rest_post_dispatch', 'easel_editor_hide_custom_css_editing' ) );
+		// Before the editor renders its page and exits.
+		$this->assertSame( 9, has_action( 'admin_init', 'easel_editor_leave_css_section' ) );
+	}
+
+	public function test_css_section_address_goes_back_to_styles() {
+		$url = easel_editor_get_css_section_redirect(
+			array(
+				'page'    => 'easel',
+				'p'       => '/styles',
+				'section' => '/css',
+			)
+		);
+
+		$this->assertSame( admin_url( 'admin.php?page=easel&p=%2Fstyles' ), $url );
+	}
+
+	public function test_other_addresses_are_left_alone() {
+		$queries = array(
+			array( 'page' => 'easel', 'p' => '/styles' ),
+			array( 'page' => 'easel', 'p' => '/styles', 'section' => '/typography' ),
+			array( 'page' => 'easel', 'p' => '/styles', 'section' => '/csstricks' ),
+			array( 'page' => 'easel', 'p' => '/templates', 'section' => '/css' ),
+			array( 'page' => 'easel', 'p' => array( '/styles' ), 'section' => '/css' ),
+		);
+
+		foreach ( $queries as $query ) {
+			$this->assertNull( easel_editor_get_css_section_redirect( $query ), wp_json_encode( $query ) );
+		}
 	}
 
 	/*

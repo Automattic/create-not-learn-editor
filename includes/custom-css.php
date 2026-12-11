@@ -26,6 +26,51 @@ const EASEL_EDITOR_EDIT_CSS_LINK = 'https://api.w.org/action-edit-css';
 function easel_editor_register_custom_css_hooks() {
 	add_filter( 'rest_request_before_callbacks', 'easel_editor_keep_stored_custom_css', 10, 3 );
 	add_filter( 'rest_post_dispatch', 'easel_editor_hide_custom_css_editing', 10, 3 );
+	// Before `easel_editor_intercept_full_page_render()`, which renders the page and exits.
+	add_action( 'admin_init', 'easel_editor_leave_css_section', 9 );
+}
+
+/**
+ * Send Easel's Styles screen back to its start when its address asks for the CSS editor.
+ *
+ * Gutenberg's Styles route keeps the screen it's on in a `section` query
+ * parameter, so `?p=/styles&section=/css` would open the CSS editor even
+ * though every link to it is hidden. Typing CSS there would show it on the
+ * canvas and in the preview, and then the save would drop it without a word
+ * (`easel_editor_keep_stored_custom_css()`). The links being hidden, an
+ * address is the only way in, so checking the page load is enough.
+ */
+function easel_editor_leave_css_section() {
+	if ( ! easel_editor_is_full_page_request() ) {
+		return;
+	}
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only read to redirect.
+	$url = easel_editor_get_css_section_redirect( wp_unslash( $_GET ) );
+
+	if ( $url ) {
+		wp_safe_redirect( $url );
+		exit;
+	}
+}
+
+/**
+ * Where an editor address that opens the CSS editor should go instead.
+ *
+ * @param array $query The address's query arguments.
+ * @return string|null The same address without its `section`, or null if it doesn't open the CSS editor.
+ */
+function easel_editor_get_css_section_redirect( $query ) {
+	$route   = isset( $query['p'] ) && is_string( $query['p'] ) ? untrailingslashit( $query['p'] ) : '';
+	$section = isset( $query['section'] ) && is_string( $query['section'] ) ? $query['section'] : '';
+
+	if ( '/styles' !== $route || ! preg_match( '#^/css(/|$)#', $section ) ) {
+		return null;
+	}
+
+	unset( $query['section'] );
+
+	return add_query_arg( urlencode_deep( $query ), admin_url( 'admin.php' ) );
 }
 
 /**
