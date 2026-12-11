@@ -69,6 +69,7 @@ function easel_editor_bootstrap() {
 	require_once EASEL_EDITOR_PATH . 'includes/media.php';
 	require_once EASEL_EDITOR_PATH . 'includes/gutenberg-routes.php';
 	require_once EASEL_EDITOR_PATH . 'includes/block-canvas-styles.php';
+	require_once EASEL_EDITOR_PATH . 'includes/custom-css.php';
 	require_once EASEL_EDITOR_PATH . 'includes/layouts.php';
 	require_once EASEL_EDITOR_PATH . 'includes/plugin-compat.php';
 	require_once EASEL_EDITOR_PATH . 'includes/post-kinds.php';
@@ -88,6 +89,7 @@ function easel_editor_bootstrap() {
 	easel_editor_register_media_hooks();
 	easel_editor_register_gutenberg_route_hooks();
 	easel_editor_register_block_canvas_style_hooks();
+	easel_editor_register_custom_css_hooks();
 	easel_editor_register_layout_hooks();
 	easel_editor_register_plugin_compat_hooks();
 	easel_editor_register_page_list_hooks();

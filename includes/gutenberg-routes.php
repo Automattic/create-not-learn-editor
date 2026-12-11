@@ -9,7 +9,8 @@
  * the unsaved changes.
  *
  * - `/styles`: the full global styles editor, with typography, colors,
- *   layout, styles for each block, revisions, the style book and custom CSS.
+ *   layout, styles for each block, revisions and the style book. Its custom
+ *   CSS editor is turned off in Easel (`includes/custom-css.php`).
  *   The editor's own Design screen leads with whole-site looks and keeps to
  *   colors and fonts; this is for people who want everything. The
  *   sidebar's Advanced section and Builder's Home link to it.

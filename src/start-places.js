@@ -101,10 +101,7 @@ function getAllPlaces() {
 		},
 		// For people who know WordPress, so in WordPress's own words.
 		{
-			description: __(
-				'Global styles, block styles and custom CSS.',
-				'easel'
-			),
+			description: __( 'Global styles and block styles.', 'easel' ),
 			icon: stylesIcon,
 			id: 'globalStyles',
 			title: __( 'Styles', 'easel' ),

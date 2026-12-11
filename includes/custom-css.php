@@ -1,0 +1,161 @@
+<?php
+/**
+ * No custom CSS editing in Easel.
+ *
+ * WordPress.org's plugin guidelines don't let a plugin offer arbitrary CSS,
+ * and Gutenberg's styles editor, which Easel mounts at `/styles`
+ * (`includes/gutenberg-routes.php`), has a CSS editor. So in Easel's own
+ * requests, marked with the `X-Easel-Editor` header
+ * (`includes/editor-assets.php`), the CSS editor is hidden and a save can't
+ * change the site's custom CSS. The Site Editor and the Customizer, and the
+ * `edit_css` capability, are left as they are.
+ *
+ * @package Easel
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Link relation Gutenberg checks before it offers the global styles CSS editor.
+ */
+const EASEL_EDITOR_EDIT_CSS_LINK = 'https://api.w.org/action-edit-css';
+
+/**
+ * Register custom CSS hooks.
+ */
+function easel_editor_register_custom_css_hooks() {
+	add_filter( 'rest_request_before_callbacks', 'easel_editor_keep_stored_custom_css', 10, 3 );
+	add_filter( 'rest_post_dispatch', 'easel_editor_hide_custom_css_editing', 10, 3 );
+}
+
+/**
+ * Hide the CSS editors from Easel.
+ *
+ * Every way into the global styles CSS editor, the styles menu and the
+ * panels for each block and element, asks whether the global styles record
+ * has the `action-edit-css` link. The block inspector's Additional CSS panel
+ * asks the block editor setting `canEditCSS` instead.
+ *
+ * @param WP_HTTP_Response|mixed $result  Response.
+ * @param WP_REST_Server         $server  Server instance.
+ * @param WP_REST_Request        $request Request.
+ * @return WP_HTTP_Response|mixed The response, without CSS editing in Easel's requests.
+ */
+function easel_editor_hide_custom_css_editing( $result, $server, $request ) {
+	if ( ! $result instanceof WP_REST_Response || $result->is_error() || ! $request->get_header( 'X-Easel-Editor' ) ) {
+		return $result;
+	}
+
+	$route = $request->get_route();
+
+	if ( 0 === strpos( $route, '/wp/v2/global-styles/' ) ) {
+		$result->remove_link( EASEL_EDITOR_EDIT_CSS_LINK );
+	} elseif ( '/wp-block-editor/v1/settings' === $route ) {
+		$data = $result->get_data();
+
+		if ( is_array( $data ) && array_key_exists( 'canEditCSS', $data ) ) {
+			$data['canEditCSS'] = false;
+			$result->set_data( $data );
+		}
+	}
+
+	return $result;
+}
+
+/**
+ * Keep the site's custom CSS as it is when Easel saves global styles.
+ *
+ * Hiding the editor isn't enough on its own: Gutenberg's `/css` screen can
+ * still be reached, and the endpoint takes CSS from anyone who may edit it.
+ * The CSS already saved is put back rather than cleared, because it may have
+ * been added in the Site Editor and isn't Easel's to remove.
+ *
+ * Gutenberg's global styles controller fires no `rest_pre_insert_*` filter,
+ * so the request is changed before its callback runs.
+ *
+ * @param WP_REST_Response|WP_HTTP_Response|WP_Error|mixed $response Result to send, usually empty at this point.
+ * @param array                                            $handler  Route handler.
+ * @param WP_REST_Request                                  $request  Request.
+ * @return mixed The response, unchanged.
+ */
+function easel_editor_keep_stored_custom_css( $response, $handler, $request ) {
+	if (
+		'GET' === $request->get_method() ||
+		! $request->get_header( 'X-Easel-Editor' ) ||
+		! preg_match( '#^/wp/v2/global-styles/(\d+)$#', $request->get_route(), $matches ) ||
+		! isset( $request['styles'] ) ||
+		! is_array( $request['styles'] )
+	) {
+		return $response;
+	}
+
+	$stored = array();
+	$post   = get_post( (int) $matches[1] );
+
+	if ( $post && 'wp_global_styles' === $post->post_type ) {
+		$config = json_decode( $post->post_content, true );
+
+		if ( isset( $config['styles'] ) && is_array( $config['styles'] ) ) {
+			$stored = $config['styles'];
+		}
+	}
+
+	$request['styles'] = easel_editor_restore_custom_css( $request['styles'], $stored );
+
+	return $response;
+}
+
+/**
+ * Replace every custom CSS value in global styles with the stored one.
+ *
+ * Custom CSS sits under a `css` key at any depth: the whole site's, each
+ * block's, each block style variation's and each breakpoint's.
+ *
+ * @param array $styles Styles sent.
+ * @param array $stored Styles saved.
+ * @return array The styles sent, with the saved custom CSS in place of any sent.
+ */
+function easel_editor_restore_custom_css( $styles, $stored ) {
+	unset( $styles['css'] );
+
+	if ( isset( $stored['css'] ) ) {
+		$styles['css'] = $stored['css'];
+	}
+
+	foreach ( $styles as $key => $value ) {
+		if ( 'css' !== $key && is_array( $value ) ) {
+			$styles[ $key ] = easel_editor_restore_custom_css(
+				$value,
+				isset( $stored[ $key ] ) && is_array( $stored[ $key ] ) ? $stored[ $key ] : array()
+			);
+		}
+	}
+
+	foreach ( $stored as $key => $value ) {
+		if ( ! isset( $styles[ $key ] ) && is_array( $value ) && easel_editor_has_custom_css( $value ) ) {
+			$styles[ $key ] = easel_editor_restore_custom_css( array(), $value );
+		}
+	}
+
+	return $styles;
+}
+
+/**
+ * Whether global styles hold any custom CSS.
+ *
+ * @param array $styles Styles.
+ * @return bool Whether there's a `css` key at any depth.
+ */
+function easel_editor_has_custom_css( $styles ) {
+	if ( isset( $styles['css'] ) ) {
+		return true;
+	}
+
+	foreach ( $styles as $value ) {
+		if ( is_array( $value ) && easel_editor_has_custom_css( $value ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
